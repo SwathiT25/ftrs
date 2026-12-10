@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.venv/
+data/
+logs/
+state/
+reports/
+populations/
+assets/hf_cache/
+__pycache__/
+*.pyc
+source_reff/
+assets/heads/

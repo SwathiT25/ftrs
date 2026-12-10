@@ -1,0 +1,10 @@
+# Offline article classification (scripts/classify_text.py). Python >= 3.12. Versions are the ones this folder was verified with.
+# CPU-only machines: install torch first from the CPU index, e.g.
+#   pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+numpy==2.5.3
+torch==2.14.1
+sentence-transformers==6.1.0
+transformers==5.19.0
+huggingface-hub==1.33.0
+tokenizers==0.23.2
+safetensors==0.8.0

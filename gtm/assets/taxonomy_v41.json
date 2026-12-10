@@ -1,0 +1,4065 @@
+{
+ "nodes": {
+  "D00": {
+   "id": "D00",
+   "name": "Non-relevant / Other",
+   "parent": null,
+   "tier": "domain"
+  },
+  "D00.T01": {
+   "id": "D00.T01",
+   "name": "Out of Scope",
+   "parent": "D00",
+   "tier": "topic"
+  },
+  "D00.T01.C01": {
+   "id": "D00.T01.C01",
+   "name": "No Relevant Event",
+   "parent": "D00.T01",
+   "tier": "category"
+  },
+  "D00.T01.C01.S01": {
+   "id": "D00.T01.C01.S01",
+   "name": "General news with no security, political, diplomatic or economic event",
+   "parent": "D00.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D00.T01.C01.S02": {
+   "id": "D00.T01.C01.S02",
+   "name": "Commentary or analysis with no identifiable subject event",
+   "parent": "D00.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D00.T01.C02": {
+   "id": "D00.T01.C02",
+   "name": "Undeterminable",
+   "parent": "D00.T01",
+   "tier": "category"
+  },
+  "D00.T01.C02.S01": {
+   "id": "D00.T01.C02.S01",
+   "name": "Event present but does not map to any taxonomy label",
+   "parent": "D00.T01.C02",
+   "tier": "subtopic",
+   "catch_all": true
+  },
+  "D00.T01.C02.S02": {
+   "id": "D00.T01.C02.S02",
+   "name": "Event present but too vague to assign a specific label",
+   "parent": "D00.T01.C02",
+   "tier": "subtopic",
+   "catch_all": true
+  },
+  "D01": {
+   "id": "D01",
+   "name": "Conflict, Coercion & Security",
+   "parent": null,
+   "tier": "domain"
+  },
+  "D01.T01": {
+   "id": "D01.T01",
+   "name": "Threats & Coercive Signalling",
+   "parent": "D01",
+   "tier": "topic"
+  },
+  "D01.T01.C01": {
+   "id": "D01.T01.C01",
+   "name": "Diplomatic & Economic Threats",
+   "parent": "D01.T01",
+   "tier": "category"
+  },
+  "D01.T01.C01.S01": {
+   "id": "D01.T01.C01.S01",
+   "name": "Threaten to reduce or stop aid",
+   "parent": "D01.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T01.C01.S02": {
+   "id": "D01.T01.C01.S02",
+   "name": "Threaten boycott, embargo, sanctions or punitive tariffs",
+   "parent": "D01.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T01.C01.S03": {
+   "id": "D01.T01.C01.S03",
+   "name": "Threaten to reduce or break diplomatic relations",
+   "parent": "D01.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T01.C01.S04": {
+   "id": "D01.T01.C01.S04",
+   "name": "Threaten to halt negotiations",
+   "parent": "D01.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T01.C01.S05": {
+   "id": "D01.T01.C01.S05",
+   "name": "Threaten to halt mediation",
+   "parent": "D01.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T01.C01.S06": {
+   "id": "D01.T01.C01.S06",
+   "name": "Threaten to end international involvement or multilateral commitment",
+   "parent": "D01.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T01.C02": {
+   "id": "D01.T01.C02",
+   "name": "Political & Administrative Threats",
+   "parent": "D01.T01",
+   "tier": "category"
+  },
+  "D01.T01.C02.S01": {
+   "id": "D01.T01.C02.S01",
+   "name": "Threaten political opposition or dissent",
+   "parent": "D01.T01.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T01.C02.S02": {
+   "id": "D01.T01.C02.S02",
+   "name": "Threaten protest or civil action",
+   "parent": "D01.T01.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T01.C02.S03": {
+   "id": "D01.T01.C02.S03",
+   "name": "Threaten violent repression",
+   "parent": "D01.T01.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T01.C02.S04": {
+   "id": "D01.T01.C02.S04",
+   "name": "Threaten administrative sanctions",
+   "parent": "D01.T01.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T01.C03": {
+   "id": "D01.T01.C03",
+   "name": "Military & Security Threats",
+   "parent": "D01.T01",
+   "tier": "category"
+  },
+  "D01.T01.C03.S01": {
+   "id": "D01.T01.C03.S01",
+   "name": "Threaten military force, unspecified",
+   "parent": "D01.T01.C03",
+   "tier": "subtopic",
+   "catch_all": true
+  },
+  "D01.T01.C03.S02": {
+   "id": "D01.T01.C03.S02",
+   "name": "Threaten blockade",
+   "parent": "D01.T01.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T01.C03.S03": {
+   "id": "D01.T01.C03.S03",
+   "name": "Threaten occupation",
+   "parent": "D01.T01.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T01.C03.S04": {
+   "id": "D01.T01.C03.S04",
+   "name": "Threaten unconventional violence",
+   "parent": "D01.T01.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T01.C03.S05": {
+   "id": "D01.T01.C03.S05",
+   "name": "Threaten conventional military attack",
+   "parent": "D01.T01.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T01.C03.S06": {
+   "id": "D01.T01.C03.S06",
+   "name": "Threaten WMD attack",
+   "parent": "D01.T01.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T01.C04": {
+   "id": "D01.T01.C04",
+   "name": "General Threats & Ultimatums",
+   "parent": "D01.T01",
+   "tier": "category"
+  },
+  "D01.T01.C04.S01": {
+   "id": "D01.T01.C04.S01",
+   "name": "Threaten, unspecified",
+   "parent": "D01.T01.C04",
+   "tier": "subtopic",
+   "catch_all": true
+  },
+  "D01.T01.C04.S02": {
+   "id": "D01.T01.C04.S02",
+   "name": "Issue ultimatum",
+   "parent": "D01.T01.C04",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T02": {
+   "id": "D01.T02",
+   "name": "Political Protest & Civil Unrest",
+   "parent": "D01",
+   "tier": "topic"
+  },
+  "D01.T02.C01": {
+   "id": "D01.T02.C01",
+   "name": "Non-violent Collective Action",
+   "parent": "D01.T02",
+   "tier": "category"
+  },
+  "D01.T02.C01.S01": {
+   "id": "D01.T02.C01.S01",
+   "name": "Engage in political dissent, unspecified",
+   "parent": "D01.T02.C01",
+   "tier": "subtopic",
+   "catch_all": true
+  },
+  "D01.T02.C01.S02": {
+   "id": "D01.T02.C01.S02",
+   "name": "Demonstrate or rally",
+   "parent": "D01.T02.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T02.C01.S03": {
+   "id": "D01.T02.C01.S03",
+   "name": "Conduct hunger strike",
+   "parent": "D01.T02.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T02.C01.S04": {
+   "id": "D01.T02.C01.S04",
+   "name": "Conduct labour strike or consumer boycott",
+   "parent": "D01.T02.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T02.C01.S05": {
+   "id": "D01.T02.C01.S05",
+   "name": "Obstruct passage or block access",
+   "parent": "D01.T02.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T02.C02": {
+   "id": "D01.T02.C02",
+   "name": "Violent Civil Unrest",
+   "parent": "D01.T02",
+   "tier": "category"
+  },
+  "D01.T02.C02.S01": {
+   "id": "D01.T02.C02.S01",
+   "name": "Protest violently or riot",
+   "parent": "D01.T02.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T02.C02.S02": {
+   "id": "D01.T02.C02.S02",
+   "name": "Clash with police or security forces during protest (protester-initiated or mutual)",
+   "parent": "D01.T02.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T03": {
+   "id": "D01.T03",
+   "name": "Military & Police Posturing (Crisis Escalation)",
+   "parent": "D01",
+   "tier": "topic"
+  },
+  "D01.T03.C01": {
+   "id": "D01.T03.C01",
+   "name": "Security Alerting",
+   "parent": "D01.T03",
+   "tier": "category"
+  },
+  "D01.T03.C01.S01": {
+   "id": "D01.T03.C01.S01",
+   "name": "Increase police alert status",
+   "parent": "D01.T03.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T03.C01.S02": {
+   "id": "D01.T03.C01.S02",
+   "name": "Increase military alert status",
+   "parent": "D01.T03.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T03.C02": {
+   "id": "D01.T03.C02",
+   "name": "Force Mobilisation",
+   "parent": "D01.T03",
+   "tier": "category"
+  },
+  "D01.T03.C02.S01": {
+   "id": "D01.T03.C02.S01",
+   "name": "Mobilise or surge police or paramilitary forces in response to a crisis",
+   "parent": "D01.T03.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T03.C02.S02": {
+   "id": "D01.T03.C02.S02",
+   "name": "Mobilise reserves or surge armed forces in response to a crisis",
+   "parent": "D01.T03.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T04": {
+   "id": "D01.T04",
+   "name": "Diplomatic & Economic Coercion",
+   "parent": "D01",
+   "tier": "topic"
+  },
+  "D01.T04.C01": {
+   "id": "D01.T04.C01",
+   "name": "Diplomatic Rupture",
+   "parent": "D01.T04",
+   "tier": "category"
+  },
+  "D01.T04.C01.S01": {
+   "id": "D01.T04.C01.S01",
+   "name": "Reduce or break diplomatic relations",
+   "parent": "D01.T04.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T04.C01.S02": {
+   "id": "D01.T04.C01.S02",
+   "name": "Expel diplomats or withdraw mission",
+   "parent": "D01.T04.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T04.C01.S03": {
+   "id": "D01.T04.C01.S03",
+   "name": "Halt negotiations",
+   "parent": "D01.T04.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T04.C01.S04": {
+   "id": "D01.T04.C01.S04",
+   "name": "Halt mediation",
+   "parent": "D01.T04.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T04.C01.S05": {
+   "id": "D01.T04.C01.S05",
+   "name": "Withdraw from international organisation, peacekeeping or multilateral commitment",
+   "parent": "D01.T04.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T04.C02": {
+   "id": "D01.T04.C02",
+   "name": "Economic Coercion",
+   "parent": "D01.T04",
+   "tier": "category"
+  },
+  "D01.T04.C02.S01": {
+   "id": "D01.T04.C02.S01",
+   "name": "Impose embargo, boycott or sanctions",
+   "parent": "D01.T04.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T04.C02.S02": {
+   "id": "D01.T04.C02.S02",
+   "name": "Reduce or stop aid as pressure",
+   "parent": "D01.T04.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T04.C02.S03": {
+   "id": "D01.T04.C02.S03",
+   "name": "Impose tariffs or trade restrictions as coercive pressure",
+   "parent": "D01.T04.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T05": {
+   "id": "D01.T05",
+   "name": "Domestic Coercion & Enforcement",
+   "parent": "D01",
+   "tier": "topic"
+  },
+  "D01.T05.C01": {
+   "id": "D01.T05.C01",
+   "name": "Legal & Administrative Enforcement",
+   "parent": "D01.T05",
+   "tier": "category"
+  },
+  "D01.T05.C01.S01": {
+   "id": "D01.T05.C01.S01",
+   "name": "Arrest, detain or charge (political, civil or non-terror cases)",
+   "parent": "D01.T05.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T05.C01.S02": {
+   "id": "D01.T05.C01.S02",
+   "name": "Deport or expel civilians",
+   "parent": "D01.T05.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T05.C01.S03": {
+   "id": "D01.T05.C01.S03",
+   "name": "Impose administrative sanctions on domestic persons, media or organisations",
+   "parent": "D01.T05.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T05.C01.S04": {
+   "id": "D01.T05.C01.S04",
+   "name": "Seize or damage property",
+   "parent": "D01.T05.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T05.C01.S05": {
+   "id": "D01.T05.C01.S05",
+   "name": "Freeze, attach or restrain a financial account, crypto wallet or asset under investigation",
+   "parent": "D01.T05.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T05.C02": {
+   "id": "D01.T05.C02",
+   "name": "Violent Repression",
+   "parent": "D01.T05",
+   "tier": "category"
+  },
+  "D01.T05.C02.S01": {
+   "id": "D01.T05.C02.S01",
+   "name": "Use tactics of violent repression",
+   "parent": "D01.T05.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T05.C02.S02": {
+   "id": "D01.T05.C02.S02",
+   "name": "Use lethal force against civilians or protesters",
+   "parent": "D01.T05.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T06": {
+   "id": "D01.T06",
+   "name": "Political & Unconventional Violence (Non-Terrorist)",
+   "parent": "D01",
+   "tier": "topic"
+  },
+  "D01.T06.C01": {
+   "id": "D01.T06.C01",
+   "name": "Unconventional Violence",
+   "parent": "D01.T06",
+   "tier": "category"
+  },
+  "D01.T06.C01.S01": {
+   "id": "D01.T06.C01.S01",
+   "name": "Use unconventional violence, unspecified",
+   "parent": "D01.T06.C01",
+   "tier": "subtopic",
+   "catch_all": true
+  },
+  "D01.T06.C01.S02": {
+   "id": "D01.T06.C01.S02",
+   "name": "Abduct, hijack or take hostage",
+   "parent": "D01.T06.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T06.C01.S03": {
+   "id": "D01.T06.C01.S03",
+   "name": "Physically assault",
+   "parent": "D01.T06.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T06.C01.S04": {
+   "id": "D01.T06.C01.S04",
+   "name": "Conduct non-military bombing",
+   "parent": "D01.T06.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T06.C01.S05": {
+   "id": "D01.T06.C01.S05",
+   "name": "Use human shield",
+   "parent": "D01.T06.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T06.C01.S06": {
+   "id": "D01.T06.C01.S06",
+   "name": "Conduct mass killing, massacre or ethnic cleansing",
+   "parent": "D01.T06.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T06.C02": {
+   "id": "D01.T06.C02",
+   "name": "Targeted Political Violence",
+   "parent": "D01.T06",
+   "tier": "category"
+  },
+  "D01.T06.C02.S01": {
+   "id": "D01.T06.C02.S01",
+   "name": "Attempt to assassinate",
+   "parent": "D01.T06.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T06.C02.S02": {
+   "id": "D01.T06.C02.S02",
+   "name": "Assassinate",
+   "parent": "D01.T06.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T07": {
+   "id": "D01.T07",
+   "name": "Conventional Military Conflict",
+   "parent": "D01",
+   "tier": "topic"
+  },
+  "D01.T07.C01": {
+   "id": "D01.T07.C01",
+   "name": "Use of Military Force",
+   "parent": "D01.T07",
+   "tier": "category"
+  },
+  "D01.T07.C01.S01": {
+   "id": "D01.T07.C01.S01",
+   "name": "Use conventional military force, unspecified",
+   "parent": "D01.T07.C01",
+   "tier": "subtopic",
+   "catch_all": true
+  },
+  "D01.T07.C01.S02": {
+   "id": "D01.T07.C01.S02",
+   "name": "Impose blockade or restrict movement",
+   "parent": "D01.T07.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T07.C01.S03": {
+   "id": "D01.T07.C01.S03",
+   "name": "Occupy territory",
+   "parent": "D01.T07.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T07.C01.S04": {
+   "id": "D01.T07.C01.S04",
+   "name": "Violate ceasefire between warring parties (non-border)",
+   "parent": "D01.T07.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T07.C02": {
+   "id": "D01.T07.C02",
+   "name": "Combat Operations",
+   "parent": "D01.T07",
+   "tier": "category"
+  },
+  "D01.T07.C02.S01": {
+   "id": "D01.T07.C02.S01",
+   "name": "Fight with small arms and light weapons",
+   "parent": "D01.T07.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T07.C02.S02": {
+   "id": "D01.T07.C02.S02",
+   "name": "Fight with artillery and tanks",
+   "parent": "D01.T07.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T07.C02.S03": {
+   "id": "D01.T07.C02.S03",
+   "name": "Employ aerial weapons or conduct airstrike",
+   "parent": "D01.T07.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T07.C02.S04": {
+   "id": "D01.T07.C02.S04",
+   "name": "Launch missile, rocket or armed-drone strike",
+   "parent": "D01.T07.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T07.C03": {
+   "id": "D01.T07.C03",
+   "name": "Weapons of Mass Destruction Use",
+   "parent": "D01.T07",
+   "tier": "category"
+  },
+  "D01.T07.C03.S01": {
+   "id": "D01.T07.C03.S01",
+   "name": "Use chemical, biological or radiological weapons",
+   "parent": "D01.T07.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D01.T07.C03.S02": {
+   "id": "D01.T07.C03.S02",
+   "name": "Use nuclear weapon",
+   "parent": "D01.T07.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D02": {
+   "id": "D02",
+   "name": "Political, Diplomatic & Governance",
+   "parent": null,
+   "tier": "domain"
+  },
+  "D02.T01": {
+   "id": "D02.T01",
+   "name": "Bilateral Political & Diplomatic Relations",
+   "parent": "D02",
+   "tier": "topic"
+  },
+  "D02.T01.C01": {
+   "id": "D02.T01.C01",
+   "name": "Bilateral Communication & Consultation",
+   "parent": "D02.T01",
+   "tier": "category"
+  },
+  "D02.T01.C01.S01": {
+   "id": "D02.T01.C01.S01",
+   "name": "Issue statement on bilateral political relations",
+   "parent": "D02.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D02.T01.C01.S02": {
+   "id": "D02.T01.C01.S02",
+   "name": "Appeal for diplomatic engagement or political dialogue",
+   "parent": "D02.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D02.T01.C01.S03": {
+   "id": "D02.T01.C01.S03",
+   "name": "Consult on bilateral political relations",
+   "parent": "D02.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D02.T01.C02": {
+   "id": "D02.T01.C02",
+   "name": "Diplomatic Engagement & Agreement",
+   "parent": "D02.T01",
+   "tier": "category"
+  },
+  "D02.T01.C02.S01": {
+   "id": "D02.T01.C02.S01",
+   "name": "Conduct diplomatic visit or state-level cooperation",
+   "parent": "D02.T01.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D02.T01.C02.S02": {
+   "id": "D02.T01.C02.S02",
+   "name": "Sign political or diplomatic agreement",
+   "parent": "D02.T01.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D02.T01.C03": {
+   "id": "D02.T01.C03",
+   "name": "Bilateral Political Disputes",
+   "parent": "D02.T01",
+   "tier": "category"
+  },
+  "D02.T01.C03.S01": {
+   "id": "D02.T01.C03.S01",
+   "name": "Demand political reform or diplomatic action",
+   "parent": "D02.T01.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D02.T01.C03.S02": {
+   "id": "D02.T01.C03.S02",
+   "name": "Disapprove of political or diplomatic action",
+   "parent": "D02.T01.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D02.T01.C03.S03": {
+   "id": "D02.T01.C03.S03",
+   "name": "Reject diplomatic proposal or political overture",
+   "parent": "D02.T01.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D02.T02": {
+   "id": "D02.T02",
+   "name": "Multilateral & International Relations",
+   "parent": "D02",
+   "tier": "topic"
+  },
+  "D02.T02.C01": {
+   "id": "D02.T02.C01",
+   "name": "International Forums",
+   "parent": "D02.T02",
+   "tier": "category"
+  },
+  "D02.T02.C01.S01": {
+   "id": "D02.T02.C01.S01",
+   "name": "Issue statement at UN, summit or international forum",
+   "parent": "D02.T02.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D02.T02.C01.S02": {
+   "id": "D02.T02.C01.S02",
+   "name": "Consult at multilateral summit, UN session or conference",
+   "parent": "D02.T02.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D02.T02.C02": {
+   "id": "D02.T02.C02",
+   "name": "Multilateral Cooperation",
+   "parent": "D02.T02",
+   "tier": "category"
+  },
+  "D02.T02.C02.S01": {
+   "id": "D02.T02.C02.S01",
+   "name": "Cooperate through international organisation or treaty",
+   "parent": "D02.T02.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D02.T02.C02.S02": {
+   "id": "D02.T02.C02.S02",
+   "name": "Provide material cooperation via international organisation or fund",
+   "parent": "D02.T02.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D02.T02.C03": {
+   "id": "D02.T02.C03",
+   "name": "Multilateral Disputes",
+   "parent": "D02.T02",
+   "tier": "category"
+  },
+  "D02.T02.C03.S01": {
+   "id": "D02.T02.C03.S01",
+   "name": "Disapprove of international organisation action or resolution",
+   "parent": "D02.T02.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D02.T02.C03.S02": {
+   "id": "D02.T02.C03.S02",
+   "name": "Reject UN resolution, treaty or multilateral proposal",
+   "parent": "D02.T02.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D02.T03": {
+   "id": "D02.T03",
+   "name": "Domestic Political Stability",
+   "parent": "D02",
+   "tier": "topic"
+  },
+  "D02.T03.C01": {
+   "id": "D02.T03.C01",
+   "name": "Political Crisis & Stability",
+   "parent": "D02.T03",
+   "tier": "category"
+  },
+  "D02.T03.C01.S01": {
+   "id": "D02.T03.C01.S01",
+   "name": "Issue statement on domestic unrest, coup or political crisis",
+   "parent": "D02.T03.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D02.T03.C01.S02": {
+   "id": "D02.T03.C01.S02",
+   "name": "Appeal for domestic calm, national unity or political stability",
+   "parent": "D02.T03.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D02.T03.C02": {
+   "id": "D02.T03.C02",
+   "name": "Reform & Repression Disputes",
+   "parent": "D02.T03",
+   "tier": "category"
+  },
+  "D02.T03.C02.S01": {
+   "id": "D02.T03.C02.S01",
+   "name": "Demand government resignation, democratic reform or end to repression",
+   "parent": "D02.T03.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D02.T03.C02.S02": {
+   "id": "D02.T03.C02.S02",
+   "name": "Disapprove of domestic crackdown, coup or political violence",
+   "parent": "D02.T03.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D02.T04": {
+   "id": "D02.T04",
+   "name": "Elections, Policy & Legislative Change",
+   "parent": "D02",
+   "tier": "topic"
+  },
+  "D02.T04.C01": {
+   "id": "D02.T04.C01",
+   "name": "Elections & Electoral Governance",
+   "parent": "D02.T04",
+   "tier": "category"
+  },
+  "D02.T04.C01.S01": {
+   "id": "D02.T04.C01.S01",
+   "name": "Issue statement on election",
+   "parent": "D02.T04.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D02.T04.C01.S02": {
+   "id": "D02.T04.C01.S02",
+   "name": "Appeal for electoral integrity",
+   "parent": "D02.T04.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D02.T04.C01.S03": {
+   "id": "D02.T04.C01.S03",
+   "name": "Consult on election monitoring",
+   "parent": "D02.T04.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D02.T04.C01.S04": {
+   "id": "D02.T04.C01.S04",
+   "name": "Concede election or accept electoral outcome",
+   "parent": "D02.T04.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D02.T04.C02": {
+   "id": "D02.T04.C02",
+   "name": "Policy & Legislative Reform",
+   "parent": "D02.T04",
+   "tier": "category"
+  },
+  "D02.T04.C02.S01": {
+   "id": "D02.T04.C02.S01",
+   "name": "Issue statement on policy shift or legislative reform",
+   "parent": "D02.T04.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D02.T04.C02.S02": {
+   "id": "D02.T04.C02.S02",
+   "name": "Appeal for policy reform or legislative action",
+   "parent": "D02.T04.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D02.T04.C02.S03": {
+   "id": "D02.T04.C02.S03",
+   "name": "Consult on policy coordination or reform agenda",
+   "parent": "D02.T04.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D02.T04.C02.S04": {
+   "id": "D02.T04.C02.S04",
+   "name": "Yield on policy dispute or accept legislative compromise",
+   "parent": "D02.T04.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D02.T04.C03": {
+   "id": "D02.T04.C03",
+   "name": "Election & Policy Disputes",
+   "parent": "D02.T04",
+   "tier": "category"
+  },
+  "D02.T04.C03.S01": {
+   "id": "D02.T04.C03.S01",
+   "name": "Disapprove of election result or policy reversal",
+   "parent": "D02.T04.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D02.T04.C03.S02": {
+   "id": "D02.T04.C03.S02",
+   "name": "Reject election outcome, policy proposal or reform package",
+   "parent": "D02.T04.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03": {
+   "id": "D03",
+   "name": "Economic, Trade & Infrastructure",
+   "parent": null,
+   "tier": "domain"
+  },
+  "D03.T01": {
+   "id": "D03.T01",
+   "name": "Economic, Trade & Sanctions Relations",
+   "parent": "D03",
+   "tier": "topic"
+  },
+  "D03.T01.C01": {
+   "id": "D03.T01.C01",
+   "name": "Economic Communication & Cooperation",
+   "parent": "D03.T01",
+   "tier": "category"
+  },
+  "D03.T01.C01.S01": {
+   "id": "D03.T01.C01.S01",
+   "name": "Issue statement on economic, trade, sanctions or tariff policy",
+   "parent": "D03.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T01.C01.S02": {
+   "id": "D03.T01.C01.S02",
+   "name": "Express economic or trade cooperation intent",
+   "parent": "D03.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T01.C01.S03": {
+   "id": "D03.T01.C01.S03",
+   "name": "Conclude trade deal, investment or material economic cooperation",
+   "parent": "D03.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T01.C02": {
+   "id": "D03.T01.C02",
+   "name": "Economic Assistance & Concessions",
+   "parent": "D03.T01",
+   "tier": "category"
+  },
+  "D03.T01.C02.S01": {
+   "id": "D03.T01.C02.S01",
+   "name": "Provide economic aid or financial assistance",
+   "parent": "D03.T01.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T01.C02.S02": {
+   "id": "D03.T01.C02.S02",
+   "name": "Yield on economic, trade or sanctions dispute",
+   "parent": "D03.T01.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T01.C03": {
+   "id": "D03.T01.C03",
+   "name": "Economic Disputes & Demands",
+   "parent": "D03.T01",
+   "tier": "category"
+  },
+  "D03.T01.C03.S01": {
+   "id": "D03.T01.C03.S01",
+   "name": "Demand economic concession, trade action, sanctions enforcement or tariff compliance",
+   "parent": "D03.T01.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T01.C03.S02": {
+   "id": "D03.T01.C03.S02",
+   "name": "Disapprove of economic, trade, sanctions or tariff policy",
+   "parent": "D03.T01.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T01.C03.S03": {
+   "id": "D03.T01.C03.S03",
+   "name": "Reject trade deal, economic proposal or sanctions or pressure proposal",
+   "parent": "D03.T01.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T01.C04": {
+   "id": "D03.T01.C04",
+   "name": "Trade Measures & Regulation",
+   "parent": "D03.T01",
+   "tier": "category"
+  },
+  "D03.T01.C04.S01": {
+   "id": "D03.T01.C04.S01",
+   "name": "Announce or change tariff, customs duty or trade regime (non-coercive)",
+   "parent": "D03.T01.C04",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T01.C04.S02": {
+   "id": "D03.T01.C04.S02",
+   "name": "Impose anti-dumping duty, safeguard or import/export restriction (non-coercive)",
+   "parent": "D03.T01.C04",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T02": {
+   "id": "D03.T02",
+   "name": "Belt & Road Initiative (incl. CPEC)",
+   "parent": "D03",
+   "tier": "topic"
+  },
+  "D03.T02.C01": {
+   "id": "D03.T02.C01",
+   "name": "BRI Policy, Cooperation & Financing",
+   "parent": "D03.T02",
+   "tier": "category"
+  },
+  "D03.T02.C01.S01": {
+   "id": "D03.T02.C01.S01",
+   "name": "Issue statement on BRI project or policy",
+   "parent": "D03.T02.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T02.C01.S02": {
+   "id": "D03.T02.C01.S02",
+   "name": "Express BRI infrastructure or investment cooperation intent",
+   "parent": "D03.T02.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T02.C01.S03": {
+   "id": "D03.T02.C01.S03",
+   "name": "Conclude BRI agreement or material cooperation",
+   "parent": "D03.T02.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T02.C01.S04": {
+   "id": "D03.T02.C01.S04",
+   "name": "Provide BRI funding, loan or development aid",
+   "parent": "D03.T02.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T02.C02": {
+   "id": "D03.T02.C02",
+   "name": "BRI Disputes",
+   "parent": "D03.T02",
+   "tier": "category"
+  },
+  "D03.T02.C02.S01": {
+   "id": "D03.T02.C02.S01",
+   "name": "Demand BRI renegotiation or accountability",
+   "parent": "D03.T02.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T02.C02.S02": {
+   "id": "D03.T02.C02.S02",
+   "name": "Disapprove of BRI project or debt terms",
+   "parent": "D03.T02.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T02.C02.S03": {
+   "id": "D03.T02.C02.S03",
+   "name": "Reject or cancel BRI project or agreement",
+   "parent": "D03.T02.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T03": {
+   "id": "D03.T03",
+   "name": "Energy Security",
+   "parent": "D03",
+   "tier": "topic"
+  },
+  "D03.T03.C01": {
+   "id": "D03.T03.C01",
+   "name": "Energy Policy & Cooperation",
+   "parent": "D03.T03",
+   "tier": "category"
+  },
+  "D03.T03.C01.S01": {
+   "id": "D03.T03.C01.S01",
+   "name": "Issue statement on energy, oil, gas or nuclear-energy policy",
+   "parent": "D03.T03.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T03.C01.S02": {
+   "id": "D03.T03.C01.S02",
+   "name": "Cooperate on energy supply or energy infrastructure",
+   "parent": "D03.T03.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T03.C01.S03": {
+   "id": "D03.T03.C01.S03",
+   "name": "Conclude energy trade, oil deal or LNG shipment",
+   "parent": "D03.T03.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T03.C01.S04": {
+   "id": "D03.T03.C01.S04",
+   "name": "Provide energy aid, subsidy or infrastructure investment",
+   "parent": "D03.T03.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T03.C02": {
+   "id": "D03.T03.C02",
+   "name": "Energy Security Incidents",
+   "parent": "D03.T03",
+   "tier": "category"
+  },
+  "D03.T03.C02.S01": {
+   "id": "D03.T03.C02.S01",
+   "name": "Disrupt or interrupt energy supply",
+   "parent": "D03.T03.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T03.C02.S02": {
+   "id": "D03.T03.C02.S02",
+   "name": "Sabotage or attack energy infrastructure (physical)",
+   "parent": "D03.T03.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T03.C02.S03": {
+   "id": "D03.T03.C02.S03",
+   "name": "Investigate energy infrastructure incident",
+   "parent": "D03.T03.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T03.C03": {
+   "id": "D03.T03.C03",
+   "name": "Energy Policy Disputes",
+   "parent": "D03.T03",
+   "tier": "category"
+  },
+  "D03.T03.C03.S01": {
+   "id": "D03.T03.C03.S01",
+   "name": "Demand energy supply guarantee or production action",
+   "parent": "D03.T03.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T03.C03.S02": {
+   "id": "D03.T03.C03.S02",
+   "name": "Disapprove of energy policy, nuclear-energy programme or fuel pricing",
+   "parent": "D03.T03.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T03.C03.S03": {
+   "id": "D03.T03.C03.S03",
+   "name": "Reject energy deal or supply agreement",
+   "parent": "D03.T03.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T04": {
+   "id": "D03.T04",
+   "name": "Infrastructure, Supply Chains & Strategic Locations",
+   "parent": "D03",
+   "tier": "topic"
+  },
+  "D03.T04.C01": {
+   "id": "D03.T04.C01",
+   "name": "Infrastructure Statements & Consultation",
+   "parent": "D03.T04",
+   "tier": "category"
+  },
+  "D03.T04.C01.S01": {
+   "id": "D03.T04.C01.S01",
+   "name": "Issue statement on port, border crossing, economic zone, pipeline or railway",
+   "parent": "D03.T04.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T04.C01.S02": {
+   "id": "D03.T04.C01.S02",
+   "name": "Consult on infrastructure project or transit access",
+   "parent": "D03.T04.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T04.C02": {
+   "id": "D03.T04.C02",
+   "name": "Infrastructure Cooperation",
+   "parent": "D03.T04",
+   "tier": "category"
+  },
+  "D03.T04.C02.S01": {
+   "id": "D03.T04.C02.S01",
+   "name": "Cooperate on port, pipeline, railway or corridor project",
+   "parent": "D03.T04.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T04.C02.S02": {
+   "id": "D03.T04.C02.S02",
+   "name": "Conclude infrastructure investment or construction agreement",
+   "parent": "D03.T04.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T04.C03": {
+   "id": "D03.T04.C03",
+   "name": "Infrastructure Incidents & Disruption",
+   "parent": "D03.T04",
+   "tier": "category"
+  },
+  "D03.T04.C03.S01": {
+   "id": "D03.T04.C03.S01",
+   "name": "Report infrastructure risk or project delay",
+   "parent": "D03.T04.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T04.C03.S02": {
+   "id": "D03.T04.C03.S02",
+   "name": "Disrupt supply chain or land/air logistics route",
+   "parent": "D03.T04.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T04.C03.S03": {
+   "id": "D03.T04.C03.S03",
+   "name": "Investigate infrastructure failure or incident",
+   "parent": "D03.T04.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T04.C04": {
+   "id": "D03.T04.C04",
+   "name": "Infrastructure Disputes",
+   "parent": "D03.T04",
+   "tier": "category"
+  },
+  "D03.T04.C04.S01": {
+   "id": "D03.T04.C04.S01",
+   "name": "Demand infrastructure repair, supply-chain restoration or transit access",
+   "parent": "D03.T04.C04",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D03.T04.C04.S02": {
+   "id": "D03.T04.C04.S02",
+   "name": "Reject or cancel infrastructure project or deal",
+   "parent": "D03.T04.C04",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D04": {
+   "id": "D04",
+   "name": "Maritime Security & Operations",
+   "parent": null,
+   "tier": "domain"
+  },
+  "D04.T01": {
+   "id": "D04.T01",
+   "name": "Maritime Security Policy & Diplomacy",
+   "parent": "D04",
+   "tier": "topic"
+  },
+  "D04.T01.C01": {
+   "id": "D04.T01.C01",
+   "name": "Maritime Statements & Cooperation",
+   "parent": "D04.T01",
+   "tier": "category"
+  },
+  "D04.T01.C01.S01": {
+   "id": "D04.T01.C01.S01",
+   "name": "Issue statement on maritime security or shipping route",
+   "parent": "D04.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D04.T01.C01.S02": {
+   "id": "D04.T01.C01.S02",
+   "name": "Express naval or maritime security cooperation intent",
+   "parent": "D04.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D04.T01.C01.S03": {
+   "id": "D04.T01.C01.S03",
+   "name": "Conclude maritime cooperation or reopen strait",
+   "parent": "D04.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D04.T01.C01.S04": {
+   "id": "D04.T01.C01.S04",
+   "name": "Report maritime security development, unspecified",
+   "parent": "D04.T01.C01",
+   "tier": "subtopic",
+   "catch_all": true
+  },
+  "D04.T01.C02": {
+   "id": "D04.T01.C02",
+   "name": "Maritime Disputes & Demands",
+   "parent": "D04.T01",
+   "tier": "category"
+  },
+  "D04.T01.C02.S01": {
+   "id": "D04.T01.C02.S01",
+   "name": "Demand maritime access or shipping compliance",
+   "parent": "D04.T01.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D04.T01.C02.S02": {
+   "id": "D04.T01.C02.S02",
+   "name": "Disapprove of maritime action or naval deployment",
+   "parent": "D04.T01.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D04.T02": {
+   "id": "D04.T02",
+   "name": "Naval Operations & Exercises",
+   "parent": "D04",
+   "tier": "topic"
+  },
+  "D04.T02.C01": {
+   "id": "D04.T02.C01",
+   "name": "Fleet Operations & Deployment",
+   "parent": "D04.T02",
+   "tier": "category"
+  },
+  "D04.T02.C01.S01": {
+   "id": "D04.T02.C01.S01",
+   "name": "Conduct naval task group operations",
+   "parent": "D04.T02.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D04.T02.C01.S02": {
+   "id": "D04.T02.C01.S02",
+   "name": "Conduct overseas naval deployment or port call",
+   "parent": "D04.T02.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D04.T02.C02": {
+   "id": "D04.T02.C02",
+   "name": "Naval Exercises & Firings",
+   "parent": "D04.T02",
+   "tier": "category"
+  },
+  "D04.T02.C02.S01": {
+   "id": "D04.T02.C02.S01",
+   "name": "Conduct naval or maritime exercise",
+   "parent": "D04.T02.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D04.T02.C02.S02": {
+   "id": "D04.T02.C02.S02",
+   "name": "Conduct naval missile or weapon firing",
+   "parent": "D04.T02.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D04.T03": {
+   "id": "D04.T03",
+   "name": "Maritime Domain Awareness & Institutions",
+   "parent": "D04",
+   "tier": "topic"
+  },
+  "D04.T03.C01": {
+   "id": "D04.T03.C01",
+   "name": "Maritime Institutions & Dialogues",
+   "parent": "D04.T03",
+   "tier": "category"
+  },
+  "D04.T03.C01.S01": {
+   "id": "D04.T03.C01.S01",
+   "name": "Convene maritime forum or security dialogue",
+   "parent": "D04.T03.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D04.T03.C01.S02": {
+   "id": "D04.T03.C01.S02",
+   "name": "Establish maritime institution, agency or coordination mechanism",
+   "parent": "D04.T03.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D04.T03.C02": {
+   "id": "D04.T03.C02",
+   "name": "Domain Awareness Capability",
+   "parent": "D04.T03",
+   "tier": "category"
+  },
+  "D04.T03.C02.S01": {
+   "id": "D04.T03.C02.S01",
+   "name": "Develop or deploy maritime domain awareness capability (surveillance, tracking, information fusion)",
+   "parent": "D04.T03.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D04.T03.C02.S02": {
+   "id": "D04.T03.C02.S02",
+   "name": "Develop or deploy underwater domain awareness capability (sonar, seabed sensors)",
+   "parent": "D04.T03.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D04.T04": {
+   "id": "D04.T04",
+   "name": "Undersea, Unmanned & Survey Systems",
+   "parent": "D04",
+   "tier": "topic"
+  },
+  "D04.T04.C01": {
+   "id": "D04.T04.C01",
+   "name": "Unmanned & Undersea Platforms",
+   "parent": "D04.T04",
+   "tier": "category"
+  },
+  "D04.T04.C01.S01": {
+   "id": "D04.T04.C01.S01",
+   "name": "Develop, induct or operate unmanned surface vessels",
+   "parent": "D04.T04.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D04.T04.C01.S02": {
+   "id": "D04.T04.C01.S02",
+   "name": "Develop, induct or operate unmanned underwater vehicles",
+   "parent": "D04.T04.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D04.T04.C01.S03": {
+   "id": "D04.T04.C01.S03",
+   "name": "Develop, induct or operate remotely operated vehicles",
+   "parent": "D04.T04.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D04.T04.C01.S04": {
+   "id": "D04.T04.C01.S04",
+   "name": "Build, launch, commission or deploy submarine or submersible",
+   "parent": "D04.T04.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D04.T04.C02": {
+   "id": "D04.T04.C02",
+   "name": "Research & Survey Activity",
+   "parent": "D04.T04",
+   "tier": "category"
+  },
+  "D04.T04.C02.S01": {
+   "id": "D04.T04.C02.S01",
+   "name": "Conduct marine scientific research",
+   "parent": "D04.T04.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D04.T04.C02.S02": {
+   "id": "D04.T04.C02.S02",
+   "name": "Conduct hydrographic or seabed survey",
+   "parent": "D04.T04.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D04.T05": {
+   "id": "D04.T05",
+   "name": "Maritime Incidents & Shipping Security",
+   "parent": "D04",
+   "tier": "topic"
+  },
+  "D04.T05.C01": {
+   "id": "D04.T05.C01",
+   "name": "Incidents at Sea & Route Disruption",
+   "parent": "D04.T05",
+   "tier": "category"
+  },
+  "D04.T05.C01.S01": {
+   "id": "D04.T05.C01.S01",
+   "name": "Attack, seize, harass or block a merchant or naval vessel",
+   "parent": "D04.T05.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D04.T05.C01.S02": {
+   "id": "D04.T05.C01.S02",
+   "name": "Conduct piracy or armed robbery at sea",
+   "parent": "D04.T05.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D04.T05.C01.S03": {
+   "id": "D04.T05.C01.S03",
+   "name": "Disrupt, divert or close a shipping route or chokepoint",
+   "parent": "D04.T05.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05": {
+   "id": "D05",
+   "name": "Military & Defence",
+   "parent": null,
+   "tier": "domain"
+  },
+  "D05.T01": {
+   "id": "D05.T01",
+   "name": "Defence Relations & Cooperation",
+   "parent": "D05",
+   "tier": "topic"
+  },
+  "D05.T01.C01": {
+   "id": "D05.T01.C01",
+   "name": "Defence Relations & Dialogue",
+   "parent": "D05.T01",
+   "tier": "category"
+  },
+  "D05.T01.C01.S01": {
+   "id": "D05.T01.C01.S01",
+   "name": "Issue statement on defence or military relations",
+   "parent": "D05.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T01.C01.S02": {
+   "id": "D05.T01.C01.S02",
+   "name": "Consult on security alliance or military strategy",
+   "parent": "D05.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T01.C01.S03": {
+   "id": "D05.T01.C01.S03",
+   "name": "Conduct defence diplomacy visit or military-to-military engagement",
+   "parent": "D05.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T01.C02": {
+   "id": "D05.T01.C02",
+   "name": "Defence Cooperation & Agreements",
+   "parent": "D05.T01",
+   "tier": "category"
+  },
+  "D05.T01.C02.S01": {
+   "id": "D05.T01.C02.S01",
+   "name": "Express defence, arms or training cooperation intent",
+   "parent": "D05.T01.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T01.C02.S02": {
+   "id": "D05.T01.C02.S02",
+   "name": "Sign defence pact or joint exercise agreement",
+   "parent": "D05.T01.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T01.C02.S03": {
+   "id": "D05.T01.C02.S03",
+   "name": "Conclude arms transfer or defence procurement deal",
+   "parent": "D05.T01.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T01.C03": {
+   "id": "D05.T01.C03",
+   "name": "Defence Disputes",
+   "parent": "D05.T01",
+   "tier": "category"
+  },
+  "D05.T01.C03.S01": {
+   "id": "D05.T01.C03.S01",
+   "name": "Demand military withdrawal or defence policy change",
+   "parent": "D05.T01.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T01.C03.S02": {
+   "id": "D05.T01.C03.S02",
+   "name": "Disapprove of military action, arms sale or defence policy",
+   "parent": "D05.T01.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T02": {
+   "id": "D05.T02",
+   "name": "Defence Capabilities & Acquisition",
+   "parent": "D05",
+   "tier": "topic"
+  },
+  "D05.T02.C01": {
+   "id": "D05.T02.C01",
+   "name": "Acquisition, Industry & Testing",
+   "parent": "D05.T02",
+   "tier": "category"
+  },
+  "D05.T02.C01.S01": {
+   "id": "D05.T02.C01.S01",
+   "name": "Announce military acquisition or arms-sale programme",
+   "parent": "D05.T02.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T02.C01.S02": {
+   "id": "D05.T02.C01.S02",
+   "name": "Announce defence joint venture or indigenisation programme",
+   "parent": "D05.T02.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T02.C01.S03": {
+   "id": "D05.T02.C01.S03",
+   "name": "Conduct test or trial of a military system (other than missile or air defence)",
+   "parent": "D05.T02.C01",
+   "tier": "subtopic",
+   "catch_all": true
+  },
+  "D05.T02.C02": {
+   "id": "D05.T02.C02",
+   "name": "Missile & Air Defence Systems",
+   "parent": "D05.T02",
+   "tier": "category"
+  },
+  "D05.T02.C02.S01": {
+   "id": "D05.T02.C02.S01",
+   "name": "Develop, test, induct or deploy missile system",
+   "parent": "D05.T02.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T02.C02.S02": {
+   "id": "D05.T02.C02.S02",
+   "name": "Develop, test, induct or deploy air defence system",
+   "parent": "D05.T02.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T02.C03": {
+   "id": "D05.T02.C03",
+   "name": "Unmanned & Loitering Systems",
+   "parent": "D05.T02",
+   "tier": "category"
+  },
+  "D05.T02.C03.S01": {
+   "id": "D05.T02.C03.S01",
+   "name": "Develop, induct or use UAS or counter-drone system",
+   "parent": "D05.T02.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T02.C03.S02": {
+   "id": "D05.T02.C03.S02",
+   "name": "Develop, induct or use loitering munitions",
+   "parent": "D05.T02.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T02.C04": {
+   "id": "D05.T02.C04",
+   "name": "Military Communications",
+   "parent": "D05.T02",
+   "tier": "category"
+  },
+  "D05.T02.C04.S01": {
+   "id": "D05.T02.C04.S01",
+   "name": "Develop or deploy military optical-fibre or backbone network",
+   "parent": "D05.T02.C04",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T02.C04.S02": {
+   "id": "D05.T02.C04.S02",
+   "name": "Develop or deploy secure military communication or encryption system",
+   "parent": "D05.T02.C04",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T02.C05": {
+   "id": "D05.T02.C05",
+   "name": "Defence Budget & Policy",
+   "parent": "D05.T02",
+   "tier": "category"
+  },
+  "D05.T02.C05.S01": {
+   "id": "D05.T02.C05.S01",
+   "name": "Announce defence budget or military expenditure",
+   "parent": "D05.T02.C05",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T02.C05.S02": {
+   "id": "D05.T02.C05.S02",
+   "name": "Announce defence policy, doctrine or procurement reform",
+   "parent": "D05.T02.C05",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T03": {
+   "id": "D05.T03",
+   "name": "Military Operations, Deployment & Logistics",
+   "parent": "D05",
+   "tier": "topic"
+  },
+  "D05.T03.C01": {
+   "id": "D05.T03.C01",
+   "name": "Training & Exercises",
+   "parent": "D05.T03",
+   "tier": "category"
+  },
+  "D05.T03.C01.S01": {
+   "id": "D05.T03.C01.S01",
+   "name": "Conduct military training programme",
+   "parent": "D05.T03.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T03.C01.S02": {
+   "id": "D05.T03.C01.S02",
+   "name": "Conduct land, air or joint military exercise (non-naval lead)",
+   "parent": "D05.T03.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T03.C02": {
+   "id": "D05.T03.C02",
+   "name": "Deployment & Force Structure",
+   "parent": "D05.T03",
+   "tier": "category"
+  },
+  "D05.T03.C02.S01": {
+   "id": "D05.T03.C02.S01",
+   "name": "Deploy or re-deploy military forces (routine or planned)",
+   "parent": "D05.T03.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T03.C02.S02": {
+   "id": "D05.T03.C02.S02",
+   "name": "Restructure forces, commands or formations",
+   "parent": "D05.T03.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T03.C02.S03": {
+   "id": "D05.T03.C02.S03",
+   "name": "Hold border or flag meeting between militaries",
+   "parent": "D05.T03.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T03.C03": {
+   "id": "D05.T03.C03",
+   "name": "Military Infrastructure & Logistics",
+   "parent": "D05.T03",
+   "tier": "category"
+  },
+  "D05.T03.C03.S01": {
+   "id": "D05.T03.C03.S01",
+   "name": "Construct, upgrade or damage military infrastructure",
+   "parent": "D05.T03.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T03.C03.S02": {
+   "id": "D05.T03.C03.S02",
+   "name": "Build up or report on fuel, ammunition and equipment storage",
+   "parent": "D05.T03.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T03.C03.S03": {
+   "id": "D05.T03.C03.S03",
+   "name": "Issue NOTAM or airspace closure (underlying event not stated)",
+   "parent": "D05.T03.C03",
+   "tier": "subtopic",
+   "catch_all": true
+  },
+  "D05.T03.C04": {
+   "id": "D05.T03.C04",
+   "name": "Military Events & Expos",
+   "parent": "D05.T03",
+   "tier": "category"
+  },
+  "D05.T03.C04.S01": {
+   "id": "D05.T03.C04.S01",
+   "name": "Hold military ceremonial or commemorative event",
+   "parent": "D05.T03.C04",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T03.C04.S02": {
+   "id": "D05.T03.C04.S02",
+   "name": "Hold defence expo or trade show",
+   "parent": "D05.T03.C04",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T03.C05": {
+   "id": "D05.T03.C05",
+   "name": "Military Incidents & Personnel",
+   "parent": "D05.T03",
+   "tier": "category"
+  },
+  "D05.T03.C05.S01": {
+   "id": "D05.T03.C05.S01",
+   "name": "Report military accident, crash or non-combat casualty",
+   "parent": "D05.T03.C05",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T03.C05.S02": {
+   "id": "D05.T03.C05.S02",
+   "name": "Appoint, replace or retire senior military leadership",
+   "parent": "D05.T03.C05",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T04": {
+   "id": "D05.T04",
+   "name": "Nuclear, Strategic & Arms Control",
+   "parent": "D05",
+   "tier": "topic"
+  },
+  "D05.T04.C01": {
+   "id": "D05.T04.C01",
+   "name": "Nuclear & Strategic Forces",
+   "parent": "D05.T04",
+   "tier": "category"
+  },
+  "D05.T04.C01.S01": {
+   "id": "D05.T04.C01.S01",
+   "name": "Conduct nuclear test explosion or announce nuclear testing",
+   "parent": "D05.T04.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T04.C01.S02": {
+   "id": "D05.T04.C01.S02",
+   "name": "Announce nuclear doctrine, posture or strategic-force development",
+   "parent": "D05.T04.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T04.C01.S03": {
+   "id": "D05.T04.C01.S03",
+   "name": "Report nuclear proliferation or illicit WMD-technology transfer",
+   "parent": "D05.T04.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T04.C02": {
+   "id": "D05.T04.C02",
+   "name": "Arms Control & Non-Proliferation",
+   "parent": "D05.T04",
+   "tier": "category"
+  },
+  "D05.T04.C02.S01": {
+   "id": "D05.T04.C02.S01",
+   "name": "Issue statement or consult on arms control or non-proliferation",
+   "parent": "D05.T04.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T04.C02.S02": {
+   "id": "D05.T04.C02.S02",
+   "name": "Conclude, extend or withdraw from an arms-control or non-proliferation agreement",
+   "parent": "D05.T04.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D05.T04.C02.S03": {
+   "id": "D05.T04.C02.S03",
+   "name": "Demand, disapprove or reject an arms-control or non-proliferation measure",
+   "parent": "D05.T04.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D06": {
+   "id": "D06",
+   "name": "Borders, Territory & Transboundary Resources",
+   "parent": null,
+   "tier": "domain"
+  },
+  "D06.T01": {
+   "id": "D06.T01",
+   "name": "Border & Territorial Affairs",
+   "parent": "D06",
+   "tier": "topic"
+  },
+  "D06.T01.C01": {
+   "id": "D06.T01.C01",
+   "name": "Border Statements & Negotiation",
+   "parent": "D06.T01",
+   "tier": "category"
+  },
+  "D06.T01.C01.S01": {
+   "id": "D06.T01.C01.S01",
+   "name": "Issue statement on border dispute or territorial claim",
+   "parent": "D06.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D06.T01.C01.S02": {
+   "id": "D06.T01.C01.S02",
+   "name": "Negotiate border management or territorial settlement (diplomatic or ministerial level)",
+   "parent": "D06.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D06.T01.C01.S03": {
+   "id": "D06.T01.C01.S03",
+   "name": "Conclude border agreement or demarcation",
+   "parent": "D06.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D06.T01.C02": {
+   "id": "D06.T01.C02",
+   "name": "Border & Maritime Boundary Incidents",
+   "parent": "D06.T01",
+   "tier": "category"
+  },
+  "D06.T01.C02.S01": {
+   "id": "D06.T01.C02.S01",
+   "name": "Conduct border incursion, clash, firing or ceasefire violation along a land border or LoC",
+   "parent": "D06.T01.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D06.T01.C02.S02": {
+   "id": "D06.T01.C02.S02",
+   "name": "Conduct maritime boundary or EEZ violation",
+   "parent": "D06.T01.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D06.T01.C02.S03": {
+   "id": "D06.T01.C02.S03",
+   "name": "Investigate border or boundary incident",
+   "parent": "D06.T01.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D06.T01.C03": {
+   "id": "D06.T01.C03",
+   "name": "Border & Territorial Disputes",
+   "parent": "D06.T01",
+   "tier": "category"
+  },
+  "D06.T01.C03.S01": {
+   "id": "D06.T01.C03.S01",
+   "name": "Demand border withdrawal or territorial concession",
+   "parent": "D06.T01.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D06.T01.C03.S02": {
+   "id": "D06.T01.C03.S02",
+   "name": "Disapprove of border action or territorial claim",
+   "parent": "D06.T01.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D06.T01.C03.S03": {
+   "id": "D06.T01.C03.S03",
+   "name": "Reject border proposal or territorial settlement",
+   "parent": "D06.T01.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D06.T02": {
+   "id": "D06.T02",
+   "name": "Transboundary Water & Resources",
+   "parent": "D06",
+   "tier": "topic"
+  },
+  "D06.T02.C01": {
+   "id": "D06.T02.C01",
+   "name": "Water Treaties & Cooperation",
+   "parent": "D06.T02",
+   "tier": "category"
+  },
+  "D06.T02.C01.S01": {
+   "id": "D06.T02.C01.S01",
+   "name": "Conclude, revise, suspend or abrogate a water-sharing treaty (e.g. Indus Waters Treaty)",
+   "parent": "D06.T02.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D06.T02.C01.S02": {
+   "id": "D06.T02.C01.S02",
+   "name": "Cooperate on water management or hydrological data-sharing",
+   "parent": "D06.T02.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D06.T02.C02": {
+   "id": "D06.T02.C02",
+   "name": "Water Projects & Disputes",
+   "parent": "D06.T02",
+   "tier": "category"
+  },
+  "D06.T02.C02.S01": {
+   "id": "D06.T02.C02.S01",
+   "name": "Announce or construct dam, diversion or hydropower project with cross-border impact",
+   "parent": "D06.T02.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D06.T02.C02.S02": {
+   "id": "D06.T02.C02.S02",
+   "name": "Dispute river flow, water release or water-sharing terms",
+   "parent": "D06.T02.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07": {
+   "id": "D07",
+   "name": "Technology, Cyber & Hybrid Security",
+   "parent": null,
+   "tier": "domain"
+  },
+  "D07.T01": {
+   "id": "D07.T01",
+   "name": "Technology & Digital Policy",
+   "parent": "D07",
+   "tier": "topic"
+  },
+  "D07.T01.C01": {
+   "id": "D07.T01.C01",
+   "name": "Technology Policy & Cooperation",
+   "parent": "D07.T01",
+   "tier": "category"
+  },
+  "D07.T01.C01.S01": {
+   "id": "D07.T01.C01.S01",
+   "name": "Issue statement on technology policy or digital governance",
+   "parent": "D07.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T01.C01.S02": {
+   "id": "D07.T01.C01.S02",
+   "name": "Express technology, 5G, AI or telecom cooperation intent",
+   "parent": "D07.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T01.C01.S03": {
+   "id": "D07.T01.C01.S03",
+   "name": "Consult on technology transfer or digital infrastructure",
+   "parent": "D07.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T01.C01.S04": {
+   "id": "D07.T01.C01.S04",
+   "name": "Conclude semiconductor, telecom or digital-platform agreement",
+   "parent": "D07.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T01.C02": {
+   "id": "D07.T01.C02",
+   "name": "Technology Disputes",
+   "parent": "D07.T01",
+   "tier": "category"
+  },
+  "D07.T01.C02.S01": {
+   "id": "D07.T01.C02.S01",
+   "name": "Demand technology compliance, data access or cyber accountability",
+   "parent": "D07.T01.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T01.C02.S02": {
+   "id": "D07.T01.C02.S02",
+   "name": "Disapprove of technology policy, surveillance or digital censorship",
+   "parent": "D07.T01.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T01.C02.S03": {
+   "id": "D07.T01.C02.S03",
+   "name": "Reject technology deal or proposal",
+   "parent": "D07.T01.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T01.C02.S04": {
+   "id": "D07.T01.C02.S04",
+   "name": "Impose ban, restriction or shutdown on technology, app or digital operations",
+   "parent": "D07.T01.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T02": {
+   "id": "D07.T02",
+   "name": "Cyber Operations & Illicit Cyber Activity",
+   "parent": "D07",
+   "tier": "topic"
+  },
+  "D07.T02.C01": {
+   "id": "D07.T02.C01",
+   "name": "Intrusion & Data Compromise",
+   "parent": "D07.T02",
+   "tier": "category"
+  },
+  "D07.T02.C01.S01": {
+   "id": "D07.T02.C01.S01",
+   "name": "Conduct state-sponsored hacking or phishing campaign",
+   "parent": "D07.T02.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T02.C01.S02": {
+   "id": "D07.T02.C01.S02",
+   "name": "Conduct cyber intrusion against military or defence networks",
+   "parent": "D07.T02.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T02.C01.S03": {
+   "id": "D07.T02.C01.S03",
+   "name": "Leak sensitive government or military documents",
+   "parent": "D07.T02.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T02.C02": {
+   "id": "D07.T02.C02",
+   "name": "Dark Web & Illicit Crypto Activity",
+   "parent": "D07.T02",
+   "tier": "category"
+  },
+  "D07.T02.C02.S01": {
+   "id": "D07.T02.C02.S01",
+   "name": "Sell PII or credentials on the dark web",
+   "parent": "D07.T02.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T02.C02.S02": {
+   "id": "D07.T02.C02.S02",
+   "name": "Use crypto for terror financing or laundering",
+   "parent": "D07.T02.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T02.C02.S03": {
+   "id": "D07.T02.C02.S03",
+   "name": "Conduct illegal or unregulated crypto activity",
+   "parent": "D07.T02.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T02.C03": {
+   "id": "D07.T02.C03",
+   "name": "Criminal & Disruptive Cyberattacks",
+   "parent": "D07.T02",
+   "tier": "category"
+  },
+  "D07.T02.C03.S01": {
+   "id": "D07.T02.C03.S01",
+   "name": "Conduct ransomware, wiper, botnet or DDoS attack (non-state actor)",
+   "parent": "D07.T02.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T02.C03.S02": {
+   "id": "D07.T02.C03.S02",
+   "name": "Breach and publish stolen data or credentials (non-government target)",
+   "parent": "D07.T02.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T02.C04": {
+   "id": "D07.T02.C04",
+   "name": "Dark-Web Marketplaces & Digital Infrastructure",
+   "parent": "D07.T02",
+   "tier": "category"
+  },
+  "D07.T02.C04.S01": {
+   "id": "D07.T02.C04.S01",
+   "name": "Sell drugs, weapons or forged documents on a dark-web marketplace",
+   "parent": "D07.T02.C04",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T02.C04.S02": {
+   "id": "D07.T02.C04.S02",
+   "name": "Operate bulletproof hosting, VPN-abuse or command-and-control infrastructure for illicit use",
+   "parent": "D07.T02.C04",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T02.C05": {
+   "id": "D07.T02.C05",
+   "name": "Cyber-Enabled Fraud",
+   "parent": "D07.T02",
+   "tier": "category"
+  },
+  "D07.T02.C05.S01": {
+   "id": "D07.T02.C05.S01",
+   "name": "Conduct phishing, vishing, smishing or business-email-compromise fraud",
+   "parent": "D07.T02.C05",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T02.C05.S02": {
+   "id": "D07.T02.C05.S02",
+   "name": "Operate a fraudulent portal or spoofed website for financial fraud",
+   "parent": "D07.T02.C05",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T03": {
+   "id": "D07.T03",
+   "name": "Espionage & Information Operations",
+   "parent": "D07",
+   "tier": "topic"
+  },
+  "D07.T03.C01": {
+   "id": "D07.T03.C01",
+   "name": "Foreign Intelligence & Espionage",
+   "parent": "D07.T03",
+   "tier": "category"
+  },
+  "D07.T03.C01.S01": {
+   "id": "D07.T03.C01.S01",
+   "name": "Conduct foreign intelligence agency operation",
+   "parent": "D07.T03.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T03.C01.S02": {
+   "id": "D07.T03.C01.S02",
+   "name": "Conduct honeytrap or social-deception operation",
+   "parent": "D07.T03.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T03.C01.S03": {
+   "id": "D07.T03.C01.S03",
+   "name": "Operate or expose foreign-recruited local asset or handler network",
+   "parent": "D07.T03.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T03.C01.S04": {
+   "id": "D07.T03.C01.S04",
+   "name": "Conduct pre-operational or technical surveillance and reconnaissance (geolocation tracking, covert photography)",
+   "parent": "D07.T03.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T03.C02": {
+   "id": "D07.T03.C02",
+   "name": "Information & Psychological Operations",
+   "parent": "D07.T03",
+   "tier": "category"
+  },
+  "D07.T03.C02.S01": {
+   "id": "D07.T03.C02.S01",
+   "name": "Conduct propaganda or fake-news operation",
+   "parent": "D07.T03.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T03.C02.S02": {
+   "id": "D07.T03.C02.S02",
+   "name": "Conduct foreign-led disinformation campaign",
+   "parent": "D07.T03.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T03.C03": {
+   "id": "D07.T03.C03",
+   "name": "Proxy & Hybrid Coercion",
+   "parent": "D07.T03",
+   "tier": "category"
+  },
+  "D07.T03.C03.S01": {
+   "id": "D07.T03.C03.S01",
+   "name": "Provide covert sponsorship or support to a proxy group or criminal intermediary",
+   "parent": "D07.T03.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T03.C03.S02": {
+   "id": "D07.T03.C03.S02",
+   "name": "Conduct strategic sabotage or covert disruption of critical infrastructure or supply chains (state-linked)",
+   "parent": "D07.T03.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T04": {
+   "id": "D07.T04",
+   "name": "Space & Electronic Warfare",
+   "parent": "D07",
+   "tier": "topic"
+  },
+  "D07.T04.C01": {
+   "id": "D07.T04.C01",
+   "name": "Space Security",
+   "parent": "D07.T04",
+   "tier": "category"
+  },
+  "D07.T04.C01.S01": {
+   "id": "D07.T04.C01.S01",
+   "name": "Conduct military or dual-use satellite launch or space-security development",
+   "parent": "D07.T04.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T04.C01.S02": {
+   "id": "D07.T04.C01.S02",
+   "name": "Conduct anti-satellite (ASAT) test or counter-space activity",
+   "parent": "D07.T04.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T04.C02": {
+   "id": "D07.T04.C02",
+   "name": "Electronic & Signal Warfare",
+   "parent": "D07.T04",
+   "tier": "category"
+  },
+  "D07.T04.C02.S01": {
+   "id": "D07.T04.C02.S01",
+   "name": "Conduct GPS/GNSS jamming or spoofing",
+   "parent": "D07.T04.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D07.T04.C02.S02": {
+   "id": "D07.T04.C02.S02",
+   "name": "Develop, deploy or conduct electronic-warfare or radar-jamming activity",
+   "parent": "D07.T04.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D08": {
+   "id": "D08",
+   "name": "Humanitarian & Civilian Security",
+   "parent": null,
+   "tier": "domain"
+  },
+  "D08.T01": {
+   "id": "D08.T01",
+   "name": "Humanitarian Crisis & Relief",
+   "parent": "D08",
+   "tier": "topic"
+  },
+  "D08.T01.C01": {
+   "id": "D08.T01.C01",
+   "name": "Crisis Communication & Appeals",
+   "parent": "D08.T01",
+   "tier": "category"
+  },
+  "D08.T01.C01.S01": {
+   "id": "D08.T01.C01.S01",
+   "name": "Issue statement on humanitarian crisis, refugee or disaster situation",
+   "parent": "D08.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D08.T01.C01.S02": {
+   "id": "D08.T01.C01.S02",
+   "name": "Appeal for humanitarian assistance or aid corridor",
+   "parent": "D08.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D08.T01.C02": {
+   "id": "D08.T01.C02",
+   "name": "Relief Delivery",
+   "parent": "D08.T01",
+   "tier": "category"
+  },
+  "D08.T01.C02.S01": {
+   "id": "D08.T01.C02.S01",
+   "name": "Provide humanitarian aid, disaster relief or refugee assistance",
+   "parent": "D08.T01.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D08.T01.C02.S02": {
+   "id": "D08.T01.C02.S02",
+   "name": "Conduct disaster response or rescue operation",
+   "parent": "D08.T01.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D08.T02": {
+   "id": "D08.T02",
+   "name": "Civilian Protection & Access Disputes",
+   "parent": "D08",
+   "tier": "topic"
+  },
+  "D08.T02.C01": {
+   "id": "D08.T02.C01",
+   "name": "Civilian Harm & Displacement",
+   "parent": "D08.T02",
+   "tier": "category"
+  },
+  "D08.T02.C01.S01": {
+   "id": "D08.T02.C01.S01",
+   "name": "Report civilian casualties or harm from conflict (as humanitarian consequence)",
+   "parent": "D08.T02.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D08.T02.C01.S02": {
+   "id": "D08.T02.C01.S02",
+   "name": "Report or conduct civilian displacement or evacuation",
+   "parent": "D08.T02.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D08.T02.C02": {
+   "id": "D08.T02.C02",
+   "name": "Access & Policy Disputes",
+   "parent": "D08.T02",
+   "tier": "category"
+  },
+  "D08.T02.C02.S01": {
+   "id": "D08.T02.C02.S01",
+   "name": "Demand humanitarian access, aid ceasefire or refugee protection",
+   "parent": "D08.T02.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D08.T02.C02.S02": {
+   "id": "D08.T02.C02.S02",
+   "name": "Disapprove of humanitarian blockade, aid restriction or refugee policy",
+   "parent": "D08.T02.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09": {
+   "id": "D09",
+   "name": "Terrorism, Insurgency & Internal Security",
+   "parent": null,
+   "tier": "domain"
+  },
+  "D09.T01": {
+   "id": "D09.T01",
+   "name": "Terrorism & Militant Attacks",
+   "parent": "D09",
+   "tier": "topic"
+  },
+  "D09.T01.C01": {
+   "id": "D09.T01.C01",
+   "name": "Jammu & Kashmir",
+   "parent": "D09.T01",
+   "tier": "category"
+  },
+  "D09.T01.C01.S01": {
+   "id": "D09.T01.C01.S01",
+   "name": "Conduct locally-originated terrorist activity in J&K",
+   "parent": "D09.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T01.C01.S02": {
+   "id": "D09.T01.C01.S02",
+   "name": "Conduct externally-linked terrorist activity targeting J&K",
+   "parent": "D09.T01.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T01.C01.S03": {
+   "id": "D09.T01.C01.S03",
+   "name": "Conduct terrorist activity in J&K (attribution unclear)",
+   "parent": "D09.T01.C01",
+   "tier": "subtopic",
+   "catch_all": true
+  },
+  "D09.T01.C02": {
+   "id": "D09.T01.C02",
+   "name": "Northeast India",
+   "parent": "D09.T01",
+   "tier": "category"
+  },
+  "D09.T01.C02.S01": {
+   "id": "D09.T01.C02.S01",
+   "name": "Conduct Northeast insurgent or militant activity",
+   "parent": "D09.T01.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T01.C02.S02": {
+   "id": "D09.T01.C02.S02",
+   "name": "Conduct cross-border Northeast insurgent activity",
+   "parent": "D09.T01.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T01.C02.S03": {
+   "id": "D09.T01.C02.S03",
+   "name": "Conduct Northeast terrorist or insurgent activity (group unclear)",
+   "parent": "D09.T01.C02",
+   "tier": "subtopic",
+   "catch_all": true
+  },
+  "D09.T01.C03": {
+   "id": "D09.T01.C03",
+   "name": "Left-Wing Extremism",
+   "parent": "D09.T01",
+   "tier": "category"
+  },
+  "D09.T01.C03.S01": {
+   "id": "D09.T01.C03.S01",
+   "name": "Conduct Maoist / Left-Wing Extremist activity (attack type unspecified)",
+   "parent": "D09.T01.C03",
+   "tier": "subtopic",
+   "catch_all": true
+  },
+  "D09.T01.C03.S02": {
+   "id": "D09.T01.C03.S02",
+   "name": "Conduct Maoist attack on security forces",
+   "parent": "D09.T01.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T01.C03.S03": {
+   "id": "D09.T01.C03.S03",
+   "name": "Conduct Maoist attack on civilians or infrastructure",
+   "parent": "D09.T01.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T01.C03.S04": {
+   "id": "D09.T01.C03.S04",
+   "name": "Conduct other Left-Wing Extremist activity (non-attack, e.g. mobilisation or propaganda)",
+   "parent": "D09.T01.C03",
+   "tier": "subtopic",
+   "catch_all": true
+  },
+  "D09.T01.C04": {
+   "id": "D09.T01.C04",
+   "name": "Islamist & Transnational Terrorism",
+   "parent": "D09.T01",
+   "tier": "category"
+  },
+  "D09.T01.C04.S01": {
+   "id": "D09.T01.C04.S01",
+   "name": "Conduct Islamist terrorist attack or plot targeting India",
+   "parent": "D09.T01.C04",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T01.C04.S02": {
+   "id": "D09.T01.C04.S02",
+   "name": "Conduct transnational terrorist activity affecting India",
+   "parent": "D09.T01.C04",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T01.C04.S03": {
+   "id": "D09.T01.C04.S03",
+   "name": "Conduct Islamist or transnational terrorist activity (group unclear)",
+   "parent": "D09.T01.C04",
+   "tier": "subtopic",
+   "catch_all": true
+  },
+  "D09.T01.C05": {
+   "id": "D09.T01.C05",
+   "name": "Khalistani / Sikh Separatist Terrorism",
+   "parent": "D09.T01",
+   "tier": "category"
+  },
+  "D09.T01.C05.S01": {
+   "id": "D09.T01.C05.S01",
+   "name": "Conduct Khalistani terrorist activity",
+   "parent": "D09.T01.C05",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T01.C05.S02": {
+   "id": "D09.T01.C05.S02",
+   "name": "Conduct Khalistani terrorist activity (group unclear)",
+   "parent": "D09.T01.C05",
+   "tier": "subtopic",
+   "catch_all": true
+  },
+  "D09.T01.C06": {
+   "id": "D09.T01.C06",
+   "name": "Other Terrorism & Separatist Militancy",
+   "parent": "D09.T01",
+   "tier": "category"
+  },
+  "D09.T01.C06.S01": {
+   "id": "D09.T01.C06.S01",
+   "name": "Conduct other separatist or militant activity",
+   "parent": "D09.T01.C06",
+   "tier": "subtopic",
+   "catch_all": true
+  },
+  "D09.T01.C06.S02": {
+   "id": "D09.T01.C06.S02",
+   "name": "Conduct terrorist activity by a group or ideology not covered above",
+   "parent": "D09.T01.C06",
+   "tier": "subtopic",
+   "catch_all": true
+  },
+  "D09.T01.C06.S03": {
+   "id": "D09.T01.C06.S03",
+   "name": "Conduct terrorist or militant activity, unspecified",
+   "parent": "D09.T01.C06",
+   "tier": "subtopic",
+   "catch_all": true
+  },
+  "D09.T02": {
+   "id": "D09.T02",
+   "name": "Radicalisation, Financing & Trafficking",
+   "parent": "D09",
+   "tier": "topic"
+  },
+  "D09.T02.C01": {
+   "id": "D09.T02.C01",
+   "name": "Recruitment & Cells",
+   "parent": "D09.T02",
+   "tier": "category"
+  },
+  "D09.T02.C01.S01": {
+   "id": "D09.T02.C01.S01",
+   "name": "Radicalise or recruit individuals for militant groups",
+   "parent": "D09.T02.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T02.C01.S02": {
+   "id": "D09.T02.C01.S02",
+   "name": "Activate or expose a sleeper cell",
+   "parent": "D09.T02.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T02.C01.S03": {
+   "id": "D09.T02.C01.S03",
+   "name": "Disseminate extremist propaganda or recruitment narrative (media, manifestos, martyrdom content)",
+   "parent": "D09.T02.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T02.C02": {
+   "id": "D09.T02.C02",
+   "name": "Terror Financing & Narco-Terrorism",
+   "parent": "D09.T02",
+   "tier": "category"
+  },
+  "D09.T02.C02.S01": {
+   "id": "D09.T02.C02.S01",
+   "name": "Traffic drugs linked to militant groups",
+   "parent": "D09.T02.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T02.C02.S02": {
+   "id": "D09.T02.C02.S02",
+   "name": "Use drug proceeds to fund militants or procure arms",
+   "parent": "D09.T02.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T02.C03": {
+   "id": "D09.T02.C03",
+   "name": "Arms & Narcotics Smuggling",
+   "parent": "D09.T02",
+   "tier": "category"
+  },
+  "D09.T02.C03.S01": {
+   "id": "D09.T02.C03.S01",
+   "name": "Smuggle narcotics across a border",
+   "parent": "D09.T02.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T02.C03.S02": {
+   "id": "D09.T02.C03.S02",
+   "name": "Smuggle arms, IEDs or ammunition across a border",
+   "parent": "D09.T02.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T02.C03.S03": {
+   "id": "D09.T02.C03.S03",
+   "name": "Use drone, tunnel, riverine or maritime method for smuggling",
+   "parent": "D09.T02.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T02.C03.S04": {
+   "id": "D09.T02.C03.S04",
+   "name": "Conduct smuggling activity, unspecified",
+   "parent": "D09.T02.C03",
+   "tier": "subtopic",
+   "catch_all": true
+  },
+  "D09.T02.C04": {
+   "id": "D09.T02.C04",
+   "name": "Infiltration, Training & Facilitation",
+   "parent": "D09.T02",
+   "tier": "category"
+  },
+  "D09.T02.C04.S01": {
+   "id": "D09.T02.C04.S01",
+   "name": "Infiltrate, exfiltrate or move militants across the border (guides, tunnels, launch pads)",
+   "parent": "D09.T02.C04",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T02.C04.S02": {
+   "id": "D09.T02.C04.S02",
+   "name": "Provide operational support or facilitation to a militant network (safe house, transport, courier, OGW activity)",
+   "parent": "D09.T02.C04",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T02.C04.S03": {
+   "id": "D09.T02.C04.S03",
+   "name": "Conduct militant training or operational preparation (weapons/explosives training, training camps)",
+   "parent": "D09.T02.C04",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T02.C04.S04": {
+   "id": "D09.T02.C04.S04",
+   "name": "Plan or conduct pre-operational surveillance and target reconnaissance for an attack",
+   "parent": "D09.T02.C04",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T02.C04.S05": {
+   "id": "D09.T02.C04.S05",
+   "name": "Procure weapons, explosives or IED components for militant use",
+   "parent": "D09.T02.C04",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T03": {
+   "id": "D09.T03",
+   "name": "Internal Conflict & Peace Processes",
+   "parent": "D09",
+   "tier": "topic"
+  },
+  "D09.T03.C01": {
+   "id": "D09.T03.C01",
+   "name": "Internal Armed Conflict",
+   "parent": "D09.T03",
+   "tier": "category"
+  },
+  "D09.T03.C01.S01": {
+   "id": "D09.T03.C01.S01",
+   "name": "Conduct armed rebellion, insurgency or civil war (outside the India terrorism theatres above)",
+   "parent": "D09.T03.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T03.C01.S02": {
+   "id": "D09.T03.C01.S02",
+   "name": "Engage in ethnic, sectarian or communal armed violence (non-terrorist)",
+   "parent": "D09.T03.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T03.C02": {
+   "id": "D09.T03.C02",
+   "name": "Peace Processes & Conflict Resolution",
+   "parent": "D09.T03",
+   "tier": "category"
+  },
+  "D09.T03.C02.S01": {
+   "id": "D09.T03.C02.S01",
+   "name": "Conduct de-escalation, ceasefire or security dialogue",
+   "parent": "D09.T03.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T03.C02.S02": {
+   "id": "D09.T03.C02.S02",
+   "name": "Conclude security framework or peace-process agreement",
+   "parent": "D09.T03.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T03.C02.S03": {
+   "id": "D09.T03.C02.S03",
+   "name": "Demand ceasefire, peace talks or third-party intervention",
+   "parent": "D09.T03.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T03.C02.S04": {
+   "id": "D09.T03.C02.S04",
+   "name": "Disapprove of conflict escalation or external role",
+   "parent": "D09.T03.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T03.C02.S05": {
+   "id": "D09.T03.C02.S05",
+   "name": "Reject peace proposal or mediated resolution",
+   "parent": "D09.T03.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T04": {
+   "id": "D09.T04",
+   "name": "Counter-Terrorism & Internal Security Response",
+   "parent": "D09",
+   "tier": "topic"
+  },
+  "D09.T04.C01": {
+   "id": "D09.T04.C01",
+   "name": "Counter-Terror & Security Operations",
+   "parent": "D09.T04",
+   "tier": "category"
+  },
+  "D09.T04.C01.S01": {
+   "id": "D09.T04.C01.S01",
+   "name": "Conduct counter-terrorism or counter-insurgency operation (incl. encounter or raid)",
+   "parent": "D09.T04.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T04.C01.S02": {
+   "id": "D09.T04.C01.S02",
+   "name": "Arrest, prosecute or convict terror or militancy suspects",
+   "parent": "D09.T04.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T04.C01.S03": {
+   "id": "D09.T04.C01.S03",
+   "name": "Investigate a terrorist attack or plot, or foil a planned attack",
+   "parent": "D09.T04.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T04.C01.S04": {
+   "id": "D09.T04.C01.S04",
+   "name": "Announce internal security posture or force deployment against militancy",
+   "parent": "D09.T04.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T04.C01.S05": {
+   "id": "D09.T04.C01.S05",
+   "name": "Detect or intercept militant or handler communications",
+   "parent": "D09.T04.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T04.C02": {
+   "id": "D09.T04.C02",
+   "name": "Counter-Terror Diplomacy & Legal Cooperation",
+   "parent": "D09.T04",
+   "tier": "category"
+  },
+  "D09.T04.C02.S01": {
+   "id": "D09.T04.C02.S01",
+   "name": "Cooperate on counter-terrorism or intelligence sharing",
+   "parent": "D09.T04.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T04.C02.S02": {
+   "id": "D09.T04.C02.S02",
+   "name": "Designate or list an individual or group as terrorist",
+   "parent": "D09.T04.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T04.C02.S03": {
+   "id": "D09.T04.C02.S03",
+   "name": "Seek, grant or refuse extradition of a wanted fugitive",
+   "parent": "D09.T04.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T04.C02.S04": {
+   "id": "D09.T04.C02.S04",
+   "name": "Demand action against terrorism or terror safe havens",
+   "parent": "D09.T04.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T04.C02.S05": {
+   "id": "D09.T04.C02.S05",
+   "name": "Reject or deny a terrorism allegation or attribution",
+   "parent": "D09.T04.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T05": {
+   "id": "D09.T05",
+   "name": "Narcotics & Illicit Drug Enforcement",
+   "parent": "D09",
+   "tier": "topic"
+  },
+  "D09.T05.C01": {
+   "id": "D09.T05.C01",
+   "name": "Drug Production & Trafficking",
+   "parent": "D09.T05",
+   "tier": "category"
+  },
+  "D09.T05.C01.S01": {
+   "id": "D09.T05.C01.S01",
+   "name": "Procure or divert precursor chemicals for illicit drug production",
+   "parent": "D09.T05.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T05.C01.S02": {
+   "id": "D09.T05.C01.S02",
+   "name": "Distribute or sell narcotics through a retail, street or online market",
+   "parent": "D09.T05.C01",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T05.C02": {
+   "id": "D09.T05.C02",
+   "name": "Drug Finance",
+   "parent": "D09.T05",
+   "tier": "category"
+  },
+  "D09.T05.C02.S01": {
+   "id": "D09.T05.C02.S01",
+   "name": "Launder proceeds of narcotics trade (hawala, shell firms, crypto, benami assets)",
+   "parent": "D09.T05.C02",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T05.C03": {
+   "id": "D09.T05.C03",
+   "name": "Drug Enforcement",
+   "parent": "D09.T05",
+   "tier": "category"
+  },
+  "D09.T05.C03.S01": {
+   "id": "D09.T05.C03.S01",
+   "name": "Seize or interdict a narcotics shipment, consignment or stash",
+   "parent": "D09.T05.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  },
+  "D09.T05.C03.S02": {
+   "id": "D09.T05.C03.S02",
+   "name": "Disrupt a narcotics trafficking network or prosecute traffickers",
+   "parent": "D09.T05.C03",
+   "tier": "subtopic",
+   "catch_all": false
+  }
+ },
+ "children": {
+  "None": [
+   "D00",
+   "D01",
+   "D02",
+   "D03",
+   "D04",
+   "D05",
+   "D06",
+   "D07",
+   "D08",
+   "D09"
+  ],
+  "D00": [
+   "D00.T01"
+  ],
+  "D00.T01": [
+   "D00.T01.C01",
+   "D00.T01.C02"
+  ],
+  "D00.T01.C01": [
+   "D00.T01.C01.S01",
+   "D00.T01.C01.S02"
+  ],
+  "D00.T01.C01.S01": [],
+  "D00.T01.C01.S02": [],
+  "D00.T01.C02": [
+   "D00.T01.C02.S01",
+   "D00.T01.C02.S02"
+  ],
+  "D00.T01.C02.S01": [],
+  "D00.T01.C02.S02": [],
+  "D01": [
+   "D01.T01",
+   "D01.T02",
+   "D01.T03",
+   "D01.T04",
+   "D01.T05",
+   "D01.T06",
+   "D01.T07"
+  ],
+  "D01.T01": [
+   "D01.T01.C01",
+   "D01.T01.C02",
+   "D01.T01.C03",
+   "D01.T01.C04"
+  ],
+  "D01.T01.C01": [
+   "D01.T01.C01.S01",
+   "D01.T01.C01.S02",
+   "D01.T01.C01.S03",
+   "D01.T01.C01.S04",
+   "D01.T01.C01.S05",
+   "D01.T01.C01.S06"
+  ],
+  "D01.T01.C01.S01": [],
+  "D01.T01.C01.S02": [],
+  "D01.T01.C01.S03": [],
+  "D01.T01.C01.S04": [],
+  "D01.T01.C01.S05": [],
+  "D01.T01.C01.S06": [],
+  "D01.T01.C02": [
+   "D01.T01.C02.S01",
+   "D01.T01.C02.S02",
+   "D01.T01.C02.S03",
+   "D01.T01.C02.S04"
+  ],
+  "D01.T01.C02.S01": [],
+  "D01.T01.C02.S02": [],
+  "D01.T01.C02.S03": [],
+  "D01.T01.C02.S04": [],
+  "D01.T01.C03": [
+   "D01.T01.C03.S01",
+   "D01.T01.C03.S02",
+   "D01.T01.C03.S03",
+   "D01.T01.C03.S04",
+   "D01.T01.C03.S05",
+   "D01.T01.C03.S06"
+  ],
+  "D01.T01.C03.S01": [],
+  "D01.T01.C03.S02": [],
+  "D01.T01.C03.S03": [],
+  "D01.T01.C03.S04": [],
+  "D01.T01.C03.S05": [],
+  "D01.T01.C03.S06": [],
+  "D01.T01.C04": [
+   "D01.T01.C04.S01",
+   "D01.T01.C04.S02"
+  ],
+  "D01.T01.C04.S01": [],
+  "D01.T01.C04.S02": [],
+  "D01.T02": [
+   "D01.T02.C01",
+   "D01.T02.C02"
+  ],
+  "D01.T02.C01": [
+   "D01.T02.C01.S01",
+   "D01.T02.C01.S02",
+   "D01.T02.C01.S03",
+   "D01.T02.C01.S04",
+   "D01.T02.C01.S05"
+  ],
+  "D01.T02.C01.S01": [],
+  "D01.T02.C01.S02": [],
+  "D01.T02.C01.S03": [],
+  "D01.T02.C01.S04": [],
+  "D01.T02.C01.S05": [],
+  "D01.T02.C02": [
+   "D01.T02.C02.S01",
+   "D01.T02.C02.S02"
+  ],
+  "D01.T02.C02.S01": [],
+  "D01.T02.C02.S02": [],
+  "D01.T03": [
+   "D01.T03.C01",
+   "D01.T03.C02"
+  ],
+  "D01.T03.C01": [
+   "D01.T03.C01.S01",
+   "D01.T03.C01.S02"
+  ],
+  "D01.T03.C01.S01": [],
+  "D01.T03.C01.S02": [],
+  "D01.T03.C02": [
+   "D01.T03.C02.S01",
+   "D01.T03.C02.S02"
+  ],
+  "D01.T03.C02.S01": [],
+  "D01.T03.C02.S02": [],
+  "D01.T04": [
+   "D01.T04.C01",
+   "D01.T04.C02"
+  ],
+  "D01.T04.C01": [
+   "D01.T04.C01.S01",
+   "D01.T04.C01.S02",
+   "D01.T04.C01.S03",
+   "D01.T04.C01.S04",
+   "D01.T04.C01.S05"
+  ],
+  "D01.T04.C01.S01": [],
+  "D01.T04.C01.S02": [],
+  "D01.T04.C01.S03": [],
+  "D01.T04.C01.S04": [],
+  "D01.T04.C01.S05": [],
+  "D01.T04.C02": [
+   "D01.T04.C02.S01",
+   "D01.T04.C02.S02",
+   "D01.T04.C02.S03"
+  ],
+  "D01.T04.C02.S01": [],
+  "D01.T04.C02.S02": [],
+  "D01.T04.C02.S03": [],
+  "D01.T05": [
+   "D01.T05.C01",
+   "D01.T05.C02"
+  ],
+  "D01.T05.C01": [
+   "D01.T05.C01.S01",
+   "D01.T05.C01.S02",
+   "D01.T05.C01.S03",
+   "D01.T05.C01.S04",
+   "D01.T05.C01.S05"
+  ],
+  "D01.T05.C01.S01": [],
+  "D01.T05.C01.S02": [],
+  "D01.T05.C01.S03": [],
+  "D01.T05.C01.S04": [],
+  "D01.T05.C01.S05": [],
+  "D01.T05.C02": [
+   "D01.T05.C02.S01",
+   "D01.T05.C02.S02"
+  ],
+  "D01.T05.C02.S01": [],
+  "D01.T05.C02.S02": [],
+  "D01.T06": [
+   "D01.T06.C01",
+   "D01.T06.C02"
+  ],
+  "D01.T06.C01": [
+   "D01.T06.C01.S01",
+   "D01.T06.C01.S02",
+   "D01.T06.C01.S03",
+   "D01.T06.C01.S04",
+   "D01.T06.C01.S05",
+   "D01.T06.C01.S06"
+  ],
+  "D01.T06.C01.S01": [],
+  "D01.T06.C01.S02": [],
+  "D01.T06.C01.S03": [],
+  "D01.T06.C01.S04": [],
+  "D01.T06.C01.S05": [],
+  "D01.T06.C01.S06": [],
+  "D01.T06.C02": [
+   "D01.T06.C02.S01",
+   "D01.T06.C02.S02"
+  ],
+  "D01.T06.C02.S01": [],
+  "D01.T06.C02.S02": [],
+  "D01.T07": [
+   "D01.T07.C01",
+   "D01.T07.C02",
+   "D01.T07.C03"
+  ],
+  "D01.T07.C01": [
+   "D01.T07.C01.S01",
+   "D01.T07.C01.S02",
+   "D01.T07.C01.S03",
+   "D01.T07.C01.S04"
+  ],
+  "D01.T07.C01.S01": [],
+  "D01.T07.C01.S02": [],
+  "D01.T07.C01.S03": [],
+  "D01.T07.C01.S04": [],
+  "D01.T07.C02": [
+   "D01.T07.C02.S01",
+   "D01.T07.C02.S02",
+   "D01.T07.C02.S03",
+   "D01.T07.C02.S04"
+  ],
+  "D01.T07.C02.S01": [],
+  "D01.T07.C02.S02": [],
+  "D01.T07.C02.S03": [],
+  "D01.T07.C02.S04": [],
+  "D01.T07.C03": [
+   "D01.T07.C03.S01",
+   "D01.T07.C03.S02"
+  ],
+  "D01.T07.C03.S01": [],
+  "D01.T07.C03.S02": [],
+  "D02": [
+   "D02.T01",
+   "D02.T02",
+   "D02.T03",
+   "D02.T04"
+  ],
+  "D02.T01": [
+   "D02.T01.C01",
+   "D02.T01.C02",
+   "D02.T01.C03"
+  ],
+  "D02.T01.C01": [
+   "D02.T01.C01.S01",
+   "D02.T01.C01.S02",
+   "D02.T01.C01.S03"
+  ],
+  "D02.T01.C01.S01": [],
+  "D02.T01.C01.S02": [],
+  "D02.T01.C01.S03": [],
+  "D02.T01.C02": [
+   "D02.T01.C02.S01",
+   "D02.T01.C02.S02"
+  ],
+  "D02.T01.C02.S01": [],
+  "D02.T01.C02.S02": [],
+  "D02.T01.C03": [
+   "D02.T01.C03.S01",
+   "D02.T01.C03.S02",
+   "D02.T01.C03.S03"
+  ],
+  "D02.T01.C03.S01": [],
+  "D02.T01.C03.S02": [],
+  "D02.T01.C03.S03": [],
+  "D02.T02": [
+   "D02.T02.C01",
+   "D02.T02.C02",
+   "D02.T02.C03"
+  ],
+  "D02.T02.C01": [
+   "D02.T02.C01.S01",
+   "D02.T02.C01.S02"
+  ],
+  "D02.T02.C01.S01": [],
+  "D02.T02.C01.S02": [],
+  "D02.T02.C02": [
+   "D02.T02.C02.S01",
+   "D02.T02.C02.S02"
+  ],
+  "D02.T02.C02.S01": [],
+  "D02.T02.C02.S02": [],
+  "D02.T02.C03": [
+   "D02.T02.C03.S01",
+   "D02.T02.C03.S02"
+  ],
+  "D02.T02.C03.S01": [],
+  "D02.T02.C03.S02": [],
+  "D02.T03": [
+   "D02.T03.C01",
+   "D02.T03.C02"
+  ],
+  "D02.T03.C01": [
+   "D02.T03.C01.S01",
+   "D02.T03.C01.S02"
+  ],
+  "D02.T03.C01.S01": [],
+  "D02.T03.C01.S02": [],
+  "D02.T03.C02": [
+   "D02.T03.C02.S01",
+   "D02.T03.C02.S02"
+  ],
+  "D02.T03.C02.S01": [],
+  "D02.T03.C02.S02": [],
+  "D02.T04": [
+   "D02.T04.C01",
+   "D02.T04.C02",
+   "D02.T04.C03"
+  ],
+  "D02.T04.C01": [
+   "D02.T04.C01.S01",
+   "D02.T04.C01.S02",
+   "D02.T04.C01.S03",
+   "D02.T04.C01.S04"
+  ],
+  "D02.T04.C01.S01": [],
+  "D02.T04.C01.S02": [],
+  "D02.T04.C01.S03": [],
+  "D02.T04.C01.S04": [],
+  "D02.T04.C02": [
+   "D02.T04.C02.S01",
+   "D02.T04.C02.S02",
+   "D02.T04.C02.S03",
+   "D02.T04.C02.S04"
+  ],
+  "D02.T04.C02.S01": [],
+  "D02.T04.C02.S02": [],
+  "D02.T04.C02.S03": [],
+  "D02.T04.C02.S04": [],
+  "D02.T04.C03": [
+   "D02.T04.C03.S01",
+   "D02.T04.C03.S02"
+  ],
+  "D02.T04.C03.S01": [],
+  "D02.T04.C03.S02": [],
+  "D03": [
+   "D03.T01",
+   "D03.T02",
+   "D03.T03",
+   "D03.T04"
+  ],
+  "D03.T01": [
+   "D03.T01.C01",
+   "D03.T01.C02",
+   "D03.T01.C03",
+   "D03.T01.C04"
+  ],
+  "D03.T01.C01": [
+   "D03.T01.C01.S01",
+   "D03.T01.C01.S02",
+   "D03.T01.C01.S03"
+  ],
+  "D03.T01.C01.S01": [],
+  "D03.T01.C01.S02": [],
+  "D03.T01.C01.S03": [],
+  "D03.T01.C02": [
+   "D03.T01.C02.S01",
+   "D03.T01.C02.S02"
+  ],
+  "D03.T01.C02.S01": [],
+  "D03.T01.C02.S02": [],
+  "D03.T01.C03": [
+   "D03.T01.C03.S01",
+   "D03.T01.C03.S02",
+   "D03.T01.C03.S03"
+  ],
+  "D03.T01.C03.S01": [],
+  "D03.T01.C03.S02": [],
+  "D03.T01.C03.S03": [],
+  "D03.T01.C04": [
+   "D03.T01.C04.S01",
+   "D03.T01.C04.S02"
+  ],
+  "D03.T01.C04.S01": [],
+  "D03.T01.C04.S02": [],
+  "D03.T02": [
+   "D03.T02.C01",
+   "D03.T02.C02"
+  ],
+  "D03.T02.C01": [
+   "D03.T02.C01.S01",
+   "D03.T02.C01.S02",
+   "D03.T02.C01.S03",
+   "D03.T02.C01.S04"
+  ],
+  "D03.T02.C01.S01": [],
+  "D03.T02.C01.S02": [],
+  "D03.T02.C01.S03": [],
+  "D03.T02.C01.S04": [],
+  "D03.T02.C02": [
+   "D03.T02.C02.S01",
+   "D03.T02.C02.S02",
+   "D03.T02.C02.S03"
+  ],
+  "D03.T02.C02.S01": [],
+  "D03.T02.C02.S02": [],
+  "D03.T02.C02.S03": [],
+  "D03.T03": [
+   "D03.T03.C01",
+   "D03.T03.C02",
+   "D03.T03.C03"
+  ],
+  "D03.T03.C01": [
+   "D03.T03.C01.S01",
+   "D03.T03.C01.S02",
+   "D03.T03.C01.S03",
+   "D03.T03.C01.S04"
+  ],
+  "D03.T03.C01.S01": [],
+  "D03.T03.C01.S02": [],
+  "D03.T03.C01.S03": [],
+  "D03.T03.C01.S04": [],
+  "D03.T03.C02": [
+   "D03.T03.C02.S01",
+   "D03.T03.C02.S02",
+   "D03.T03.C02.S03"
+  ],
+  "D03.T03.C02.S01": [],
+  "D03.T03.C02.S02": [],
+  "D03.T03.C02.S03": [],
+  "D03.T03.C03": [
+   "D03.T03.C03.S01",
+   "D03.T03.C03.S02",
+   "D03.T03.C03.S03"
+  ],
+  "D03.T03.C03.S01": [],
+  "D03.T03.C03.S02": [],
+  "D03.T03.C03.S03": [],
+  "D03.T04": [
+   "D03.T04.C01",
+   "D03.T04.C02",
+   "D03.T04.C03",
+   "D03.T04.C04"
+  ],
+  "D03.T04.C01": [
+   "D03.T04.C01.S01",
+   "D03.T04.C01.S02"
+  ],
+  "D03.T04.C01.S01": [],
+  "D03.T04.C01.S02": [],
+  "D03.T04.C02": [
+   "D03.T04.C02.S01",
+   "D03.T04.C02.S02"
+  ],
+  "D03.T04.C02.S01": [],
+  "D03.T04.C02.S02": [],
+  "D03.T04.C03": [
+   "D03.T04.C03.S01",
+   "D03.T04.C03.S02",
+   "D03.T04.C03.S03"
+  ],
+  "D03.T04.C03.S01": [],
+  "D03.T04.C03.S02": [],
+  "D03.T04.C03.S03": [],
+  "D03.T04.C04": [
+   "D03.T04.C04.S01",
+   "D03.T04.C04.S02"
+  ],
+  "D03.T04.C04.S01": [],
+  "D03.T04.C04.S02": [],
+  "D04": [
+   "D04.T01",
+   "D04.T02",
+   "D04.T03",
+   "D04.T04",
+   "D04.T05"
+  ],
+  "D04.T01": [
+   "D04.T01.C01",
+   "D04.T01.C02"
+  ],
+  "D04.T01.C01": [
+   "D04.T01.C01.S01",
+   "D04.T01.C01.S02",
+   "D04.T01.C01.S03",
+   "D04.T01.C01.S04"
+  ],
+  "D04.T01.C01.S01": [],
+  "D04.T01.C01.S02": [],
+  "D04.T01.C01.S03": [],
+  "D04.T01.C01.S04": [],
+  "D04.T01.C02": [
+   "D04.T01.C02.S01",
+   "D04.T01.C02.S02"
+  ],
+  "D04.T01.C02.S01": [],
+  "D04.T01.C02.S02": [],
+  "D04.T02": [
+   "D04.T02.C01",
+   "D04.T02.C02"
+  ],
+  "D04.T02.C01": [
+   "D04.T02.C01.S01",
+   "D04.T02.C01.S02"
+  ],
+  "D04.T02.C01.S01": [],
+  "D04.T02.C01.S02": [],
+  "D04.T02.C02": [
+   "D04.T02.C02.S01",
+   "D04.T02.C02.S02"
+  ],
+  "D04.T02.C02.S01": [],
+  "D04.T02.C02.S02": [],
+  "D04.T03": [
+   "D04.T03.C01",
+   "D04.T03.C02"
+  ],
+  "D04.T03.C01": [
+   "D04.T03.C01.S01",
+   "D04.T03.C01.S02"
+  ],
+  "D04.T03.C01.S01": [],
+  "D04.T03.C01.S02": [],
+  "D04.T03.C02": [
+   "D04.T03.C02.S01",
+   "D04.T03.C02.S02"
+  ],
+  "D04.T03.C02.S01": [],
+  "D04.T03.C02.S02": [],
+  "D04.T04": [
+   "D04.T04.C01",
+   "D04.T04.C02"
+  ],
+  "D04.T04.C01": [
+   "D04.T04.C01.S01",
+   "D04.T04.C01.S02",
+   "D04.T04.C01.S03",
+   "D04.T04.C01.S04"
+  ],
+  "D04.T04.C01.S01": [],
+  "D04.T04.C01.S02": [],
+  "D04.T04.C01.S03": [],
+  "D04.T04.C01.S04": [],
+  "D04.T04.C02": [
+   "D04.T04.C02.S01",
+   "D04.T04.C02.S02"
+  ],
+  "D04.T04.C02.S01": [],
+  "D04.T04.C02.S02": [],
+  "D04.T05": [
+   "D04.T05.C01"
+  ],
+  "D04.T05.C01": [
+   "D04.T05.C01.S01",
+   "D04.T05.C01.S02",
+   "D04.T05.C01.S03"
+  ],
+  "D04.T05.C01.S01": [],
+  "D04.T05.C01.S02": [],
+  "D04.T05.C01.S03": [],
+  "D05": [
+   "D05.T01",
+   "D05.T02",
+   "D05.T03",
+   "D05.T04"
+  ],
+  "D05.T01": [
+   "D05.T01.C01",
+   "D05.T01.C02",
+   "D05.T01.C03"
+  ],
+  "D05.T01.C01": [
+   "D05.T01.C01.S01",
+   "D05.T01.C01.S02",
+   "D05.T01.C01.S03"
+  ],
+  "D05.T01.C01.S01": [],
+  "D05.T01.C01.S02": [],
+  "D05.T01.C01.S03": [],
+  "D05.T01.C02": [
+   "D05.T01.C02.S01",
+   "D05.T01.C02.S02",
+   "D05.T01.C02.S03"
+  ],
+  "D05.T01.C02.S01": [],
+  "D05.T01.C02.S02": [],
+  "D05.T01.C02.S03": [],
+  "D05.T01.C03": [
+   "D05.T01.C03.S01",
+   "D05.T01.C03.S02"
+  ],
+  "D05.T01.C03.S01": [],
+  "D05.T01.C03.S02": [],
+  "D05.T02": [
+   "D05.T02.C01",
+   "D05.T02.C02",
+   "D05.T02.C03",
+   "D05.T02.C04",
+   "D05.T02.C05"
+  ],
+  "D05.T02.C01": [
+   "D05.T02.C01.S01",
+   "D05.T02.C01.S02",
+   "D05.T02.C01.S03"
+  ],
+  "D05.T02.C01.S01": [],
+  "D05.T02.C01.S02": [],
+  "D05.T02.C01.S03": [],
+  "D05.T02.C02": [
+   "D05.T02.C02.S01",
+   "D05.T02.C02.S02"
+  ],
+  "D05.T02.C02.S01": [],
+  "D05.T02.C02.S02": [],
+  "D05.T02.C03": [
+   "D05.T02.C03.S01",
+   "D05.T02.C03.S02"
+  ],
+  "D05.T02.C03.S01": [],
+  "D05.T02.C03.S02": [],
+  "D05.T02.C04": [
+   "D05.T02.C04.S01",
+   "D05.T02.C04.S02"
+  ],
+  "D05.T02.C04.S01": [],
+  "D05.T02.C04.S02": [],
+  "D05.T02.C05": [
+   "D05.T02.C05.S01",
+   "D05.T02.C05.S02"
+  ],
+  "D05.T02.C05.S01": [],
+  "D05.T02.C05.S02": [],
+  "D05.T03": [
+   "D05.T03.C01",
+   "D05.T03.C02",
+   "D05.T03.C03",
+   "D05.T03.C04",
+   "D05.T03.C05"
+  ],
+  "D05.T03.C01": [
+   "D05.T03.C01.S01",
+   "D05.T03.C01.S02"
+  ],
+  "D05.T03.C01.S01": [],
+  "D05.T03.C01.S02": [],
+  "D05.T03.C02": [
+   "D05.T03.C02.S01",
+   "D05.T03.C02.S02",
+   "D05.T03.C02.S03"
+  ],
+  "D05.T03.C02.S01": [],
+  "D05.T03.C02.S02": [],
+  "D05.T03.C02.S03": [],
+  "D05.T03.C03": [
+   "D05.T03.C03.S01",
+   "D05.T03.C03.S02",
+   "D05.T03.C03.S03"
+  ],
+  "D05.T03.C03.S01": [],
+  "D05.T03.C03.S02": [],
+  "D05.T03.C03.S03": [],
+  "D05.T03.C04": [
+   "D05.T03.C04.S01",
+   "D05.T03.C04.S02"
+  ],
+  "D05.T03.C04.S01": [],
+  "D05.T03.C04.S02": [],
+  "D05.T03.C05": [
+   "D05.T03.C05.S01",
+   "D05.T03.C05.S02"
+  ],
+  "D05.T03.C05.S01": [],
+  "D05.T03.C05.S02": [],
+  "D05.T04": [
+   "D05.T04.C01",
+   "D05.T04.C02"
+  ],
+  "D05.T04.C01": [
+   "D05.T04.C01.S01",
+   "D05.T04.C01.S02",
+   "D05.T04.C01.S03"
+  ],
+  "D05.T04.C01.S01": [],
+  "D05.T04.C01.S02": [],
+  "D05.T04.C01.S03": [],
+  "D05.T04.C02": [
+   "D05.T04.C02.S01",
+   "D05.T04.C02.S02",
+   "D05.T04.C02.S03"
+  ],
+  "D05.T04.C02.S01": [],
+  "D05.T04.C02.S02": [],
+  "D05.T04.C02.S03": [],
+  "D06": [
+   "D06.T01",
+   "D06.T02"
+  ],
+  "D06.T01": [
+   "D06.T01.C01",
+   "D06.T01.C02",
+   "D06.T01.C03"
+  ],
+  "D06.T01.C01": [
+   "D06.T01.C01.S01",
+   "D06.T01.C01.S02",
+   "D06.T01.C01.S03"
+  ],
+  "D06.T01.C01.S01": [],
+  "D06.T01.C01.S02": [],
+  "D06.T01.C01.S03": [],
+  "D06.T01.C02": [
+   "D06.T01.C02.S01",
+   "D06.T01.C02.S02",
+   "D06.T01.C02.S03"
+  ],
+  "D06.T01.C02.S01": [],
+  "D06.T01.C02.S02": [],
+  "D06.T01.C02.S03": [],
+  "D06.T01.C03": [
+   "D06.T01.C03.S01",
+   "D06.T01.C03.S02",
+   "D06.T01.C03.S03"
+  ],
+  "D06.T01.C03.S01": [],
+  "D06.T01.C03.S02": [],
+  "D06.T01.C03.S03": [],
+  "D06.T02": [
+   "D06.T02.C01",
+   "D06.T02.C02"
+  ],
+  "D06.T02.C01": [
+   "D06.T02.C01.S01",
+   "D06.T02.C01.S02"
+  ],
+  "D06.T02.C01.S01": [],
+  "D06.T02.C01.S02": [],
+  "D06.T02.C02": [
+   "D06.T02.C02.S01",
+   "D06.T02.C02.S02"
+  ],
+  "D06.T02.C02.S01": [],
+  "D06.T02.C02.S02": [],
+  "D07": [
+   "D07.T01",
+   "D07.T02",
+   "D07.T03",
+   "D07.T04"
+  ],
+  "D07.T01": [
+   "D07.T01.C01",
+   "D07.T01.C02"
+  ],
+  "D07.T01.C01": [
+   "D07.T01.C01.S01",
+   "D07.T01.C01.S02",
+   "D07.T01.C01.S03",
+   "D07.T01.C01.S04"
+  ],
+  "D07.T01.C01.S01": [],
+  "D07.T01.C01.S02": [],
+  "D07.T01.C01.S03": [],
+  "D07.T01.C01.S04": [],
+  "D07.T01.C02": [
+   "D07.T01.C02.S01",
+   "D07.T01.C02.S02",
+   "D07.T01.C02.S03",
+   "D07.T01.C02.S04"
+  ],
+  "D07.T01.C02.S01": [],
+  "D07.T01.C02.S02": [],
+  "D07.T01.C02.S03": [],
+  "D07.T01.C02.S04": [],
+  "D07.T02": [
+   "D07.T02.C01",
+   "D07.T02.C02",
+   "D07.T02.C03",
+   "D07.T02.C04",
+   "D07.T02.C05"
+  ],
+  "D07.T02.C01": [
+   "D07.T02.C01.S01",
+   "D07.T02.C01.S02",
+   "D07.T02.C01.S03"
+  ],
+  "D07.T02.C01.S01": [],
+  "D07.T02.C01.S02": [],
+  "D07.T02.C01.S03": [],
+  "D07.T02.C02": [
+   "D07.T02.C02.S01",
+   "D07.T02.C02.S02",
+   "D07.T02.C02.S03"
+  ],
+  "D07.T02.C02.S01": [],
+  "D07.T02.C02.S02": [],
+  "D07.T02.C02.S03": [],
+  "D07.T02.C03": [
+   "D07.T02.C03.S01",
+   "D07.T02.C03.S02"
+  ],
+  "D07.T02.C03.S01": [],
+  "D07.T02.C03.S02": [],
+  "D07.T02.C04": [
+   "D07.T02.C04.S01",
+   "D07.T02.C04.S02"
+  ],
+  "D07.T02.C04.S01": [],
+  "D07.T02.C04.S02": [],
+  "D07.T02.C05": [
+   "D07.T02.C05.S01",
+   "D07.T02.C05.S02"
+  ],
+  "D07.T02.C05.S01": [],
+  "D07.T02.C05.S02": [],
+  "D07.T03": [
+   "D07.T03.C01",
+   "D07.T03.C02",
+   "D07.T03.C03"
+  ],
+  "D07.T03.C01": [
+   "D07.T03.C01.S01",
+   "D07.T03.C01.S02",
+   "D07.T03.C01.S03",
+   "D07.T03.C01.S04"
+  ],
+  "D07.T03.C01.S01": [],
+  "D07.T03.C01.S02": [],
+  "D07.T03.C01.S03": [],
+  "D07.T03.C01.S04": [],
+  "D07.T03.C02": [
+   "D07.T03.C02.S01",
+   "D07.T03.C02.S02"
+  ],
+  "D07.T03.C02.S01": [],
+  "D07.T03.C02.S02": [],
+  "D07.T03.C03": [
+   "D07.T03.C03.S01",
+   "D07.T03.C03.S02"
+  ],
+  "D07.T03.C03.S01": [],
+  "D07.T03.C03.S02": [],
+  "D07.T04": [
+   "D07.T04.C01",
+   "D07.T04.C02"
+  ],
+  "D07.T04.C01": [
+   "D07.T04.C01.S01",
+   "D07.T04.C01.S02"
+  ],
+  "D07.T04.C01.S01": [],
+  "D07.T04.C01.S02": [],
+  "D07.T04.C02": [
+   "D07.T04.C02.S01",
+   "D07.T04.C02.S02"
+  ],
+  "D07.T04.C02.S01": [],
+  "D07.T04.C02.S02": [],
+  "D08": [
+   "D08.T01",
+   "D08.T02"
+  ],
+  "D08.T01": [
+   "D08.T01.C01",
+   "D08.T01.C02"
+  ],
+  "D08.T01.C01": [
+   "D08.T01.C01.S01",
+   "D08.T01.C01.S02"
+  ],
+  "D08.T01.C01.S01": [],
+  "D08.T01.C01.S02": [],
+  "D08.T01.C02": [
+   "D08.T01.C02.S01",
+   "D08.T01.C02.S02"
+  ],
+  "D08.T01.C02.S01": [],
+  "D08.T01.C02.S02": [],
+  "D08.T02": [
+   "D08.T02.C01",
+   "D08.T02.C02"
+  ],
+  "D08.T02.C01": [
+   "D08.T02.C01.S01",
+   "D08.T02.C01.S02"
+  ],
+  "D08.T02.C01.S01": [],
+  "D08.T02.C01.S02": [],
+  "D08.T02.C02": [
+   "D08.T02.C02.S01",
+   "D08.T02.C02.S02"
+  ],
+  "D08.T02.C02.S01": [],
+  "D08.T02.C02.S02": [],
+  "D09": [
+   "D09.T01",
+   "D09.T02",
+   "D09.T03",
+   "D09.T04",
+   "D09.T05"
+  ],
+  "D09.T01": [
+   "D09.T01.C01",
+   "D09.T01.C02",
+   "D09.T01.C03",
+   "D09.T01.C04",
+   "D09.T01.C05",
+   "D09.T01.C06"
+  ],
+  "D09.T01.C01": [
+   "D09.T01.C01.S01",
+   "D09.T01.C01.S02",
+   "D09.T01.C01.S03"
+  ],
+  "D09.T01.C01.S01": [],
+  "D09.T01.C01.S02": [],
+  "D09.T01.C01.S03": [],
+  "D09.T01.C02": [
+   "D09.T01.C02.S01",
+   "D09.T01.C02.S02",
+   "D09.T01.C02.S03"
+  ],
+  "D09.T01.C02.S01": [],
+  "D09.T01.C02.S02": [],
+  "D09.T01.C02.S03": [],
+  "D09.T01.C03": [
+   "D09.T01.C03.S01",
+   "D09.T01.C03.S02",
+   "D09.T01.C03.S03",
+   "D09.T01.C03.S04"
+  ],
+  "D09.T01.C03.S01": [],
+  "D09.T01.C03.S02": [],
+  "D09.T01.C03.S03": [],
+  "D09.T01.C03.S04": [],
+  "D09.T01.C04": [
+   "D09.T01.C04.S01",
+   "D09.T01.C04.S02",
+   "D09.T01.C04.S03"
+  ],
+  "D09.T01.C04.S01": [],
+  "D09.T01.C04.S02": [],
+  "D09.T01.C04.S03": [],
+  "D09.T01.C05": [
+   "D09.T01.C05.S01",
+   "D09.T01.C05.S02"
+  ],
+  "D09.T01.C05.S01": [],
+  "D09.T01.C05.S02": [],
+  "D09.T01.C06": [
+   "D09.T01.C06.S01",
+   "D09.T01.C06.S02",
+   "D09.T01.C06.S03"
+  ],
+  "D09.T01.C06.S01": [],
+  "D09.T01.C06.S02": [],
+  "D09.T01.C06.S03": [],
+  "D09.T02": [
+   "D09.T02.C01",
+   "D09.T02.C02",
+   "D09.T02.C03",
+   "D09.T02.C04"
+  ],
+  "D09.T02.C01": [
+   "D09.T02.C01.S01",
+   "D09.T02.C01.S02",
+   "D09.T02.C01.S03"
+  ],
+  "D09.T02.C01.S01": [],
+  "D09.T02.C01.S02": [],
+  "D09.T02.C01.S03": [],
+  "D09.T02.C02": [
+   "D09.T02.C02.S01",
+   "D09.T02.C02.S02"
+  ],
+  "D09.T02.C02.S01": [],
+  "D09.T02.C02.S02": [],
+  "D09.T02.C03": [
+   "D09.T02.C03.S01",
+   "D09.T02.C03.S02",
+   "D09.T02.C03.S03",
+   "D09.T02.C03.S04"
+  ],
+  "D09.T02.C03.S01": [],
+  "D09.T02.C03.S02": [],
+  "D09.T02.C03.S03": [],
+  "D09.T02.C03.S04": [],
+  "D09.T02.C04": [
+   "D09.T02.C04.S01",
+   "D09.T02.C04.S02",
+   "D09.T02.C04.S03",
+   "D09.T02.C04.S04",
+   "D09.T02.C04.S05"
+  ],
+  "D09.T02.C04.S01": [],
+  "D09.T02.C04.S02": [],
+  "D09.T02.C04.S03": [],
+  "D09.T02.C04.S04": [],
+  "D09.T02.C04.S05": [],
+  "D09.T03": [
+   "D09.T03.C01",
+   "D09.T03.C02"
+  ],
+  "D09.T03.C01": [
+   "D09.T03.C01.S01",
+   "D09.T03.C01.S02"
+  ],
+  "D09.T03.C01.S01": [],
+  "D09.T03.C01.S02": [],
+  "D09.T03.C02": [
+   "D09.T03.C02.S01",
+   "D09.T03.C02.S02",
+   "D09.T03.C02.S03",
+   "D09.T03.C02.S04",
+   "D09.T03.C02.S05"
+  ],
+  "D09.T03.C02.S01": [],
+  "D09.T03.C02.S02": [],
+  "D09.T03.C02.S03": [],
+  "D09.T03.C02.S04": [],
+  "D09.T03.C02.S05": [],
+  "D09.T04": [
+   "D09.T04.C01",
+   "D09.T04.C02"
+  ],
+  "D09.T04.C01": [
+   "D09.T04.C01.S01",
+   "D09.T04.C01.S02",
+   "D09.T04.C01.S03",
+   "D09.T04.C01.S04",
+   "D09.T04.C01.S05"
+  ],
+  "D09.T04.C01.S01": [],
+  "D09.T04.C01.S02": [],
+  "D09.T04.C01.S03": [],
+  "D09.T04.C01.S04": [],
+  "D09.T04.C01.S05": [],
+  "D09.T04.C02": [
+   "D09.T04.C02.S01",
+   "D09.T04.C02.S02",
+   "D09.T04.C02.S03",
+   "D09.T04.C02.S04",
+   "D09.T04.C02.S05"
+  ],
+  "D09.T04.C02.S01": [],
+  "D09.T04.C02.S02": [],
+  "D09.T04.C02.S03": [],
+  "D09.T04.C02.S04": [],
+  "D09.T04.C02.S05": [],
+  "D09.T05": [
+   "D09.T05.C01",
+   "D09.T05.C02",
+   "D09.T05.C03"
+  ],
+  "D09.T05.C01": [
+   "D09.T05.C01.S01",
+   "D09.T05.C01.S02"
+  ],
+  "D09.T05.C01.S01": [],
+  "D09.T05.C01.S02": [],
+  "D09.T05.C02": [
+   "D09.T05.C02.S01"
+  ],
+  "D09.T05.C02.S01": [],
+  "D09.T05.C03": [
+   "D09.T05.C03.S01",
+   "D09.T05.C03.S02"
+  ],
+  "D09.T05.C03.S01": [],
+  "D09.T05.C03.S02": []
+ },
+ "tiers": {
+  "domain": 10,
+  "topic": 38,
+  "category": 105,
+  "subtopic": 297
+ },
+ "source": "TM_Data prepare_dataset.load_taxonomy (taxonomy v4.1 docx)"
+}

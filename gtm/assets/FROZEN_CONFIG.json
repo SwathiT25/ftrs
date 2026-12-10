@@ -1,0 +1,110 @@
+{
+ "A0": {
+  "tau": 0.25,
+  "rationale": "frozen by decision (X1a passed all predefined gates at tau=0.25); grid re-evaluated for the record: tau=0.25 SUCCESS",
+  "grid": [
+   0.0,
+   0.25,
+   0.5,
+   0.75,
+   1.0,
+   1.5
+  ],
+  "prior": "global log pi(c) from TRAIN",
+  "temperature": 1.0,
+  "tier": "category",
+  "selection_split": "VALIDATION",
+  "test_used": false,
+  "n_seeds": 5
+ },
+ "A1": {
+  "tau": 0.0,
+  "rationale": "no tau in the grid met every predefined gate on VALIDATION -> no adjustment frozen (BASE only is reported as the adjusted configuration)",
+  "grid": [
+   0.0,
+   0.25,
+   0.5,
+   0.75,
+   1.0,
+   1.5
+  ],
+  "prior": "global log pi(c) from TRAIN",
+  "temperature": 1.0,
+  "tier": "category",
+  "selection_split": "VALIDATION",
+  "test_used": false,
+  "n_seeds": 5
+ },
+ "A4": {
+  "tau": 0.75,
+  "rationale": "smallest tau with SUCCESS verdict on VALIDATION (rare recall +0.0362 [+0.0089,+0.0682], rare ratio 0.729->0.778)",
+  "grid": [
+   0.0,
+   0.25,
+   0.5,
+   0.75,
+   1.0,
+   1.5
+  ],
+  "prior": "conditional log pi(c|topic) from TRAIN",
+  "temperature": 4.9730143547058105,
+  "tier": "category",
+  "selection_split": "VALIDATION",
+  "test_used": false,
+  "n_seeds": 1
+ },
+ "A2": {
+  "tau": 0.0,
+  "rationale": "no tau in the grid met every predefined gate on VALIDATION -> no adjustment frozen (BASE only is reported as the adjusted configuration)",
+  "grid": [
+   0.0,
+   0.25,
+   0.5,
+   0.75,
+   1.0,
+   1.5
+  ],
+  "prior": "global log pi(c) from TRAIN",
+  "temperature": 1.0,
+  "tier": "category",
+  "selection_split": "VALIDATION",
+  "test_used": false,
+  "n_seeds": 5
+ },
+ "A3": {
+  "tau": 0.25,
+  "rationale": "smallest tau with SUCCESS verdict on VALIDATION (rare recall +0.0140 [+0.0053,+0.0242], rare ratio 0.753->0.810)",
+  "grid": [
+   0.0,
+   0.25,
+   0.5,
+   0.75,
+   1.0,
+   1.5
+  ],
+  "prior": "global log pi(c) from TRAIN",
+  "temperature": 1.0,
+  "tier": "category",
+  "selection_split": "VALIDATION",
+  "test_used": false,
+  "n_seeds": 5
+ },
+ "A3C": {
+  "tau": 0.25,
+  "rationale": "smallest tau with SUCCESS verdict on VALIDATION (rare recall +0.0078 [+0.0011,+0.0161], rare ratio 0.737->0.786)",
+  "grid": [
+   0.0,
+   0.25,
+   0.5,
+   0.75,
+   1.0,
+   1.5
+  ],
+  "prior": "global log pi(c) from TRAIN",
+  "temperature": 1.0,
+  "tier": "category",
+  "selection_split": "VALIDATION",
+  "test_used": false,
+  "n_seeds": 5
+ }
+}

@@ -1,0 +1,34 @@
+[project]
+name = "gtm-pipeline"
+version = "1.0.0"
+description = "One-folder pipeline: GDELT scrape -> topic classification (taxonomy v4.1, A0r) -> GDELT mapping -> metrics -> Postgres (schema tmc)"
+requires-python = ">=3.12"
+dependencies = [
+    "psycopg[binary]>=3.2",
+    "opensearch-py>=2.6",
+    "numpy>=2.0",
+    "safetensors>=0.4",
+    "torch>=2.4",
+    "sentence-transformers>=3.0",
+    "openpyxl>=3.1",          # GPT validation workbooks
+    "pandas>=2.2",            # reading the training-pool exclusion file
+    "pyarrow>=15",
+    "requests>=2.31",         # GDELT download + master list
+    "tqdm>=4.66",
+]
+
+[project.scripts]
+gtm = "gtm.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "live_db: needs TMC_PG_DSN and a reachable database (read-only or rolled-back transactions only)",
+    "staging_db: COMMITS to a throwaway schema named tmc_stage_* (dropped afterwards); never touches schema tmc; opt in with TMC_STAGING_TESTS=1",
+]
+
+[tool.setuptools]
+packages = ["gtm", "gtm.acquire", "tmc", "config", "scripts", "analysis"]
