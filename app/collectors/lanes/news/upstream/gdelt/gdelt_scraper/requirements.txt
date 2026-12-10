@@ -1,0 +1,10 @@
+requests
+trafilatura
+playwright
+openpyxl
+tqdm
+dnspython
+aiohttp
+aiodns
+tiktoken
+psycopg[binary]

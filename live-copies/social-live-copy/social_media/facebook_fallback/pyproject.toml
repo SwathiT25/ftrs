@@ -1,0 +1,16 @@
+[project]
+name = "facebook-monitor"
+version = "0.3.0"
+description = "Keyword monitor for public Facebook pages: posts, comments, media downloads, JSON output"
+requires-python = ">=3.10"
+dependencies = [
+    "playwright>=1.45.0",
+    "jsonschema>=4.20.0",
+]
+
+[project.optional-dependencies]
+# uv sync --extra video   -> lets the downloader fall back to yt-dlp for videos
+video = ["yt-dlp"]
+
+[tool.uv]
+package = false          # plain scripts, not an installable package

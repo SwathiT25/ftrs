@@ -1,0 +1,33 @@
+# Local demo overlay (laptop, v2 landing stack from fortress-collectors deploy/compose/landing.yml running as fc-shadow).
+#   bash local/setup.sh            # once: read-only monitor role in landing-pg/app-pg + secrets/sql_exporter.yml + .env
+#   docker compose -f docker-compose.yml -f local.yml up -d
+# Grafana: http://127.0.0.1:3001 (admin password in monitoring/.env). Alert mails land in the shadow Mailpit.
+# Prometheus joins the crawler network to PULL the lanes' /metrics (mgmt -> crawler; nothing in the crawler zone
+# can reach it back: the crawler network is internal and Prometheus exposes no port).
+services:
+  # fixed addresses on the crawler network (.40-.42): a dynamic one could take the gateway's reserved .2/.3 when the
+  # monitoring stack starts first (seen 02/12 after a Docker restart: the gateway then could not start)
+  prometheus:
+    volumes: ["./local/targets:/etc/prometheus/targets:ro"]
+    networks: {default: {}, crawler: {ipv4_address: 172.30.0.40}}
+  sql-exporter:
+    networks: {default: {}, crawler: {ipv4_address: 172.30.0.41}, secure: {}}
+  alertmanager:
+    networks: {default: {}, crawler: {ipv4_address: 172.30.0.42}}
+  grafana:
+    ports: !override ["127.0.0.1:3001:3000"]
+    mem_limit: 256m
+  loki:
+    mem_limit: 384m
+  promtail:
+    image: grafana/promtail:3.3.2
+    command: ["-config.file=/etc/promtail/promtail.yml"]
+    volumes: ["./loki/promtail.yml:/etc/promtail/promtail.yml:ro", "squid-logs:/var/log/squid:ro", "promtail-pos:/positions"]
+    mem_limit: 128m
+    restart: unless-stopped
+volumes:
+  squid-logs: {external: true, name: fortress-egress_squid-logs}
+  promtail-pos: {}
+networks:
+  crawler: {external: true}
+  secure: {external: true, name: fc-shadow_secure}

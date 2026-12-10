@@ -1,0 +1,10 @@
+# Windows only (pywinauto drives the Windows UI Automation API)
+# Kept for the old Element Desktop UIA scripts; the new collector (src\collect.py) does not use them.
+pywinauto>=0.6.8
+pyautogui>=0.9.54
+pyperclip>=1.8.2
+
+# Browser automation for the Element collector (Desktop attach via CDP + headless Web).
+# Chromium is NOT a pip package: it is downloaded by "playwright install chromium"
+# and its version is fixed by the Playwright version below.
+playwright>=1.48,<2

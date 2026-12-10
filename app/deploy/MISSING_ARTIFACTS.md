@@ -1,0 +1,13 @@
+# Artifacts referenced by the pipeline but missing from the zips / source folders
+
+| Missing | Referenced by | Effect / workaround |
+|---|---|---|
+| `news_sources` source module | `processing/trending/scripts/lib/news_sources.py` callers (MetricsCritique.zip) | Trending runs with a patched `news_sources.py` (rolls back on SQL error); a0_ground_truth table is absent, tolerated |
+| `news_testutil.py` | Trending test suite (MetricsCritique.zip) | Its tests are not run here |
+| `UI/news_api.py` | Trending UI helpers | Not needed: the Fortress app reads `news_engine` directly |
+| Source of the :8048 translate service | `Translation/translate_client.py` | Re-implemented in `processing/translate/` over `translator_backend/engine` (Gemma + IndicTrans2); confirm it matches the production contract |
+| DDL for `user_entity_watchlist` and `entity_corrections_audit` (+ the columns `is_suppressed`, `is_valid` on `entity_tracking_summary`) | Fortress `socialmon_backend/services/entity_tracking_service.py` (watchlist and correction actions only) | **Updated 09/12:** `processing/social_analytics` (found in the given folders, now built as `fortress/social-analytics:dev`) creates and fills `entity_tracking_summary`, `entity_aggregate_rollup` and `entity_risk_profiles`, so the Entity Tracking pages load. The service checks for `is_suppressed` before using it. Still no creator for the two user-action tables: "watch this entity" and "suggest a correction" fail until the team gives their DDL or confirms they are out of scope |
+| ~~Social-signal pipeline tables~~ `metrics_daily`, `post_enrichment`, `audience_metrics_daily` in `landing_social` | Fortress `socialmon_backend/services/social_signal_service.py` | **Resolved 09/12:** created and filled by `processing/social_analytics` (17 tables, stages posts / comments / metrics / cross_platform / entities / risk). Needs `infra/db/social_analytics_grants.sql` once on the landing social DB, then the processing scheduler runs it every 5 min |
+| Fake-news fact-check scraper lane in this repo | `apps/factcheck` README ("the `factcheck` lane (`fc-shadow-factcheck`) writes `landing_factcheck.public.fact_checks`") | Runs on Chaisvr (data is fresh: 719 rows, newest 12-08 12:25 UTC) but its code is not under `collectors/lanes/` here |
+| Social lane code (`social_media/`, mappings, migrations) | `collectors/lanes/social` | Lane still mounts `SOCIAL_LIVE_COPY` on Chaisvr; vendoring from the zip is a follow-up (the zip also contains ~70k files of scraper logs/venv that must be excluded) |
+| GTM `assets/hf_cache` (2.3 GB), `data/gkg/*.csv`, `masterfilelist.txt` | GTM zip | Excluded from the repo; mounted as volumes |

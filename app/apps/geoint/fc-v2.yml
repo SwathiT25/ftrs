@@ -1,0 +1,41 @@
+# Fortress V.2 overlay for GeoInt (Kavin's docker-compose.yml, unchanged, + this file). Used by apps/geoint/gi.sh.
+# - APP ZONE: the GeoInt network is internal (no route out). Only the GeoInt backend also joins fc-shadow_app-internal (gi.sh, by
+#   container name only), to reach our Fortress backend (fc-shadow-backend-1, sign-in) and `links` (the LLM) by their unique names; only the frontend sits on one extra network to publish its port.
+# - The NAS comes in READ-ONLY from the existing CIFS volume (no host mount, no sudo); nothing is written to it.
+# - No GPU on this host: the GPU reservation is removed (change detection off, the rest runs).
+# - Ingestion is done by OUR crawler-zone imagery lane (collectors/lanes/imagery), not GeoInt's own `ingest` container.
+services:
+  backend:
+    deploy: !reset {}
+    volumes:
+      # picture root = a small local folder; the NAS picture folder is mounted inside it under BOTH names: the restored catalog
+      # stores "\Data_Annotations\All location images\..." (production's share), this NAS calls it "All locations images"
+      - {type: bind, source: "${GEOINT_MOSAIC_ROOT_HOST_PATH:?set in geoint.env}", target: /mnt/geoint-mosaics, read_only: true}
+      - {type: volume, source: nas, target: "/mnt/geoint-mosaics/All location images", read_only: true, volume: {nocopy: true, subpath: "Common_Team/Tiles/All locations images"}}
+      - {type: volume, source: nas, target: "/mnt/geoint-mosaics/All locations images", read_only: true, volume: {nocopy: true, subpath: "Common_Team/Tiles/All locations images"}}
+      - {type: volume, source: nas, target: /mnt/geoint-annotations, read_only: true, volume: {nocopy: true, subpath: Common_Team/annotations}}
+      # production's live pictures: the catalogue rows point under /mnt/fortress-live-images/zoom_15/<location>/mosaics/... (Kavin, 09/12).
+      # NAS Nets/Medium_Satellite_Image/Common_Team/GeoInt/locations, read-only. Replaces the base file's local folder at this path.
+      - {type: volume, source: nas, target: /mnt/fortress-live-images, read_only: true, volume: {nocopy: true, subpath: Common_Team/GeoInt/locations}}
+    # joins fc-shadow_app-internal NOT here (compose would register the name `backend` there and Fortress's `/api` traffic could
+    # reach GeoInt) but by gi.sh after `up`, with `docker network connect`: only its container name is registered there
+    mem_limit: 12g
+  backend-nl:          # NOT on app-internal: there `backend`/`frontend` are Fortress's containers, and these call GeoInt's `backend`
+    mem_limit: 4g
+  backend-osm:
+    mem_limit: 4g
+  frontend:
+    networks:
+      edge: {}
+    mem_limit: 1g
+  ingest:
+    profiles: [geoint-own-ingest]     # never started in V.2 (our imagery lane does this from the crawler zone)
+  phoenix:
+    profiles: [geoint-phoenix]        # tracing off in V.2 (it would pull a second image)
+networks:
+  geoint-net: {internal: true}
+  edge:
+    name: fc-geoint-edge
+    ipam: {config: [{subnet: 172.16.245.0/24}]}
+volumes:
+  nas: {external: true, name: "${GEOINT_NAS_VOLUME:-fc-nas-medsat-ro}"}

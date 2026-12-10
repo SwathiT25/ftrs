@@ -1,0 +1,8 @@
+# Credentials blanked at import (file:line:rule). Values are never recorded.
+CLAUDE.md:1412:known-value
+CLAUDE.md:1416:known-value
+CLAUDE.md:1432:known-value
+RELEASE_NOTES_TRUSTED_SOURCE_QA.md:186:plain
+config/vpn_required_domains.json:99:known-value
+config/vpn_required_domains.json:109:known-value
+frontend/package-lock.json:30:literal

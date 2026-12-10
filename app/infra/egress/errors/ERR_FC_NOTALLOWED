@@ -1,0 +1,4 @@
+<html><head><title>Fortress egress: request refused</title></head><body>
+<p>FORTRESS_EGRESS_DENIED reason=notallowed class=policy</p>
+<p>host not on this lane's allowlist. Requested: %U. Gateway: %h, %T.</p>
+</body></html>

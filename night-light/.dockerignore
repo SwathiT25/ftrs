@@ -1,0 +1,17 @@
+# The build context is the repository root; only code goes into the images. Data, results, secrets and caches stay outside and are mounted at run time.
+**/.git
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/node_modules
+**/tests
+**/*.log
+deploy
+docs
+backend/data
+backend/outputs
+backend/docs
+frontend/e2e
+frontend/package-lock.json
+**/.env
+**/*.env

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GDELT · S2 grid</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%23e0483c'/></svg>">
+<link rel="stylesheet" href="/vendor/leaflet.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<aside id="side">
+  <header>
+    <div class="hrow">
+      <div>
+        <h1>S2 grid <span class="sub">Global Events</span></h1>
+        <p class="meta" id="meta">loading…</p>
+      </div>
+      <button type="button" id="bell" class="bell" title="Alert notifications">
+        🔔<span class="badge" id="bellBadge" hidden>0</span>
+      </button>
+    </div>
+    <div id="bellPanel" class="bell-panel" hidden>
+      <div class="lbl-row"><span>Recent alerts</span>
+        <button type="button" id="bellClear" class="ghost">mark seen</button></div>
+      <div id="bellList" class="bell-list"><p class="hint">nothing triggered yet.</p></div>
+
+      <div class="alert-builder">
+        <div class="lbl-row"><span>Set an alert</span></div>
+
+        <div class="alert-type-toggle" id="alertTypeToggle">
+          <button type="button" class="on" data-type="event">New events</button>
+          <button type="button" data-type="tier">Colour change</button>
+        </div>
+
+        <p class="hint" id="alertHintEvent">Scoped to whichever country / root codes / event
+          codes are ticked in the filters below, plus the grid cells you pick on the map.
+          Nothing ticked in a dimension means "any" for it. Fires only on data newer than the
+          last check, checked every 5 min.</p>
+        <p class="hint" id="alertHintTier" hidden>Watches the grid cells you pick (at whatever
+          S2 level you're zoomed to, same as a new-events alert) for their day's severity
+          colour worsening -- green to yellow, or yellow to red -- versus the last colour seen.
+          Country / root / event code ticks don't apply, since cell colour is never filtered.
+          No manual test: it fires on its own, checked every 5 min, whenever a real transition
+          happens -- could be the next check, could be next week.</p>
+
+        <label for="alertUser" class="hint">Alert user</label>
+        <select id="alertUser"><option value="">loading users…</option></select>
+
+        <button type="button" id="regionSelectToggle" class="ghost-full">Select grid cells on map</button>
+        <p class="hint" id="regionCount">no cells selected yet.</p>
+
+        <button type="button" id="alertSave" disabled>Create alert for this region</button>
+        <div id="alertRules" class="alert-rules"></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="filters">
+    <div class="lbl-row">
+      <label for="countryList">Country</label>
+      <span class="picks"><button type="button" data-all="country">all</button>
+        <button type="button" data-none="country">none</button></span>
+    </div>
+    <div class="ticklist" id="countryList"><p class="hint">loading…</p></div>
+
+    <div class="lbl-row">
+      <label for="rootList">Thematic root codes</label>
+      <span class="picks"><button type="button" data-all="root">all</button>
+        <button type="button" data-none="root">none</button></span>
+    </div>
+    <div class="ticklist" id="rootList"><p class="hint">loading…</p></div>
+
+    <div class="lbl-row">
+      <label for="codeList">Thematic event codes</label>
+      <span class="picks"><button type="button" data-all="code">all</button>
+        <button type="button" data-none="code">none</button></span>
+    </div>
+    <div class="ticklist" id="codeList"><p class="hint">tick a root code first.</p></div>
+
+    <label for="date">Date</label>
+    <div class="datepick">
+      <button id="prevDay" type="button" title="Previous day">‹</button>
+      <input type="date" id="date">
+      <button id="nextDay" type="button" title="Next day">›</button>
+    </div>
+    <p class="hint" id="dateHint"></p>
+
+    <div class="toggles">
+      <label><input type="checkbox" id="allDates"> All dates in window</label>
+      <label><input type="checkbox" id="showGrid" checked> S2 grid</label>
+      <label><input type="checkbox" id="showBorders" checked> Country / state names</label>
+      <label><input type="checkbox" id="showPoints" checked> Event dots</label>
+      <label><input type="checkbox" id="growOnly"> Growing only</label>
+      <label title="Fetches a dark basemap from CARTO. Off = fully offline, borders only.">
+        <input type="checkbox" id="tiles"> Street tiles <span class="hint">(online)</span></label>
+    </div>
+  </section>
+
+  <section class="legend">
+    <h2>Severity</h2>
+    <ul>
+      <li><i class="sw green"></i> Normal <span class="cut" id="cutGreen"></span></li>
+      <li><i class="sw yellow"></i> Elevated <span class="cut" id="cutYellow"></span></li>
+      <li><i class="sw red"></i> Critical <span class="cut" id="cutRed"></span></li>
+    </ul>
+    <p class="hint"><span class="halo"></span> A wider translucent ring means the events there
+    are still growing (e.g. a protest that keeps accelerating), not decaying.</p>
+  </section>
+
+  <section id="panel" class="panel"><p class="hint">Click a dot for the events behind it.</p></section>
+
+  <section id="news" class="news"></section>
+
+  <footer id="status">—</footer>
+</aside>
+
+<button type="button" id="sideToggle" class="edge-toggle edge-toggle-left"
+        title="Collapse filters" aria-label="Collapse filters" aria-expanded="true">‹</button>
+
+<main id="map"></main>
+
+<button type="button" id="metricsToggle" class="edge-toggle edge-toggle-right"
+        title="Collapse metrics" aria-label="Collapse metrics" aria-expanded="true">›</button>
+
+<aside id="metrics">
+  <header class="mx-head">
+    <div>
+      <h2 id="mxTitle">Metrics</h2>
+      <p class="where" id="mxScope">everything on the selected day</p>
+    </div>
+    <button type="button" id="mxBack" class="ghost" hidden>← back to selection</button>
+  </header>
+
+  <div class="spans" id="spans" role="group" aria-label="Timeline"></div>
+
+  <div id="mxTiles" class="tiles"></div>
+  <div id="mxCharts" class="charts"></div>
+  <div id="mxStatic" class="statics"></div>
+</aside>
+
+<script src="/vendor/leaflet.js"></script>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "_note": "Domains fetched through a country-specific VPN proxy from the FIRST request (see backend/vpn_proxy_routing.py). Set \"enabled\" to true only after the matching container is up (docker compose --profile vpn up -d vpn-taiwan vpn-srilanka) and a test fetch through it works. Evidence for these two (2026-11-30): taipeitimes.com returns a bare 403 for every URL including robots.txt from this server's IP (direct and via Cloudflare WARP); energymin.gov.lk times out direct, via WARP (ProxyError) and in a real browser (504). Neither is fixed by WARP, so a different country exit is the remaining lever. Not routed here on purpose: the robots.txt-blocked sites (a different IP does not change the owner's rule), mima.gov.my and foreign.gov.mv (broken at the source).",
+  "enabled": false,
+  "domains": {
+    "taipeitimes.com": "http://127.0.0.1:8891",
+    "energymin.gov.lk": "http://127.0.0.1:8892"
+  }
+}

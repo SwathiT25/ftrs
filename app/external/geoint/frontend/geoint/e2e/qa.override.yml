@@ -1,0 +1,55 @@
+# Blank local QA stack: every writable mount is under QA_DIR, imagery sources
+# are empty, and the marker is enabled only by the private QA env file.
+services:
+  backend:
+    env_file: !override
+      - ${GEOINT_ENV_FILE:?set GEOINT_ENV_FILE to the disposable QA env file}
+    volumes: !override
+      - type: bind
+        source: "${QA_DIR:?set QA_DIR}/workspace"
+        target: /data/workspace
+      - type: bind
+        source: "${QA_DIR}/mosaics"
+        target: /mnt/geoint-mosaics
+        read_only: true
+      - type: bind
+        source: "${QA_DIR}/annotations"
+        target: /mnt/geoint-annotations
+        read_only: true
+      - type: bind
+        source: "${QA_DIR}/cd-outputs"
+        target: /app/outputs
+      - type: bind
+        source: "${QA_DIR}/live-images"
+        target: /mnt/fortress-live-images
+        read_only: true
+      - type: bind
+        source: "${QA_DIR}/change-outputs"
+        target: /mnt/fortress-change-outputs
+      - type: bind
+        source: "${QA_DIR}/cache"
+        target: /var/cache/geoint-mosaics
+      - type: bind
+        source: "${QA_DIR}/logs"
+        target: /app/logs
+      - type: bind
+        source: "${QA_DIR}/weights"
+        target: /app/weights
+        read_only: true
+      - type: bind
+        source: "${QA_DIR}/db"
+        target: /app/db
+      - type: bind
+        source: "${QA_DIR}/backups"
+        target: /data/backups
+  frontend:
+    ports: !override
+      - "127.0.0.1:${GEOINT_UI_PORT:-18096}:80"
+    volumes: !override
+      - type: bind
+        source: "${QA_DIR:?set QA_DIR}/frontend-logs"
+        target: /var/log/nginx
+
+networks:
+  geoint-net:
+    name: ${GEOINT_NETWORK_NAME:-geoint-qa-net}

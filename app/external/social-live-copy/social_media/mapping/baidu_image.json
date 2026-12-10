@@ -1,0 +1,29 @@
+{
+  "platform": "baidu_image",
+  "source_format": "flat",
+  "output_filename": "baidu_images.json",
+  "dedup_key": "image_hash",
+  "_note": "normalize() in ingest.py hardcodes Baidu Image field extraction directly (see _baidu_image_row() and the 'elif platform == \"baidu_image\":' branches) rather than driving it from field_map below — field_map is kept here for documentation/consistency with the other mapping files and so this file satisfies mapping['platform'] / mapping['field_map'], which normalize() reads unconditionally for every platform. Without this file existing at all, ingest.py logs '[SKIP] No mapping file' and Baidu Image is skipped entirely every run. The raw records are the 'images' of BaiduImage/outputs/YYYY-MM/baidu_images_<ts>.json (BaiduImage/run.py's scrape summary, built by src/baidu_client.py build_record()), merged by main.py's _baidu_image_worker() into output/BaiduImage/baidu_images.json (the file is replaced every cycle and holds only that cycle's images). BaiduImage/push_to_db.py has ALREADY stored them in baidu_images (24h dedup: an image whose sha1 was stored in the last 24h is skipped) and written the baidu_image_pipeline_run row, so ingest.py only back-fills images that are not in the table: load_records() drops every record whose image_hash is already stored within 24h of its collected_time (baidu_images has no unique key, so ON CONFLICT cannot do this). Source keys on the left are the raw record names; the right column is the baidu_images column they land in. posted_time / collected_time are naive UTC (ISO 8601 in the file). id, created_at, embedding, text_search, language, detected_language and translated_source_page_title are DB-managed (see db_scripts/baidu_images_schema.sql) and left out of the insert.",
+  "field_map": {
+    "run_id":            { "source": "run_id",            "type": "string" },
+    "image_hash":        { "source": "image_hash",        "type": "string" },
+    "image_url":         { "source": "image_url",         "type": "string" },
+    "thumb_url":         { "source": "thumb_url",         "type": "string" },
+    "middle_url":        { "source": "middle_url",        "type": "string" },
+    "hover_url":         { "source": "hover_url",         "type": "string" },
+    "source_page_url":   { "source": "source_page_url",   "type": "string" },
+    "source_page_title": { "source": "source_page_title", "type": "string" },
+    "source_site":       { "source": "source_site",       "type": "string" },
+    "image_type":        { "source": "image_type",        "type": "string" },
+    "width":             { "source": "width",             "type": "int" },
+    "height":            { "source": "height",            "type": "int" },
+    "keyword_original":  { "source": "keyword_original",  "type": "string" },
+    "keyword_chinese":   { "source": "keyword_chinese",   "type": "string" },
+    "category":          { "source": "category",          "type": "string" },
+    "posted_time":       { "source": "posted_time",       "type": "datetime", "format": "iso8601" },
+    "local_path":        { "source": "local_path",        "type": "string" },
+    "collected_time":    { "source": "collected_time",    "type": "datetime", "format": "iso8601" },
+    "platform":          { "source": "platform",          "type": "string", "default": "Baidu Images" },
+    "raw_data":          { "source": "__whole_record" }
+  }
+}

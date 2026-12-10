@@ -1,0 +1,455 @@
+/* Same page-shell/control conventions as DailyDigest.module.css (this tab's sibling) -- kept
+   visually consistent rather than cross-importing its classes (CSS modules don't share classes
+   across files without duplicating the class names here). */
+
+.root {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  background: var(--bg-void);
+  color: var(--text-primary);
+  padding: 24px 32px 64px;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 16px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+}
+
+.subtitle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  max-width: 560px;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.viewFilter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.viewFilter .input {
+  padding: 7px 10px;
+  font-size: 12px;
+}
+
+.hint {
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.error {
+  background: var(--red-glow, rgba(220,38,38,0.1));
+  border: 1px solid rgba(220,38,38,0.3);
+  color: var(--red-alert);
+  border-radius: 5px;
+  padding: 10px 14px;
+  font-size: 12px;
+  margin-bottom: 16px;
+}
+
+.success {
+  background: var(--green-glow, rgba(5,150,105,0.1));
+  border: 1px solid rgba(5,150,105,0.3);
+  color: var(--green-ok);
+  border-radius: 5px;
+  padding: 10px 14px;
+  font-size: 12px;
+  margin-bottom: 16px;
+}
+
+/* ---- create/edit panel ---- */
+
+.editPanel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  border-radius: 8px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.controlGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.input {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-dim);
+  border-radius: 4px;
+  padding: 8px 10px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color var(--fast, 0.15s) ease;
+}
+.input:focus { border-color: var(--blue-electric); }
+
+.toggleGroup {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.modeBtn {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 5px 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-dim);
+  border-radius: 3px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.modeBtn:hover { color: var(--text-primary); }
+.modeBtnActive {
+  background: var(--blue-glow, rgba(37,99,235,0.15));
+  border-color: rgba(59,130,246,0.4);
+  color: var(--blue-electric);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.saveBtn {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 10px 20px;
+  background: var(--blue-electric);
+  border: none;
+  border-radius: 5px;
+  color: #fff;
+  cursor: pointer;
+  transition: filter var(--fast, 0.15s) ease;
+}
+.saveBtn:hover:not(:disabled) { filter: brightness(1.1); }
+.saveBtn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.testBtn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 7px 14px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-mid);
+  border-radius: 5px;
+  color: var(--green-ok);
+  cursor: pointer;
+  transition: border-color var(--fast, 0.15s) ease;
+}
+.testBtn:hover:not(:disabled) { border-color: var(--green-ok); }
+.testBtn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.dangerBtn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 7px 14px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-mid);
+  border-radius: 5px;
+  color: var(--red-alert);
+  cursor: pointer;
+  transition: border-color var(--fast, 0.15s) ease;
+}
+.dangerBtn:hover:not(:disabled) { border-color: var(--red-alert); }
+
+.tempEmailToggle {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  background: transparent;
+  border: 1px solid var(--border-dim);
+  border-radius: 4px;
+  color: var(--blue-electric);
+  cursor: pointer;
+  white-space: nowrap;
+  margin-top: 10px;
+}
+.tempEmailToggle:hover { border-color: var(--blue-electric); }
+
+/* ---- custom alert times editor ---- */
+
+.customTimesList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.customTimeRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.customTimeRow .input { width: 130px; flex: none; }
+
+.removeTimeBtn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 10px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-mid);
+  border-radius: 5px;
+  color: var(--red-alert);
+  cursor: pointer;
+  transition: border-color var(--fast, 0.15s) ease;
+}
+.removeTimeBtn:hover { border-color: var(--red-alert); }
+
+.addTimeBtn {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 5px 10px;
+  background: transparent;
+  border: 1px solid var(--border-dim);
+  border-radius: 4px;
+  color: var(--blue-electric);
+  cursor: pointer;
+}
+.addTimeBtn:hover { border-color: var(--blue-electric); }
+
+/* ---- taxonomy tree ---- */
+
+.taxonomyTree {
+  max-height: 260px;
+  overflow-y: auto;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-dim);
+  border-radius: 6px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.taxonomyDomain { display: flex; flex-direction: column; gap: 4px; }
+.taxonomyCategory { display: flex; flex-direction: column; gap: 2px; margin-left: 18px; }
+
+.taxonomyLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.taxonomyLabel input { accent-color: var(--blue-electric); cursor: pointer; }
+
+.taxonomyLabelTopic {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 18px;
+  cursor: pointer;
+  min-width: 0;
+}
+.taxonomyLabelTopic input { accent-color: var(--blue-electric); cursor: pointer; flex-shrink: 0; }
+.taxonomyLabelTopic:hover .taxonomyTopicDesc { color: var(--text-primary); }
+
+.taxonomyTopicCode {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  min-width: 90px;
+}
+
+.taxonomyTopicDesc {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- session list ---- */
+
+.sessionList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sessionCard {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  border-radius: 8px;
+  padding: 14px 18px;
+}
+
+.sessionCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.sessionName {
+  margin-left: 8px;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.sessionActions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sessionMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.metaLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.statusBadge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.status_active, .status_sent { background: var(--green-glow, rgba(5,150,105,0.12)); color: var(--green-ok); border: 1px solid rgba(5,150,105,0.3); }
+.status_paused, .status_partial { background: var(--amber-glow, rgba(217,119,6,0.12)); color: var(--amber); border: 1px solid rgba(217,119,6,0.3); }
+.status_failed, .status_deleted { background: var(--red-glow, rgba(220,38,38,0.12)); color: var(--red-alert); border: 1px solid rgba(220,38,38,0.3); }
+.status_no_results { background: var(--amber-glow, rgba(217,119,6,0.12)); color: var(--amber); border: 1px solid rgba(217,119,6,0.3); }
+
+/* ---- run history ---- */
+
+.runList {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.runRow {
+  border: 1px solid var(--border-dim);
+  border-radius: 6px;
+  background: var(--bg-elevated);
+}
+
+.runSummary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 12px;
+  font-size: 11.5px;
+  cursor: pointer;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.runDetail {
+  padding: 10px 14px 14px;
+  border-top: 1px solid var(--border-dim);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.deliveryList, .articleList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11.5px;
+}
+.articleList a { color: var(--blue-electric); text-decoration: none; }
+.articleList a:hover { text-decoration: underline; }
+
+.deliverySent { color: var(--green-ok); }
+.deliveryFailed { color: var(--red-alert); }
+
+/* Run detail: the report summary (markdown), with "#N" citations linking into the article list. */
+.runSummaryText {
+  font-size: 13.5px;
+  line-height: 1.6;
+  margin: 4px 0 12px;
+  max-width: 980px;
+}
+.runSummaryText p { margin: 0 0 10px; }
+.runSummaryText h1, .runSummaryText h2, .runSummaryText h3 { font-size: 14px; margin: 12px 0 6px; }
+.runSummaryText ul, .runSummaryText ol { margin: 0 0 10px; padding-left: 20px; }
+.runSummaryText a { color: var(--blue-electric); text-decoration: none; }
+.runSummaryText a:hover { text-decoration: underline; }
+
+/* Marks a manual "Run now" report in the run history (it doesn't move the schedule). */
+.runNowBadge {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--blue-electric);
+  color: var(--blue-electric);
+}

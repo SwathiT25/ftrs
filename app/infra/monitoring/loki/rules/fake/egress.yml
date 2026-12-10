@@ -1,0 +1,9 @@
+# Directory name = Loki tenant; with auth_enabled false the tenant is "fake".
+# Loki ruler (LogQL), not Prometheus: alerts on the gateway's access log (promtail labels job=squid, port).
+groups:
+  - name: egress
+    rules:
+      - alert: EgressRefusalsSpike
+        expr: sum by (port) (count_over_time({job="squid"} |= "err=ERR_FC_" [15m])) > 200
+        labels: {severity: info}
+        annotations: {summary: "Port {{ $labels.port }}: over 200 gateway refusals in 15 min; run infra/egress/tools/fetch_gap_report.py"}

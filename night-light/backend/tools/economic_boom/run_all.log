@@ -1,0 +1,1906 @@
+nohup: ignoring input
+downloading admin_0_countries
+downloading admin_1_states_provinces
+ADM0 countries: 60   ADM1 regions: 1130
+  zones 8/160  0s
+  zones 16/160  0s
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+  zones 24/160  0s
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+  zones 32/160  0s
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+  zones 40/160  0s
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+  zones 48/160  1s
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+  zones 56/160  1s
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+  zones 64/160  1s
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+  zones 72/160  1s
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+  zones 80/160  1s
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+  zones 88/160  1s
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+  zones 96/160  2s
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+  zones 104/160  2s
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+  zones 112/160  2s
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+  zones 120/160  2s
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+  zones 128/160  2s
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+  zones 136/160  2s
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+  zones 144/160  2s
+  zones 152/160  2s
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+  zones 160/160  2s
+103 of 160 tiles touch Asia
+
+TILE COVERAGE (VJ146A4)
+  2019: 160 tiles   complete
+  2020: 160 tiles   complete
+  2021: 160 tiles   complete
+  2022: 160 tiles   complete
+  2023: 160 tiles   complete
+  2024: 160 tiles   complete
+  2025: 160 tiles   complete
+  -> all years have identical tile coverage
+
+cleaning 721 tile-years with 12 workers
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/01_preprocess.py:42: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: adm0 = z.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/01_preprocess.py:42: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: adm0 = z.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/01_preprocess.py:42: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: adm0 = z.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/01_preprocess.py:42: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: adm0 = z.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/01_preprocess.py:42: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: adm0 = z.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/01_preprocess.py:42: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: adm0 = z.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/01_preprocess.py:42: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: adm0 = z.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/01_preprocess.py:42: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: adm0 = z.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/01_preprocess.py:42: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: adm0 = z.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/01_preprocess.py:42: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: adm0 = z.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/01_preprocess.py:42: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: adm0 = z.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/01_preprocess.py:42: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: adm0 = z.read(1)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/01_preprocess.py:42: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: adm0 = z.read(1)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/01_preprocess.py:42: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: adm0 = z.read(1)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/01_preprocess.py:42: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: adm0 = z.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/01_preprocess.py:42: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: adm0 = z.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/01_preprocess.py:42: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: adm0 = z.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/01_preprocess.py:42: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: adm0 = z.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/01_preprocess.py:42: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: adm0 = z.read(1)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/01_preprocess.py:42: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: adm0 = z.read(1)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/01_preprocess.py:42: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: adm0 = z.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/01_preprocess.py:42: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: adm0 = z.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/01_preprocess.py:42: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: adm0 = z.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/01_preprocess.py:42: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: adm0 = z.read(1)
+  clean 36/721  21s
+  clean 72/721  47s
+  clean 108/721  70s
+  clean 144/721  90s
+  clean 180/721  108s
+  clean 216/721  138s
+  clean 252/721  160s
+  clean 288/721  187s
+  clean 324/721  211s
+  clean 360/721  235s
+  clean 396/721  267s
+  clean 432/721  292s
+  clean 468/721  322s
+  clean 504/721  340s
+  clean 540/721  364s
+  clean 576/721  391s
+  clean 612/721  405s
+  clean 648/721  426s
+  clean 684/721  451s
+  clean 720/721  477s
+  clean 721/721  479s
+
+flare pixels removed: 151,840   errors: 0
+done. cleaned tiles -> /home/keerthana/thrisha/NightLight_JPSS_Live/data/economic_boom/clean
+trend for 103 tiles (0 already done)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+  trend 5/103  9s
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+  trend 10/103  14s
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+  trend 15/103  18s
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+  trend 20/103  20s
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+  trend 25/103  27s
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+  trend 30/103  32s
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+  trend 35/103  39s
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+  trend 40/103  42s
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+  trend 45/103  45s
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+  trend 50/103  50s
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+  trend 55/103  52s
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+  trend 60/103  54s
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+  trend 65/103  59s
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+  trend 70/103  63s
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+  trend 75/103  65s
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+  trend 80/103  67s
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+  trend 85/103  71s
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+  trend 90/103  73s
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:49: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/02_trend.py:51: RuntimeWarning: All-NaN slice encountered
+  ever = np.nan_to_num(np.nanmax(st, axis=0) if np.isfinite(st).any() else 0, nan=0) >= C.MIN_RADIANCE
+  trend 95/103  74s
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+  trend 100/103  78s
+  trend 103/103  82s
+   h33v06 error: Calling nonzero on 0d arrays is not allowed. Use np.atleast_1d(scalar).nonzero() instead. If the context of this error is of the form `arr[nonzero(cond)]`, just use `arr[cond]`.
+   h35v03 error: Calling nonzero on 0d arrays is not allowed. Use np.atleast_1d(scalar).nonzero() instead. If the context of this error is of the form `arr[nonzero(cond)]`, just use `arr[cond]`.
+mosaic -> /home/keerthana/thrisha/NightLight_JPSS_Live/data/economic_boom/trend/trend_mosaic.vrt
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+  sample 2019 5/103  0s
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+  sample 2019 10/103  0s
+  sample 2019 15/103  0s
+  sample 2019 20/103  0s
+  sample 2019 25/103  0s
+  sample 2019 30/103  0s
+  sample 2019 35/103  0s
+  sample 2019 40/103  0s
+  sample 2019 45/103  0s
+  sample 2019 50/103  0s
+  sample 2019 55/103  0s
+  sample 2019 60/103  0s
+  sample 2019 65/103  0s
+  sample 2019 70/103  1s
+  sample 2019 75/103  1s
+  sample 2019 80/103  1s
+  sample 2019 85/103  1s
+  sample 2019 90/103  1s
+  sample 2019 95/103  1s
+  sample 2019 100/103  1s
+  sample 2019 103/103  1s
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+  sample 2020 5/103  0s
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+  sample 2020 10/103  0s
+  sample 2020 15/103  0s
+  sample 2020 20/103  0s
+  sample 2020 25/103  0s
+  sample 2020 30/103  0s
+  sample 2020 35/103  0s
+  sample 2020 40/103  0s
+  sample 2020 45/103  0s
+  sample 2020 50/103  0s
+  sample 2020 55/103  0s
+  sample 2020 60/103  0s
+  sample 2020 65/103  0s
+  sample 2020 70/103  0s
+  sample 2020 75/103  0s
+  sample 2020 80/103  1s
+  sample 2020 85/103  1s
+  sample 2020 90/103  1s
+  sample 2020 95/103  1s
+  sample 2020 100/103  1s
+  sample 2020 103/103  1s
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+  sample 2021 5/103  0s
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+  sample 2021 10/103  0s
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+  sample 2021 15/103  0s
+  sample 2021 20/103  0s
+  sample 2021 25/103  0s
+  sample 2021 30/103  0s
+  sample 2021 35/103  0s
+  sample 2021 40/103  0s
+  sample 2021 45/103  0s
+  sample 2021 50/103  0s
+  sample 2021 55/103  0s
+  sample 2021 60/103  0s
+  sample 2021 65/103  1s
+  sample 2021 70/103  1s
+  sample 2021 75/103  1s
+  sample 2021 80/103  1s
+  sample 2021 85/103  1s
+  sample 2021 90/103  1s
+  sample 2021 95/103  1s
+  sample 2021 100/103  1s
+  sample 2021 103/103  1s
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+  sample 2022 5/103  0s
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+  sample 2022 10/103  0s
+  sample 2022 15/103  0s
+  sample 2022 20/103  0s
+  sample 2022 25/103  0s
+  sample 2022 30/103  0s
+  sample 2022 35/103  0s
+  sample 2022 40/103  0s
+  sample 2022 45/103  0s
+  sample 2022 50/103  0s
+  sample 2022 55/103  0s
+  sample 2022 60/103  0s
+  sample 2022 65/103  1s
+  sample 2022 70/103  1s
+  sample 2022 75/103  1s
+  sample 2022 80/103  1s
+  sample 2022 85/103  1s
+  sample 2022 90/103  1s
+  sample 2022 95/103  1s
+  sample 2022 100/103  1s
+  sample 2022 103/103  1s
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+  sample 2023 5/103  0s
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+  sample 2023 10/103  0s
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+  sample 2023 15/103  0s
+  sample 2023 20/103  0s
+  sample 2023 25/103  0s
+  sample 2023 30/103  0s
+  sample 2023 35/103  0s
+  sample 2023 40/103  0s
+  sample 2023 45/103  0s
+  sample 2023 50/103  0s
+  sample 2023 55/103  0s
+  sample 2023 60/103  0s
+  sample 2023 65/103  0s
+  sample 2023 70/103  1s
+  sample 2023 75/103  1s
+  sample 2023 80/103  1s
+  sample 2023 85/103  1s
+  sample 2023 90/103  1s
+  sample 2023 95/103  1s
+  sample 2023 100/103  1s
+  sample 2023 103/103  1s
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+  sample 2024 5/103  0s
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+  sample 2024 10/103  0s
+  sample 2024 15/103  0s
+  sample 2024 20/103  0s
+  sample 2024 25/103  0s
+  sample 2024 30/103  0s
+  sample 2024 35/103  0s
+  sample 2024 40/103  0s
+  sample 2024 45/103  0s
+  sample 2024 50/103  0s
+  sample 2024 55/103  0s
+  sample 2024 60/103  0s
+  sample 2024 65/103  1s
+  sample 2024 70/103  1s
+  sample 2024 75/103  1s
+  sample 2024 80/103  1s
+  sample 2024 85/103  1s
+  sample 2024 90/103  1s
+  sample 2024 95/103  1s
+  sample 2024 100/103  1s
+  sample 2024 103/103  1s
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+  sample 2025 5/103  0s
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+  sample 2025 10/103  0s
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:32: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.clean_path(year, tile)) as s: r = s.read(1)
+  sample 2025 15/103  0s
+  sample 2025 20/103  0s
+  sample 2025 25/103  0s
+  sample 2025 30/103  0s
+  sample 2025 35/103  0s
+  sample 2025 40/103  0s
+  sample 2025 45/103  0s
+  sample 2025 50/103  0s
+  sample 2025 55/103  0s
+  sample 2025 60/103  0s
+  sample 2025 65/103  0s
+  sample 2025 70/103  0s
+  sample 2025 75/103  1s
+  sample 2025 80/103  1s
+  sample 2025 85/103  1s
+  sample 2025 90/103  1s
+  sample 2025 95/103  1s
+  sample 2025 100/103  1s
+  sample 2025 103/103  1s
+
+Jenks sample: 6,996,380 px   breaks: Low < 1.44 <= Mid < 7.14 <= High  (nW/cm2/sr)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:40: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: z0 = z.read(1).astype("int64"); z1 = z.read(2).astype("int64")
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:40: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: z0 = z.read(1).astype("int64"); z1 = z.read(2).astype("int64")
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:40: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: z0 = z.read(1).astype("int64"); z1 = z.read(2).astype("int64")
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:40: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: z0 = z.read(1).astype("int64"); z1 = z.read(2).astype("int64")
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:40: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: z0 = z.read(1).astype("int64"); z1 = z.read(2).astype("int64")
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:40: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: z0 = z.read(1).astype("int64"); z1 = z.read(2).astype("int64")
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:40: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: z0 = z.read(1).astype("int64"); z1 = z.read(2).astype("int64")
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:40: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: z0 = z.read(1).astype("int64"); z1 = z.read(2).astype("int64")
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:40: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: z0 = z.read(1).astype("int64"); z1 = z.read(2).astype("int64")
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:40: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: z0 = z.read(1).astype("int64"); z1 = z.read(2).astype("int64")
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:40: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: z0 = z.read(1).astype("int64"); z1 = z.read(2).astype("int64")
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:40: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(K.zones_path(tile)) as z: z0 = z.read(1).astype("int64"); z1 = z.read(2).astype("int64")
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:46: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:46: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:46: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:46: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:46: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:46: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:46: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:46: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:46: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:46: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:46: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:46: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rad, val = s.read(1), s.read(2)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:57: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(tp) as s: rel, pv = s.read(2), s.read(4)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:57: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(tp) as s: rel, pv = s.read(2), s.read(4)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:57: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(tp) as s: rel, pv = s.read(2), s.read(4)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:57: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(tp) as s: rel, pv = s.read(2), s.read(4)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:57: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(tp) as s: rel, pv = s.read(2), s.read(4)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:57: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(tp) as s: rel, pv = s.read(2), s.read(4)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:57: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(tp) as s: rel, pv = s.read(2), s.read(4)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:57: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(tp) as s: rel, pv = s.read(2), s.read(4)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:57: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(tp) as s: rel, pv = s.read(2), s.read(4)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:57: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(tp) as s: rel, pv = s.read(2), s.read(4)
+  aggregate 10/103
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:57: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(tp) as s: rel, pv = s.read(2), s.read(4)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:57: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(tp) as s: rel, pv = s.read(2), s.read(4)
+  aggregate 20/103
+  aggregate 30/103
+  aggregate 40/103
+  aggregate 50/103
+  aggregate 60/103
+  aggregate 70/103
+  aggregate 80/103
+  aggregate 90/103
+  aggregate 100/103
+  aggregate 103/103
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/03_classify_aggregate.py:138: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  summary = dict(generated=pd.Timestamp.utcnow().isoformat(), product="VJ146A4 NearNadir_Composite_Snow_Free", years=years, first_year=y0, last_year=y1,
+
+TOP 20 ADM1 by sum-of-light change 2019 -> 2025
+   1 Idlib                        Syria                    1011.0%  slope  33.90 %/yr
+   2 Surkhandarya                 Uzbekistan                983.4%  slope   3.81 %/yr
+   3 Mechi                        Nepal                     500.5%  slope  20.21 %/yr
+   4 P'yŏngan-bukto               North Korea               471.7%  slope  18.98 %/yr
+   5 Kangwŏn-do                   North Korea               452.7%  slope   9.63 %/yr
+   6 Mahakali                     Nepal                     433.3%  slope  20.12 %/yr
+   7 Gandaki                      Nepal                     428.1%  slope  20.74 %/yr
+   8 Aragatsotn                   Armenia                   366.7%  slope  22.11 %/yr
+   9 South Kazakhstan             Kazakhstan                339.1%  slope  15.60 %/yr
+  10 Bheri                        Nepal                     312.2%  slope  17.82 %/yr
+  11 Altay                        Russia (Asian part, E     309.5%  slope  14.09 %/yr
+  12 Lumbini                      Nepal                     293.7%  slope  18.69 %/yr
+  13 Bagmati                      Nepal                     276.0%  slope  21.06 %/yr
+  14 Kâmpóng Spœ                  Cambodia                  252.2%  slope  16.05 %/yr
+  15 Bhojpur                      Nepal                     238.6%  slope  16.38 %/yr
+  16 Janakpur                     Nepal                     232.9%  slope  16.41 %/yr
+  17 Armavir                      Armenia                   231.0%  slope  21.50 %/yr
+  18 Ararat                       Armenia                   227.2%  slope  17.53 %/yr
+  19 Erevan                       Armenia                   223.0%  slope  14.54 %/yr
+  20 Ladakh                       India                     221.1%  slope  19.74 %/yr
+wrote /home/keerthana/thrisha/NightLight_JPSS_Live/outputs/economic_boom/summary.json
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/04_figures.py:27: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: a = s.read(band)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/04_figures.py:79: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  d = ds.read(band, window=ds.window(w, s, e, n), boundless=True, fill_value=np.nan).astype("float32")
+wrote fig_asia_overview.png
+wrote fig_hotspots.png
+
+== class_2019
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:20: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.class_rgba(s.read(1), breaks)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:20: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.class_rgba(s.read(1), breaks)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:20: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.class_rgba(s.read(1), breaks)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:20: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.class_rgba(s.read(1), breaks)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:20: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.class_rgba(s.read(1), breaks)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:20: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.class_rgba(s.read(1), breaks)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:20: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.class_rgba(s.read(1), breaks)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:20: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.class_rgba(s.read(1), breaks)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:20: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.class_rgba(s.read(1), breaks)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:20: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.class_rgba(s.read(1), breaks)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:20: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.class_rgba(s.read(1), breaks)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:20: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.class_rgba(s.read(1), breaks)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+  colour 5/103  1s
+  colour 10/103  1s
+  colour 15/103  1s
+  colour 20/103  1s
+  colour 25/103  1s
+  colour 30/103  1s
+  colour 35/103  2s
+  colour 40/103  2s
+  colour 45/103  2s
+  colour 50/103  2s
+  colour 55/103  2s
+  colour 60/103  2s
+  colour 65/103  3s
+  colour 70/103  3s
+  colour 75/103  3s
+  colour 80/103  3s
+  colour 85/103  3s
+  colour 90/103  3s
+  colour 95/103  3s
+  colour 100/103  4s
+  colour 103/103  4s
+  tiles -> /home/keerthana/thrisha/NightLight_JPSS_Live/outputs/economic_boom/tiles/class_2019
+
+== class_2025
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:20: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.class_rgba(s.read(1), breaks)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:20: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.class_rgba(s.read(1), breaks)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:20: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.class_rgba(s.read(1), breaks)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:20: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.class_rgba(s.read(1), breaks)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:20: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.class_rgba(s.read(1), breaks)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:20: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.class_rgba(s.read(1), breaks)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:20: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.class_rgba(s.read(1), breaks)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:20: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.class_rgba(s.read(1), breaks)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:20: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.class_rgba(s.read(1), breaks)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:20: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.class_rgba(s.read(1), breaks)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:20: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.class_rgba(s.read(1), breaks)
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:20: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.class_rgba(s.read(1), breaks)
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+  colour 5/103  1s
+  colour 10/103  1s
+  colour 15/103  1s
+  colour 20/103  1s
+  colour 25/103  1s
+  colour 30/103  1s
+  colour 35/103  2s
+  colour 40/103  2s
+  colour 45/103  2s
+  colour 50/103  2s
+  colour 55/103  2s
+  colour 60/103  2s
+  colour 65/103  3s
+  colour 70/103  3s
+  colour 75/103  3s
+  colour 80/103  3s
+  colour 85/103  3s
+  colour 90/103  3s
+  colour 95/103  3s
+  colour 100/103  4s
+  colour 103/103  4s
+  tiles -> /home/keerthana/thrisha/NightLight_JPSS_Live/outputs/economic_boom/tiles/class_2025
+
+== trend
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:16: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.trend_rgba(s.read(7))
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:16: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.trend_rgba(s.read(7))
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:16: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.trend_rgba(s.read(7))
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:16: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.trend_rgba(s.read(7))
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:16: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.trend_rgba(s.read(7))
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:16: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.trend_rgba(s.read(7))
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:16: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.trend_rgba(s.read(7))
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:16: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.trend_rgba(s.read(7))
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:16: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.trend_rgba(s.read(7))
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:16: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.trend_rgba(s.read(7))
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:16: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.trend_rgba(s.read(7))
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+/home/keerthana/thrisha/NightLight_JPSS_Live/economic_boom/05_web_tiles.py:16: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  with rasterio.open(p) as s: rgba = K.trend_rgba(s.read(7))
+  colour 5/103  1s
+/home/keerthana/thrisha/common_venv/lib/python3.12/site-packages/rasterio/__init__.py:377: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  dataset = writer(
+  colour 10/103  1s
+  colour 15/103  1s
+  colour 20/103  1s
+  colour 25/103  2s
+  colour 30/103  2s
+  colour 35/103  2s
+  colour 40/103  3s
+  colour 45/103  3s
+  colour 50/103  3s
+  colour 55/103  3s
+  colour 60/103  4s
+  colour 65/103  4s
+  colour 70/103  4s
+  colour 75/103  4s
+  colour 80/103  5s
+  colour 85/103  5s
+  colour 90/103  5s
+  colour 95/103  5s
+  colour 100/103  5s
+  colour 103/103  6s
+  tiles -> /home/keerthana/thrisha/NightLight_JPSS_Live/outputs/economic_boom/tiles/trend
+wrote /home/keerthana/thrisha/NightLight_JPSS_Live/outputs/economic_boom/layers.json
+
+DONE. Restart/refresh the UI and open the 'Economic Boom' tab.

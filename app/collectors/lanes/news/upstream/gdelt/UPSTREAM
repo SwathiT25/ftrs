@@ -1,0 +1,8 @@
+repo: https://github.com/Paz123git/gdelt_scraper (local fork sep/v1.0-gdelt-pazil from Paz123git/gdelt_scraper@33f34b5 = News_Media GDELT@33f34b5)
+ref: sep/v1.0-gdelt-pazil
+commit: 5927892866b1a1d960cef98383805d83472ae107
+commit_date: 2026-12-02 21:40:07 +0530
+paths: <all>
+imported: 2026-12-02T16:15:45Z
+scrubbed: see SCRUBBED.txt (credentials blanked at import)
+rule: do not edit here; change upstream (or our fork) and re-import. After cutover the upstream becomes read-only.

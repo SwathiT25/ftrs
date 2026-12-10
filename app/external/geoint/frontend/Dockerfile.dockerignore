@@ -1,0 +1,86 @@
+.git
+.github
+.vscode
+.idea
+node_modules
+**/node_modules
+frontend/geoint/dist
+**/.venv
+**/__pycache__
+**/*.pyc
+# Excludes the worker's source, but not its package.json -- npm ci needs that
+# one file present even though the frontend image never runs this workspace
+# (see frontend/Dockerfile's per-workspace package.json COPY layer).
+frontend/geoint/tiles-worker
+!frontend/geoint/tiles-worker/package.json
+docs
+sample-data
+coverage
+dist
+build
+*.log
+.DS_Store
+.env
+.env.*
+# Runtime data: the two live CIFS NAS mounts (data/mosaic-mount,
+# data/annotations-mount -- tens/hundreds of GB of satellite imagery each),
+# the mosaic COG cache, and change-detection outputs. None of this is a build
+# input for any service -- it's bind-mounted at *runtime* by docker-compose.yml,
+# never COPYed into an image. Without this, `context: .` (used by frontend's
+# build, backend/Dockerfile likely COPYs a narrower path but still walks this
+# during context collection) tars up the entire mounted NAS share on every
+# build -- see the 55GB/9-minute build-context transfer this excludes.
+data/
+# Same story for bind-mounted runtime log output from the backend and frontend.
+logs/
+frontend/logs/
+services/satellite_imagery_service/geoint/logs/
+services/satellite_imagery_service/geoint/src/geoint/logs/
+# Model weights (Large binaries bind-mounted at runtime; never copied into images)
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.bin
+*.h5
+**/weights/**
+backend/change-detection/weights/
+services/satellite_imagery_service/geoint/weights/
+
+# Real DuckDB / SQLite data files (Stateful runtime databases; bind-mounted at runtime)
+*.duckdb
+*.duckdb.wal
+*.duckdb.lock
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.db.lock
+data/db/
+backend/db/*.duckdb
+backend/db/*.duckdb.wal
+backend/db/backup-*/
+
+# Current service layout: runtime databases, backups, weights, tests, and
+# generated Python/build state are never image inputs.
+services/satellite_imagery_service/geoint/tests/
+services/satellite_imagery_service/geoint/logs/
+services/satellite_imagery_service/geoint/src/**/__pycache__/
+services/satellite_imagery_service/geoint/src/**/*.py[cod]
+services/satellite_imagery_service/geoint/migrations/**/__pycache__/
+
+# ---- frontend/Dockerfile only (BuildKit reads this file for that Dockerfile) --------------------------------------------------------------------------
+# The web build needs frontend/, the root package files, tsconfig.base.json and ONE Python file (vite.config.ts copies vector_ops.py). Nothing else in the repo may change its
+# layers: before this, any edit to the backend, the collector, tools or the docs re-ran `npm run build` (26 s) and re-exported the image.
+services/**
+!services/satellite_imagery_service/geoint/src/geoint/modules/imagery/domain/vector_ops.py
+tools/
+docs/
+data-test/
+FEATURES.md
+README.md
+requirements.txt
+docker-compose.yml
+.env*
+eslint.config.mjs

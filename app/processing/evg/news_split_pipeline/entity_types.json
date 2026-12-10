@@ -1,0 +1,126 @@
+{
+ "source": "DEE_v1 SFT_Entity_Candidates_v2: core = high-frequency cross-domain types; domain = lift>=2.5x and >=10 rows in that domain (max 15)",
+ "core": [
+  "ACT_INITIATOR",
+  "ACT_TARGET",
+  "ACT_LEADER",
+  "ACT_GOVT",
+  "LOC_COUNTRY",
+  "LOC_ADMIN",
+  "LOC_POINT",
+  "EVT_DATE",
+  "EVT_MODE",
+  "EVT_OUTCOME",
+  "AMT_MONEY"
+ ],
+ "domains": {
+  "D01": [
+   "EVT_METHOD",
+   "HRM_KILLED",
+   "HRM_WOUNDED",
+   "WPN_DRONE",
+   "EVT_CLAIM",
+   "WPN_AIR",
+   "HRM_DAMAGE",
+   "HRM_PROTESTERS",
+   "ACT_CIVILIAN",
+   "WPN_HEAVY",
+   "HRM_CIVILIAN",
+   "INF_PUBLIC"
+  ],
+  "D02": [
+   "NAR_FORUM",
+   "LEG_POLICY",
+   "ACT_IGO",
+   "ACT_LEGAL",
+   "LEG_LAW",
+   "LEG_RESOLUTION",
+   "ACT_MEDIATOR",
+   "ACT_POLITICAL"
+  ],
+  "D03": [
+   "NAM_PROJECT",
+   "INF_WATER",
+   "GOOD_TRADE",
+   "ACT_CORP",
+   "INF_TRANSPORT",
+   "AMT_ENERGY",
+   "INF_SUPPLY_CHAIN",
+   "AMT_WATER",
+   "GOOD_ENERGY",
+   "INF_ENERGY",
+   "INF_DIGITAL",
+   "AMT_PERCENT",
+   "AMT_TARIFF"
+  ],
+  "D04": [
+   "LOC_MARITIME",
+   "WPN_NAVAL",
+   "GOOD_VESSEL",
+   "EVT_METHOD",
+   "EVT_NAMED_OP",
+   "HRM_AFFECTED",
+   "STR_NOTICE",
+   "HRM_KIDNAPPED"
+  ],
+  "D05": [
+   "WPN_NAVAL",
+   "EVT_NAMED_OP",
+   "ACT_ARMED_FORCES",
+   "WPN_DRONE",
+   "AMT_FORCE_SIZE",
+   "WPN_MISSILE",
+   "WPN_AIR",
+   "ACT_MILITARY_PERSON",
+   "DEF_PROCUREMENT",
+   "WPN_EW_SPACE",
+   "AMT_DEFENCE_BUDGET",
+   "INF_MILITARY"
+  ],
+  "D06": [
+   "LEG_TREATY",
+   "LOC_WATER",
+   "ACT_MECHANISM",
+   "LOC_BORDER",
+   "INF_WATER",
+   "AMT_WATER"
+  ],
+  "D07": [
+   "CYB_TARGET",
+   "ACT_CYBER_ACTOR",
+   "CYB_DATA",
+   "CYB_VECTOR",
+   "CYB_MALWARE",
+   "CYB_PLATFORM",
+   "CYB_CAMPAIGN",
+   "ACT_CORP",
+   "CYB_ATTRIBUTION",
+   "SPC_SATELLITE",
+   "CYB_VULN",
+   "CYB_IOC"
+  ],
+  "D08": [
+   "EVT_HAZARD",
+   "ACT_HUMANITARIAN",
+   "ACT_VICTIM_GROUP",
+   "HRM_AFFECTED",
+   "HRM_KILLED",
+   "HRM_DISPLACED",
+   "INF_PUBLIC",
+   "HRM_CIVILIAN"
+  ],
+  "D09": [
+   "ACT_INDIVIDUAL_RISK",
+   "HRM_ARRESTED",
+   "ACT_MILITANT_ORG",
+   "WPN_SMALLARMS",
+   "ACT_LEGAL",
+   "HRM_KILLED",
+   "ACT_CRIMINAL",
+   "WPN_EXPLOSIVE",
+   "WPN_SMUGGLED",
+   "LEG_DESIGNATION",
+   "HRM_NEUTRALISED"
+  ]
+ }
+}

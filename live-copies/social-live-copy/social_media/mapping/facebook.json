@@ -1,0 +1,130 @@
+{
+  "platform": "facebook",
+  "source_file": "facebook_trending_posts.json",
+  "field_map": {
+    "platform": {
+      "source": null,
+      "type": "string",
+      "default": "facebook"
+    },
+    "url": {
+      "source": "url",
+      "type": "string"
+    },
+    "content_type": {
+      "source": null,
+      "type": "derived",
+      "note": "'reel' if '/reel/' in url else 'post'"
+    },
+    "timestamp": {
+      "source": "posted_time",
+      "type": "datetime",
+      "format": "%Y-%m-%d %H:%M:%S"
+    },
+    "post_text": {
+      "source": "postText",
+      "type": "string",
+      "default": ""
+    },
+    "reactions_count": {
+      "source": "reactionsCount",
+      "type": "int",
+      "default": 0
+    },
+    "reactions": {
+      "source": "reactions",
+      "type": "json"
+    },
+    "comments_count": {
+      "source": "commentsCount",
+      "type": "int",
+      "default": 0
+    },
+    "shares_count": {
+      "source": "sharesCount",
+      "type": "int",
+      "default": 0
+    },
+    "post_id": {
+      "source": "postId",
+      "type": "string"
+    },
+    "author_id": {
+      "source": "author.id",
+      "type": "string"
+    },
+    "author_name": {
+      "source": "author.name",
+      "type": "string"
+    },
+    "author_profile_url": {
+      "source": "author.profileUrl",
+      "type": "string"
+    },
+    "author_profile_picture": {
+      "source": "author.profilePicture",
+      "type": "string"
+    },
+    "attachments_type": {
+      "source": "attachments[0].type",
+      "type": "string"
+    },
+    "attachments_url": {
+      "source": "attachments",
+      "type": "json_array_pluck",
+      "key": "url"
+    },
+    "attachments_captions": {
+      "source": "attachments",
+      "type": "json_array_pluck",
+      "key": "accessibilityCaption"
+    },
+    "media_url": {
+      "source": "attachments.0.url",
+      "type": "string",
+      "note": "Derived from attachments[0].url, preferring type == 'photo'. No top-level image_url exists in raw data."
+    },
+    "hashtags": {
+      "source": null,
+      "type": "list_from_scalar",
+      "default": [],
+      "note": "Regex-extracted from postText (same pattern telegram uses, _HASHTAG_RE). No dedicated hashtags field exists."
+    },
+    "external_links": {
+      "source": null,
+      "type": "list",
+      "default": [],
+      "note": "Regex-extracted from postText (postText frequently contains a bare URL). Not sourced from a field."
+    },
+    "posted_time": {
+      "source": "posted_time",
+      "type": "datetime",
+      "format": "%Y-%m-%d %H:%M:%S"
+    },
+    "scraped_at": {
+      "source": "collected_time",
+      "type": "datetime",
+      "format": "%Y-%m-%d %H:%M:%S"
+    },
+    "keywords": {
+      "source": "keyword_used",
+      "type": "string"
+    },
+    "is_verified": {
+      "source": "is_verified",
+      "type": "bool",
+      "default": false
+    },
+    "platform_channel": {
+      "source": "author.name",
+      "type": "string",
+      "note": "Raw data has no page_name/page_url. 'author' IS the page for a page-run scraper."
+    },
+    "platform_metadata": {
+      "page_name": { "source": "author.name", "type": "string" },
+      "page_url": { "source": "author.profileUrl", "type": "string" },
+      "platform_label_raw": { "source": "Platform", "type": "string" }
+    }
+  },
+  "hash_fallback_fields": ["url", "posted_time", "author.name"]
+}

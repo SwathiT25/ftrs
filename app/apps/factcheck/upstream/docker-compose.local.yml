@@ -1,0 +1,70 @@
+# Evidence Desk on a developer machine, to test the Fake News & Propaganda module from the Vite dev server (npm run dev, localhost:3000).
+#
+#   docker compose -f docker-compose.local.yml up -d --build
+#
+# Starts only the engine (API on http://localhost:8767 and its vector-search service); the Fortress backend and frontend are NOT started
+# here. Then point the dev server at it by adding this line to the root .env.local (it is git-ignored) and letting Vite restart:
+#
+#   VITE_FACTCHECK_UPSTREAM=http://localhost:8767
+#
+# Remove the line to go back to the engine on T2 (http://192.168.200.23:8767).
+#
+# Sign-in is checked against your local Fortress backend (http://host.docker.internal:8300), so log in to localhost:3000 as usual.
+# Nothing is synced from or written to the shared databases: EDUI_SYNC=0 and EDUI_LABELS_PG=0, so the engine works from the data in the
+# volume only. That volume starts EMPTY and must be seeded once from a running instance (evidence.sqlite and vec/): see the README,
+# "Running it on your own machine". The models are the shared bge-m3 and Gemma, the re-ranker on T2 and the propaganda encoder on tower-05.
+name: evidence-desk-local
+
+services:
+  evidence-desk:
+    build:
+      context: .
+      dockerfile: Dockerfile.app
+    image: fotress-evidence-desk
+    container_name: fotress-evidence-desk-local
+    env_file:
+      - path: backend.env          # the one settings file (copy backend.env.example); nothing else to fill in
+        required: false
+    environment:                   # only what belongs to this container layout; everything else comes from backend.env
+      EDUI_HOST: 0.0.0.0
+      EDUI_PORT: "8767"
+      EDUI_SEMANTIC_URL: http://evidence-desk-semantic:8768
+      EDUI_SYNC: "0"               # safe defaults for a developer machine: read nothing from / write nothing to the shared databases
+      EDUI_LABELS_PG: "0"
+    ports:
+      - "127.0.0.1:8767:8767"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - data:/app/data
+    depends_on:
+      evidence-desk-semantic:
+        condition: service_healthy
+    restart: unless-stopped
+
+  evidence-desk-semantic:
+    build:
+      context: .
+      dockerfile: Dockerfile.semantic
+    image: fotress-evidence-desk-semantic
+    container_name: fotress-evidence-desk-semantic-local
+    env_file:
+      - path: backend.env
+        required: false
+    environment:
+      EDUI_SEM_HOST: 0.0.0.0
+      EDUI_REMOTE_FALLBACK: "0"
+    volumes:
+      - data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8768/status', timeout=5)"]
+      interval: 15s
+      timeout: 8s
+      retries: 6
+      start_period: 20s
+    restart: unless-stopped
+
+volumes:
+  data:
+    # a named volume, not a folder of the repo: SQLite and the memory-mapped vector files are slow or unreliable on a Windows bind mount
+    name: evidence-desk-local-data

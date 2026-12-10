@@ -1,0 +1,49 @@
+# Browser automation
+playwright
+playwright-stealth
+selenium
+webdriver-manager
+
+# Scheduling
+apscheduler
+
+# Data handling
+pandas
+tqdm
+
+# Database
+psycopg2-binary
+sqlalchemy
+
+# HTTP / Scraping
+requests
+beautifulsoup4
+lxml
+trafilatura
+feedparser
+yapi
+
+# Environment
+python-dotenv
+
+# Search
+ddgs
+googlesearch-python
+
+# Language Detection
+langdetect
+lingua-language-detector
+
+# APIs
+google-api-python-client
+apify-client
+telethon
+
+# Date utilities
+python-dateutil
+
+# Misc
+jsonlines
+nest_asyncio
+
+#After pip install -r requirements.txt, run the following command to install the necessary browser for Playwright: playwright install chromium

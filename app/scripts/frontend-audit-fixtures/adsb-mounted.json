@@ -1,0 +1,12 @@
+{
+  "admin": { "id": 71002, "username": "offline-mounted-admin", "role": "admin", "allowed_modules": ["adsb-data"] },
+  "analyst": { "id": 71005, "username": "offline-mounted-analyst", "role": "analyst", "allowed_modules": ["adsb-data"] },
+  "fleetCount": 120,
+  "mutationFailure": { "status": 500, "postDetail": "offline fixture rejected geofence create", "deleteDetail": "offline fixture rejected geofence delete" },
+  "flight": { "lat": 28.61, "lon": 77.21, "alt_baro": 12000, "ground_speed": 220, "heading": 90, "aircraft_type": "military", "aircraft_category": "military", "aircraft_model": "Offline Fixture Jet", "reg_country": "GB", "timestamp": "2026-10-04T04:00:00Z", "db_flags": 0 },
+  "geofences": [
+    { "id": "keep-zone", "name": "Keep unrelated fixture zone", "lat": 28.5, "lon": 77.1, "radius_km": 3 },
+    { "id": "remove-zone", "name": "Delete fixture zone", "lat": 28.7, "lon": 77.3, "radius_km": 4 }
+  ],
+  "rule": { "rule_code": "GEO-001", "name": "Offline Geofence Rule", "category": "Geofence", "description": "Mounted fixture only", "enabled": true, "severity_level": "high", "send_email": false, "send_notification": false, "thresholds": {}, "monitored_countries": [], "monitored_airports": [] }
+}

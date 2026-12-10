@@ -1,0 +1,57 @@
+services:
+  weather-api:
+    build: .
+    container_name: weather-api
+    restart: always
+    ports:
+      - "8082:8082"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - WEATHER_AUTO_SYNC=false
+      - UVICORN_WORKERS=${UVICORN_WORKERS:-2}
+      - WEATHER_CORS_ORIGINS=${WEATHER_CORS_ORIGINS:-}
+      - WEATHER_ADMIN_TOKEN=${WEATHER_ADMIN_TOKEN:-}
+      - WEATHER_DB_HOST=${WEATHER_DB_HOST:-host.docker.internal}
+      - WEATHER_DB_PORT=${WEATHER_DB_PORT:-15432}
+      - WEATHER_DB_NAME=${WEATHER_DB_NAME:-shaktidb_weather}
+      - WEATHER_DB_USER=${WEATHER_DB_USER:-shakti}
+      - WEATHER_DB_PASSWORD=${WEATHER_DB_PASSWORD:-}
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "3"
+
+  weather-scheduler:
+    build: .
+    container_name: weather-scheduler
+    restart: always
+    command: ["python", "-u", "-m", "crawler.scheduler"]
+    healthcheck:
+      disable: true
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - WEATHER_DB_HOST=${WEATHER_DB_HOST:-host.docker.internal}
+      - WEATHER_DB_PORT=${WEATHER_DB_PORT:-15432}
+      - WEATHER_DB_NAME=${WEATHER_DB_NAME:-shaktidb_weather}
+      - WEATHER_DB_USER=${WEATHER_DB_USER:-shakti}
+      - WEATHER_DB_PASSWORD=${WEATHER_DB_PASSWORD:-}
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "3"

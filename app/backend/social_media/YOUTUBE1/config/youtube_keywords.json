@@ -1,0 +1,874 @@
+{
+    "keywords": [
+        {
+            "id": 1,
+            "keyword": "#scramblemagazine",
+            "enabled": true
+        },
+        {
+            "id": 2,
+            "keyword": "76 GA",
+            "enabled": true
+        },
+        {
+            "id": 3,
+            "keyword": "76th Group Army",
+            "enabled": true
+        },
+        {
+            "id": 4,
+            "keyword": "77 GA",
+            "enabled": true
+        },
+        {
+            "id": 5,
+            "keyword": "77th Group Army",
+            "enabled": true
+        },
+        {
+            "id": 130,
+            "keyword": "aggression protest india",
+            "enabled": true
+        },
+        {
+            "id": 6,
+            "keyword": "Arunachal border",
+            "enabled": true
+        },
+        {
+            "id": 131,
+            "keyword": "assam flood",
+            "enabled": true
+        },
+        {
+            "id": 132,
+            "keyword": "assam violence",
+            "enabled": true
+        },
+        {
+            "id": 7,
+            "keyword": "Australian Strategic Policy Institute (ASPI)",
+            "enabled": true
+        },
+        {
+            "id": 9,
+            "keyword": "Bagamoyo Port",
+            "enabled": true
+        },
+        {
+            "id": 10,
+            "keyword": "Bakers Institute Energy Map",
+            "enabled": true
+        },
+        {
+            "id": 11,
+            "keyword": "Bangabandhu Sheikh Mujibur Rahman Maritime University (BSMRMU)",
+            "enabled": true
+        },
+        {
+            "id": 12,
+            "keyword": "Bangladesh Maritime Journal",
+            "enabled": true
+        },
+        {
+            "id": 133,
+            "keyword": "banned app india",
+            "enabled": true
+        },
+        {
+            "id": 13,
+            "keyword": "Belt and Road maritime",
+            "enabled": true
+        },
+        {
+            "id": 134,
+            "keyword": "border tension india",
+            "enabled": true
+        },
+        {
+            "id": 14,
+            "keyword": "Brahmaputra dam",
+            "enabled": true
+        },
+        {
+            "id": 8,
+            "keyword": "BRI maritime project",
+            "enabled": true
+        },
+        {
+            "id": 15,
+            "keyword": "CCP Bio Threats Initiative",
+            "enabled": true
+        },
+        {
+            "id": 17,
+            "keyword": "Central Military Commission",
+            "enabled": true
+        },
+        {
+            "id": 18,
+            "keyword": "Centre for Joint Operation Warfare Studies (CENJOWS)",
+            "enabled": true
+        },
+        {
+            "id": 19,
+            "keyword": "Centre for Land Warfare Studies (CLAWS)",
+            "enabled": true
+        },
+        {
+            "id": 20,
+            "keyword": "China Aerospace Studies Institute (CASI)",
+            "enabled": true
+        },
+        {
+            "id": 23,
+            "keyword": "China border infrastructure",
+            "enabled": true
+        },
+        {
+            "id": 135,
+            "keyword": "china border ladakh arunachal",
+            "enabled": true
+        },
+        {
+            "id": 24,
+            "keyword": "China border village",
+            "enabled": true
+        },
+        {
+            "id": 25,
+            "keyword": "China coal production",
+            "enabled": true
+        },
+        {
+            "id": 26,
+            "keyword": "China energy security",
+            "enabled": true
+        },
+        {
+            "id": 27,
+            "keyword": "China energy transition",
+            "enabled": true
+        },
+        {
+            "id": 28,
+            "keyword": "China fossil fuel imports",
+            "enabled": true
+        },
+        {
+            "id": 29,
+            "keyword": "China infrastructure project",
+            "enabled": true
+        },
+        {
+            "id": 21,
+            "keyword": "China LNG imports",
+            "enabled": true
+        },
+        {
+            "id": 30,
+            "keyword": "China maritime infrastructure",
+            "enabled": true
+        },
+        {
+            "id": 22,
+            "keyword": "China Maritime Reports (Shipbuilding of China)",
+            "enabled": true
+        },
+        {
+            "id": 31,
+            "keyword": "China military airfield",
+            "enabled": true
+        },
+        {
+            "id": 32,
+            "keyword": "China military road",
+            "enabled": true
+        },
+        {
+            "id": 33,
+            "keyword": "China oil imports",
+            "enabled": true
+        },
+        {
+            "id": 34,
+            "keyword": "China overseas port",
+            "enabled": true
+        },
+        {
+            "id": 35,
+            "keyword": "China port project",
+            "enabled": true
+        },
+        {
+            "id": 36,
+            "keyword": "China renewable energy",
+            "enabled": true
+        },
+        {
+            "id": 37,
+            "keyword": "ChinaFile ChinaFileConversation Asia society",
+            "enabled": true
+        },
+        {
+            "id": 38,
+            "keyword": "Chinese aircraft carrier",
+            "enabled": true
+        },
+        {
+            "id": 39,
+            "keyword": "Chinese fighter jet exercise",
+            "enabled": true
+        },
+        {
+            "id": 41,
+            "keyword": "Chinese investment Africa",
+            "enabled": true
+        },
+        {
+            "id": 40,
+            "keyword": "Chinese investment ASEAN",
+            "enabled": true
+        },
+        {
+            "id": 42,
+            "keyword": "Chinese investment Bangladesh",
+            "enabled": true
+        },
+        {
+            "id": 43,
+            "keyword": "Chinese investment Europe",
+            "enabled": true
+        },
+        {
+            "id": 44,
+            "keyword": "Chinese investment Nepal",
+            "enabled": true
+        },
+        {
+            "id": 45,
+            "keyword": "Chinese investment Pakistan",
+            "enabled": true
+        },
+        {
+            "id": 46,
+            "keyword": "Chinese investment South America",
+            "enabled": true
+        },
+        {
+            "id": 47,
+            "keyword": "Chinese military aviation",
+            "enabled": true
+        },
+        {
+            "id": 48,
+            "keyword": "Chinese military corruption",
+            "enabled": true
+        },
+        {
+            "id": 49,
+            "keyword": "Chinese missile launch",
+            "enabled": true
+        },
+        {
+            "id": 50,
+            "keyword": "Chinese missile test",
+            "enabled": true
+        },
+        {
+            "id": 51,
+            "keyword": "Chinese naval base",
+            "enabled": true
+        },
+        {
+            "id": 52,
+            "keyword": "Chinese naval exercise",
+            "enabled": true
+        },
+        {
+            "id": 53,
+            "keyword": "Chinese presence Indian Ocean",
+            "enabled": true
+        },
+        {
+            "id": 54,
+            "keyword": "Chinese warship",
+            "enabled": true
+        },
+        {
+            "id": 55,
+            "keyword": "Chittagong Port",
+            "enabled": true
+        },
+        {
+            "id": 16,
+            "keyword": "CMC China",
+            "enabled": true
+        },
+        {
+            "id": 136,
+            "keyword": "cockroach janata party",
+            "enabled": true
+        },
+        {
+            "id": 137,
+            "keyword": "cross border firing",
+            "enabled": true
+        },
+        {
+            "id": 138,
+            "keyword": "cyber fraud india",
+            "enabled": true
+        },
+        {
+            "id": 139,
+            "keyword": "cyclone india",
+            "enabled": true
+        },
+        {
+            "id": 140,
+            "keyword": "defence news india",
+            "enabled": true
+        },
+        {
+            "id": 59,
+            "keyword": "Demchok",
+            "enabled": true
+        },
+        {
+            "id": 60,
+            "keyword": "Depsang",
+            "enabled": true
+        },
+        {
+            "id": 56,
+            "keyword": "DF-17",
+            "enabled": true
+        },
+        {
+            "id": 57,
+            "keyword": "DF-21",
+            "enabled": true
+        },
+        {
+            "id": 58,
+            "keyword": "DF-26",
+            "enabled": true
+        },
+        {
+            "id": 61,
+            "keyword": "Djibouti naval base",
+            "enabled": true
+        },
+        {
+            "id": 62,
+            "keyword": "Doklam",
+            "enabled": true
+        },
+        {
+            "id": 141,
+            "keyword": "drone attack india",
+            "enabled": true
+        },
+        {
+            "id": 63,
+            "keyword": "Eastern Ladakh",
+            "enabled": true
+        },
+        {
+            "id": 142,
+            "keyword": "elections india",
+            "enabled": true
+        },
+        {
+            "id": 143,
+            "keyword": "flood northeast india",
+            "enabled": true
+        },
+        {
+            "id": 64,
+            "keyword": "Gwadar Port",
+            "enabled": true
+        },
+        {
+            "id": 65,
+            "keyword": "H-6 bomber",
+            "enabled": true
+        },
+        {
+            "id": 66,
+            "keyword": "Hambantota Port",
+            "enabled": true
+        },
+        {
+            "id": 144,
+            "keyword": "hate speech india",
+            "enabled": true
+        },
+        {
+            "id": 145,
+            "keyword": "hypersonic missile China",
+            "enabled": true
+        },
+        {
+            "id": 69,
+            "keyword": "India China border infrastructure",
+            "enabled": true
+        },
+        {
+            "id": 70,
+            "keyword": "India China military",
+            "enabled": true
+        },
+        {
+            "id": 146,
+            "keyword": "india pakistan tension",
+            "enabled": true
+        },
+        {
+            "id": 71,
+            "keyword": "Indian Council for World Affairs",
+            "enabled": true
+        },
+        {
+            "id": 73,
+            "keyword": "Indian Ocean deployment",
+            "enabled": true
+        },
+        {
+            "id": 72,
+            "keyword": "Indian Ocean Region",
+            "enabled": true
+        },
+        {
+            "id": 74,
+            "keyword": "Intergovernmental Authority on Development (IGAD)",
+            "enabled": true
+        },
+        {
+            "id": 67,
+            "keyword": "IOR security",
+            "enabled": true
+        },
+        {
+            "id": 68,
+            "keyword": "IOSI Global",
+            "enabled": true
+        },
+        {
+            "id": 147,
+            "keyword": "iran israel war",
+            "enabled": true
+        },
+        {
+            "id": 75,
+            "keyword": "J-16 fighter",
+            "enabled": true
+        },
+        {
+            "id": 76,
+            "keyword": "J-20 fighter",
+            "enabled": true
+        },
+        {
+            "id": 77,
+            "keyword": "Japanese Ministry of Defense",
+            "enabled": true
+        },
+        {
+            "id": 78,
+            "keyword": "Journal of Engineering and Technology",
+            "enabled": true
+        },
+        {
+            "id": 148,
+            "keyword": "kashmir encounter",
+            "enabled": true
+        },
+        {
+            "id": 79,
+            "keyword": "Kyaukpyu Port",
+            "enabled": true
+        },
+        {
+            "id": 80,
+            "keyword": "LAC standoff",
+            "enabled": true
+        },
+        {
+            "id": 149,
+            "keyword": "landslide northeast",
+            "enabled": true
+        },
+        {
+            "id": 150,
+            "keyword": "loan app scam",
+            "enabled": true
+        },
+        {
+            "id": 151,
+            "keyword": "malicious URL scam",
+            "enabled": true
+        },
+        {
+            "id": 152,
+            "keyword": "manipur flood",
+            "enabled": true
+        },
+        {
+            "id": 153,
+            "keyword": "manipur violence",
+            "enabled": true
+        },
+        {
+            "id": 81,
+            "keyword": "Manohar Parrikar Institute for Defence Studies and Analyses",
+            "enabled": true
+        },
+        {
+            "id": 83,
+            "keyword": "Maritime journal indonesia",
+            "enabled": true
+        },
+        {
+            "id": 82,
+            "keyword": "Maritime Silk Road",
+            "enabled": true
+        },
+        {
+            "id": 154,
+            "keyword": "military movement india",
+            "enabled": true
+        },
+        {
+            "id": 85,
+            "keyword": "National Defence University Naval Academy (Türkiye)",
+            "enabled": true
+        },
+        {
+            "id": 84,
+            "keyword": "NEET",
+            "enabled": true
+        },
+        {
+            "id": 155,
+            "keyword": "northeast violence",
+            "enabled": true
+        },
+        {
+            "id": 101,
+            "keyword": "Pakistan Navy War College Publications",
+            "enabled": true
+        },
+        {
+            "id": 156,
+            "keyword": "payment fraud india",
+            "enabled": true
+        },
+        {
+            "id": 102,
+            "keyword": "People's Liberation Army",
+            "enabled": true
+        },
+        {
+            "id": 103,
+            "keyword": "People's Liberation Army Air Force",
+            "enabled": true
+        },
+        {
+            "id": 104,
+            "keyword": "People's Liberation Army Navy",
+            "enabled": true
+        },
+        {
+            "id": 105,
+            "keyword": "People's Liberation Army Rocket Force",
+            "enabled": true
+        },
+        {
+            "id": 157,
+            "keyword": "phishing scam india",
+            "enabled": true
+        },
+        {
+            "id": 87,
+            "keyword": "PLA combat readiness",
+            "enabled": true
+        },
+        {
+            "id": 88,
+            "keyword": "PLA drill",
+            "enabled": true
+        },
+        {
+            "id": 89,
+            "keyword": "PLA exercise",
+            "enabled": true
+        },
+        {
+            "id": 90,
+            "keyword": "PLA field force",
+            "enabled": true
+        },
+        {
+            "id": 91,
+            "keyword": "PLA leadership",
+            "enabled": true
+        },
+        {
+            "id": 92,
+            "keyword": "PLA military exercise",
+            "enabled": true
+        },
+        {
+            "id": 93,
+            "keyword": "PLA modernization",
+            "enabled": true
+        },
+        {
+            "id": 94,
+            "keyword": "PLA purge",
+            "enabled": true
+        },
+        {
+            "id": 95,
+            "keyword": "PLA training",
+            "enabled": true
+        },
+        {
+            "id": 86,
+            "keyword": "PLA Western Theater Command",
+            "enabled": true
+        },
+        {
+            "id": 96,
+            "keyword": "PLAAF",
+            "enabled": true
+        },
+        {
+            "id": 97,
+            "keyword": "PLAAF exercise",
+            "enabled": true
+        },
+        {
+            "id": 98,
+            "keyword": "PLAAF training",
+            "enabled": true
+        },
+        {
+            "id": 99,
+            "keyword": "PLAN Navy",
+            "enabled": true
+        },
+        {
+            "id": 100,
+            "keyword": "PLARF",
+            "enabled": true
+        },
+        {
+            "id": 158,
+            "keyword": "political clash india",
+            "enabled": true
+        },
+        {
+            "id": 159,
+            "keyword": "public anger india",
+            "enabled": true
+        },
+        {
+            "id": 106,
+            "keyword": "Rocket Force exercise",
+            "enabled": true
+        },
+        {
+            "id": 160,
+            "keyword": "security alert india",
+            "enabled": true
+        },
+        {
+            "id": 107,
+            "keyword": "Sichuan Tibet Railway",
+            "enabled": true
+        },
+        {
+            "id": 108,
+            "keyword": "South China Sea exercise",
+            "enabled": true
+        },
+        {
+            "id": 109,
+            "keyword": "Stimson Center Geopolitical Monitor",
+            "enabled": true
+        },
+        {
+            "id": 110,
+            "keyword": "Stockholm International Peace Research Institute (SIPRI)",
+            "enabled": true
+        },
+        {
+            "id": 111,
+            "keyword": "String of Pearls",
+            "enabled": true
+        },
+        {
+            "id": 113,
+            "keyword": "The Arab Gulf Journal",
+            "enabled": true
+        },
+        {
+            "id": 114,
+            "keyword": "Tibet Military District",
+            "enabled": true
+        },
+        {
+            "id": 115,
+            "keyword": "Tibet military exercise",
+            "enabled": true
+        },
+        {
+            "id": 116,
+            "keyword": "Tibet railway",
+            "enabled": true
+        },
+        {
+            "id": 112,
+            "keyword": "TMD PLA",
+            "enabled": true
+        },
+        {
+            "id": 117,
+            "keyword": "Type 052D destroyer",
+            "enabled": true
+        },
+        {
+            "id": 118,
+            "keyword": "Type 055 destroyer",
+            "enabled": true
+        },
+        {
+            "id": 119,
+            "keyword": "UPI scam",
+            "enabled": true
+        },
+        {
+            "id": 120,
+            "keyword": "USANAS Foundation",
+            "enabled": true
+        },
+        {
+            "id": 121,
+            "keyword": "Vivekananda International Foundation",
+            "enabled": true
+        },
+        {
+            "id": 123,
+            "keyword": "Wassenaar Arrangements",
+            "enabled": true
+        },
+        {
+            "id": 124,
+            "keyword": "Western Theater Command",
+            "enabled": true
+        },
+        {
+            "id": 122,
+            "keyword": "WTC PLA",
+            "enabled": true
+        },
+        {
+            "id": 126,
+            "keyword": "Xinjiang Military District",
+            "enabled": true
+        },
+        {
+            "id": 127,
+            "keyword": "Xinjiang military exercise",
+            "enabled": true
+        },
+        {
+            "id": 125,
+            "keyword": "XMD PLA",
+            "enabled": true
+        },
+        {
+            "id": 128,
+            "keyword": "Yarlung Tsangpo dam",
+            "enabled": true
+        },
+        {
+            "id": 129,
+            "keyword": "Zhang Youxia",
+            "enabled": true
+        },
+        {
+            "id": 161,
+            "keyword": "आतंकी हमला भारत",
+            "enabled": true
+        },
+        {
+            "id": 162,
+            "keyword": "कश्मीर मुठभेड़",
+            "enabled": true
+        },
+        {
+            "id": 163,
+            "keyword": "युद्ध भारत",
+            "enabled": true
+        },
+        {
+            "id": 164,
+            "keyword": "सीमा तनाव",
+            "enabled": true
+        },
+        {
+            "id": 165,
+            "keyword": "सेना खबर",
+            "enabled": true
+        },
+        {
+            "id": 166,
+            "keyword": "অসম সংঘাত",
+            "enabled": true
+        },
+        {
+            "id": 167,
+            "keyword": "উত্তৰ-পূব হিংসা",
+            "enabled": true
+        },
+        {
+            "id": 168,
+            "keyword": "জঙ্গি হামলা",
+            "enabled": true
+        },
+        {
+            "id": 169,
+            "keyword": "প্রতিরক্ষা খবর",
+            "enabled": true
+        },
+        {
+            "id": 170,
+            "keyword": "বাংলা খবর",
+            "enabled": true
+        },
+        {
+            "id": 171,
+            "keyword": "বোমা বিস্ফোরণ",
+            "enabled": true
+        },
+        {
+            "id": 172,
+            "keyword": "মণিপুর হিংসা",
+            "enabled": true
+        },
+        {
+            "id": 173,
+            "keyword": "মণিপুৰ সংঘাত",
+            "enabled": true
+        },
+        {
+            "id": 174,
+            "keyword": "সীমান্ত উত্তেজনা",
+            "enabled": true
+        }
+    ]
+}

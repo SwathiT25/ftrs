@@ -1,0 +1,648 @@
+[
+  {
+    "domain": "impriindia.com",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "synergiafoundation.org",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "issi.org.pk",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "cpd.org.bd",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "bigd.bracu.ac.bd",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "bakerinstitute.org",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "bangladesh.un.org",
+    "adapter": "bespoke",
+    "module": "backend.adapters.sites.bangladesh_un_org",
+    "class": "BangladeshUnOrgAdapter"
+  },
+  {
+    "domain": "ceners-k.com",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "stimson.org",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "igad.int",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "usni.org",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "wionews.com",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": [
+        "https://www.wionews.com/latest-news",
+        "https://www.wionews.com/india-news",
+        "https://www.wionews.com/south-asia",
+        "https://www.wionews.com/world"
+      ],
+      "page_start": 1,
+      "max_pages": 1,
+      "article_link_selector": "a[href*='/india-news/'], a[href*='/world/'], a[href*='/south-asia/'], a[href*='/defence-pulse/'], a[href*='/trending/']",
+      "title_selector": "h1",
+      "content_selector": "article, .article-content, .story-content, p"
+    }
+  },
+  {
+    "domain": "scmp.com",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://www.scmp.com/rss/4/feed"
+    ]
+  },
+  {
+    "domain": "spacenews.com",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "bd-pratidin.com",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://bd-pratidin.com/rss.xml"
+    ]
+  },
+  {
+    "domain": "banglatribune.com",
+    "adapter": "declarative",
+    "_note": "Routed via config/botasaurus_routed_domains.json to bypass Cloudflare challenge.",
+    "spec": {
+      "listing_url_template": [
+        "https://banglatribune.com/",
+        "https://banglatribune.com/national?page={page}",
+        "https://banglatribune.com/country?page={page}"
+      ],
+      "page_start": 1,
+      "max_pages": 10,
+      "article_link_selector": "h2 a, h3 a, a[href*='/national/'], a[href*='/country/'], a[href*='/foreign/']",
+      "title_selector": "h1",
+      "content_selector": "article, .content, div.story_element"
+    }
+  },
+  {
+    "domain": "banglanews24.com",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": [
+        "https://www.banglanews24.com/",
+        "https://www.banglanews24.com/national/page/{page}",
+        "https://www.banglanews24.com/politics/page/{page}",
+        "https://www.banglanews24.com/economics/page/{page}",
+        "https://www.banglanews24.com/international/page/{page}"
+      ],
+      "page_start": 1,
+      "max_pages": 10,
+      "article_link_selector": "a[href*='.details']",
+      "title_selector": "h1",
+      "content_selector": "article, .article-content, div.details"
+    }
+  },
+  {
+    "domain": "mrtv.gov.mm",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://mrtv.gov.mm/mm?page={page}",
+      "page_start": 0,
+      "max_pages": 4,
+      "article_link_selector": ".views-row a[href*='/news-']",
+      "title_selector": "h1.node__title, h1",
+      "content_selector": ".field--name-body, .node__content, article",
+      "date_selector": "time.datetime",
+      "date_attr": "datetime"
+    }
+  },
+  {
+    "domain": "army.lk",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://www.army.lk/highlights?page={page}",
+      "page_start": 0,
+      "max_pages": 4,
+      "article_link_selector": "a[href*='/news/']",
+      "title_selector": "h1",
+      "content_selector": ".field--name-body, article",
+      "date_selector": "span.date-display-single",
+      "listing_newest_first": true
+    }
+  },
+  {
+    "domain": "pakistanhc.lk",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://www.pakistanhc.lk/?feed=rss2"
+    ]
+  },
+  {
+    "domain": "news.navy.lk",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://news.navy.lk/",
+      "page_start": 1,
+      "max_pages": 1,
+      "article_link_selector": "a[href*='-news/20']",
+      "title_selector": "h1",
+      "content_selector": "div[class*='text-[16px]']"
+    }
+  },
+  {
+    "domain": "news.lk",
+    "adapter": "declarative",
+    "_note": "Routed via config/botasaurus_routed_domains.json to bypass Sucuri Cloudproxy challenge.",
+    "spec": {
+      "listing_url_template": "https://www.news.lk/news?start={page}",
+      "page_start": 0,
+      "page_step": 12,
+      "max_pages": 2,
+      "article_link_selector": "a[href*='/news/'][href*='-'], h2 a, h3 a",
+      "title_selector": "h1, h2.item-title",
+      "content_selector": "div.item-page, article",
+      "date_selector": "time[datetime]",
+      "date_attr": "datetime"
+    }
+  },
+  {
+    "domain": "lk.china-embassy.gov.cn",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": [
+        "https://lk.china-embassy.gov.cn/eng/xwdt/",
+        "https://lk.china-embassy.gov.cn/eng/xwdt/index_{page}.html"
+      ],
+      "page_start": 1,
+      "max_pages": 4,
+      "article_link_selector": "a[href*='./t202'], a[href*='/t202']",
+      "title_selector": "#News_Body_Title, h1",
+      "content_selector": "#News_Body_Txt_A, div.content",
+      "date_selector": "meta[name='PubDate']",
+      "date_attr": "content"
+    }
+  },
+  {
+    "domain": "pmoffice.gov.lk",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://www.pmoffice.gov.lk/newsList.php?para=eHQ5b3dyZVVGSWhoamwydjVkbi9nZz09",
+      "page_start": 1,
+      "max_pages": 1,
+      "article_link_selector": "a[href*='newsList.php?para='], td a, div.news-list a",
+      "title_selector": "h1, h2",
+      "content_selector": "div.news-details, div.content, article"
+    }
+  },
+  {
+    "domain": "media.gov.lk",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://media.gov.lk/media-gallery/latest-news?format=feed&type=rss"
+    ]
+  },
+  {
+    "domain": "energymin.gov.lk",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "fisheries.gov.lk",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://fisheries.gov.lk/",
+      "page_start": 1,
+      "max_pages": 1,
+      "article_link_selector": "a[href*='/news/'], a[href*='/article/'], h2 a, h3 a",
+      "title_selector": "h1, h2",
+      "content_selector": "article, .content, div.entry-content"
+    }
+  },
+  {
+    "domain": "mfa.gov.lk",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://mfa.gov.lk/index.php/en/news/ministry-news",
+      "page_start": 1,
+      "max_pages": 1,
+      "article_link_selector": "td.list-title a, a[href*='ministry-news/'], a[href*='/news/']",
+      "title_selector": "h1, h2",
+      "content_selector": "article, div.item-page, .content"
+    }
+  },
+  {
+    "domain": "dailymirror.lk",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://www.dailymirror.lk/latest-news/108?page={page}",
+      "page_start": 1,
+      "max_pages": 4,
+      "article_link_selector": "a[href*='/news/'], a[href*='/breaking-news/'], h3.line-height-1 a",
+      "title_selector": "h1",
+      "content_selector": "div.inner-text, article, div.article-body",
+      "date_selector": "span.date, time"
+    }
+  },
+  {
+    "domain": "adaderana.lk",
+    "adapter": "feed",
+    "feed_urls": [
+      "http://www.adaderana.lk/rss.php"
+    ]
+  },
+  {
+    "domain": "dailynews.lk",
+    "adapter": "declarative",
+    "_note": "Routed via config/botasaurus_routed_domains.json to bypass Cloudflare challenge.",
+    "spec": {
+      "listing_url_template": "https://dailynews.lk/category/local/page/{page}/",
+      "page_start": 1,
+      "max_pages": 4,
+      "article_link_selector": "h3.entry-title a, article a[href*='dailynews.lk/20']",
+      "title_selector": "h1.entry-title, h1",
+      "content_selector": "div.entry-content, article",
+      "date_selector": "time.entry-date",
+      "date_attr": "datetime"
+    }
+  },
+  {
+    "domain": "island.lk",
+    "adapter": "declarative",
+    "_note": "Routed via config/botasaurus_routed_domains.json to bypass Sucuri Cloudproxy challenge.",
+    "spec": {
+      "listing_url_template": "https://island.lk/category/news/",
+      "page_start": 1,
+      "max_pages": 1,
+      "article_link_selector": "ul.mvp-mega-list a[href*='island.lk/']:not([href*='instagram']):not([href*='facebook']), .mvp-main-box a[href*='island.lk/']:not([href*='instagram']):not([href*='facebook']), a[href*='island.lk/']:not([href*='/category/']):not([href*='instagram']):not([href*='facebook']):not([href*='wp-content']):not([href*='archives']):not([href*='conatct'])",
+      "title_selector": "h1.mvp-post-title, h1",
+      "content_selector": "#mvp-content-main, div.entry-content, article",
+      "date_selector": "time.mvp-post-date, time",
+      "date_attr": "datetime"
+    }
+  },
+  {
+    "domain": "theguardian.com",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://www.theguardian.com/world/srilanka/rss"
+    ]
+  },
+  {
+    "domain": "onlanka.com",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "presidency.gov.mv",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://presidency.gov.mv/Press/Articles/11",
+      "article_link_selector": "a[href*='/Press/Article/']",
+      "title_selector": "h1",
+      "content_selector": ".article-body, article, p"
+    }
+  },
+  {
+    "domain": "foreign.gov.mv",
+    "adapter": "declarative",
+    "_note": "Maldives Ministry of Foreign Affairs; geo-restricted. Routed via Botasaurus.",
+    "spec": {
+      "listing_url_template": "https://www.foreign.gov.mv/index.php/en/media-center/news",
+      "article_link_selector": "a[href*='news'], a[href*='media-center']",
+      "title_selector": "h1, h2",
+      "content_selector": "article, .content, p"
+    }
+  },
+  {
+    "domain": "mv.china-embassy.gov.cn",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://mv.china-embassy.gov.cn/eng/sgsd/",
+      "article_link_selector": "a[href*='/t20'], h2 a, .news_list a",
+      "title_selector": "#News_Body_Title, h1, h2",
+      "content_selector": "#News_Body_Txt_A, #content, .content, p"
+    }
+  },
+  {
+    "domain": "turkey-evisa.it.com",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://turkey-evisa.it.com/news/",
+      "article_link_selector": "a[href*='/news/']",
+      "title_selector": "h1",
+      "content_selector": "article, .post-content, .entry-content, p"
+    }
+  },
+  {
+    "domain": "mv.usembassy.gov",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "finance.gov.mv",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": [
+        "https://www.finance.gov.mv/media/news",
+        "https://www.finance.gov.mv/media/press-releases"
+      ],
+      "article_link_selector": "a[href*='/media/news/'], a[href*='/media/press-releases/']",
+      "title_selector": "h1, title",
+      "content_selector": "article, .content, p"
+    }
+  },
+  {
+    "domain": "health.gov.mv",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://health.gov.mv/en/news",
+      "article_link_selector": "a[href*='/news/'], a[href*='/press-releases']",
+      "title_selector": "h1, title",
+      "content_selector": "article, .news-detail, .content, p"
+    }
+  },
+  {
+    "domain": "psmnews.mv",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://psmnews.mv/feed/"
+    ]
+  },
+  {
+    "domain": "en.sun.mv",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://en.sun.mv/feed/"
+    ]
+  },
+  {
+    "domain": "maldivesindependent.com",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://maldivesindependent.com/",
+      "article_link_selector": "a[href*='/environment/'], a[href*='/explainer/'], a[href*='/politics/'], a[href*='/business/'], a[href*='/news/'], a[href*='/features/']",
+      "title_selector": "h1",
+      "content_selector": "article, .entry-content, p"
+    }
+  },
+  {
+    "domain": "en.thepress.mv",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://en.thepress.mv/rss"
+    ]
+  },
+  {
+    "domain": "bipss.org.bd",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://bipss.org.bd/feed/"
+    ]
+  },
+  {
+    "domain": "chathamhouse.org",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://www.chathamhouse.org/",
+      "article_link_selector": "article a, a[href*='/202'], .teaser-card a",
+      "title_selector": "h1",
+      "content_selector": "article, .article-content, .wysiwyg, p"
+    }
+  },
+  {
+    "domain": "epc.eu",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": [
+        "https://www.epc.eu/en/",
+        "https://www.epc.eu/en/publications"
+      ],
+      "article_link_selector": "a[href*='/publication/']",
+      "title_selector": "h1",
+      "content_selector": "article, .content-block, .publication-content, p"
+    }
+  },
+  {
+    "domain": "tillotomafoundation.org",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://tillotomafoundation.org/",
+      "article_link_selector": "a[href*='research-articles'], a[href*='defence-studies'], a[href*='exploring-central-asia'], a[href*='climate-action'], a[href*='papers'], a[href*='publications']",
+      "title_selector": "h1, h2, title",
+      "content_selector": "article, .entry-content, main, p"
+    }
+  },
+  {
+    "domain": "claws.co.in",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "ndc.gov.bd",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": [
+        "https://ndc.gov.bd/",
+        "https://ndc.gov.bd/Page/Index/latest-news"
+      ],
+      "article_link_selector": "a[href*='/Media/Detail/'], a[href*='/Page/Index/']",
+      "title_selector": "h1, h2",
+      "content_selector": "article, .content, p"
+    }
+  },
+  {
+    "domain": "icwa.in",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://www.icwa.in/",
+      "article_link_selector": "a[href*='show_content.php'], a[href*='showlink.php']",
+      "title_selector": "h1, h2, .content-heading",
+      "content_selector": "article, .content-box, #content, p"
+    }
+  },
+  {
+    "domain": "onthinktanks.org",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "tourism.gov.mv",
+    "adapter": "declarative",
+    "_note": "Maldives Ministry of Tourism; geo-restricted. Routed via Botasaurus.",
+    "spec": {
+      "listing_url_template": "https://www.tourism.gov.mv/en/news/page-{page}",
+      "page_start": 1,
+      "max_pages": 20,
+      "article_link_selector": "a[href*='/en/news/']:not([href*='/page-'])",
+      "base_url": "https://www.tourism.gov.mv",
+      "title_selector": "h1",
+      "content_selector": "div.article-content, div.blog-details-desc, article",
+      "date_selector": "div.entry-meta, .entry-meta, time",
+      "listing_newest_first": true
+    }
+  },
+  {
+    "domain": "mndf.gov.mv",
+    "adapter": "declarative",
+    "_note": "Maldives National Defence Force; geo-restricted. Routed via Botasaurus.",
+    "spec": {
+      "listing_url_template": "https://mndf.gov.mv/mndf/en/news-en.php?page={page}",
+      "page_start": 1,
+      "max_pages": 20,
+      "article_link_selector": "a[href*='news-article.php?article=']",
+      "base_url": "https://mndf.gov.mv/mndf/en/",
+      "title_selector": "h3.blogTitle, h3",
+      "content_selector": "div.blogSingleDec, .bsDecText, article",
+      "date_selector": "p.bDate",
+      "listing_newest_first": true
+    }
+  },
+  {
+    "domain": "jamaat-e-islami.org",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": [
+        "https://www.jamaat-e-islami.org/all-news.php?page={page}",
+        "https://www.jamaat-e-islami.org/special-article.php?page={page}"
+      ],
+      "article_link_selector": "a[href*='news-details.php'], a[href*='article-details.php']",
+      "title_selector": ".panel-body h3, h3:not(.panel-title), h1, h2",
+      "content_selector": ".panel-body div.details, .panel-body, div.details, p",
+      "date_selector": "span.latest-date, h5 span, .panel-body h5",
+      "page_start": 1,
+      "max_pages": 2,
+      "listing_newest_first": false
+    }
+  },
+  {
+    "domain": "chinamil.com.cn",
+    "adapter": "declarative",
+    "_note": "Origin restricted/522 locally; configured for regional VPN routing.",
+    "spec": {
+      "listing_url_template": "http://eng.chinamil.com.cn/",
+      "page_start": 1,
+      "max_pages": 1,
+      "article_link_selector": "a[href*='/20']",
+      "title_selector": "h1",
+      "content_selector": "div.content, article"
+    }
+  },
+  {
+    "domain": "thepeninsula.org.in",
+    "classification": "Headless WordPress -- real REST API lives on admin.thepeninsula.org.in, not the public Next.js frontend domain",
+    "adapter_kind": "wordpress",
+    "adapter_domain": "admin.thepeninsula.org.in",
+    "url_override": "https://admin.thepeninsula.org.in/",
+    "previous_generic_result": "..."
+  },
+  {
+    "domain": "news.coastguard.gov.lk",
+    "adapter": "declarative",
+    "_note": "Sri Lanka Coast Guard official news. Uses the /news/ listing with cultureKey pagination. Avoids generic discovery of /news/news/ paths.",
+    "spec": {
+      "listing_url_template": "https://news.coastguard.gov.lk/news/?cultureKey=&page={page}",
+      "page_start": 1,
+      "max_pages": 15,
+      "article_link_selector": "a.blog-more-btn",
+      "base_url": "https://news.coastguard.gov.lk/",
+      "title_selector": "title",
+      "content_selector": "p",
+      "listing_newest_first": true
+    }
+  },
+  {
+    "domain": "digital-commons.usnwc.edu",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": [
+        "https://digital-commons.usnwc.edu/nwc-review/",
+        "https://digital-commons.usnwc.edu/nwc-review/recent.html"
+      ],
+      "article_link_selector": "a[href*='/nwc-review/vol'], a[href*='/cgi/viewcontent']",
+      "title_selector": "h1, #title",
+      "content_selector": "article, #content, p"
+    }
+  },
+  {
+    "domain": "airuniversity.af.edu",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://www.airuniversity.af.edu/CASI/Articles/",
+      "page_start": 1,
+      "max_pages": 1,
+      "article_link_selector": "a[href*='/CASI/Articles/Article-Display/Article/']",
+      "title_selector": "h1, h2",
+      "content_selector": ".content, article, .DnnModule, p"
+    }
+  },
+  {
+    "domain": "samaa.tv",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": [
+        "https://www.samaa.tv/",
+        "https://www.samaa.tv/latest-news"
+      ],
+      "page_start": 1,
+      "max_pages": 1,
+      "article_link_selector": "a[href$='-news'], a[href*='-pakistan-news']",
+      "title_selector": "h1",
+      "content_selector": "article, .story-content, .article-content, p"
+    }
+  },
+  {
+    "domain": "jiia.or.jp",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": [
+        "https://www.jiia.or.jp/eng/report/strategic_comment/",
+        "https://www.jiia.or.jp/eng/report/research/",
+        "https://www.jiia.or.jp/eng/report/outlook/"
+      ],
+      "page_start": 1,
+      "max_pages": 1,
+      "article_link_selector": "a[href*='/eng/report/202'], a[href*='.html']",
+      "title_selector": "h1, h2",
+      "content_selector": "article, .main, #main, .contents, p"
+    }
+  },
+  {
+    "domain": "spf.org",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://www.spf.org/sitemap.xml"
+    ]
+  },
+  {
+    "domain": "vifindia.org",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": [
+        "https://www.vifindia.org/article?page={page}",
+        "https://www.vifindia.org/issuebrief?page={page}",
+        "https://www.vifindia.org/occasionalpaper?page={page}",
+        "https://www.vifindia.org/vif-task-force-reports?page={page}",
+        "https://www.vifindia.org/bookreview?page={page}",
+        "https://www.vifindia.org/reports?page={page}",
+        "https://www.vifindia.org/paper-transcriptions?page={page}"
+      ],
+      "page_start": 0,
+      "article_link_selector": "a[href^='https://www.vifindia.org/'][href*='/2026/'], a[href^='https://www.vifindia.org/'][href*='/2025/'], a[href^='https://www.vifindia.org/article/'], a[href^='https://www.vifindia.org/brief/'], a[href^='https://www.vifindia.org/paper/'], a[href^='https://www.vifindia.org/monograph/'], a[href^='https://www.vifindia.org/report/'], a[href^='https://www.vifindia.org/bookreview/'], a[href^='https://www.vifindia.org/book/'], a[href^='https://www.vifindia.org/directorremarks/'], a[href^='https://www.vifindia.org/event/report/']",
+      "title_selector": "a.story_detail_title",
+      "date_selector": "span.post_date",
+      "date_attr": "text",
+      "content_selector": ".article_brief.article_full_description, .article_brief",
+      "listing_newest_first": true,
+      "max_pages": 20,
+      "url_date_regex": "/(\\d{4})/([A-Za-z]+|\\d{1,2})/(\\d{1,2})/"
+    }
+  }
+]

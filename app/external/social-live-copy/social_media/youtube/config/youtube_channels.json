@@ -1,0 +1,59 @@
+{
+  "channels": [
+    {
+      "name": "Official CLAWS",
+      "url": "https://www.youtube.com/channel/UCi8jLGp-l1_SIS7Oc1z4yRA",
+      "channel_id": "UCi8jLGp-l1_SIS7Oc1z4yRA"
+    },
+    {
+      "name": "Some PLA OSINT",
+      "url": "https://www.youtube.com/@SomePLAOSINT",
+      "channel_id": "UCdVYcZMPpCuYl4Dc99jMGlA"
+    },
+    {
+      "name": "RAND Corporation",
+      "url": "https://www.youtube.com/user/TheRANDCorporation",
+      "channel_id": "UCTnsIW_melVWGQC_dxQh45g"
+    },
+    {
+      "name": "Zaobao SG",
+      "url": "https://www.youtube.com/@zaobaodotsg",
+      "channel_id": "UCrbQxu0YkoVWu2dw5b1MzNg"
+    },
+    {
+      "name": "Pakistan Navy",
+      "url": "https://www.youtube.com/@PakistanNavy",
+      "channel_id": "UCz1uezW4jCpyluk8qYVVfgA"
+    },
+    {
+      "name": "Sri Lanka Navy",
+      "url": "https://www.youtube.com/channel/UCrOKCHkvmNbnZNlJds5XjlQ",
+      "channel_id": "UCrOKCHkvmNbnZNlJds5XjlQ"
+    },
+    {
+      "name": "Malaysia Institute of Maritime Affairs",
+      "url": "https://www.youtube.com/@mima_malaysia",
+      "channel_id": "UCCTnE9dBQ8EppkAnidNA7ig"
+    },
+    {
+      "name": "Malaysia National Defence",
+      "url": "https://www.youtube.com/@mndf_official",
+      "channel_id": "UCSaxi9RmhrNwPW6trIz4fqg"
+    },
+    {
+      "name": "US Naval Institute",
+      "url": "https://www.youtube.com/USNavalInstitute",
+      "channel_id": "UCfC-k7f1Cd-Av-NVpuVPzmQ"
+    },
+    {
+      "name": "Royal Thai Naval Academy",
+      "url": "https://www.youtube.com/@royalthainavalacademy4359",
+      "channel_id": "UCDZgwZFOzV_anHqWzcuWsXw"
+    },
+    {
+      "name": "Scientia Militaria",
+      "url": "https://www.youtube.com/channel/UC2DsurtK9ylGZw7Dk4Ze2FQ",
+      "channel_id": "UC2DsurtK9ylGZw7Dk4Ze2FQ"
+    }
+  ]
+}

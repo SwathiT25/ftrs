@@ -1,0 +1,8 @@
+# KeywordScout (trusted-sites) imports these but its requirements.txt does not list them (found in the 01/12 local run).
+# Replace with the owner's `pip freeze` from the current server so the image runs exactly what runs today (Q-X19).
+bcrypt
+python-jose[cryptography]
+pandas
+pyarrow
+pymupdf
+python-dateutil

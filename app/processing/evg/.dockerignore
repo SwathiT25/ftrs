@@ -1,0 +1,12 @@
+# Never bake secrets or runtime state into the image (Dockerfile does COPY . /opt/evg).
+# store/ is NOT ignored: its small tracked config files are needed (see docker-entrypoint.sh).
+evg.env
+*.env
+!evg.env.example
+.git
+**/__pycache__
+**/*.pyc
+.venv
+**/.venv
+evg_worker/state/
+**/*.log

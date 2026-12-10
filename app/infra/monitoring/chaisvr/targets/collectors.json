@@ -1,0 +1,26 @@
+[
+ {
+  "targets": [
+   "fc-shadow-news-1:8780"
+  ],
+  "labels": {
+   "lane": "news"
+  }
+ },
+ {
+  "targets": [
+   "fc-shadow-social-1:8780"
+  ],
+  "labels": {
+   "lane": "social"
+  }
+ },
+ {
+  "targets": [
+   "fc-shadow-adsb-1:8780"
+  ],
+  "labels": {
+   "lane": "adsb"
+  }
+ }
+]

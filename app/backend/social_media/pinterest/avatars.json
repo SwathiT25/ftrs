@@ -1,0 +1,28 @@
+{
+  "avatars": [
+    {
+      "avatar_id": "pinterest_001",
+      "platform": "pinterest",
+      "profile_path": "profiles/pinterest_001",
+      "proxy": null,
+      "status": "active",
+      "cooldown_until": null,
+      "failure_reason": null,
+      "last_success_at": "2026-07-21T13:33:51",
+      "last_failed_at": "2026-06-26T09:45:00",
+      "last_selected_at": null
+    },
+    {
+      "avatar_id": "pinterest_002",
+      "platform": "pinterest",
+      "profile_path": "profiles/pinterest_002",
+      "proxy": null,
+      "status": "active",
+      "cooldown_until": null,
+      "failure_reason": null,
+      "last_failed_at": "2026-06-26T09:45:00",
+      "last_selected_at": null,
+      "last_success_at": "2026-07-20T10:44:19"
+    }
+  ]
+}

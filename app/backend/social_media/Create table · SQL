@@ -1,0 +1,145 @@
+-- =============================================================================
+-- create_table.sql
+-- Unified Social Media Schema v1.5
+-- Platforms: facebook, instagram, linkedin, reddit, youtube, pinterest, telegram
+--
+-- Run this ONCE to create the table in your database:
+--     psql -h 10.10.116.170 -p 35432 -U rakshitha -d fortress_ntxx_db -f create_table.sql
+-- =============================================================================
+
+CREATE TABLE IF NOT EXISTS social_posts (
+
+    -- IDENTITY
+    id                      BIGSERIAL       PRIMARY KEY,
+    platform                TEXT            NOT NULL
+                                CHECK (platform IN (
+                                    'facebook','instagram','linkedin','reddit',
+                                    'youtube','pinterest',
+                                    'twitter','telegram','snapchat','whatsapp'
+                                )),
+    post_id                 TEXT            NOT NULL,
+    post_url                TEXT,
+    content_type            TEXT            NOT NULL DEFAULT 'post'
+                                CHECK (content_type IN (
+                                    'post','comment','reply','reel','video',
+                                    'pin','message','story','spotlight','article'
+                                )),
+
+    -- AUTHOR
+    -- telegram : author_id = author_name = channel handle (no separate display name in scraper output)
+    author_id               TEXT,
+    author_name             TEXT,
+    author_url              TEXT,
+    author_profile_picture  TEXT,
+    is_author_verified      BOOLEAN,
+
+    -- CONTENT
+    -- telegram : hashtags has no dedicated source field — extracted via regex (#\w+) from text
+    title                   TEXT,
+    text                    TEXT            NOT NULL DEFAULT '',
+    language                TEXT,
+    hashtags                JSONB           DEFAULT '[]',
+    category                TEXT,
+    keyword                 TEXT,
+
+    -- ENGAGEMENT
+    -- youtube  : likes=comment likes | views_count=video views | comments_count=video total comments
+    -- pinterest: only comments_count available (login overlay limits scraper)
+    -- telegram : views_count=views | shares_count=forwards | likes/comments_count always NULL
+    --            (Telegram channel messages expose no public like/comment count to this scraper)
+    likes                   INTEGER,
+    comments_count          INTEGER,
+    shares_count            INTEGER,
+    views_count             INTEGER,
+    reactions               JSONB,
+    vote_ratio              NUMERIC(4,3),
+    relevance_score         INTEGER,
+    matched_keywords        JSONB,
+
+    -- MEDIA
+    -- youtube  : no media_url (records are comments not the video itself)
+    -- pinterest: media_url = pin image URL
+    -- instagram: media_url = first image; full list in attachments[]
+    -- telegram : media = structured {image_url, video_url, audio_url, document_url}
+    --            media_url = whichever sub-field is set (image > video > audio > document;
+    --            no message in current scraper output has more than one set at once).
+    --            CAUTION: these are t.me post permalinks (identical to post_url), not
+    --            direct CDN/asset URLs — they only confirm a photo/video/audio/document
+    --            is attached and where to view it on Telegram, not a hotlinkable file URL.
+    media_url               TEXT,
+    media                   JSONB,
+    attachments             JSONB,
+    external_links          JSONB,
+
+    -- TIMESTAMPS
+    -- telegram : display_time and created_at_ist are both populated directly by the scraper
+    created_at_utc          TIMESTAMPTZ,
+    created_at_ist          TIMESTAMPTZ,
+    display_time            TEXT,
+    scraped_at              TIMESTAMPTZ,
+    updated_at              TIMESTAMPTZ,
+
+    -- PLATFORM-SPECIFIC META
+    -- youtube  : platform_channel=channel_name | parent_post_id=parent comment id
+    --            is_reply=true for reply records
+    --            platform_metadata: video_id, channel_id, reply_count,
+    --                               is_edited, is_creator, author_channel_id
+    -- pinterest: platform_metadata: search_url, comment_text, error
+    -- reddit   : platform_channel=subreddit name
+    -- facebook : platform_channel=page_name
+    -- telegram : platform_channel=channel handle | content_type is always 'message'
+    --            keyword is always NULL (channels are scraped by channel, not by search keyword)
+    --            platform_metadata: content_language_confidence only — display_time and
+    --            created_at_ist are NOT duplicated here since both have their own columns above
+    platform_channel        TEXT,
+    platform_channel_id     TEXT,
+    parent_post_id          TEXT,
+    is_reply                BOOLEAN,
+    is_video                BOOLEAN,
+    is_ad                   BOOLEAN,
+    flair                   TEXT,
+    location                TEXT,
+    date_confidence          TEXT,
+    crawler_run_id          TEXT,
+    platform_metadata       JSONB           DEFAULT '{}',
+
+    -- AI ANALYSIS
+    -- telegram : the only platform currently populating this block. aggression_detected is a
+    --            real keyword-match boolean on every message. aggression_score, violence_score,
+    --            credibility_score, and entities are schema placeholders — always NULL/[] in
+    --            current scraper output because no ML/NER scoring step has been wired in yet.
+    aggression_detected     BOOLEAN,
+    aggression_score        NUMERIC(4,3),
+    violence_score          NUMERIC(4,3),
+    credibility_score       NUMERIC(4,3),
+    entities                JSONB,
+
+    -- DEDUP KEY
+    CONSTRAINT uq_platform_post UNIQUE (platform, post_id)
+);
+
+-- INDEXES
+CREATE INDEX IF NOT EXISTS idx_sp_platform      ON social_posts (platform);
+CREATE INDEX IF NOT EXISTS idx_sp_content_type  ON social_posts (content_type);
+CREATE INDEX IF NOT EXISTS idx_sp_created_utc   ON social_posts (created_at_utc);
+CREATE INDEX IF NOT EXISTS idx_sp_scraped_at    ON social_posts (scraped_at);
+CREATE INDEX IF NOT EXISTS idx_sp_category      ON social_posts (category);
+CREATE INDEX IF NOT EXISTS idx_sp_language      ON social_posts (language);
+CREATE INDEX IF NOT EXISTS idx_sp_likes         ON social_posts (likes);
+CREATE INDEX IF NOT EXISTS idx_sp_views         ON social_posts (views_count);
+CREATE INDEX IF NOT EXISTS idx_sp_is_reply      ON social_posts (is_reply);
+CREATE INDEX IF NOT EXISTS idx_sp_parent        ON social_posts (parent_post_id);
+CREATE INDEX IF NOT EXISTS idx_sp_hashtags      ON social_posts USING GIN (hashtags);
+CREATE INDEX IF NOT EXISTS idx_sp_platform_meta ON social_posts USING GIN (platform_metadata);
+CREATE INDEX IF NOT EXISTS idx_sp_text_search   ON social_posts
+    USING GIN (to_tsvector('english', coalesce(text, '')));
+
+COMMENT ON TABLE social_posts IS
+    'Unified social media posts schema v1.5 — facebook, instagram, linkedin, reddit, youtube, pinterest, telegram.';
+COMMENT ON COLUMN social_posts.is_reply       IS 'YouTube: true = reply to a comment. NULL for other platforms.';
+COMMENT ON COLUMN social_posts.parent_post_id IS 'YouTube: parent comment_id for reply records.';
+COMMENT ON COLUMN social_posts.views_count    IS 'YouTube: video view count. Instagram: post view count. Telegram: message view count.';
+COMMENT ON COLUMN social_posts.platform_channel IS 'facebook=page_name, reddit=subreddit, youtube=channel_name, telegram=channel handle.';
+COMMENT ON COLUMN social_posts.shares_count   IS 'Telegram: forward count. Facebook/Instagram: native share count.';
+COMMENT ON COLUMN social_posts.media          IS 'Telegram only: structured {image_url, video_url, audio_url, document_url} object — values are t.me post permalinks, not direct asset URLs. NULL for all other platforms.';
+COMMENT ON COLUMN social_posts.aggression_detected IS 'Telegram only (keyword-match boolean, populated on every message). NULL for other platforms.';

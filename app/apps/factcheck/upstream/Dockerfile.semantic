@@ -1,0 +1,12 @@
+# Evidence Desk vector store and search service. Build context: ./evidence-desk
+# It holds one vector per document and answers nearest-neighbour queries. It runs NO models itself: embeddings come from the shared bge-m3,
+# the re-ranker and the propaganda encoder from the models service. So the image only needs numpy.
+FROM python:3.12-slim-bookworm
+RUN pip install --no-cache-dir numpy==2.4.2
+WORKDIR /app
+COPY semantic/server.py semantic/server.py
+RUN mkdir -p /app/data && chown -R 1001:1001 /app/data
+ENV HOME=/home/app EDUI_SEM_HOST=0.0.0.0 EDUI_REMOTE_FALLBACK=0
+USER 1001:1001
+EXPOSE 8768
+CMD ["python", "-u", "semantic/server.py"]

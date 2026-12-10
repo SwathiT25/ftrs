@@ -1,0 +1,14 @@
+[
+  {
+    "domain": "en.bd-pratidin.com",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://en.bd-pratidin.com/rss.xml"
+    ],
+    "content_strategy": "trafilatura",
+    "note": "Bangladesh Pratidin English Edition. Active RSS feed at /rss.xml with full English news reports. FeedAdapter applies.",
+    "language": "en",
+    "request_delay_seconds": 1.5,
+    "max_articles_per_run": 50
+  }
+]

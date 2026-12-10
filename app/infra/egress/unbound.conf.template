@@ -1,0 +1,37 @@
+# The only DNS for the crawler VLAN. Answers that point into private ranges are dropped (DNS rebinding guard).
+server:
+  chroot: ""            # config is rendered to /tmp at start (UPSTREAM_DNS), outside the image's chroot
+  do-daemonize: no
+  interface: 0.0.0.0
+  access-control: 172.30.0.0/24 allow
+  access-control: 0.0.0.0/0 refuse
+  hide-identity: yes
+  hide-version: yes
+  private-address: 10.0.0.0/8
+  private-address: 172.16.0.0/12
+  private-address: 192.168.0.0/16
+  private-address: 169.254.0.0/16
+  private-address: 100.64.0.0/10
+  # Throughput (01/12 shadow run): GDELT opens ~1,000 new domains in a burst. On defaults (1 thread, small query
+  # queue, every query logged) the burst overflowed the resolver: 15,940 ERR_DNS_FAIL in a day and thousands of
+  # scraper timeouts, so the shadow run scraped 71 % of what live scraped. The Squid log already records every host.
+  num-threads: 4
+  so-reuseport: yes
+  num-queries-per-thread: 4096
+  outgoing-range: 8192
+  jostle-timeout: 400
+  msg-cache-size: 128m
+  rrset-cache-size: 256m
+  key-cache-size: 32m
+  prefetch: yes
+  serve-expired: yes
+  serve-expired-ttl: 3600
+  cache-min-ttl: 60
+  infra-cache-numhosts: 100000
+  do-ip6: no
+  log-queries: no
+  log-servfail: yes
+forward-zone:
+  name: "."
+  forward-addr: ${UPSTREAM_DNS}       # set at deploy (the client's resolver or 1.1.1.1@853 with forward-tls-upstream)
+  forward-addr: ${UPSTREAM_DNS2}      # a second resolver, so one slow upstream does not stall the burst

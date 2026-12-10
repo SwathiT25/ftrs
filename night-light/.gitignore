@@ -1,0 +1,20 @@
+# secrets and local settings: never pushed
+.env
+*.env
+!*.env.example
+deploy/test/live.crawler.env
+# runtime data and caches
+**/__pycache__/
+*.pyc
+.pytest_cache/
+frontend/node_modules/
+backend/data/*
+!backend/data/.gitkeep
+backend/outputs/*
+!backend/outputs/.gitkeep
+*.duckdb
+*.duckdb.wal
+
+# created when a test imports the original manager module
+crawler/data/
+preprocessing/data/

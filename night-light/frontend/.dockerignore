@@ -1,0 +1,11 @@
+# Only what the browser loads goes into the image.
+node_modules
+e2e
+scripts
+package.json
+package-lock.json
+README.md
+# Large / backend-only map files the UI never requests (the backend keeps its own copies in service/assets/).
+assets/india_boundary 3.geojson
+assets/neighboring_countries.geojson
+assets/world-administrative-boundaries.geojson

@@ -1,0 +1,86 @@
+[
+  {
+    "domain": "us.mdvmission.gov.mv",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://mdvmission.gov.mv/us/category/news-18?page={page}",
+      "page_start": 1,
+      "max_pages": 3,
+      "article_link_selector": "div.bg-white.rounded-xl a[href*='/articles/']"
+    }
+  },
+  {
+    "domain": "cn.mdvmission.gov.mv",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://mdvmission.gov.mv/cn/category/news-3?page={page}",
+      "page_start": 1,
+      "max_pages": 3,
+      "article_link_selector": "div.bg-white.rounded-xl a[href*='/articles/']"
+    }
+  },
+  {
+    "domain": "pk.mdvmission.gov.mv",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://mdvmission.gov.mv/pk/category/news-8?page={page}",
+      "page_start": 1,
+      "max_pages": 3,
+      "article_link_selector": "div.bg-white.rounded-xl a[href*='/articles/']"
+    }
+  },
+  {
+    "domain": "tr.mdvmission.gov.mv",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://mdvmission.gov.mv/tr/category/news-14?page={page}",
+      "page_start": 1,
+      "max_pages": 3,
+      "article_link_selector": "div.bg-white.rounded-xl a[href*='/articles/']"
+    }
+  },
+  {
+    "domain": "bnews24.com",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://bnews24.com/",
+      "page_start": 1,
+      "max_pages": 1,
+      "article_link_selector": "a.p-url"
+    }
+  },
+  {
+    "domain": "dailyinqilab.com",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://dailyinqilab.com/",
+      "page_start": 1,
+      "max_pages": 1,
+      "article_link_selector": "a[href*='/news/']"
+    }
+  },
+  {
+    "domain": "newagebd.net",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://www.newagebd.net/",
+      "page_start": 1,
+      "max_pages": 1,
+      "article_link_selector": "a[href*='/post/']"
+    }
+  },
+  {
+    "domain": "tandfonline.com",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": [
+        "https://www.tandfonline.com/toc/rior20/current",
+        "https://www.tandfonline.com/journals/rior20"
+      ],
+      "page_start": 1,
+      "max_pages": 1,
+      "listing_newest_first": false,
+      "article_link_selector": "div.art_title a[href*='/doi/']"
+    }
+  }
+]

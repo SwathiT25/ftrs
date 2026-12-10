@@ -1,0 +1,38 @@
+{
+  "auto_sync": true,
+  "gfs": {
+    "base_url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com",
+    "resolution_deg": 0.25,
+    "max_workers": 6
+  },
+    "database": {
+    "enabled": true,
+    "host": "127.0.0.1",
+    "port": 15432,
+    "dbname": "shaktidb_weather",
+    "user": "shakti",
+    "retention_days": 90
+  },
+  "profiles": {
+    "global": {
+      "name": "Global 0.25deg Coverage",
+      "bbox": {
+        "west": -180.0,
+        "south": -90.0,
+        "east": 180.0,
+        "north": 90.0
+      },
+      "default_hours": 120
+    },
+    "india_test": {
+      "name": "India & Indian Ocean Testing Profile",
+      "bbox": {
+        "west": 60.0,
+        "south": 0.0,
+        "east": 102.0,
+        "north": 40.0
+      },
+      "default_hours": 120
+    }
+  }
+}

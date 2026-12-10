@@ -1,0 +1,1654 @@
+{
+    "keywords": [
+        {
+            "id": 1,
+            "keyword": "PLA",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 2,
+            "keyword": "PLAAF",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 3,
+            "keyword": "PLAN",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 4,
+            "keyword": "PLA Rocket Force",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 5,
+            "keyword": "Chinese military",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 6,
+            "keyword": "Chinese Navy",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 7,
+            "keyword": "Chinese Air Force",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 8,
+            "keyword": "China military modernization",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 9,
+            "keyword": "China defence",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 10,
+            "keyword": "China military",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 11,
+            "keyword": "China armed forces",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 12,
+            "keyword": "Chinese shipbuilding",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 13,
+            "keyword": "Chinese submarine",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 14,
+            "keyword": "Chinese aircraft carrier",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 15,
+            "keyword": "Chinese destroyer",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 16,
+            "keyword": "Chinese frigate",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 17,
+            "keyword": "Type 055",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 18,
+            "keyword": "Type 052D",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 19,
+            "keyword": "Type 075",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 20,
+            "keyword": "Type 076",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 21,
+            "keyword": "J-20",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 22,
+            "keyword": "J-35",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 23,
+            "keyword": "H-20",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 24,
+            "keyword": "Y-20",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 25,
+            "keyword": "China Aerospace",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 26,
+            "keyword": "Chinese missile",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 27,
+            "keyword": "DF-17",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 28,
+            "keyword": "DF-21D",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 29,
+            "keyword": "DF-26",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 30,
+            "keyword": "South China Sea",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 31,
+            "keyword": "Taiwan Strait",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 32,
+            "keyword": "East China Sea",
+            "group": "china_defence",
+            "enabled": true
+        },
+        {
+            "id": 33,
+            "keyword": "Indian Ocean",
+            "group": "maritime_security",
+            "enabled": true
+        },
+        {
+            "id": 34,
+            "keyword": "South China Sea",
+            "group": "maritime_security",
+            "enabled": true
+        },
+        {
+            "id": 35,
+            "keyword": "Maritime Security",
+            "group": "maritime_security",
+            "enabled": true
+        },
+        {
+            "id": 36,
+            "keyword": "Naval Exercise",
+            "group": "maritime_security",
+            "enabled": true
+        },
+        {
+            "id": 37,
+            "keyword": "Naval Base",
+            "group": "maritime_security",
+            "enabled": true
+        },
+        {
+            "id": 38,
+            "keyword": "Naval Modernization",
+            "group": "maritime_security",
+            "enabled": true
+        },
+        {
+            "id": 39,
+            "keyword": "Warship",
+            "group": "maritime_security",
+            "enabled": true
+        },
+        {
+            "id": 40,
+            "keyword": "Destroyer",
+            "group": "maritime_security",
+            "enabled": true
+        },
+        {
+            "id": 41,
+            "keyword": "Frigate",
+            "group": "maritime_security",
+            "enabled": true
+        },
+        {
+            "id": 42,
+            "keyword": "Corvette",
+            "group": "maritime_security",
+            "enabled": true
+        },
+        {
+            "id": 43,
+            "keyword": "Aircraft Carrier",
+            "group": "maritime_security",
+            "enabled": true
+        },
+        {
+            "id": 44,
+            "keyword": "Submarine",
+            "group": "maritime_security",
+            "enabled": true
+        },
+        {
+            "id": 45,
+            "keyword": "Shipbuilding",
+            "group": "maritime_security",
+            "enabled": true
+        },
+        {
+            "id": 46,
+            "keyword": "Anti-submarine warfare",
+            "group": "maritime_security",
+            "enabled": true
+        },
+        {
+            "id": 47,
+            "keyword": "Maritime Domain Awareness",
+            "group": "maritime_security",
+            "enabled": true
+        },
+        {
+            "id": 48,
+            "keyword": "Freedom of Navigation",
+            "group": "maritime_security",
+            "enabled": true
+        },
+        {
+            "id": 49,
+            "keyword": "Sea Lines of Communication",
+            "group": "maritime_security",
+            "enabled": true
+        },
+        {
+            "id": 50,
+            "keyword": "Port Development",
+            "group": "maritime_security",
+            "enabled": true
+        },
+        {
+            "id": 51,
+            "keyword": "Maritime Silk Road",
+            "group": "maritime_security",
+            "enabled": true
+        },
+        {
+            "id": 52,
+            "keyword": "Blue Water Navy",
+            "group": "maritime_security",
+            "enabled": true
+        },
+        {
+            "id": 53,
+            "keyword": "Pakistan Navy",
+            "group": "pakistan_security",
+            "enabled": true
+        },
+        {
+            "id": 54,
+            "keyword": "Pakistan Army",
+            "group": "pakistan_security",
+            "enabled": true
+        },
+        {
+            "id": 55,
+            "keyword": "Pakistan Air Force",
+            "group": "pakistan_security",
+            "enabled": true
+        },
+        {
+            "id": 56,
+            "keyword": "ISPR",
+            "group": "pakistan_security",
+            "enabled": true
+        },
+        {
+            "id": 57,
+            "keyword": "Pakistan military",
+            "group": "pakistan_security",
+            "enabled": true
+        },
+        {
+            "id": 58,
+            "keyword": "Pakistan defence",
+            "group": "pakistan_security",
+            "enabled": true
+        },
+        {
+            "id": 59,
+            "keyword": "Pakistan missile",
+            "group": "pakistan_security",
+            "enabled": true
+        },
+        {
+            "id": 60,
+            "keyword": "Gwadar",
+            "group": "pakistan_security",
+            "enabled": true
+        },
+        {
+            "id": 61,
+            "keyword": "CPEC",
+            "group": "pakistan_security",
+            "enabled": true
+        },
+        {
+            "id": 62,
+            "keyword": "Pakistan nuclear",
+            "group": "pakistan_security",
+            "enabled": true
+        },
+        {
+            "id": 63,
+            "keyword": "Pakistan security",
+            "group": "pakistan_security",
+            "enabled": true
+        },
+        {
+            "id": 64,
+            "keyword": "Pakistan military exercise",
+            "group": "pakistan_security",
+            "enabled": true
+        },
+        {
+            "id": 65,
+            "keyword": "Pak China",
+            "group": "pakistan_security",
+            "enabled": true
+        },
+        {
+            "id": 66,
+            "keyword": "Pak Navy",
+            "group": "pakistan_security",
+            "enabled": true
+        },
+        {
+            "id": 67,
+            "keyword": "Pakistan strategic forces",
+            "group": "pakistan_security",
+            "enabled": true
+        },
+        {
+            "id": 68,
+            "keyword": "Balochistan",
+            "group": "balochistan",
+            "enabled": true
+        },
+        {
+            "id": 69,
+            "keyword": "Baloch insurgency",
+            "group": "balochistan",
+            "enabled": true
+        },
+        {
+            "id": 70,
+            "keyword": "Baloch nationalism",
+            "group": "balochistan",
+            "enabled": true
+        },
+        {
+            "id": 71,
+            "keyword": "BLA",
+            "group": "balochistan",
+            "enabled": true
+        },
+        {
+            "id": 72,
+            "keyword": "BRA",
+            "group": "balochistan",
+            "enabled": true
+        },
+        {
+            "id": 73,
+            "keyword": "BNA",
+            "group": "balochistan",
+            "enabled": true
+        },
+        {
+            "id": 74,
+            "keyword": "BRAS",
+            "group": "balochistan",
+            "enabled": true
+        },
+        {
+            "id": 75,
+            "keyword": "BYC",
+            "group": "balochistan",
+            "enabled": true
+        },
+        {
+            "id": 76,
+            "keyword": "Maharang Baloch",
+            "group": "balochistan",
+            "enabled": true
+        },
+        {
+            "id": 77,
+            "keyword": "Gwadar",
+            "group": "balochistan",
+            "enabled": true
+        },
+        {
+            "id": 78,
+            "keyword": "Gwadar Port",
+            "group": "balochistan",
+            "enabled": true
+        },
+        {
+            "id": 79,
+            "keyword": "Missing persons Balochistan",
+            "group": "balochistan",
+            "enabled": true
+        },
+        {
+            "id": 80,
+            "keyword": "Baloch protests",
+            "group": "balochistan",
+            "enabled": true
+        },
+        {
+            "id": 81,
+            "keyword": "Baloch Liberation",
+            "group": "balochistan",
+            "enabled": true
+        },
+        {
+            "id": 82,
+            "keyword": "Baloch movement",
+            "group": "balochistan",
+            "enabled": true
+        },
+        {
+            "id": 83,
+            "keyword": "TTP",
+            "group": "terrorism",
+            "enabled": true
+        },
+        {
+            "id": 84,
+            "keyword": "Tehreek-e-Taliban Pakistan",
+            "group": "terrorism",
+            "enabled": true
+        },
+        {
+            "id": 85,
+            "keyword": "ISKP",
+            "group": "terrorism",
+            "enabled": true
+        },
+        {
+            "id": 86,
+            "keyword": "ISIS-K",
+            "group": "terrorism",
+            "enabled": true
+        },
+        {
+            "id": 87,
+            "keyword": "Islamic State Khorasan",
+            "group": "terrorism",
+            "enabled": true
+        },
+        {
+            "id": 88,
+            "keyword": "LeJ",
+            "group": "terrorism",
+            "enabled": true
+        },
+        {
+            "id": 89,
+            "keyword": "JuA",
+            "group": "terrorism",
+            "enabled": true
+        },
+        {
+            "id": 90,
+            "keyword": "HuA",
+            "group": "terrorism",
+            "enabled": true
+        },
+        {
+            "id": 91,
+            "keyword": "SSP",
+            "group": "terrorism",
+            "enabled": true
+        },
+        {
+            "id": 92,
+            "keyword": "HuT",
+            "group": "terrorism",
+            "enabled": true
+        },
+        {
+            "id": 93,
+            "keyword": "TIP",
+            "group": "terrorism",
+            "enabled": true
+        },
+        {
+            "id": 94,
+            "keyword": "ETIM",
+            "group": "terrorism",
+            "enabled": true
+        },
+        {
+            "id": 95,
+            "keyword": "IMU",
+            "group": "terrorism",
+            "enabled": true
+        },
+        {
+            "id": 96,
+            "keyword": "IJG",
+            "group": "terrorism",
+            "enabled": true
+        },
+        {
+            "id": 97,
+            "keyword": "Jaish ul Adl",
+            "group": "terrorism",
+            "enabled": true
+        },
+        {
+            "id": 98,
+            "keyword": "Jundullah",
+            "group": "terrorism",
+            "enabled": true
+        },
+        {
+            "id": 99,
+            "keyword": "DAESH",
+            "group": "terrorism",
+            "enabled": true
+        },
+        {
+            "id": 100,
+            "keyword": "Counter Terrorism",
+            "group": "terrorism",
+            "enabled": true
+        },
+        {
+            "id": 101,
+            "keyword": "Extremism",
+            "group": "terrorism",
+            "enabled": true
+        },
+        {
+            "id": 102,
+            "keyword": "Militant groups",
+            "group": "terrorism",
+            "enabled": true
+        },
+        {
+            "id": 103,
+            "keyword": "Bangladesh military",
+            "group": "bangladesh",
+            "enabled": true
+        },
+        {
+            "id": 104,
+            "keyword": "Bangladesh Army",
+            "group": "bangladesh",
+            "enabled": true
+        },
+        {
+            "id": 105,
+            "keyword": "Bangladesh Navy",
+            "group": "bangladesh",
+            "enabled": true
+        },
+        {
+            "id": 106,
+            "keyword": "Bangladesh Air Force",
+            "group": "bangladesh",
+            "enabled": true
+        },
+        {
+            "id": 107,
+            "keyword": "RAB",
+            "group": "bangladesh",
+            "enabled": true
+        },
+        {
+            "id": 108,
+            "keyword": "Bangladesh defence",
+            "group": "bangladesh",
+            "enabled": true
+        },
+        {
+            "id": 109,
+            "keyword": "Bangladesh politics",
+            "group": "bangladesh",
+            "enabled": true
+        },
+        {
+            "id": 110,
+            "keyword": "Bangladesh security",
+            "group": "bangladesh",
+            "enabled": true
+        },
+        {
+            "id": 111,
+            "keyword": "BNP",
+            "group": "bangladesh",
+            "enabled": true
+        },
+        {
+            "id": 112,
+            "keyword": "Jamaat e Islami",
+            "group": "bangladesh",
+            "enabled": true
+        },
+        {
+            "id": 113,
+            "keyword": "Bangladesh elections",
+            "group": "bangladesh",
+            "enabled": true
+        },
+        {
+            "id": 114,
+            "keyword": "Border security Bangladesh",
+            "group": "bangladesh",
+            "enabled": true
+        },
+        {
+            "id": 115,
+            "keyword": "Myanmar conflict",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 116,
+            "keyword": "Kachin",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 117,
+            "keyword": "Arakan Army",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 118,
+            "keyword": "ULFA",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 119,
+            "keyword": "NSCN",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 120,
+            "keyword": "UNLF",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 121,
+            "keyword": "PREPAK",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 122,
+            "keyword": "KYKL",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 123,
+            "keyword": "KCP",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 124,
+            "keyword": "Kuki",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 125,
+            "keyword": "Meitei",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 126,
+            "keyword": "Arambai Tengol",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 127,
+            "keyword": "COCOMI",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 128,
+            "keyword": "Naga",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 129,
+            "keyword": "Manipur conflict",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 130,
+            "keyword": "Insurgency Northeast India",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 131,
+            "keyword": "Chinese satellite",
+            "group": "space_and_missiles",
+            "enabled": true
+        },
+        {
+            "id": 132,
+            "keyword": "Chinese launch",
+            "group": "space_and_missiles",
+            "enabled": true
+        },
+        {
+            "id": 133,
+            "keyword": "Pakistan missile",
+            "group": "space_and_missiles",
+            "enabled": true
+        },
+        {
+            "id": 134,
+            "keyword": "Chinese missile",
+            "group": "space_and_missiles",
+            "enabled": true
+        },
+        {
+            "id": 135,
+            "keyword": "Rocket Force",
+            "group": "space_and_missiles",
+            "enabled": true
+        },
+        {
+            "id": 136,
+            "keyword": "Satellite imagery",
+            "group": "space_and_missiles",
+            "enabled": true
+        },
+        {
+            "id": 137,
+            "keyword": "Space launch",
+            "group": "space_and_missiles",
+            "enabled": true
+        },
+        {
+            "id": 138,
+            "keyword": "Nuclear storage",
+            "group": "space_and_missiles",
+            "enabled": true
+        },
+        {
+            "id": 139,
+            "keyword": "Ballistic missile",
+            "group": "space_and_missiles",
+            "enabled": true
+        },
+        {
+            "id": 140,
+            "keyword": "Hypersonic missile",
+            "group": "space_and_missiles",
+            "enabled": true
+        },
+        {
+            "id": 141,
+            "keyword": "CSIS China",
+            "group": "strategic_thinktanks",
+            "enabled": true
+        },
+        {
+            "id": 142,
+            "keyword": "RAND",
+            "group": "strategic_thinktanks",
+            "enabled": true
+        },
+        {
+            "id": 143,
+            "keyword": "ASPI",
+            "group": "strategic_thinktanks",
+            "enabled": true
+        },
+        {
+            "id": 144,
+            "keyword": "SIPRI",
+            "group": "strategic_thinktanks",
+            "enabled": true
+        },
+        {
+            "id": 145,
+            "keyword": "Stimson Center",
+            "group": "strategic_thinktanks",
+            "enabled": true
+        },
+        {
+            "id": 146,
+            "keyword": "CASI",
+            "group": "strategic_thinktanks",
+            "enabled": true
+        },
+        {
+            "id": 147,
+            "keyword": "ICWA",
+            "group": "strategic_thinktanks",
+            "enabled": true
+        },
+        {
+            "id": 148,
+            "keyword": "VIF",
+            "group": "strategic_thinktanks",
+            "enabled": true
+        },
+        {
+            "id": 149,
+            "keyword": "CLAWS",
+            "group": "strategic_thinktanks",
+            "enabled": true
+        },
+        {
+            "id": 150,
+            "keyword": "CENJOWS",
+            "group": "strategic_thinktanks",
+            "enabled": true
+        },
+        {
+            "id": 151,
+            "keyword": "IDSA",
+            "group": "strategic_thinktanks",
+            "enabled": true
+        },
+        {
+            "id": 152,
+            "keyword": "War College",
+            "group": "strategic_thinktanks",
+            "enabled": true
+        },
+        {
+            "id": 153,
+            "keyword": "Naval War College",
+            "group": "strategic_thinktanks",
+            "enabled": true
+        },
+        {
+            "id": 154,
+            "keyword": "Strategic Studies",
+            "group": "strategic_thinktanks",
+            "enabled": true
+        },
+        {
+            "id": 155,
+            "keyword": "China",
+            "group": "countries",
+            "enabled": true
+        },
+        {
+            "id": 156,
+            "keyword": "Pakistan",
+            "group": "countries",
+            "enabled": true
+        },
+        {
+            "id": 157,
+            "keyword": "India",
+            "group": "countries",
+            "enabled": true
+        },
+        {
+            "id": 158,
+            "keyword": "Bangladesh",
+            "group": "countries",
+            "enabled": true
+        },
+        {
+            "id": 159,
+            "keyword": "Sri Lanka",
+            "group": "countries",
+            "enabled": true
+        },
+        {
+            "id": 160,
+            "keyword": "Maldives",
+            "group": "countries",
+            "enabled": true
+        },
+        {
+            "id": 161,
+            "keyword": "Myanmar",
+            "group": "countries",
+            "enabled": true
+        },
+        {
+            "id": 162,
+            "keyword": "Indonesia",
+            "group": "countries",
+            "enabled": true
+        },
+        {
+            "id": 163,
+            "keyword": "Malaysia",
+            "group": "countries",
+            "enabled": true
+        },
+        {
+            "id": 164,
+            "keyword": "Thailand",
+            "group": "countries",
+            "enabled": true
+        },
+        {
+            "id": 165,
+            "keyword": "Turkey",
+            "group": "countries",
+            "enabled": true
+        },
+        {
+            "id": 166,
+            "keyword": "Iran",
+            "group": "countries",
+            "enabled": true
+        },
+        {
+            "id": 167,
+            "keyword": "Afghanistan",
+            "group": "countries",
+            "enabled": true
+        },
+        {
+            "id": 168,
+            "keyword": "East Africa",
+            "group": "countries",
+            "enabled": true
+        },
+        {
+            "id": 169,
+            "keyword": "Indian Ocean Region",
+            "group": "countries",
+            "enabled": true
+        },
+        {
+            "id": 170,
+            "keyword": "China military",
+            "group": "reddit_queries",
+            "enabled": true
+        },
+        {
+            "id": 171,
+            "keyword": "PLA Navy",
+            "group": "reddit_queries",
+            "enabled": true
+        },
+        {
+            "id": 172,
+            "keyword": "Chinese shipbuilding",
+            "group": "reddit_queries",
+            "enabled": true
+        },
+        {
+            "id": 173,
+            "keyword": "Pakistan Navy",
+            "group": "reddit_queries",
+            "enabled": true
+        },
+        {
+            "id": 174,
+            "keyword": "Pakistan military",
+            "group": "reddit_queries",
+            "enabled": true
+        },
+        {
+            "id": 175,
+            "keyword": "Balochistan insurgency",
+            "group": "reddit_queries",
+            "enabled": true
+        },
+        {
+            "id": 176,
+            "keyword": "Gwadar Port",
+            "group": "reddit_queries",
+            "enabled": true
+        },
+        {
+            "id": 177,
+            "keyword": "China Pakistan",
+            "group": "reddit_queries",
+            "enabled": true
+        },
+        {
+            "id": 178,
+            "keyword": "Indian Ocean security",
+            "group": "reddit_queries",
+            "enabled": true
+        },
+        {
+            "id": 179,
+            "keyword": "South China Sea",
+            "group": "reddit_queries",
+            "enabled": true
+        },
+        {
+            "id": 180,
+            "keyword": "Chinese aircraft carrier",
+            "group": "reddit_queries",
+            "enabled": true
+        },
+        {
+            "id": 181,
+            "keyword": "Chinese submarine",
+            "group": "reddit_queries",
+            "enabled": true
+        },
+        {
+            "id": 182,
+            "keyword": "J-20",
+            "group": "reddit_queries",
+            "enabled": true
+        },
+        {
+            "id": 183,
+            "keyword": "J-35",
+            "group": "reddit_queries",
+            "enabled": true
+        },
+        {
+            "id": 184,
+            "keyword": "Taiwan Strait",
+            "group": "reddit_queries",
+            "enabled": true
+        },
+        {
+            "id": 185,
+            "keyword": "TTP",
+            "group": "reddit_queries",
+            "enabled": true
+        },
+        {
+            "id": 186,
+            "keyword": "ISIS-K",
+            "group": "reddit_queries",
+            "enabled": true
+        },
+        {
+            "id": 187,
+            "keyword": "ISKP",
+            "group": "reddit_queries",
+            "enabled": true
+        },
+        {
+            "id": 188,
+            "keyword": "ULFA",
+            "group": "reddit_queries",
+            "enabled": true
+        },
+        {
+            "id": 189,
+            "keyword": "NSCN",
+            "group": "reddit_queries",
+            "enabled": true
+        },
+        {
+            "id": 190,
+            "keyword": "Myanmar conflict",
+            "group": "reddit_queries",
+            "enabled": true
+        },
+        {
+            "id": 191,
+            "keyword": "Bangladesh military",
+            "group": "reddit_queries",
+            "enabled": true
+        },
+        {
+            "id": 192,
+            "keyword": "Chinese missile",
+            "group": "reddit_queries",
+            "enabled": true
+        },
+        {
+            "id": 193,
+            "keyword": "Satellite imagery China",
+            "group": "reddit_queries",
+            "enabled": true
+        },
+        {
+            "id": 194,
+            "keyword": "Pakistan nuclear",
+            "group": "reddit_queries",
+            "enabled": true
+        },
+        {
+            "id": 195,
+            "keyword": "Chinese aerospace",
+            "group": "reddit_queries",
+            "enabled": true
+        },
+        {
+            "id": 196,
+            "keyword": "Naval modernization",
+            "group": "reddit_queries",
+            "enabled": true
+        },
+        {
+            "id": 197,
+            "keyword": "Maritime security",
+            "group": "reddit_queries",
+            "enabled": true
+        },
+        {
+            "id": 198,
+            "keyword": "Defence technology",
+            "group": "reddit_queries",
+            "enabled": true
+        },
+        {
+            "id": 199,
+            "keyword": "Military satellite",
+            "group": "reddit_queries",
+            "enabled": true
+        },
+        {
+            "id": 200,
+            "keyword": "Military",
+            "group": "subreddits",
+            "enabled": true
+        },
+        {
+            "id": 201,
+            "keyword": "War",
+            "group": "subreddits",
+            "enabled": true
+        },
+        {
+            "id": 202,
+            "keyword": "WarCollege",
+            "group": "subreddits",
+            "enabled": true
+        },
+        {
+            "id": 203,
+            "keyword": "Geopolitics",
+            "group": "subreddits",
+            "enabled": true
+        },
+        {
+            "id": 204,
+            "keyword": "LessCredibleDefence",
+            "group": "subreddits",
+            "enabled": true
+        },
+        {
+            "id": 205,
+            "keyword": "CredibleDefense",
+            "group": "subreddits",
+            "enabled": true
+        },
+        {
+            "id": 206,
+            "keyword": "NonCredibleDefense",
+            "group": "subreddits",
+            "enabled": true
+        },
+        {
+            "id": 207,
+            "keyword": "China",
+            "group": "subreddits",
+            "enabled": true
+        },
+        {
+            "id": 208,
+            "keyword": "China_irl",
+            "group": "subreddits",
+            "enabled": true
+        },
+        {
+            "id": 209,
+            "keyword": "Pakistan",
+            "group": "subreddits",
+            "enabled": true
+        },
+        {
+            "id": 210,
+            "keyword": "India",
+            "group": "subreddits",
+            "enabled": true
+        },
+        {
+            "id": 211,
+            "keyword": "IndianDefense",
+            "group": "subreddits",
+            "enabled": true
+        },
+        {
+            "id": 212,
+            "keyword": "CombatFootage",
+            "group": "subreddits",
+            "enabled": true
+        },
+        {
+            "id": 213,
+            "keyword": "OSINT",
+            "group": "subreddits",
+            "enabled": true
+        },
+        {
+            "id": 214,
+            "keyword": "Intelligence",
+            "group": "subreddits",
+            "enabled": true
+        },
+        {
+            "id": 215,
+            "keyword": "Space",
+            "group": "subreddits",
+            "enabled": true
+        },
+        {
+            "id": 216,
+            "keyword": "SpaceXLounge",
+            "group": "subreddits",
+            "enabled": true
+        },
+        {
+            "id": 217,
+            "keyword": "Satellite",
+            "group": "subreddits",
+            "enabled": true
+        },
+        {
+            "id": 218,
+            "keyword": "Aviation",
+            "group": "subreddits",
+            "enabled": true
+        },
+        {
+            "id": 219,
+            "keyword": "Naval",
+            "group": "subreddits",
+            "enabled": true
+        },
+        {
+            "id": 220,
+            "keyword": "စစ်တပ်",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 221,
+            "keyword": "တပ်မတော်",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 222,
+            "keyword": "အကြမ်းဖက်",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 223,
+            "keyword": "အကြမ်းဖက်မှု",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 224,
+            "keyword": "နိုင်ငံရေး",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 225,
+            "keyword": "ဆန္ဒပြ",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 226,
+            "keyword": "ဆူပူမှု",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 227,
+            "keyword": "ဂြိုဟ်တု",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 228,
+            "keyword": "ဂြိုဟ်တုပုံရိပ်",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 229,
+            "keyword": "စောင့်ကြည့်ရေးဂြိုဟ်တု",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 230,
+            "keyword": "လေယာဉ်",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 231,
+            "keyword": "လေကြောင်း",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 232,
+            "keyword": "လေယာဉ်ပျံသန်းမှု",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 233,
+            "keyword": "လေကြောင်းတိုက်ခိုက်မှု",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 234,
+            "keyword": "ဒရုန်း",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 235,
+            "keyword": "ဟယ်လီကော်ပတာ",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 236,
+            "keyword": "တိုက်လေယာဉ်",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 237,
+            "keyword": "ဗုံးကြဲ",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 238,
+            "keyword": "ဒုံးကျည်",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 239,
+            "keyword": "လက်နက်",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 240,
+            "keyword": "စစ်ဆင်ရေး",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 241,
+            "keyword": "တိုက်ပွဲ",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 242,
+            "keyword": "တပ်ဖွဲ့",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 243,
+            "keyword": "လုံခြုံရေး",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 244,
+            "keyword": "ဖမ်းဆီး",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 245,
+            "keyword": "ပေါက်ကွဲမှု",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 246,
+            "keyword": "မီးရှို့",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 247,
+            "keyword": "နယ်စပ်",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 248,
+            "keyword": "စစ်ရေး",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 249,
+            "keyword": "ကာကွယ်ရေး",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 250,
+            "keyword": "ထောက်လှမ်းရေး",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 251,
+            "keyword": "#စစ်တပ်",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 252,
+            "keyword": "#တပ်မတော်",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 253,
+            "keyword": "#အကြမ်းဖက်",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 254,
+            "keyword": "#အကြမ်းဖက်မှု",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 255,
+            "keyword": "#နိုင်ငံရေး",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 256,
+            "keyword": "#ဆန္ဒပြ",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 257,
+            "keyword": "#ဆူပူမှု",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 258,
+            "keyword": "#စစ်ရေး",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 259,
+            "keyword": "#စစ်ဆင်ရေး",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 260,
+            "keyword": "#တိုက်ပွဲ",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 261,
+            "keyword": "#လေကြောင်းတိုက်ခိုက်မှု",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 262,
+            "keyword": "#လေယာဉ်",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 263,
+            "keyword": "#ဂြိုဟ်တု",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 264,
+            "keyword": "#ဒရုန်း",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 265,
+            "keyword": "#လက်နက်",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 266,
+            "keyword": "#လုံခြုံရေး",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 267,
+            "keyword": "#ဖမ်းဆီး",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 268,
+            "keyword": "#ပေါက်ကွဲမှု",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 269,
+            "keyword": "#နယ်စပ်",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 270,
+            "keyword": "#ကာကွယ်ရေး",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 271,
+            "keyword": "#ပြည်တွင်းစစ်",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 272,
+            "keyword": "#ငြိမ်းချမ်းရေး",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 273,
+            "keyword": "#အရေးပေါ်",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 274,
+            "keyword": "#သတင်း",
+            "group": "myanmar_northeast",
+            "enabled": true
+        },
+        {
+            "id": 275,
+            "keyword": "#မြန်မာ",
+            "group": "myanmar_northeast",
+            "enabled": true
+        }
+    ]
+}

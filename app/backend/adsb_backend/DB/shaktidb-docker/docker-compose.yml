@@ -1,0 +1,62 @@
+name: adsb-flight-movement
+
+services:
+  shaktidb:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SHAKTIDB_VERSION: ${SHAKTIDB_VERSION:-18.4.1.0}
+        SHAKTIDB_DEB: ${SHAKTIDB_DEB:-shaktidb_18.4.1.0_amd64.deb}
+    image: shaktidb:${SHAKTIDB_VERSION:-18.4.1.0}
+    container_name: ${SHAKTIDB_CONTAINER:-shaktidb}
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-shakti}
+      POSTGRES_DB: ${POSTGRES_DB:-shaktidb}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required — copy .env.example to .env and set it}
+      # Space-separated; created in POSTGRES_DB on first init.
+      SHAKTIDB_EXTENSIONS: ${SHAKTIDB_EXTENSIONS:-vector}
+
+    ports:
+      # Bound to loopback by default. To expose on the LAN change to
+      # "5432:5432" and make sure pg_hba.conf and your firewall agree.
+      - "${SHAKTIDB_BIND:-127.0.0.1}:${SHAKTIDB_PORT:-5432}:5432"
+
+    volumes:
+      - /data/shreya/Fotress_Backup/backend/adsb_backend/DB/pgdata:/var/lib/shaktidb/data
+      # Anything dropped here runs once, on first init only.
+      - ./initdb.d:/docker-entrypoint-initdb.d:ro
+
+    # PostgreSQL puts parallel-query and hash-join scratch in /dev/shm.
+    # Docker's 64MB default causes "could not resize shared memory segment".
+    shm_size: 256mb
+
+    stop_grace_period: 2m
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB} -h 127.0.0.1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
+
+    deploy:
+      resources:
+        limits:
+          # Keep in step with shared_buffers in conf/postgresql.conf.
+          memory: ${SHAKTIDB_MEM_LIMIT:-2g}
+
+    security_opt:
+      - no-new-privileges:true
+
+# volumes:
+#   shaktidb-data:
+#     name: ${SHAKTIDB_VOLUME:-shaktidb-data}

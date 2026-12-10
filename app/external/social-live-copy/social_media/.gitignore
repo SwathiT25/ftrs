@@ -1,0 +1,27 @@
+# secrets / sessions / runtime data — never committed
+.env
+.env.*
+!.env.*.example
+!.env.example
+config.json
+**/config/config.json
+*.session
+*.session-journal
+session.json
+**/data/
+**/logs/
+**/output/
+**/outputs/
+**/profiles/
+**/chrome_profile/
+**/browser_profile/
+**/element_profile/
+.venv/
+venv/
+myenv/
+__pycache__/
+*.pyc
+*.log
+*.out
+*.db
+*.sqlite

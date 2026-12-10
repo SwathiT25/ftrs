@@ -1,0 +1,87 @@
+{
+  "platform": "rocketchat",
+  "source_format": "flat",
+  "output_filename": "rocketchat_messages.json",
+  "dedup_key": "message_id",
+  "_note": "normalize() in ingest.py hardcodes Rocket.Chat field extraction directly (see _rocketchat_row() and the 'elif platform == \"rocketchat\":' branches) rather than driving it from field_map below — field_map is kept here for documentation/consistency with the other mapping files and so this file satisfies mapping['platform'] / mapping['field_map'], which normalize() reads unconditionally for every platform. Without this file ingest.py logs '[SKIP] No mapping file' and Rocket.Chat is skipped every run. Source: RocketChat/rocketchat_data.py (Rocket.Chat REST API, channels.history of the channels in RocketChat/config/config.json, default workspace https://open.rocket.chat, last 24 h per run). The collector saves new messages to Postgres rocketchat_messages itself and writes RocketChat/output/rocket_chat_research_data_last24h.json (channels -> messages: message_id, text, timestamp, message_type, channel_id, channel_url, person{user_id,name,username,nickname,bio,profile_chat_url}, attachments, research). main.py's _rocketchat_worker() flattens that file, one record per message_id with channel_name, workspace_url and collected_at added, accumulated across runs (a failed or partial run never shrinks it), into output/RocketChat/rocketchat_messages.json — REPLACED every cycle. ingest.py is the safety-net loader: the insert is ON CONFLICT DO NOTHING (message_id is UNIQUE, Rocket.Chat's own _id), so messages the collector already stored are skipped and a row's translated_text / embedding are never overwritten. timestamp ('ts', e.g. 2026-10-28T06:30:20.722Z) and collected_at are real UTC instants (timestamptz). message_type is Rocket.Chat's 't': null for a regular message, otherwise a system message ('uj' user joined, 'ul' user left, 'rm', 'videoconf', ...) whose text is empty. The sender (person object) is split into author_user_id / author_name / author_username / author_nickname / author_bio / author_profile_url. attachments, research and the complete record (raw_data) are JSONB; downloaded images are not loaded. run_id is set by the collector only. The DB columns the translation/embedding/search stages need (language, detected_language, translated_text, embedding, text_search + GIN index) are created with the table by db_scripts/rocketchat_schema.sql.",
+  "field_map": {
+    "message_id": {
+      "source": "message_id",
+      "type": "string"
+    },
+    "channel_id": {
+      "source": "channel_id",
+      "type": "string"
+    },
+    "channel_name": {
+      "source": "channel_name",
+      "type": "string"
+    },
+    "channel_url": {
+      "source": "channel_url",
+      "type": "string"
+    },
+    "workspace_url": {
+      "source": "workspace_url",
+      "type": "string"
+    },
+    "text": {
+      "source": "text",
+      "type": "string"
+    },
+    "message_type": {
+      "source": "message_type",
+      "type": "string"
+    },
+    "author_user_id": {
+      "source": "person.user_id",
+      "type": "string"
+    },
+    "author_name": {
+      "source": "person.name",
+      "type": "string"
+    },
+    "author_username": {
+      "source": "person.username",
+      "type": "string"
+    },
+    "author_nickname": {
+      "source": "person.nickname",
+      "type": "string"
+    },
+    "author_bio": {
+      "source": "person.bio",
+      "type": "string"
+    },
+    "author_profile_url": {
+      "source": "person.profile_chat_url",
+      "type": "string"
+    },
+    "attachments": {
+      "source": "attachments",
+      "type": "json"
+    },
+    "research": {
+      "source": "research",
+      "type": "json"
+    },
+    "posted_at": {
+      "source": "timestamp",
+      "type": "datetime",
+      "format": "iso8601"
+    },
+    "collected_at": {
+      "source": "collected_at",
+      "type": "datetime",
+      "format": "iso8601"
+    },
+    "attachment_count": {
+      "source": "attachments",
+      "type": "derived"
+    },
+    "raw_data": {
+      "source": "__whole_record"
+    }
+  },
+  "output_dir": "RocketChat"
+}

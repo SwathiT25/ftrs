@@ -1,0 +1,9 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+httpx>=0.27
+openai>=1.40
+pyyaml>=6
+pydantic>=2
+pydantic-settings>=2
+langid>=1.1.6
+redis>=5            # only used when TRANSLATE_REDIS_URL is set; the cache is a no-op if Redis is down

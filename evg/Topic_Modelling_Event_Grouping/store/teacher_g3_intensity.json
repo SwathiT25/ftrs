@@ -1,0 +1,4457 @@
+{
+ "D00.T01.C01.S01": {
+  "name": "General news with no security, political, diplomatic or economic event",
+  "category": "No Relevant Event",
+  "topic": "Out of Scope",
+  "domain": "Non-relevant / Other",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "This subtopic covers news that lacks any relevance to security, geopolitics, or economics, making it inherently non-actionable for monitoring."
+ },
+ "D00.T01.C01.S02": {
+  "name": "Commentary or analysis with no identifiable subject event",
+  "category": "No Relevant Event",
+  "topic": "Out of Scope",
+  "domain": "Non-relevant / Other",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "This subtopic covers opinion pieces or analytical essays that do not report on a specific, new, or actionable security/economic event."
+ },
+ "D00.T01.C02.S01": {
+  "name": "Event present but does not map to any taxonomy label",
+  "category": "Undeterminable",
+  "topic": "Out of Scope",
+  "domain": "Non-relevant / Other",
+  "catch_all": true,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "As a catch-all for unmapped events, the intensity is undefined and depends entirely on the nature of the unclassified event."
+ },
+ "D00.T01.C02.S02": {
+  "name": "Event present but too vague to assign a specific label",
+  "category": "Undeterminable",
+  "topic": "Out of Scope",
+  "domain": "Non-relevant / Other",
+  "catch_all": true,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "As a catch-all for undeterminable events, it inherits the intensity of the parent category, which is non-relevant/other."
+ },
+ "D01.T01.C01.S01": {
+  "name": "Threaten to reduce or stop aid",
+  "category": "Diplomatic & Economic Threats",
+  "topic": "Threats & Coercive Signalling",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves political rhetoric or formal warnings regarding aid conditions, often used as a tool of leverage in bilateral negotiations."
+ },
+ "D01.T01.C01.S02": {
+  "name": "Threaten boycott, embargo, sanctions or punitive tariffs",
+  "category": "Diplomatic & Economic Threats",
+  "topic": "Threats & Coercive Signalling",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve formal announcements of sanctions or tariffs, which represent measurable economic escalation and significant geopolitical friction."
+ },
+ "D01.T01.C01.S03": {
+  "name": "Threaten to reduce or break diplomatic relations",
+  "category": "Diplomatic & Economic Threats",
+  "topic": "Threats & Coercive Signalling",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve formal warnings, summoning ambassadors, or declaring 'persona non grata', which are escalatory but often symbolic or reversible."
+ },
+ "D01.T01.C01.S04": {
+  "name": "Threaten to halt negotiations",
+  "category": "Diplomatic & Economic Threats",
+  "topic": "Threats & Coercive Signalling",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves diplomatic posturing or rhetorical warnings used as leverage during stalled talks; rarely results in immediate systemic collapse."
+ },
+ "D01.T01.C01.S05": {
+  "name": "Threaten to halt mediation",
+  "category": "Diplomatic & Economic Threats",
+  "topic": "Threats & Coercive Signalling",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   2
+  ],
+  "spread": 1,
+  "rubric_note": "Typically involves diplomatic rhetoric or formal warnings used as leverage during negotiations, representing a notable escalation in tension but not physical conflict."
+ },
+ "D01.T01.C01.S06": {
+  "name": "Threaten to end international involvement or multilateral commitment",
+  "category": "Diplomatic & Economic Threats",
+  "topic": "Threats & Coercive Signalling",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve high-level political rhetoric or formal warnings regarding treaty withdrawal or funding cuts, often used as leverage in negotiations."
+ },
+ "D01.T01.C02.S01": {
+  "name": "Threaten political opposition or dissent",
+  "category": "Political & Administrative Threats",
+  "topic": "Threats & Coercive Signalling",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve legal harassment, investigations, or rhetoric targeting opposition figures, often escalating to arrests or disqualifications."
+ },
+ "D01.T01.C02.S02": {
+  "name": "Threaten protest or civil action",
+  "category": "Political & Administrative Threats",
+  "topic": "Threats & Coercive Signalling",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   3,
+   2
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve calls for strikes or demonstrations, which are often symbolic or low-level disruptions unless they escalate to mass civil unrest."
+ },
+ "D01.T01.C02.S03": {
+  "name": "Threaten violent repression",
+  "category": "Political & Administrative Threats",
+  "topic": "Threats & Coercive Signalling",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve high-level rhetoric or official warnings of force to deter opposition, often escalating toward actual physical crackdowns."
+ },
+ "D01.T01.C02.S04": {
+  "name": "Threaten administrative sanctions",
+  "category": "Political & Administrative Threats",
+  "topic": "Threats & Coercive Signalling",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve formal warnings or announcements of regulatory, visa, or trade-related penalties used as diplomatic leverage."
+ },
+ "D01.T01.C03.S01": {
+  "name": "Threaten military force, unspecified",
+  "category": "Military & Security Threats",
+  "topic": "Threats & Coercive Signalling",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": true,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "As a catch-all for unspecified military threats, typical events range from diplomatic warnings to mobilization, usually representing a notable escalation."
+ },
+ "D01.T01.C03.S02": {
+  "name": "Threaten blockade",
+  "category": "Military & Security Threats",
+  "topic": "Threats & Coercive Signalling",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Threats of blockades are serious escalations that signal intent to disrupt vital trade or supply lines, often preceding actual kinetic or economic conflict."
+ },
+ "D01.T01.C03.S03": {
+  "name": "Threaten occupation",
+  "category": "Military & Security Threats",
+  "topic": "Threats & Coercive Signalling",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves high-level rhetoric, troop movements near borders, or formal ultimatums, representing a significant escalation in tension."
+ },
+ "D01.T01.C03.S04": {
+  "name": "Threaten unconventional violence",
+  "category": "Military & Security Threats",
+  "topic": "Threats & Coercive Signalling",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve rhetoric or warnings of asymmetric tactics (terrorism, sabotage, or irregular warfare) used to pressure an adversary without direct state combat."
+ },
+ "D01.T01.C03.S05": {
+  "name": "Threaten conventional military attack",
+  "category": "Military & Security Threats",
+  "topic": "Threats & Coercive Signalling",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve high-level rhetoric, mobilization near borders, or posturing to deter action, often escalating to actual troop movements."
+ },
+ "D01.T01.C03.S06": {
+  "name": "Threaten WMD attack",
+  "category": "Military & Security Threats",
+  "topic": "Threats & Coercive Signalling",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   3,
+   4,
+   4
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve high-level rhetoric or strategic warnings from state actors, which serve as escalatory signaling rather than imminent deployment."
+ },
+ "D01.T01.C04.S01": {
+  "name": "Threaten, unspecified",
+  "category": "General Threats & Ultimatums",
+  "topic": "Threats & Coercive Signalling",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": true,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "As a catch-all for unspecified threats, intensity follows the parent category of coercive signaling, typically ranging from diplomatic warnings to military posturing."
+ },
+ "D01.T01.C04.S02": {
+  "name": "Issue ultimatum",
+  "category": "General Threats & Ultimatums",
+  "topic": "Threats & Coercive Signalling",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   3,
+   4,
+   4
+  ],
+  "spread": 1,
+  "rubric_note": "Ultimatums are escalatory tools used to force compliance, typically involving specific demands and consequences, often signaling a transition from diplomacy to coercion."
+ },
+ "D01.T02.C01.S01": {
+  "name": "Engage in political dissent, unspecified",
+  "category": "Non-violent Collective Action",
+  "topic": "Political Protest & Civil Unrest",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": true,
+  "intensity": 2,
+  "samples": [
+   3,
+   2,
+   2
+  ],
+  "spread": 1,
+  "rubric_note": "As a catch-all for non-violent dissent, this covers everything from symbolic statements to large-scale civil disobedience, averaging at a notable level."
+ },
+ "D01.T02.C01.S02": {
+  "name": "Demonstrate or rally",
+  "category": "Non-violent Collective Action",
+  "topic": "Political Protest & Civil Unrest",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve organized marches or rallies; while often notable for political messaging, they are generally non-violent and lack major disruption."
+ },
+ "D01.T02.C01.S03": {
+  "name": "Conduct hunger strike",
+  "category": "Non-violent Collective Action",
+  "topic": "Political Protest & Civil Unrest",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Hunger strikes are typically symbolic acts of protest or individual political statements used to draw attention to a cause."
+ },
+ "D01.T02.C01.S04": {
+  "name": "Conduct labour strike or consumer boycott",
+  "category": "Non-violent Collective Action",
+  "topic": "Political Protest & Civil Unrest",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Strikes and boycotts typically cause economic disruption or policy pressure but rarely involve violence or mass casualties unless they escalate into riots."
+ },
+ "D01.T02.C01.S05": {
+  "name": "Obstruct passage or block access",
+  "category": "Non-violent Collective Action",
+  "topic": "Political Protest & Civil Unrest",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   2,
+   3,
+   3
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve road blockades or building access disruptions that cause localized economic or logistical delays without widespread violence."
+ },
+ "D01.T02.C02.S01": {
+  "name": "Protest violently or riot",
+  "category": "Violent Civil Unrest",
+  "topic": "Political Protest & Civil Unrest",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve physical clashes with police, property damage, or localized rioting, representing a significant escalation from peaceful assembly."
+ },
+ "D01.T02.C02.S02": {
+  "name": "Clash with police or security forces during protest (protester-initiated or mutual)",
+  "category": "Violent Civil Unrest",
+  "topic": "Political Protest & Civil Unrest",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve physical confrontations, use of non-lethal force, and localized injuries, representing a measurable escalation from peaceful assembly."
+ },
+ "D01.T03.C01.S01": {
+  "name": "Increase police alert status",
+  "category": "Security Alerting",
+  "topic": "Military & Police Posturing (Crisis Escalation)",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   3,
+   2,
+   2
+  ],
+  "spread": 1,
+  "rubric_note": "Typically involves heightened readiness, increased patrols, or elevated threat levels due to specific intelligence or civil unrest, representing a notable escalation."
+ },
+ "D01.T03.C01.S02": {
+  "name": "Increase military alert status",
+  "category": "Security Alerting",
+  "topic": "Military & Police Posturing (Crisis Escalation)",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves heightened readiness, increased drills, or movement of assets in response to tension, representing a measurable escalation before active combat."
+ },
+ "D01.T03.C02.S01": {
+  "name": "Mobilise or surge police or paramilitary forces in response to a crisis",
+  "category": "Force Mobilisation",
+  "topic": "Military & Police Posturing (Crisis Escalation)",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve deploying extra units to manage civil unrest or heightened security threats, representing a notable escalation in domestic tension."
+ },
+ "D01.T03.C02.S02": {
+  "name": "Mobilise reserves or surge armed forces in response to a crisis",
+  "category": "Force Mobilisation",
+  "topic": "Military & Police Posturing (Crisis Escalation)",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Mobilizing reserves or surging forces is a direct escalation step signaling imminent conflict or high-level crisis, typically resulting in significant regional tension."
+ },
+ "D01.T04.C01.S01": {
+  "name": "Reduce or break diplomatic relations",
+  "category": "Diplomatic Rupture",
+  "topic": "Diplomatic & Economic Coercion",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Breaking or reducing relations is a major escalation that signifies a severe rupture in bilateral ties, typically involving the expulsion of diplomats."
+ },
+ "D01.T04.C01.S02": {
+  "name": "Expel diplomats or withdraw mission",
+  "category": "Diplomatic Rupture",
+  "topic": "Diplomatic & Economic Coercion",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Expelling diplomats or withdrawing missions are significant escalations that signal a formal breakdown in bilateral relations, typically occurring after a major incident."
+ },
+ "D01.T04.C01.S03": {
+  "name": "Halt negotiations",
+  "category": "Diplomatic Rupture",
+  "topic": "Diplomatic & Economic Coercion",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves a suspension of talks or a formal withdrawal from a diplomatic process, signaling a significant breakdown in communication."
+ },
+ "D01.T04.C01.S04": {
+  "name": "Halt mediation",
+  "category": "Diplomatic Rupture",
+  "topic": "Diplomatic & Economic Coercion",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves a state withdrawing from peace talks or suspending diplomatic channels, representing a notable escalation in tension and a breakdown in dialogue."
+ },
+ "D01.T04.C01.S05": {
+  "name": "Withdraw from international organisation, peacekeeping or multilateral commitment",
+  "category": "Diplomatic Rupture",
+  "topic": "Diplomatic & Economic Coercion",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   3,
+   4
+  ],
+  "spread": 1,
+  "rubric_note": "Withdrawals are major geopolitical shifts that signal a breakdown in cooperation, often resulting in significant loss of influence or security architecture changes."
+ },
+ "D01.T04.C02.S01": {
+  "name": "Impose embargo, boycott or sanctions",
+  "category": "Economic Coercion",
+  "topic": "Diplomatic & Economic Coercion",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve targeted sanctions or trade restrictions that cause measurable economic disruption or political friction, often escalating from minor disputes."
+ },
+ "D01.T04.C02.S02": {
+  "name": "Reduce or stop aid as pressure",
+  "category": "Economic Coercion",
+  "topic": "Diplomatic & Economic Coercion",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve announced suspensions or conditionalities of aid packages to influence political behavior, usually representing a notable escalation in bilateral tension."
+ },
+ "D01.T04.C02.S03": {
+  "name": "Impose tariffs or trade restrictions as coercive pressure",
+  "category": "Economic Coercion",
+  "topic": "Diplomatic & Economic Coercion",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve measurable economic retaliation, such as targeted tariffs or export controls, used as leverage in geopolitical disputes."
+ },
+ "D01.T05.C01.S01": {
+  "name": "Arrest, detain or charge (political, civil or non-terror cases)",
+  "category": "Legal & Administrative Enforcement",
+  "topic": "Domestic Coercion & Enforcement",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve the detention of activists, political figures, or protesters, representing a notable escalation in domestic political tension."
+ },
+ "D01.T05.C01.S02": {
+  "name": "Deport or expel civilians",
+  "category": "Legal & Administrative Enforcement",
+  "topic": "Domestic Coercion & Enforcement",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   3,
+   2
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve administrative removals or individual deportations, which are routine legal processes unless part of a mass expulsion crisis."
+ },
+ "D01.T05.C01.S03": {
+  "name": "Impose administrative sanctions on domestic persons, media or organisations",
+  "category": "Legal & Administrative Enforcement",
+  "topic": "Domestic Coercion & Enforcement",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve regulatory fines, license revocations, or administrative penalties against entities, which are standard tools of domestic governance."
+ },
+ "D01.T05.C01.S04": {
+  "name": "Seize or damage property",
+  "category": "Legal & Administrative Enforcement",
+  "topic": "Domestic Coercion & Enforcement",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve legal asset freezes, property seizures for debt/crime, or targeted sanctions, representing notable escalations in state-citizen or state-entity friction."
+ },
+ "D01.T05.C01.S05": {
+  "name": "Freeze, attach or restrain a financial account, crypto wallet or asset under investigation",
+  "category": "Legal & Administrative Enforcement",
+  "topic": "Domestic Coercion & Enforcement",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves targeted legal actions against specific individuals or entities, representing a notable escalation in enforcement or investigative pressure."
+ },
+ "D01.T05.C02.S01": {
+  "name": "Use tactics of violent repression",
+  "category": "Violent Repression",
+  "topic": "Domestic Coercion & Enforcement",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve state-led violence against citizens, such as crackdowns on protests, arrests of dissidents, or police brutality, often resulting in injury or death."
+ },
+ "D01.T05.C02.S02": {
+  "name": "Use lethal force against civilians or protesters",
+  "category": "Violent Repression",
+  "topic": "Domestic Coercion & Enforcement",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve state security forces using deadly force to quell unrest, resulting in casualties and significant human rights escalations."
+ },
+ "D01.T06.C01.S01": {
+  "name": "Use unconventional violence, unspecified",
+  "category": "Unconventional Violence",
+  "topic": "Political & Unconventional Violence (Non-Terrorist)",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": true,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "As a catch-all for unconventional violence, it inherits the intensity of the parent category, typically ranging from localized unrest to serious targeted attacks."
+ },
+ "D01.T06.C01.S02": {
+  "name": "Abduct, hijack or take hostage",
+  "category": "Unconventional Violence",
+  "topic": "Political & Unconventional Violence (Non-Terrorist)",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve criminal kidnappings or hijackings that cause significant disruption, localized trauma, or political leverage, usually resulting in serious security escalations."
+ },
+ "D01.T06.C01.S03": {
+  "name": "Physically assault",
+  "category": "Unconventional Violence",
+  "topic": "Political & Unconventional Violence (Non-Terrorist)",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve targeted physical altercations, street violence, or assaults on officials, often resulting in injury but rarely mass casualties."
+ },
+ "D01.T06.C01.S04": {
+  "name": "Conduct non-military bombing",
+  "category": "Unconventional Violence",
+  "topic": "Political & Unconventional Violence (Non-Terrorist)",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve targeted bombings or IED use by non-state actors or insurgents, causing significant damage, injury, or localized terror."
+ },
+ "D01.T06.C01.S05": {
+  "name": "Use human shield",
+  "category": "Unconventional Violence",
+  "topic": "Political & Unconventional Violence (Non-Terrorist)",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves tactical positioning of combatants near civilians during active combat or urban warfare, often leading to significant casualties and humanitarian crises."
+ },
+ "D01.T06.C01.S06": {
+  "name": "Conduct mass killing, massacre or ethnic cleansing",
+  "category": "Unconventional Violence",
+  "topic": "Political & Unconventional Violence (Non-Terrorist)",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 5,
+  "samples": [
+   5,
+   5,
+   5
+  ],
+  "spread": 0,
+  "rubric_note": "By definition, these events involve mass casualties, systematic targeting of groups, or large-scale atrocities, representing the highest level of human security crisis."
+ },
+ "D01.T06.C02.S01": {
+  "name": "Attempt to assassinate",
+  "category": "Targeted Political Violence",
+  "topic": "Political & Unconventional Violence (Non-Terrorist)",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve high-stakes attempts on leaders or high-profile figures, causing major political instability and severe security crises."
+ },
+ "D01.T06.C02.S02": {
+  "name": "Assassinate",
+  "category": "Targeted Political Violence",
+  "topic": "Political & Unconventional Violence (Non-Terrorist)",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Assassinations are high-impact, lethal acts targeting specific individuals, typically causing significant political instability or severe diplomatic ruptures."
+ },
+ "D01.T07.C01.S01": {
+  "name": "Use conventional military force, unspecified",
+  "category": "Use of Military Force",
+  "topic": "Conventional Military Conflict",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": true,
+  "intensity": 4,
+  "samples": [
+   3,
+   4,
+   4
+  ],
+  "spread": 1,
+  "rubric_note": "As a catch-all for 'Use of Military Force', this covers everything from minor skirmishes to full-scale war, inheriting the parent category's range."
+ },
+ "D01.T07.C01.S02": {
+  "name": "Impose blockade or restrict movement",
+  "category": "Use of Military Force",
+  "topic": "Conventional Military Conflict",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve significant maritime or land-based disruptions, such as naval cordons or border closures, causing measurable economic or humanitarian impact."
+ },
+ "D01.T07.C01.S03": {
+  "name": "Occupy territory",
+  "category": "Use of Military Force",
+  "topic": "Conventional Military Conflict",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 5,
+  "samples": [
+   5,
+   4,
+   5
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve significant troop movements, seizure of strategic areas, or establishing control over a region, representing a major escalation or war."
+ },
+ "D01.T07.C01.S04": {
+  "name": "Violate ceasefire between warring parties (non-border)",
+  "category": "Use of Military Force",
+  "topic": "Conventional Military Conflict",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Violations typically involve localized skirmishes or artillery exchanges that signal a breakdown in diplomacy but rarely trigger immediate full-scale re-escalation."
+ },
+ "D01.T07.C02.S01": {
+  "name": "Fight with small arms and light weapons",
+  "category": "Combat Operations",
+  "topic": "Conventional Military Conflict",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve skirmishes, ambushes, or firefights between armed groups or military units, often resulting in casualties or localized combat."
+ },
+ "D01.T07.C02.S02": {
+  "name": "Fight with artillery and tanks",
+  "category": "Combat Operations",
+  "topic": "Conventional Military Conflict",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve direct kinetic engagement between armored and artillery units, resulting in significant casualties, destruction of hardware, and localized tactical shifts."
+ },
+ "D01.T07.C02.S03": {
+  "name": "Employ aerial weapons or conduct airstrike",
+  "category": "Combat Operations",
+  "topic": "Conventional Military Conflict",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Airstrikes are typically high-intensity combat actions involving kinetic destruction, significant risk of casualties, and direct escalation of hostilities."
+ },
+ "D01.T07.C02.S04": {
+  "name": "Launch missile, rocket or armed-drone strike",
+  "category": "Combat Operations",
+  "topic": "Conventional Military Conflict",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typical strikes involve targeted kinetic actions, ranging from tactical drone hits to significant missile barrages, causing localized destruction or casualties."
+ },
+ "D01.T07.C03.S01": {
+  "name": "Use chemical, biological or radiological weapons",
+  "category": "Weapons of Mass Destruction Use",
+  "topic": "Conventional Military Conflict",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 5,
+  "samples": [
+   5,
+   5,
+   5
+  ],
+  "spread": 0,
+  "rubric_note": "The use of these weapons represents a massive escalation in any conflict, typically involving mass casualties and severe international condemnation."
+ },
+ "D01.T07.C03.S02": {
+  "name": "Use nuclear weapon",
+  "category": "Weapons of Mass Destruction Use",
+  "topic": "Conventional Military Conflict",
+  "domain": "Conflict, Coercion & Security",
+  "catch_all": false,
+  "intensity": 5,
+  "samples": [
+   5,
+   5,
+   5
+  ],
+  "spread": 0,
+  "rubric_note": "The actual use of a nuclear weapon is an existential, extreme event involving mass casualties and global escalation."
+ },
+ "D02.T01.C01.S01": {
+  "name": "Issue statement on bilateral political relations",
+  "category": "Bilateral Communication & Consultation",
+  "topic": "Bilateral Political & Diplomatic Relations",
+  "domain": "Political, Diplomatic & Governance",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves formal diplomatic notes, joint statements, or official expressions of position regarding bilateral ties, which are routine diplomatic tools."
+ },
+ "D02.T01.C01.S02": {
+  "name": "Appeal for diplomatic engagement or political dialogue",
+  "category": "Bilateral Communication & Consultation",
+  "topic": "Bilateral Political & Diplomatic Relations",
+  "domain": "Political, Diplomatic & Governance",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves formal statements or public calls for talks, often occurring during periods of tension or routine diplomatic maintenance."
+ },
+ "D02.T01.C01.S03": {
+  "name": "Consult on bilateral political relations",
+  "category": "Bilateral Communication & Consultation",
+  "topic": "Bilateral Political & Diplomatic Relations",
+  "domain": "Political, Diplomatic & Governance",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve scheduled diplomatic meetings, working group sessions, or routine exchanges of views between officials to maintain standard relations."
+ },
+ "D02.T01.C02.S01": {
+  "name": "Conduct diplomatic visit or state-level cooperation",
+  "category": "Diplomatic Engagement & Agreement",
+  "topic": "Bilateral Political & Diplomatic Relations",
+  "domain": "Political, Diplomatic & Governance",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   2,
+   1
+  ],
+  "spread": 1,
+  "rubric_note": "Most visits are routine diplomacy, scheduled meetings, or symbolic gestures to maintain ties, typically falling under administrative or low-level engagement."
+ },
+ "D02.T01.C02.S02": {
+  "name": "Sign political or diplomatic agreement",
+  "category": "Diplomatic Engagement & Agreement",
+  "topic": "Bilateral Political & Diplomatic Relations",
+  "domain": "Political, Diplomatic & Governance",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   2
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events are formal signings of treaties, MoUs, or joint statements, which are standard tools of diplomacy and usually signify stability."
+ },
+ "D02.T01.C03.S01": {
+  "name": "Demand political reform or diplomatic action",
+  "category": "Bilateral Political Disputes",
+  "topic": "Bilateral Political & Diplomatic Relations",
+  "domain": "Political, Diplomatic & Governance",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve formal diplomatic protests, official statements of concern, or calls for policy changes, which are standard tools of statecraft."
+ },
+ "D02.T01.C03.S02": {
+  "name": "Disapprove of political or diplomatic action",
+  "category": "Bilateral Political Disputes",
+  "topic": "Bilateral Political & Diplomatic Relations",
+  "domain": "Political, Diplomatic & Governance",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   1
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve formal statements of condemnation, summoning ambassadors, or expressing 'concern' regarding policy or actions, which are standard diplomatic tools."
+ },
+ "D02.T01.C03.S03": {
+  "name": "Reject diplomatic proposal or political overture",
+  "category": "Bilateral Political Disputes",
+  "topic": "Bilateral Political & Diplomatic Relations",
+  "domain": "Political, Diplomatic & Governance",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical rejections are diplomatic statements or formal refusals of meetings/treaties, representing routine friction rather than immediate escalation."
+ },
+ "D02.T02.C01.S01": {
+  "name": "Issue statement at UN, summit or international forum",
+  "category": "International Forums",
+  "topic": "Multilateral & International Relations",
+  "domain": "Political, Diplomatic & Governance",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve diplomatic rhetoric, joint declarations, or formal positions which, while significant for policy, are routine parts of international diplomacy."
+ },
+ "D02.T02.C01.S02": {
+  "name": "Consult at multilateral summit, UN session or conference",
+  "category": "International Forums",
+  "topic": "Multilateral & International Relations",
+  "domain": "Political, Diplomatic & Governance",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve scheduled diplomatic meetings, high-level speeches, and consensus-building sessions which are routine parts of international governance."
+ },
+ "D02.T02.C02.S01": {
+  "name": "Cooperate through international organisation or treaty",
+  "category": "Multilateral Cooperation",
+  "topic": "Multilateral & International Relations",
+  "domain": "Political, Diplomatic & Governance",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve routine diplomatic engagement, treaty signings, or standard multilateral meetings, which are generally administrative or symbolic in nature."
+ },
+ "D02.T02.C02.S02": {
+  "name": "Provide material cooperation via international organisation or fund",
+  "category": "Multilateral Cooperation",
+  "topic": "Multilateral & International Relations",
+  "domain": "Political, Diplomatic & Governance",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   2,
+   1,
+   1
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve routine financial contributions, aid pledges, or technical assistance programs through bodies like the UN, IMF, or World Bank."
+ },
+ "D02.T02.C03.S01": {
+  "name": "Disapprove of international organisation action or resolution",
+  "category": "Multilateral Disputes",
+  "topic": "Multilateral & International Relations",
+  "domain": "Political, Diplomatic & Governance",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   2
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve formal diplomatic statements, official protests, or verbal condemnations regarding UN/NGO decisions, which are routine diplomatic tools."
+ },
+ "D02.T02.C03.S02": {
+  "name": "Reject UN resolution, treaty or multilateral proposal",
+  "category": "Multilateral Disputes",
+  "topic": "Multilateral & International Relations",
+  "domain": "Political, Diplomatic & Governance",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   3
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve formal diplomatic disagreements or non-participation in non-binding measures, which are standard tools of statecraft and signaling."
+ },
+ "D02.T03.C01.S01": {
+  "name": "Issue statement on domestic unrest, coup or political crisis",
+  "category": "Political Crisis & Stability",
+  "topic": "Domestic Political Stability",
+  "domain": "Political, Diplomatic & Governance",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   4,
+   2
+  ],
+  "spread": 2,
+  "rubric_note": "Typical events involve official government or opposition condemnations of protests or instability, which are often symbolic or rhetorical rather than active combat."
+ },
+ "D02.T03.C01.S02": {
+  "name": "Appeal for domestic calm, national unity or political stability",
+  "category": "Political Crisis & Stability",
+  "topic": "Domestic Political Stability",
+  "domain": "Political, Diplomatic & Governance",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves official statements or speeches by leaders during periods of tension; usually symbolic or preventative rather than an active crisis."
+ },
+ "D02.T03.C02.S01": {
+  "name": "Demand government resignation, democratic reform or end to repression",
+  "category": "Reform & Repression Disputes",
+  "topic": "Domestic Political Stability",
+  "domain": "Political, Diplomatic & Governance",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve protests or political movements demanding change; intensity ranges from routine rallies to serious unrest or regime-threatening instability."
+ },
+ "D02.T03.C02.S02": {
+  "name": "Disapprove of domestic crackdown, coup or political violence",
+  "category": "Reform & Repression Disputes",
+  "topic": "Domestic Political Stability",
+  "domain": "Political, Diplomatic & Governance",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   2,
+   3
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve international or domestic condemnation, diplomatic statements, or protests regarding government crackdowns or unconstitutional changes in power."
+ },
+ "D02.T04.C01.S01": {
+  "name": "Issue statement on election",
+  "category": "Elections & Electoral Governance",
+  "topic": "Elections, Policy & Legislative Change",
+  "domain": "Political, Diplomatic & Governance",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves formal declarations, candidate positions, or institutional notices regarding election rules, which are routine parts of the democratic process."
+ },
+ "D02.T04.C01.S02": {
+  "name": "Appeal for electoral integrity",
+  "category": "Elections & Electoral Governance",
+  "topic": "Elections, Policy & Legislative Change",
+  "domain": "Political, Diplomatic & Governance",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   2,
+   1
+  ],
+  "spread": 1,
+  "rubric_note": "Typically involves formal statements, legal filings, or public calls for transparency from NGOs or political parties, which are routine in democratic processes."
+ },
+ "D02.T04.C01.S03": {
+  "name": "Consult on election monitoring",
+  "category": "Elections & Electoral Governance",
+  "topic": "Elections, Policy & Legislative Change",
+  "domain": "Political, Diplomatic & Governance",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Consultations are routine administrative or diplomatic procedures used to establish frameworks or invite observers before an election cycle begins."
+ },
+ "D02.T04.C01.S04": {
+  "name": "Concede election or accept electoral outcome",
+  "category": "Elections & Electoral Governance",
+  "topic": "Elections, Policy & Legislative Change",
+  "domain": "Political, Diplomatic & Governance",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typically a routine, symbolic, and administrative act that signals the peaceful transfer of power and stabilizes the political transition."
+ },
+ "D02.T04.C02.S01": {
+  "name": "Issue statement on policy shift or legislative reform",
+  "category": "Policy & Legislative Reform",
+  "topic": "Elections, Policy & Legislative Change",
+  "domain": "Political, Diplomatic & Governance",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve official announcements, white papers, or public declarations regarding proposed changes, which are administrative and non-disruptive."
+ },
+ "D02.T04.C02.S02": {
+  "name": "Appeal for policy reform or legislative action",
+  "category": "Policy & Legislative Reform",
+  "topic": "Elections, Policy & Legislative Change",
+  "domain": "Political, Diplomatic & Governance",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve public statements, petitions, or formal requests by NGOs or political actors, which are routine parts of democratic processes."
+ },
+ "D02.T04.C02.S03": {
+  "name": "Consult on policy coordination or reform agenda",
+  "category": "Policy & Legislative Reform",
+  "topic": "Elections, Policy & Legislative Change",
+  "domain": "Political, Diplomatic & Governance",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve administrative announcements, public comment periods, or scheduled meetings to discuss upcoming legislative or regulatory changes."
+ },
+ "D02.T04.C02.S04": {
+  "name": "Yield on policy dispute or accept legislative compromise",
+  "category": "Policy & Legislative Reform",
+  "topic": "Elections, Policy & Legislative Change",
+  "domain": "Political, Diplomatic & Governance",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve standard parliamentary debates, committee negotiations, or public disagreements over specific clauses before a vote."
+ },
+ "D02.T04.C03.S01": {
+  "name": "Disapprove of election result or policy reversal",
+  "category": "Election & Policy Disputes",
+  "topic": "Elections, Policy & Legislative Change",
+  "domain": "Political, Diplomatic & Governance",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   2,
+   3
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve formal political protests, legal challenges, or official statements of non-recognition, which are notable but rarely cause immediate systemic collapse."
+ },
+ "D02.T04.C03.S02": {
+  "name": "Reject election outcome, policy proposal or reform package",
+  "category": "Election & Policy Disputes",
+  "topic": "Elections, Policy & Legislative Change",
+  "domain": "Political, Diplomatic & Governance",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve formal legal challenges, political protests, or official statements of non-recognition following a vote or legislative decision."
+ },
+ "D03.T01.C01.S01": {
+  "name": "Issue statement on economic, trade, sanctions or tariff policy",
+  "category": "Economic Communication & Cooperation",
+  "topic": "Economic, Trade & Sanctions Relations",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events are official announcements, policy clarifications, or diplomatic statements regarding trade stances or sanctions regimes."
+ },
+ "D03.T01.C01.S02": {
+  "name": "Express economic or trade cooperation intent",
+  "category": "Economic Communication & Cooperation",
+  "topic": "Economic, Trade & Sanctions Relations",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve joint statements, MOUs, or diplomatic declarations of intent to cooperate, which are routine and symbolic in nature."
+ },
+ "D03.T01.C01.S03": {
+  "name": "Conclude trade deal, investment or material economic cooperation",
+  "category": "Economic Communication & Cooperation",
+  "topic": "Economic, Trade & Sanctions Relations",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   1
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve formalizing agreements, signing MOUs, or announcing joint ventures, which are standard administrative milestones in international relations."
+ },
+ "D03.T01.C02.S01": {
+  "name": "Provide economic aid or financial assistance",
+  "category": "Economic Assistance & Concessions",
+  "topic": "Economic, Trade & Sanctions Relations",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve routine bilateral aid packages, development loans, or scheduled financial assistance programs, which are generally administrative or policy-driven."
+ },
+ "D03.T01.C02.S02": {
+  "name": "Yield on economic, trade or sanctions dispute",
+  "category": "Economic Assistance & Concessions",
+  "topic": "Economic, Trade & Sanctions Relations",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve measurable shifts in trade terms, tariff adjustments, or concessions made to resolve or escalate a specific dispute."
+ },
+ "D03.T01.C03.S01": {
+  "name": "Demand economic concession, trade action, sanctions enforcement or tariff compliance",
+  "category": "Economic Disputes & Demands",
+  "topic": "Economic, Trade & Sanctions Relations",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   3
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve formal diplomatic requests, policy shifts, or notifications of non-compliance, often serving as precursors to or escalations of trade friction."
+ },
+ "D03.T01.C03.S02": {
+  "name": "Disapprove of economic, trade, sanctions or tariff policy",
+  "category": "Economic Disputes & Demands",
+  "topic": "Economic, Trade & Sanctions Relations",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve formal diplomatic protests, official statements of disapproval, or rhetorical condemnations of foreign policies without immediate retaliatory action."
+ },
+ "D03.T01.C03.S03": {
+  "name": "Reject trade deal, economic proposal or sanctions or pressure proposal",
+  "category": "Economic Disputes & Demands",
+  "topic": "Economic, Trade & Sanctions Relations",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve formal diplomatic rejections or official statements refusing specific terms, which are routine diplomatic maneuvers rather than immediate escalations."
+ },
+ "D03.T01.C04.S01": {
+  "name": "Announce or change tariff, customs duty or trade regime (non-coercive)",
+  "category": "Trade Measures & Regulation",
+  "topic": "Economic, Trade & Sanctions Relations",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve routine adjustments to tariff schedules, administrative updates to customs procedures, or standard policy announcements regarding trade regimes."
+ },
+ "D03.T01.C04.S02": {
+  "name": "Impose anti-dumping duty, safeguard or import/export restriction (non-coercive)",
+  "category": "Trade Measures & Regulation",
+  "topic": "Economic, Trade & Sanctions Relations",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve regulatory adjustments, tariff implementations, or quota changes to protect domestic industries, representing measurable economic friction."
+ },
+ "D03.T02.C01.S01": {
+  "name": "Issue statement on BRI project or policy",
+  "category": "BRI Policy, Cooperation & Financing",
+  "topic": "Belt & Road Initiative (incl. CPEC)",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves official diplomatic statements, policy updates, or expressions of support/concern, which are routine administrative or symbolic communications."
+ },
+ "D03.T02.C01.S02": {
+  "name": "Express BRI infrastructure or investment cooperation intent",
+  "category": "BRI Policy, Cooperation & Financing",
+  "topic": "Belt & Road Initiative (incl. CPEC)",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve official statements, MOUs, or high-level diplomatic declarations of intent to cooperate on projects."
+ },
+ "D03.T02.C01.S03": {
+  "name": "Conclude BRI agreement or material cooperation",
+  "category": "BRI Policy, Cooperation & Financing",
+  "topic": "Belt & Road Initiative (incl. CPEC)",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve signing MOUs, formalizing trade protocols, or finalizing financing frameworks, representing significant but routine diplomatic and economic milestones."
+ },
+ "D03.T02.C01.S04": {
+  "name": "Provide BRI funding, loan or development aid",
+  "category": "BRI Policy, Cooperation & Financing",
+  "topic": "Belt & Road Initiative (incl. CPEC)",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve official announcements of credit lines, loan agreements, or development grants for infrastructure projects, representing routine economic policy execution."
+ },
+ "D03.T02.C02.S01": {
+  "name": "Demand BRI renegotiation or accountability",
+  "category": "BRI Disputes",
+  "topic": "Belt & Road Initiative (incl. CPEC)",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves diplomatic protests, formal requests for debt restructuring, or legal challenges regarding contract terms and transparency."
+ },
+ "D03.T02.C02.S02": {
+  "name": "Disapprove of BRI project or debt terms",
+  "category": "BRI Disputes",
+  "topic": "Belt & Road Initiative (incl. CPEC)",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve diplomatic statements, NGO reports, or political opposition criticizing terms, which are notable but rarely cause immediate systemic disruption."
+ },
+ "D03.T02.C02.S03": {
+  "name": "Reject or cancel BRI project or agreement",
+  "category": "BRI Disputes",
+  "topic": "Belt & Road Initiative (incl. CPEC)",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve formal government rejections, contract terminations, or debt restructuring disputes, representing a significant rupture in bilateral economic relations."
+ },
+ "D03.T03.C01.S01": {
+  "name": "Issue statement on energy, oil, gas or nuclear-energy policy",
+  "category": "Energy Policy & Cooperation",
+  "topic": "Energy Security",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events are official government declarations, policy white papers, or diplomatic stances regarding energy strategy, which are administrative in nature."
+ },
+ "D03.T03.C01.S02": {
+  "name": "Cooperate on energy supply or energy infrastructure",
+  "category": "Energy Policy & Cooperation",
+  "topic": "Energy Security",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   2,
+   1,
+   1
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve bilateral agreements, joint infrastructure projects, or technical cooperation frameworks, which are generally routine diplomatic or commercial activities."
+ },
+ "D03.T03.C01.S03": {
+  "name": "Conclude energy trade, oil deal or LNG shipment",
+  "category": "Energy Policy & Cooperation",
+  "topic": "Energy Security",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "These are standard commercial or diplomatic transactions. While significant for markets, they are routine components of global energy trade."
+ },
+ "D03.T03.C01.S04": {
+  "name": "Provide energy aid, subsidy or infrastructure investment",
+  "category": "Energy Policy & Cooperation",
+  "topic": "Energy Security",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve routine policy announcements, budget allocations, or bilateral investment agreements, which are standard administrative or diplomatic actions."
+ },
+ "D03.T03.C02.S01": {
+  "name": "Disrupt or interrupt energy supply",
+  "category": "Energy Security Incidents",
+  "topic": "Energy Security",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events range from localized grid failures and pipeline maintenance to significant supply cuts or blockades used as geopolitical leverage."
+ },
+ "D03.T03.C02.S02": {
+  "name": "Sabotage or attack energy infrastructure (physical)",
+  "category": "Energy Security Incidents",
+  "topic": "Energy Security",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve physical attacks on pipelines, grids, or refineries, causing significant disruption, economic damage, or localized energy shortages."
+ },
+ "D03.T03.C02.S03": {
+  "name": "Investigate energy infrastructure incident",
+  "category": "Energy Security Incidents",
+  "topic": "Energy Security",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   3,
+   4,
+   4
+  ],
+  "spread": 1,
+  "rubric_note": "Typical investigations follow physical damage, cyberattacks, or supply disruptions to pipelines/grids, usually representing a notable escalation or serious security breach."
+ },
+ "D03.T03.C03.S01": {
+  "name": "Demand energy supply guarantee or production action",
+  "category": "Energy Policy Disputes",
+  "topic": "Energy Security",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve diplomatic friction or policy shifts regarding supply reliability, often resulting in measurable economic or geopolitical tension."
+ },
+ "D03.T03.C03.S02": {
+  "name": "Disapprove of energy policy, nuclear-energy programme or fuel pricing",
+  "category": "Energy Policy Disputes",
+  "topic": "Energy Security",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve political debates, legislative disagreements, or public protests regarding energy transitions, pricing, or nuclear projects, usually without immediate systemic disruption."
+ },
+ "D03.T03.C03.S03": {
+  "name": "Reject energy deal or supply agreement",
+  "category": "Energy Policy Disputes",
+  "topic": "Energy Security",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Rejecting a deal is a significant diplomatic or economic signal that disrupts market expectations and signals tension, typically warranting a notable rating."
+ },
+ "D03.T04.C01.S01": {
+  "name": "Issue statement on port, border crossing, economic zone, pipeline or railway",
+  "category": "Infrastructure Statements & Consultation",
+  "topic": "Infrastructure, Supply Chains & Strategic Locations",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve official announcements regarding project status, regulatory changes, or public consultations, which are administrative or symbolic in nature."
+ },
+ "D03.T04.C01.S02": {
+  "name": "Consult on infrastructure project or transit access",
+  "category": "Infrastructure Statements & Consultation",
+  "topic": "Infrastructure, Supply Chains & Strategic Locations",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve public notices, stakeholder meetings, or regulatory requests for feedback on proposed projects, which are routine administrative processes."
+ },
+ "D03.T04.C02.S01": {
+  "name": "Cooperate on port, pipeline, railway or corridor project",
+  "category": "Infrastructure Cooperation",
+  "topic": "Infrastructure, Supply Chains & Strategic Locations",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve MOUs, joint planning, or funding agreements for large-scale connectivity projects, which are significant but generally non-confrontational."
+ },
+ "D03.T04.C02.S02": {
+  "name": "Conclude infrastructure investment or construction agreement",
+  "category": "Infrastructure Cooperation",
+  "topic": "Infrastructure, Supply Chains & Strategic Locations",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "These are typically formal, administrative milestones or policy announcements regarding long-term projects, representing routine economic activity rather than immediate crises."
+ },
+ "D03.T04.C03.S01": {
+  "name": "Report infrastructure risk or project delay",
+  "category": "Infrastructure Incidents & Disruption",
+  "topic": "Infrastructure, Supply Chains & Strategic Locations",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve administrative updates, technical setbacks, or logistical delays that do not immediately threaten systemic stability or security."
+ },
+ "D03.T04.C03.S02": {
+  "name": "Disrupt supply chain or land/air logistics route",
+  "category": "Infrastructure Incidents & Disruption",
+  "topic": "Infrastructure, Supply Chains & Strategic Locations",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   3
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve targeted blockades, major port/canal closures, or significant route disruptions due to conflict or sabotage, causing measurable economic impact."
+ },
+ "D03.T04.C03.S03": {
+  "name": "Investigate infrastructure failure or incident",
+  "category": "Infrastructure Incidents & Disruption",
+  "topic": "Infrastructure, Supply Chains & Strategic Locations",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   2,
+   3
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve localized technical failures, accidents, or minor damage causing temporary disruption, rather than coordinated attacks or systemic collapses."
+ },
+ "D03.T04.C04.S01": {
+  "name": "Demand infrastructure repair, supply-chain restoration or transit access",
+  "category": "Infrastructure Disputes",
+  "topic": "Infrastructure, Supply Chains & Strategic Locations",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves diplomatic requests, formal complaints, or negotiations regarding logistics bottlenecks or damaged transit routes, often lacking immediate kinetic escalation."
+ },
+ "D03.T04.C04.S02": {
+  "name": "Reject or cancel infrastructure project or deal",
+  "category": "Infrastructure Disputes",
+  "topic": "Infrastructure, Supply Chains & Strategic Locations",
+  "domain": "Economic, Trade & Infrastructure",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves policy shifts, contract terminations, or regulatory blocks, often resulting in significant economic friction or diplomatic tension."
+ },
+ "D04.T01.C01.S01": {
+  "name": "Issue statement on maritime security or shipping route",
+  "category": "Maritime Statements & Cooperation",
+  "topic": "Maritime Security Policy & Diplomacy",
+  "domain": "Maritime Security & Operations",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   2,
+   1,
+   1
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events are formal diplomatic declarations, joint statements, or official warnings regarding maritime norms, which are generally symbolic or low-level policy signals."
+ },
+ "D04.T01.C01.S02": {
+  "name": "Express naval or maritime security cooperation intent",
+  "category": "Maritime Statements & Cooperation",
+  "topic": "Maritime Security Policy & Diplomacy",
+  "domain": "Maritime Security & Operations",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve joint statements, diplomatic communiqu\u00e9s, or expressions of intent to cooperate, which are routine diplomatic tools."
+ },
+ "D04.T01.C01.S03": {
+  "name": "Conclude maritime cooperation or reopen strait",
+  "category": "Maritime Statements & Cooperation",
+  "topic": "Maritime Security Policy & Diplomacy",
+  "domain": "Maritime Security & Operations",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Reopening a strait or concluding cooperation represents a significant shift in maritime diplomacy or geopolitical tension, typically involving formal treaty changes or de-escalation."
+ },
+ "D04.T01.C01.S04": {
+  "name": "Report maritime security development, unspecified",
+  "category": "Maritime Statements & Cooperation",
+  "topic": "Maritime Security Policy & Diplomacy",
+  "domain": "Maritime Security & Operations",
+  "catch_all": true,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "As a catch-all for maritime statements and cooperation, typical events range from routine diplomatic notices to notable joint exercises or agreements."
+ },
+ "D04.T01.C02.S01": {
+  "name": "Demand maritime access or shipping compliance",
+  "category": "Maritime Disputes & Demands",
+  "topic": "Maritime Security Policy & Diplomacy",
+  "domain": "Maritime Security & Operations",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve diplomatic protests, formal demands for freedom of navigation, or regulatory notices regarding shipping lanes and compliance."
+ },
+ "D04.T01.C02.S02": {
+  "name": "Disapprove of maritime action or naval deployment",
+  "category": "Maritime Disputes & Demands",
+  "topic": "Maritime Security Policy & Diplomacy",
+  "domain": "Maritime Security & Operations",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   1
+  ],
+  "spread": 1,
+  "rubric_note": "Typically involves formal diplomatic protests, statements of condemnation, or official warnings regarding naval movements or maritime enforcement."
+ },
+ "D04.T02.C01.S01": {
+  "name": "Conduct naval task group operations",
+  "category": "Fleet Operations & Deployment",
+  "topic": "Naval Operations & Exercises",
+  "domain": "Maritime Security & Operations",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve routine training, multi-national exercises, or standard deployments, which are notable but generally non-confrontational or escalatory."
+ },
+ "D04.T02.C01.S02": {
+  "name": "Conduct overseas naval deployment or port call",
+  "category": "Fleet Operations & Deployment",
+  "topic": "Naval Operations & Exercises",
+  "domain": "Maritime Security & Operations",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve routine port visits, goodwill cruises, or scheduled deployments for training or presence, which are standard maritime diplomatic/operational procedures."
+ },
+ "D04.T02.C02.S01": {
+  "name": "Conduct naval or maritime exercise",
+  "category": "Naval Exercises & Firings",
+  "topic": "Naval Operations & Exercises",
+  "domain": "Maritime Security & Operations",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical exercises range from routine training drills and interoperability exercises to large-scale, high-intensity combat simulations involving live fire."
+ },
+ "D04.T02.C02.S02": {
+  "name": "Conduct naval missile or weapon firing",
+  "category": "Naval Exercises & Firings",
+  "topic": "Naval Operations & Exercises",
+  "domain": "Maritime Security & Operations",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   2,
+   3,
+   3
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve scheduled live-fire drills or testing, often used for deterrence or training, usually resulting in localized maritime notices."
+ },
+ "D04.T03.C01.S01": {
+  "name": "Convene maritime forum or security dialogue",
+  "category": "Maritime Institutions & Dialogues",
+  "topic": "Maritime Domain Awareness & Institutions",
+  "domain": "Maritime Security & Operations",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "These are typically scheduled diplomatic meetings, working groups, or multilateral summits aimed at cooperation, which are routine administrative or symbolic events."
+ },
+ "D04.T03.C01.S02": {
+  "name": "Establish maritime institution, agency or coordination mechanism",
+  "category": "Maritime Institutions & Dialogues",
+  "topic": "Maritime Domain Awareness & Institutions",
+  "domain": "Maritime Security & Operations",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve the formal creation of new agencies, task forces, or regulatory bodies, which are administrative and structural in nature."
+ },
+ "D04.T03.C02.S01": {
+  "name": "Develop or deploy maritime domain awareness capability (surveillance, tracking, information fusion)",
+  "category": "Domain Awareness Capability",
+  "topic": "Maritime Domain Awareness & Institutions",
+  "domain": "Maritime Security & Operations",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve procurement announcements, technical upgrades, or new sensor deployments, which are routine administrative or policy-driven developments."
+ },
+ "D04.T03.C02.S02": {
+  "name": "Develop or deploy underwater domain awareness capability (sonar, seabed sensors)",
+  "category": "Domain Awareness Capability",
+  "topic": "Maritime Domain Awareness & Institutions",
+  "domain": "Maritime Security & Operations",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve procurement announcements, testing of new sensor arrays, or deployment of monitoring systems, which are routine defense developments."
+ },
+ "D04.T04.C01.S01": {
+  "name": "Develop, induct or operate unmanned surface vessels",
+  "category": "Unmanned & Undersea Platforms",
+  "topic": "Undersea, Unmanned & Survey Systems",
+  "domain": "Maritime Security & Operations",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve routine testing, procurement announcements, or standard maritime patrols using USVs, which are generally non-confrontational."
+ },
+ "D04.T04.C01.S02": {
+  "name": "Develop, induct or operate unmanned underwater vehicles",
+  "category": "Unmanned & Undersea Platforms",
+  "topic": "Undersea, Unmanned & Survey Systems",
+  "domain": "Maritime Security & Operations",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve routine testing, procurement announcements, or standard deployment of UUVs for survey or monitoring purposes."
+ },
+ "D04.T04.C01.S03": {
+  "name": "Develop, induct or operate remotely operated vehicles",
+  "category": "Unmanned & Undersea Platforms",
+  "topic": "Undersea, Unmanned & Survey Systems",
+  "domain": "Maritime Security & Operations",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve routine procurement, technical testing, or standard commercial/scientific deployment of ROVs, which are non-confrontational activities."
+ },
+ "D04.T04.C01.S04": {
+  "name": "Build, launch, commission or deploy submarine or submersible",
+  "category": "Unmanned & Undersea Platforms",
+  "topic": "Undersea, Unmanned & Survey Systems",
+  "domain": "Maritime Security & Operations",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   1
+  ],
+  "spread": 2,
+  "rubric_note": "Deployment or commissioning of submersibles is a significant strategic move, often signaling increased maritime presence or operational readiness."
+ },
+ "D04.T04.C02.S01": {
+  "name": "Conduct marine scientific research",
+  "category": "Research & Survey Activity",
+  "topic": "Undersea, Unmanned & Survey Systems",
+  "domain": "Maritime Security & Operations",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves routine scientific data collection, mapping, or environmental studies, often conducted under international or national regulatory frameworks."
+ },
+ "D04.T04.C02.S02": {
+  "name": "Conduct hydrographic or seabed survey",
+  "category": "Research & Survey Activity",
+  "topic": "Undersea, Unmanned & Survey Systems",
+  "domain": "Maritime Security & Operations",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   2
+  ],
+  "spread": 1,
+  "rubric_note": "Typical activities are routine scientific, commercial, or navigational mapping missions, often scheduled and non-confrontational."
+ },
+ "D04.T05.C01.S01": {
+  "name": "Attack, seize, harass or block a merchant or naval vessel",
+  "category": "Incidents at Sea & Route Disruption",
+  "topic": "Maritime Incidents & Shipping Security",
+  "domain": "Maritime Security & Operations",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve kinetic actions like boarding, hijacking, or missile strikes on vessels, causing significant disruption or loss of life."
+ },
+ "D04.T05.C01.S02": {
+  "name": "Conduct piracy or armed robbery at sea",
+  "category": "Incidents at Sea & Route Disruption",
+  "topic": "Maritime Incidents & Shipping Security",
+  "domain": "Maritime Security & Operations",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   4
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve boarding attempts, small-scale armed robberies, or kidnappings for ransom, often causing localized disruption or significant financial loss."
+ },
+ "D04.T05.C01.S03": {
+  "name": "Disrupt, divert or close a shipping route or chokepoint",
+  "category": "Incidents at Sea & Route Disruption",
+  "topic": "Maritime Incidents & Shipping Security",
+  "domain": "Maritime Security & Operations",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve significant naval operations, piracy-driven rerouting, or geopolitical closures of straits, causing major global trade disruptions."
+ },
+ "D05.T01.C01.S01": {
+  "name": "Issue statement on defence or military relations",
+  "category": "Defence Relations & Dialogue",
+  "topic": "Defence Relations & Cooperation",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events are formal diplomatic communications, official condemnations, or expressions of solidarity, which are primarily symbolic or rhetorical in nature."
+ },
+ "D05.T01.C01.S02": {
+  "name": "Consult on security alliance or military strategy",
+  "category": "Defence Relations & Dialogue",
+  "topic": "Defence Relations & Cooperation",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   1,
+   2
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve high-level diplomatic meetings, joint strategic reviews, or formal consultations between allies to align interests."
+ },
+ "D05.T01.C01.S03": {
+  "name": "Conduct defence diplomacy visit or military-to-military engagement",
+  "category": "Defence Relations & Dialogue",
+  "topic": "Defence Relations & Cooperation",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Most visits and engagements are routine diplomatic tools for building rapport, scheduled meetings, or standard bilateral cooperation exercises."
+ },
+ "D05.T01.C02.S01": {
+  "name": "Express defence, arms or training cooperation intent",
+  "category": "Defence Cooperation & Agreements",
+  "topic": "Defence Relations & Cooperation",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   1,
+   2,
+   2
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve official statements, MOUs, or announcements of intent to cooperate, which are routine diplomatic or administrative actions."
+ },
+ "D05.T01.C02.S02": {
+  "name": "Sign defence pact or joint exercise agreement",
+  "category": "Defence Cooperation & Agreements",
+  "topic": "Defence Relations & Cooperation",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve formalizing bilateral or multilateral security frameworks and planning scheduled military drills, representing routine diplomatic and strategic alignment."
+ },
+ "D05.T01.C02.S03": {
+  "name": "Conclude arms transfer or defence procurement deal",
+  "category": "Defence Cooperation & Agreements",
+  "topic": "Defence Relations & Cooperation",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve formalizing contracts or procurement agreements, which are significant policy shifts but generally routine administrative or economic milestones."
+ },
+ "D05.T01.C03.S01": {
+  "name": "Demand military withdrawal or defence policy change",
+  "category": "Defence Disputes",
+  "topic": "Defence Relations & Cooperation",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves diplomatic protests or formal demands from states/groups, often serving as a precursor to or signal of escalating tension."
+ },
+ "D05.T01.C03.S02": {
+  "name": "Disapprove of military action, arms sale or defence policy",
+  "category": "Defence Disputes",
+  "topic": "Defence Relations & Cooperation",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves diplomatic protests, official statements of condemnation, or formal expressions of concern regarding specific policies or sales."
+ },
+ "D05.T02.C01.S01": {
+  "name": "Announce military acquisition or arms-sale programme",
+  "category": "Acquisition, Industry & Testing",
+  "topic": "Defence Capabilities & Acquisition",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve official announcements of contracts, procurement programs, or export agreements, which are standard administrative/policy milestones."
+ },
+ "D05.T02.C01.S02": {
+  "name": "Announce defence joint venture or indigenisation programme",
+  "category": "Acquisition, Industry & Testing",
+  "topic": "Defence Capabilities & Acquisition",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "These are typically strategic policy or industrial announcements that signal long-term shifts but do not involve immediate kinetic or disruptive action."
+ },
+ "D05.T02.C01.S03": {
+  "name": "Conduct test or trial of a military system (other than missile or air defence)",
+  "category": "Acquisition, Industry & Testing",
+  "topic": "Defence Capabilities & Acquisition",
+  "domain": "Military & Defence",
+  "catch_all": true,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve routine testing of new hardware or software to verify performance, usually resulting in technical reports rather than geopolitical shifts."
+ },
+ "D05.T02.C02.S01": {
+  "name": "Develop, test, induct or deploy missile system",
+  "category": "Missile & Air Defence Systems",
+  "topic": "Defence Capabilities & Acquisition",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Events range from routine testing and procurement announcements to significant strategic shifts via new deployments or successful missile tests."
+ },
+ "D05.T02.C02.S02": {
+  "name": "Develop, test, induct or deploy air defence system",
+  "category": "Missile & Air Defence Systems",
+  "topic": "Defence Capabilities & Acquisition",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve routine procurement announcements, scheduled testing, or incremental deployment of hardware, which are standard administrative or policy-driven military activities."
+ },
+ "D05.T02.C03.S01": {
+  "name": "Develop, induct or use UAS or counter-drone system",
+  "category": "Unmanned & Loitering Systems",
+  "topic": "Defence Capabilities & Acquisition",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Events range from routine procurement announcements and testing to the actual deployment of drones in active combat zones."
+ },
+ "D05.T02.C03.S02": {
+  "name": "Develop, induct or use loitering munitions",
+  "category": "Unmanned & Loitering Systems",
+  "topic": "Defence Capabilities & Acquisition",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve procurement announcements, testing of new models, or tactical deployment in active conflicts, representing notable shifts in capability."
+ },
+ "D05.T02.C04.S01": {
+  "name": "Develop or deploy military optical-fibre or backbone network",
+  "category": "Military Communications",
+  "topic": "Defence Capabilities & Acquisition",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve long-term procurement, technical upgrades, or infrastructure announcements, which are routine administrative or strategic planning processes."
+ },
+ "D05.T02.C04.S02": {
+  "name": "Develop or deploy secure military communication or encryption system",
+  "category": "Military Communications",
+  "topic": "Defence Capabilities & Acquisition",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve procurement announcements, testing milestones, or technical upgrades, which are routine administrative or policy-driven developments."
+ },
+ "D05.T02.C05.S01": {
+  "name": "Announce defence budget or military expenditure",
+  "category": "Defence Budget & Policy",
+  "topic": "Defence Capabilities & Acquisition",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   2,
+   1,
+   1
+  ],
+  "spread": 1,
+  "rubric_note": "Typically involves routine government announcements, legislative approvals, or scheduled fiscal planning documents with predictable economic implications."
+ },
+ "D05.T02.C05.S02": {
+  "name": "Announce defence policy, doctrine or procurement reform",
+  "category": "Defence Budget & Policy",
+  "topic": "Defence Capabilities & Acquisition",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events are administrative announcements regarding strategic shifts, new procurement frameworks, or policy updates, which are routine government functions."
+ },
+ "D05.T03.C01.S01": {
+  "name": "Conduct military training programme",
+  "category": "Training & Exercises",
+  "topic": "Military Operations, Deployment & Logistics",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events are routine drills, scheduled training cycles, or periodic readiness exercises, which are standard military functions."
+ },
+ "D05.T03.C01.S02": {
+  "name": "Conduct land, air or joint military exercise (non-naval lead)",
+  "category": "Training & Exercises",
+  "topic": "Military Operations, Deployment & Logistics",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical exercises are scheduled, routine training events used for readiness or interoperability, often announced in advance with limited geopolitical escalation."
+ },
+ "D05.T03.C02.S01": {
+  "name": "Deploy or re-deploy military forces (routine or planned)",
+  "category": "Deployment & Force Structure",
+  "topic": "Military Operations, Deployment & Logistics",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve scheduled rotations, training exercises, or standard troop movements that do not signal immediate conflict or escalation."
+ },
+ "D05.T03.C02.S02": {
+  "name": "Restructure forces, commands or formations",
+  "category": "Deployment & Force Structure",
+  "topic": "Military Operations, Deployment & Logistics",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves administrative reorganizations, base closures, or command shifts, which are routine institutional processes rather than immediate combat escalations."
+ },
+ "D05.T03.C02.S03": {
+  "name": "Hold border or flag meeting between militaries",
+  "category": "Deployment & Force Structure",
+  "topic": "Military Operations, Deployment & Logistics",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "These are routine diplomatic or de-confliction measures used to prevent accidental escalation, typically involving scheduled meetings or standard border monitoring."
+ },
+ "D05.T03.C03.S01": {
+  "name": "Construct, upgrade or damage military infrastructure",
+  "category": "Military Infrastructure & Logistics",
+  "topic": "Military Operations, Deployment & Logistics",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events range from routine construction/upgrades (2) to kinetic damage or sabotage of facilities (4), depending on the geopolitical context."
+ },
+ "D05.T03.C03.S02": {
+  "name": "Build up or report on fuel, ammunition and equipment storage",
+  "category": "Military Infrastructure & Logistics",
+  "topic": "Military Operations, Deployment & Logistics",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves routine logistics reports, inventory updates, or scheduled storage expansions, which are administrative or minor policy announcements."
+ },
+ "D05.T03.C03.S03": {
+  "name": "Issue NOTAM or airspace closure (underlying event not stated)",
+  "category": "Military Infrastructure & Logistics",
+  "topic": "Military Operations, Deployment & Logistics",
+  "domain": "Military & Defence",
+  "catch_all": true,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "NOTAMs and airspace closures are routine administrative procedures for flight safety, training, or scheduled exercises, typically carrying low operational impact."
+ },
+ "D05.T03.C04.S01": {
+  "name": "Hold military ceremonial or commemorative event",
+  "category": "Military Events & Expos",
+  "topic": "Military Operations, Deployment & Logistics",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "These are routine, symbolic, or scheduled events such as parades, wreath-layings, or anniversaries, typically lacking operational impact."
+ },
+ "D05.T03.C04.S02": {
+  "name": "Hold defence expo or trade show",
+  "category": "Military Events & Expos",
+  "topic": "Military Operations, Deployment & Logistics",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "These are scheduled, non-combat events for industry networking and equipment demonstration, typically involving routine commercial and diplomatic activity."
+ },
+ "D05.T03.C05.S01": {
+  "name": "Report military accident, crash or non-combat casualty",
+  "category": "Military Incidents & Personnel",
+  "topic": "Military Operations, Deployment & Logistics",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   2,
+   3
+  ],
+  "spread": 1,
+  "rubric_note": "Typically involves equipment loss or service member injury/death due to error or malfunction, causing localized impact but rarely escalating geopolitically."
+ },
+ "D05.T03.C05.S02": {
+  "name": "Appoint, replace or retire senior military leadership",
+  "category": "Military Incidents & Personnel",
+  "topic": "Military Operations, Deployment & Logistics",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "These are typically routine administrative or political processes, such as scheduled rotations, retirements, or standard leadership reshuffles."
+ },
+ "D05.T04.C01.S01": {
+  "name": "Conduct nuclear test explosion or announce nuclear testing",
+  "category": "Nuclear & Strategic Forces",
+  "topic": "Nuclear, Strategic & Arms Control",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Nuclear tests are major strategic escalations that signal high-level military intent and violate international norms, typically causing significant geopolitical tension."
+ },
+ "D05.T04.C01.S02": {
+  "name": "Announce nuclear doctrine, posture or strategic-force development",
+  "category": "Nuclear & Strategic Forces",
+  "topic": "Nuclear, Strategic & Arms Control",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves policy updates, modernization plans, or strategic shifts, which are significant geopolitical signals but rarely immediate kinetic escalations."
+ },
+ "D05.T04.C01.S03": {
+  "name": "Report nuclear proliferation or illicit WMD-technology transfer",
+  "category": "Nuclear & Strategic Forces",
+  "topic": "Nuclear, Strategic & Arms Control",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typical reports involve intelligence leaks, UN monitoring findings, or seizure of dual-use components, representing significant geopolitical escalations or serious security threats."
+ },
+ "D05.T04.C02.S01": {
+  "name": "Issue statement or consult on arms control or non-proliferation",
+  "category": "Arms Control & Non-Proliferation",
+  "topic": "Nuclear, Strategic & Arms Control",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve diplomatic rhetoric, formal statements, or scheduled consultative meetings regarding treaty compliance or non-proliferation norms."
+ },
+ "D05.T04.C02.S02": {
+  "name": "Conclude, extend or withdraw from an arms-control or non-proliferation agreement",
+  "category": "Arms Control & Non-Proliferation",
+  "topic": "Nuclear, Strategic & Arms Control",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "These are major geopolitical shifts that fundamentally alter global security architectures, often involving high-stakes diplomatic ruptures or significant treaty changes."
+ },
+ "D05.T04.C02.S03": {
+  "name": "Demand, disapprove or reject an arms-control or non-proliferation measure",
+  "category": "Arms Control & Non-Proliferation",
+  "topic": "Nuclear, Strategic & Arms Control",
+  "domain": "Military & Defence",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   2
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve diplomatic statements, formal protests, or official rejections of treaties/resolutions, which are routine diplomatic signaling."
+ },
+ "D06.T01.C01.S01": {
+  "name": "Issue statement on border dispute or territorial claim",
+  "category": "Border Statements & Negotiation",
+  "topic": "Border & Territorial Affairs",
+  "domain": "Borders, Territory & Transboundary Resources",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves diplomatic protests, formal statements, or official rhetoric regarding disputed lines, which are routine tools of statecraft."
+ },
+ "D06.T01.C01.S02": {
+  "name": "Negotiate border management or territorial settlement (diplomatic or ministerial level)",
+  "category": "Border Statements & Negotiation",
+  "topic": "Border & Territorial Affairs",
+  "domain": "Borders, Territory & Transboundary Resources",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve high-level diplomatic discussions or formal meetings to resolve disputes or coordinate management, which are standard diplomatic processes."
+ },
+ "D06.T01.C01.S03": {
+  "name": "Conclude border agreement or demarcation",
+  "category": "Border Statements & Negotiation",
+  "topic": "Border & Territorial Affairs",
+  "domain": "Borders, Territory & Transboundary Resources",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   2
+  ],
+  "spread": 1,
+  "rubric_note": "Finalizing a border agreement is a significant diplomatic milestone that resolves long-standing disputes and formalizes territorial sovereignty."
+ },
+ "D06.T01.C02.S01": {
+  "name": "Conduct border incursion, clash, firing or ceasefire violation along a land border or LoC",
+  "category": "Border & Maritime Boundary Incidents",
+  "topic": "Border & Territorial Affairs",
+  "domain": "Borders, Territory & Transboundary Resources",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve localized skirmishes, small-arms fire, or incursions that cause immediate tension but rarely trigger full-scale war."
+ },
+ "D06.T01.C02.S02": {
+  "name": "Conduct maritime boundary or EEZ violation",
+  "category": "Border & Maritime Boundary Incidents",
+  "topic": "Border & Territorial Affairs",
+  "domain": "Borders, Territory & Transboundary Resources",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve naval/coast guard incursions or fishing vessel disputes that cause diplomatic friction but rarely trigger immediate kinetic warfare."
+ },
+ "D06.T01.C02.S03": {
+  "name": "Investigate border or boundary incident",
+  "category": "Border & Maritime Boundary Incidents",
+  "topic": "Border & Territorial Affairs",
+  "domain": "Borders, Territory & Transboundary Resources",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical investigations stem from minor incursions, technical disputes, or localized friction, usually resulting in diplomatic inquiries rather than immediate kinetic conflict."
+ },
+ "D06.T01.C03.S01": {
+  "name": "Demand border withdrawal or territorial concession",
+  "category": "Border & Territorial Disputes",
+  "topic": "Border & Territorial Affairs",
+  "domain": "Borders, Territory & Transboundary Resources",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   2,
+   3,
+   3
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve formal diplomatic demands or official statements regarding sovereignty, which are escalatory but often rhetorical rather than kinetic."
+ },
+ "D06.T01.C03.S02": {
+  "name": "Disapprove of border action or territorial claim",
+  "category": "Border & Territorial Disputes",
+  "topic": "Border & Territorial Affairs",
+  "domain": "Borders, Territory & Transboundary Resources",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves diplomatic protests, formal statements of disapproval, or summoning ambassadors, which are routine diplomatic maneuvers."
+ },
+ "D06.T01.C03.S03": {
+  "name": "Reject border proposal or territorial settlement",
+  "category": "Border & Territorial Disputes",
+  "topic": "Border & Territorial Affairs",
+  "domain": "Borders, Territory & Transboundary Resources",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves diplomatic statements, formal rejections of treaties, or legal protests, which are standard tools of statecraft without immediate kinetic escalation."
+ },
+ "D06.T02.C01.S01": {
+  "name": "Conclude, revise, suspend or abrogate a water-sharing treaty (e.g. Indus Waters Treaty)",
+  "category": "Water Treaties & Cooperation",
+  "topic": "Transboundary Water & Resources",
+  "domain": "Borders, Territory & Transboundary Resources",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Treaty changes are high-stakes diplomatic ruptures that fundamentally alter regional stability and resource security, often signaling severe geopolitical tension."
+ },
+ "D06.T02.C01.S02": {
+  "name": "Cooperate on water management or hydrological data-sharing",
+  "category": "Water Treaties & Cooperation",
+  "topic": "Transboundary Water & Resources",
+  "domain": "Borders, Territory & Transboundary Resources",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve technical working groups, routine data exchanges, or joint committee meetings, which are administrative and cooperative in nature."
+ },
+ "D06.T02.C02.S01": {
+  "name": "Announce or construct dam, diversion or hydropower project with cross-border impact",
+  "category": "Water Projects & Disputes",
+  "topic": "Transboundary Water & Resources",
+  "domain": "Borders, Territory & Transboundary Resources",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves diplomatic friction, formal protests, or technical disputes over water rights and downstream flow impacts."
+ },
+ "D06.T02.C02.S02": {
+  "name": "Dispute river flow, water release or water-sharing terms",
+  "category": "Water Projects & Disputes",
+  "topic": "Transboundary Water & Resources",
+  "domain": "Borders, Territory & Transboundary Resources",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve diplomatic friction, formal protests, or technical disagreements over dam operations and treaty compliance, often escalating to sanctions."
+ },
+ "D07.T01.C01.S01": {
+  "name": "Issue statement on technology policy or digital governance",
+  "category": "Technology Policy & Cooperation",
+  "topic": "Technology & Digital Policy",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events are formal declarations, position papers, or joint statements regarding digital standards or governance frameworks, which are largely symbolic."
+ },
+ "D07.T01.C01.S02": {
+  "name": "Express technology, 5G, AI or telecom cooperation intent",
+  "category": "Technology Policy & Cooperation",
+  "topic": "Technology & Digital Policy",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve diplomatic statements, joint declarations, or high-level meetings regarding shared standards or research frameworks."
+ },
+ "D07.T01.C01.S03": {
+  "name": "Consult on technology transfer or digital infrastructure",
+  "category": "Technology Policy & Cooperation",
+  "topic": "Technology & Digital Policy",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   1,
+   2,
+   2
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve routine diplomatic discussions, technical working groups, or bilateral agreements regarding standards and infrastructure development."
+ },
+ "D07.T01.C01.S04": {
+  "name": "Conclude semiconductor, telecom or digital-platform agreement",
+  "category": "Technology Policy & Cooperation",
+  "topic": "Technology & Digital Policy",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   1,
+   2
+  ],
+  "spread": 1,
+  "rubric_note": "These are typically formal, scheduled diplomatic or commercial milestones used to codify existing cooperation or strategic alignment."
+ },
+ "D07.T01.C02.S01": {
+  "name": "Demand technology compliance, data access or cyber accountability",
+  "category": "Technology Disputes",
+  "topic": "Technology & Digital Policy",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   3,
+   2
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve formal government requests for data, regulatory compliance orders, or diplomatic demands for tech accountability, usually resulting in legal or policy friction."
+ },
+ "D07.T01.C02.S02": {
+  "name": "Disapprove of technology policy, surveillance or digital censorship",
+  "category": "Technology Disputes",
+  "topic": "Technology & Digital Policy",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve formal condemnations by NGOs or foreign governments, or minor policy debates regarding digital rights and privacy."
+ },
+ "D07.T01.C02.S03": {
+  "name": "Reject technology deal or proposal",
+  "category": "Technology Disputes",
+  "topic": "Technology & Digital Policy",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves regulatory blocks, CFIUS interventions, or government bans on specific vendors/mergers, representing significant geopolitical or economic friction."
+ },
+ "D07.T01.C02.S04": {
+  "name": "Impose ban, restriction or shutdown on technology, app or digital operations",
+  "category": "Technology Disputes",
+  "topic": "Technology & Digital Policy",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve significant geopolitical friction, such as banning specific apps (e.g., TikTok) or restricting hardware (e.g., Huawei) due to national security."
+ },
+ "D07.T02.C01.S01": {
+  "name": "Conduct state-sponsored hacking or phishing campaign",
+  "category": "Intrusion & Data Compromise",
+  "topic": "Cyber Operations & Illicit Cyber Activity",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve targeted espionage or data theft by state actors, often resulting in significant intellectual property loss or strategic intelligence gains."
+ },
+ "D07.T02.C01.S02": {
+  "name": "Conduct cyber intrusion against military or defence networks",
+  "category": "Intrusion & Data Compromise",
+  "topic": "Cyber Operations & Illicit Cyber Activity",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve state-sponsored espionage or APT activity targeting defense contractors or military infrastructure, often resulting in significant data theft."
+ },
+ "D07.T02.C01.S03": {
+  "name": "Leak sensitive government or military documents",
+  "category": "Intrusion & Data Compromise",
+  "topic": "Cyber Operations & Illicit Cyber Activity",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typical leaks involve significant intelligence loss or political scandal, causing major diplomatic friction or national security damage."
+ },
+ "D07.T02.C02.S01": {
+  "name": "Sell PII or credentials on the dark web",
+  "category": "Dark Web & Illicit Crypto Activity",
+  "topic": "Cyber Operations & Illicit Cyber Activity",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve individual data breaches or leaks being traded; while frequent, they are often routine criminal activity rather than systemic crises."
+ },
+ "D07.T02.C02.S02": {
+  "name": "Use crypto for terror financing or laundering",
+  "category": "Dark Web & Illicit Crypto Activity",
+  "topic": "Cyber Operations & Illicit Cyber Activity",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   3,
+   4,
+   4
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve specific law enforcement seizures, sanctions on wallets, or discovery of illicit flows, representing notable disruptions to criminal networks."
+ },
+ "D07.T02.C02.S03": {
+  "name": "Conduct illegal or unregulated crypto activity",
+  "category": "Dark Web & Illicit Crypto Activity",
+  "topic": "Cyber Operations & Illicit Cyber Activity",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve individual wallet hacks, small-scale laundering, or minor exchange exploits, which are notable but rarely cause systemic economic collapse."
+ },
+ "D07.T02.C03.S01": {
+  "name": "Conduct ransomware, wiper, botnet or DDoS attack (non-state actor)",
+  "category": "Criminal & Disruptive Cyberattacks",
+  "topic": "Cyber Operations & Illicit Cyber Activity",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve significant financial extortion, data encryption, or service disruption, often causing measurable economic or operational harm to organizations."
+ },
+ "D07.T02.C03.S02": {
+  "name": "Breach and publish stolen data or credentials (non-government target)",
+  "category": "Criminal & Disruptive Cyberattacks",
+  "topic": "Cyber Operations & Illicit Cyber Activity",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve data leaks from companies or services, causing significant privacy issues, reputational damage, and moderate economic disruption."
+ },
+ "D07.T02.C04.S01": {
+  "name": "Sell drugs, weapons or forged documents on a dark-web marketplace",
+  "category": "Dark-Web Marketplaces & Digital Infrastructure",
+  "topic": "Cyber Operations & Illicit Cyber Activity",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve law enforcement takedowns or seizures of illicit marketplaces, which are notable law enforcement successes but localized criminal disruptions."
+ },
+ "D07.T02.C04.S02": {
+  "name": "Operate bulletproof hosting, VPN-abuse or command-and-control infrastructure for illicit use",
+  "category": "Dark-Web Marketplaces & Digital Infrastructure",
+  "topic": "Cyber Operations & Illicit Cyber Activity",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve law enforcement takedowns or discovery of specific infrastructure used for malware/botnets, representing significant criminal disruption."
+ },
+ "D07.T02.C05.S01": {
+  "name": "Conduct phishing, vishing, smishing or business-email-compromise fraud",
+  "category": "Cyber-Enabled Fraud",
+  "topic": "Cyber Operations & Illicit Cyber Activity",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve individual or small-scale fraud attempts, though large-scale BEC campaigns can cause significant financial disruption."
+ },
+ "D07.T02.C05.S02": {
+  "name": "Operate a fraudulent portal or spoofed website for financial fraud",
+  "category": "Cyber-Enabled Fraud",
+  "topic": "Cyber Operations & Illicit Cyber Activity",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   3,
+   2,
+   2
+  ],
+  "spread": 1,
+  "rubric_note": "Typical cases involve phishing sites or fake banking portals used for credential theft or direct financial theft, often causing measurable individual or group loss."
+ },
+ "D07.T03.C01.S01": {
+  "name": "Conduct foreign intelligence agency operation",
+  "category": "Foreign Intelligence & Espionage",
+  "topic": "Espionage & Information Operations",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve detected espionage attempts, arrests of intelligence officers, or identified influence campaigns, representing a serious breach of sovereignty."
+ },
+ "D07.T03.C01.S02": {
+  "name": "Conduct honeytrap or social-deception operation",
+  "category": "Foreign Intelligence & Espionage",
+  "topic": "Espionage & Information Operations",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical operations involve targeted social engineering or romantic/professional entrapment to gain access, often resulting in significant intelligence theft or compromise."
+ },
+ "D07.T03.C01.S03": {
+  "name": "Operate or expose foreign-recruited local asset or handler network",
+  "category": "Foreign Intelligence & Espionage",
+  "topic": "Espionage & Information Operations",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve high-profile arrests, intelligence agency indictments, or public exposure of sleeper cells, representing a serious breach of national security."
+ },
+ "D07.T03.C01.S04": {
+  "name": "Conduct pre-operational or technical surveillance and reconnaissance (geolocation tracking, covert photography)",
+  "category": "Foreign Intelligence & Espionage",
+  "topic": "Espionage & Information Operations",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   3,
+   2
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve localized physical or digital monitoring (e.g., tracking a target's location or photographing a facility) to prepare for larger operations."
+ },
+ "D07.T03.C02.S01": {
+  "name": "Conduct propaganda or fake-news operation",
+  "category": "Information & Psychological Operations",
+  "topic": "Espionage & Information Operations",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve coordinated disinformation campaigns or botnets aimed at influencing public opinion or disrupting social cohesion, often causing measurable societal friction."
+ },
+ "D07.T03.C02.S02": {
+  "name": "Conduct foreign-led disinformation campaign",
+  "category": "Information & Psychological Operations",
+  "topic": "Espionage & Information Operations",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve coordinated social media botnets or fake news sites aimed at influencing public opinion or elections, often causing measurable social friction."
+ },
+ "D07.T03.C03.S01": {
+  "name": "Provide covert sponsorship or support to a proxy group or criminal intermediary",
+  "category": "Proxy & Hybrid Coercion",
+  "topic": "Espionage & Information Operations",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   4,
+   3
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve intelligence revelations of state-linked funding for hackers or militias, often resulting in sanctions or diplomatic friction."
+ },
+ "D07.T03.C03.S02": {
+  "name": "Conduct strategic sabotage or covert disruption of critical infrastructure or supply chains (state-linked)",
+  "category": "Proxy & Hybrid Coercion",
+  "topic": "Espionage & Information Operations",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve sophisticated cyber intrusions or physical tampering aimed at disruption, often causing significant operational impact or economic damage."
+ },
+ "D07.T04.C01.S01": {
+  "name": "Conduct military or dual-use satellite launch or space-security development",
+  "category": "Space Security",
+  "topic": "Space & Electronic Warfare",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve routine satellite deployments or announced R&D programs, which are standard state activities unless accompanied by immediate conflict."
+ },
+ "D07.T04.C01.S02": {
+  "name": "Conduct anti-satellite (ASAT) test or counter-space activity",
+  "category": "Space Security",
+  "topic": "Space & Electronic Warfare",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "ASAT tests are major escalations that demonstrate kinetic or non-kinetic capability to destroy high-value assets, causing significant geopolitical tension."
+ },
+ "D07.T04.C02.S01": {
+  "name": "Conduct GPS/GNSS jamming or spoofing",
+  "category": "Electronic & Signal Warfare",
+  "topic": "Space & Electronic Warfare",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve localized signal interference or spoofing, often near conflict zones or sensitive borders, causing measurable disruption to navigation."
+ },
+ "D07.T04.C02.S02": {
+  "name": "Develop, deploy or conduct electronic-warfare or radar-jamming activity",
+  "category": "Electronic & Signal Warfare",
+  "topic": "Space & Electronic Warfare",
+  "domain": "Technology, Cyber & Hybrid Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve state-sponsored jamming of GPS/communications or electronic interference during military exercises, representing a notable escalation or disruption."
+ },
+ "D08.T01.C01.S01": {
+  "name": "Issue statement on humanitarian crisis, refugee or disaster situation",
+  "category": "Crisis Communication & Appeals",
+  "topic": "Humanitarian Crisis & Relief",
+  "domain": "Humanitarian & Civilian Security",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events are official declarations or appeals for aid, which are communicative and administrative rather than physical escalations."
+ },
+ "D08.T01.C01.S02": {
+  "name": "Appeal for humanitarian assistance or aid corridor",
+  "category": "Crisis Communication & Appeals",
+  "topic": "Humanitarian Crisis & Relief",
+  "domain": "Humanitarian & Civilian Security",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   3
+  ],
+  "spread": 1,
+  "rubric_note": "Typical appeals are formal requests for funding or access, often occurring during ongoing crises to address specific resource gaps."
+ },
+ "D08.T01.C02.S01": {
+  "name": "Provide humanitarian aid, disaster relief or refugee assistance",
+  "category": "Relief Delivery",
+  "topic": "Humanitarian Crisis & Relief",
+  "domain": "Humanitarian & Civilian Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   2
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve the logistical deployment of aid, distribution of supplies, or coordination of relief efforts in response to crises."
+ },
+ "D08.T01.C02.S02": {
+  "name": "Conduct disaster response or rescue operation",
+  "category": "Relief Delivery",
+  "topic": "Humanitarian Crisis & Relief",
+  "domain": "Humanitarian & Civilian Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve active search and rescue or emergency aid deployment following a natural disaster or sudden-onset crisis."
+ },
+ "D08.T02.C01.S01": {
+  "name": "Report civilian casualties or harm from conflict (as humanitarian consequence)",
+  "category": "Civilian Harm & Displacement",
+  "topic": "Civilian Protection & Access Disputes",
+  "domain": "Humanitarian & Civilian Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   3,
+   4
+  ],
+  "spread": 1,
+  "rubric_note": "Typical reports involve casualties from kinetic strikes, shelling, or crossfire in active conflict zones, representing a direct and serious consequence of warfare."
+ },
+ "D08.T02.C01.S02": {
+  "name": "Report or conduct civilian displacement or evacuation",
+  "category": "Civilian Harm & Displacement",
+  "topic": "Civilian Protection & Access Disputes",
+  "domain": "Humanitarian & Civilian Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   4,
+   3,
+   3
+  ],
+  "spread": 1,
+  "rubric_note": "Displacement is often a consequence of serious conflict or major attacks, typically involving significant movement of people and humanitarian needs."
+ },
+ "D08.T02.C02.S01": {
+  "name": "Demand humanitarian access, aid ceasefire or refugee protection",
+  "category": "Access & Policy Disputes",
+  "topic": "Civilian Protection & Access Disputes",
+  "domain": "Humanitarian & Civilian Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   2,
+   3,
+   3
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve diplomatic statements or formal requests for aid corridors, which are often symbolic or part of ongoing negotiations."
+ },
+ "D08.T02.C02.S02": {
+  "name": "Disapprove of humanitarian blockade, aid restriction or refugee policy",
+  "category": "Access & Policy Disputes",
+  "topic": "Civilian Protection & Access Disputes",
+  "domain": "Humanitarian & Civilian Security",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve diplomatic statements, NGO condemnations, or formal protests regarding aid access or migration rules, which are generally symbolic or rhetorical."
+ },
+ "D09.T01.C01.S01": {
+  "name": "Conduct locally-originated terrorist activity in J&K",
+  "category": "Jammu & Kashmir",
+  "topic": "Terrorism & Militant Attacks",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   3
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve targeted shootings, IED use, or ambushes by local militants, often resulting in casualties or significant security alerts."
+ },
+ "D09.T01.C01.S02": {
+  "name": "Conduct externally-linked terrorist activity targeting J&K",
+  "category": "Jammu & Kashmir",
+  "topic": "Terrorism & Militant Attacks",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve targeted ambushes, IED use, or small-scale militant raids against security forces or civilians, often resulting in casualties."
+ },
+ "D09.T01.C01.S03": {
+  "name": "Conduct terrorist activity in J&K (attribution unclear)",
+  "category": "Jammu & Kashmir",
+  "topic": "Terrorism & Militant Attacks",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": true,
+  "intensity": 3,
+  "samples": [
+   3,
+   4,
+   3
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve targeted ambushes, IED use, or small-arms attacks on security forces or civilians, often with disputed attribution."
+ },
+ "D09.T01.C02.S01": {
+  "name": "Conduct Northeast insurgent or militant activity",
+  "category": "Northeast India",
+  "topic": "Terrorism & Militant Attacks",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   4,
+   3
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve sporadic ambushes, IED usage, or skirmishes between insurgents and security forces, often resulting in localized casualties or disruption."
+ },
+ "D09.T01.C02.S02": {
+  "name": "Conduct cross-border Northeast insurgent activity",
+  "category": "Northeast India",
+  "topic": "Terrorism & Militant Attacks",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve small-scale ambushes, IED use, or infiltration attempts by insurgent groups operating from across the border, causing localized instability."
+ },
+ "D09.T01.C02.S03": {
+  "name": "Conduct Northeast terrorist or insurgent activity (group unclear)",
+  "category": "Northeast India",
+  "topic": "Terrorism & Militant Attacks",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": true,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve sporadic ambushes, IED blasts, or skirmishes between insurgent groups and security forces, often resulting in localized violence."
+ },
+ "D09.T01.C03.S01": {
+  "name": "Conduct Maoist / Left-Wing Extremist activity (attack type unspecified)",
+  "category": "Left-Wing Extremism",
+  "topic": "Terrorism & Militant Attacks",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": true,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve guerrilla tactics, IED usage, or ambushes against security forces, often resulting in casualties or significant local disruption."
+ },
+ "D09.T01.C03.S02": {
+  "name": "Conduct Maoist attack on security forces",
+  "category": "Left-Wing Extremism",
+  "topic": "Terrorism & Militant Attacks",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve ambushes or IED attacks on police/paramilitary, often resulting in casualties or significant local disruption."
+ },
+ "D09.T01.C03.S03": {
+  "name": "Conduct Maoist attack on civilians or infrastructure",
+  "category": "Left-Wing Extremism",
+  "topic": "Terrorism & Militant Attacks",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve targeted ambushes on security forces or sabotage of infrastructure, often resulting in casualties or significant local disruption."
+ },
+ "D09.T01.C03.S04": {
+  "name": "Conduct other Left-Wing Extremist activity (non-attack, e.g. mobilisation or propaganda)",
+  "category": "Left-Wing Extremism",
+  "topic": "Terrorism & Militant Attacks",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": true,
+  "intensity": 2,
+  "samples": [
+   2,
+   1,
+   2
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve political mobilization, leafleting, or propaganda, which are generally non-violent and symbolic compared to kinetic attacks."
+ },
+ "D09.T01.C04.S01": {
+  "name": "Conduct Islamist terrorist attack or plot targeting India",
+  "category": "Islamist & Transnational Terrorism",
+  "topic": "Terrorism & Militant Attacks",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve significant violence, targeted killings, or major bombings intended to cause mass casualties and destabilize national security."
+ },
+ "D09.T01.C04.S02": {
+  "name": "Conduct transnational terrorist activity affecting India",
+  "category": "Islamist & Transnational Terrorism",
+  "topic": "Terrorism & Militant Attacks",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve cross-border infiltration, terror attacks in sensitive regions, or targeted killings by transnational groups, causing significant security escalations."
+ },
+ "D09.T01.C04.S03": {
+  "name": "Conduct Islamist or transnational terrorist activity (group unclear)",
+  "category": "Islamist & Transnational Terrorism",
+  "topic": "Terrorism & Militant Attacks",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": true,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   3
+  ],
+  "spread": 1,
+  "rubric_note": "As a catch-all for Islamist/transnational terrorism, typical events range from significant attacks (3) to major disruptions or mass casualty events (4/5)."
+ },
+ "D09.T01.C05.S01": {
+  "name": "Conduct Khalistani terrorist activity",
+  "category": "Khalistani / Sikh Separatist Terrorism",
+  "topic": "Terrorism & Militant Attacks",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve targeted assassinations, IED attacks, or plots, representing serious security threats and localized violence."
+ },
+ "D09.T01.C05.S02": {
+  "name": "Conduct Khalistani terrorist activity (group unclear)",
+  "category": "Khalistani / Sikh Separatist Terrorism",
+  "topic": "Terrorism & Militant Attacks",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": true,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve sporadic plots, low-level violence, or threats, often lacking a single clear group, making them notable but rarely mass-casualty events."
+ },
+ "D09.T01.C06.S01": {
+  "name": "Conduct other separatist or militant activity",
+  "category": "Other Terrorism & Separatist Militancy",
+  "topic": "Terrorism & Militant Attacks",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": true,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "As a catch-all for unspecified militant actions, it typically covers notable escalations like sabotage, targeted assassinations, or significant unrest."
+ },
+ "D09.T01.C06.S02": {
+  "name": "Conduct terrorist activity by a group or ideology not covered above",
+  "category": "Other Terrorism & Separatist Militancy",
+  "topic": "Terrorism & Militant Attacks",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": true,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   3
+  ],
+  "spread": 1,
+  "rubric_note": "As a catch-all subtopic, its intensity mirrors the parent category: typically ranging from notable attacks to serious or extreme mass-casualty events."
+ },
+ "D09.T01.C06.S03": {
+  "name": "Conduct terrorist or militant activity, unspecified",
+  "category": "Other Terrorism & Separatist Militancy",
+  "topic": "Terrorism & Militant Attacks",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": true,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "As a catch-all for unspecified militant activity, it typically covers a range of actions from small-scale skirmishes to significant attacks."
+ },
+ "D09.T02.C01.S01": {
+  "name": "Radicalise or recruit individuals for militant groups",
+  "category": "Recruitment & Cells",
+  "topic": "Radicalisation, Financing & Trafficking",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   4,
+   2,
+   2
+  ],
+  "spread": 2,
+  "rubric_note": "Typical events involve arrests for recruitment attempts, social media propaganda spikes, or disruption of sleeper cells, representing a serious security threat."
+ },
+ "D09.T02.C01.S02": {
+  "name": "Activate or expose a sleeper cell",
+  "category": "Recruitment & Cells",
+  "topic": "Radicalisation, Financing & Trafficking",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Activation or exposure typically involves major arrests, significant intelligence breakthroughs, or imminent threats of large-scale attacks."
+ },
+ "D09.T02.C01.S03": {
+  "name": "Disseminate extremist propaganda or recruitment narrative (media, manifestos, martyrdom content)",
+  "category": "Recruitment & Cells",
+  "topic": "Radicalisation, Financing & Trafficking",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve the release of videos, digital pamphlets, or manifestos online, which are routine tools for extremist groups to maintain influence."
+ },
+ "D09.T02.C02.S01": {
+  "name": "Traffic drugs linked to militant groups",
+  "category": "Terror Financing & Narco-Terrorism",
+  "topic": "Radicalisation, Financing & Trafficking",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve seizures, arrests of traffickers, or reports linking specific drug routes to militant funding, representing notable criminal/security disruptions."
+ },
+ "D09.T02.C02.S02": {
+  "name": "Use drug proceeds to fund militants or procure arms",
+  "category": "Terror Financing & Narco-Terrorism",
+  "topic": "Radicalisation, Financing & Trafficking",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve law enforcement seizures, intelligence reports on illicit supply chains, or specific sanctions against trafficking networks."
+ },
+ "D09.T02.C03.S01": {
+  "name": "Smuggle narcotics across a border",
+  "category": "Arms & Narcotics Smuggling",
+  "topic": "Radicalisation, Financing & Trafficking",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve seizures or interceptions of illicit shipments, which represent significant criminal activity but rarely cause immediate large-scale instability."
+ },
+ "D09.T02.C03.S02": {
+  "name": "Smuggle arms, IEDs or ammunition across a border",
+  "category": "Arms & Narcotics Smuggling",
+  "topic": "Radicalisation, Financing & Trafficking",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve seizures of small arms or components at borders, representing significant criminal or insurgent activity but rarely immediate large-scale conflict."
+ },
+ "D09.T02.C03.S03": {
+  "name": "Use drone, tunnel, riverine or maritime method for smuggling",
+  "category": "Arms & Narcotics Smuggling",
+  "topic": "Radicalisation, Financing & Trafficking",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Smuggling via specialized methods (drones, tunnels, maritime) typically involves significant criminal or insurgent logistics, often leading to seizures or localized security alerts."
+ },
+ "D09.T02.C03.S04": {
+  "name": "Conduct smuggling activity, unspecified",
+  "category": "Arms & Narcotics Smuggling",
+  "topic": "Radicalisation, Financing & Trafficking",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": true,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "As a catch-all for arms and narcotics smuggling, typical events involve significant illicit transfers or seizures that disrupt criminal or insurgent logistics."
+ },
+ "D09.T02.C04.S01": {
+  "name": "Infiltrate, exfiltrate or move militants across the border (guides, tunnels, launch pads)",
+  "category": "Infiltration, Training & Facilitation",
+  "topic": "Radicalisation, Financing & Trafficking",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   3,
+   4
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve detected tunnel construction, border skirmishes, or arrests of smugglers, representing a serious breach of sovereignty and security."
+ },
+ "D09.T02.C04.S02": {
+  "name": "Provide operational support or facilitation to a militant network (safe house, transport, courier, OGW activity)",
+  "category": "Infiltration, Training & Facilitation",
+  "topic": "Radicalisation, Financing & Trafficking",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve arrests or discovery of logistics cells, safe houses, or courier networks, representing a serious escalation in operational capability."
+ },
+ "D09.T02.C04.S03": {
+  "name": "Conduct militant training or operational preparation (weapons/explosives training, training camps)",
+  "category": "Infiltration, Training & Facilitation",
+  "topic": "Radicalisation, Financing & Trafficking",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve the discovery of training camps or preparation activities, which represent serious escalations and direct threats to security."
+ },
+ "D09.T02.C04.S04": {
+  "name": "Plan or conduct pre-operational surveillance and target reconnaissance for an attack",
+  "category": "Infiltration, Training & Facilitation",
+  "topic": "Radicalisation, Financing & Trafficking",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve detected reconnaissance or surveillance activities, which represent a direct and serious escalation toward an imminent attack."
+ },
+ "D09.T02.C04.S05": {
+  "name": "Procure weapons, explosives or IED components for militant use",
+  "category": "Infiltration, Training & Facilitation",
+  "topic": "Radicalisation, Financing & Trafficking",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve law enforcement stings or seizures of small arms/components, representing a measurable escalation in militant capability."
+ },
+ "D09.T03.C01.S01": {
+  "name": "Conduct armed rebellion, insurgency or civil war (outside the India terrorism theatres above)",
+  "category": "Internal Armed Conflict",
+  "topic": "Internal Conflict & Peace Processes",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve active combat, guerrilla warfare, or large-scale insurgent operations causing significant casualties and instability."
+ },
+ "D09.T03.C01.S02": {
+  "name": "Engage in ethnic, sectarian or communal armed violence (non-terrorist)",
+  "category": "Internal Armed Conflict",
+  "topic": "Internal Conflict & Peace Processes",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 4,
+  "samples": [
+   4,
+   4,
+   4
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve localized clashes, communal riots, or targeted violence between groups, often resulting in casualties and significant social disruption."
+ },
+ "D09.T03.C02.S01": {
+  "name": "Conduct de-escalation, ceasefire or security dialogue",
+  "category": "Peace Processes & Conflict Resolution",
+  "topic": "Internal Conflict & Peace Processes",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   2,
+   3,
+   3
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve formal agreements, monitoring of ceasefires, or diplomatic negotiations to end hostilities, representing a move toward stability."
+ },
+ "D09.T03.C02.S02": {
+  "name": "Conclude security framework or peace-process agreement",
+  "category": "Peace Processes & Conflict Resolution",
+  "topic": "Internal Conflict & Peace Processes",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Concluding an agreement is a major milestone that typically signals a de-escalation of violence and a formal shift in political status."
+ },
+ "D09.T03.C02.S03": {
+  "name": "Demand ceasefire, peace talks or third-party intervention",
+  "category": "Peace Processes & Conflict Resolution",
+  "topic": "Internal Conflict & Peace Processes",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve formal statements or diplomatic calls for dialogue, often occurring during periods of tension or as a response to violence."
+ },
+ "D09.T03.C02.S04": {
+  "name": "Disapprove of conflict escalation or external role",
+  "category": "Peace Processes & Conflict Resolution",
+  "topic": "Internal Conflict & Peace Processes",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves diplomatic statements, official condemnations, or formal expressions of concern from governments or international bodies regarding a situation."
+ },
+ "D09.T03.C02.S05": {
+  "name": "Reject peace proposal or mediated resolution",
+  "category": "Peace Processes & Conflict Resolution",
+  "topic": "Internal Conflict & Peace Processes",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   2,
+   3
+  ],
+  "spread": 1,
+  "rubric_note": "Rejections are typically diplomatic setbacks or escalations that signal a breakdown in talks, often leading to renewed localized fighting or stalled negotiations."
+ },
+ "D09.T04.C01.S01": {
+  "name": "Conduct counter-terrorism or counter-insurgency operation (incl. encounter or raid)",
+  "category": "Counter-Terror & Security Operations",
+  "topic": "Counter-Terrorism & Internal Security Response",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical operations involve targeted raids, arrests, or localized skirmishes with varying levels of force, often resulting in casualties or significant disruption."
+ },
+ "D09.T04.C01.S02": {
+  "name": "Arrest, prosecute or convict terror or militancy suspects",
+  "category": "Counter-Terror & Security Operations",
+  "topic": "Counter-Terrorism & Internal Security Response",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve legal proceedings, arrests, or sentencing of individuals, which are standard judicial or law enforcement functions."
+ },
+ "D09.T04.C01.S03": {
+  "name": "Investigate a terrorist attack or plot, or foil a planned attack",
+  "category": "Counter-Terror & Security Operations",
+  "topic": "Counter-Terrorism & Internal Security Response",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve significant law enforcement activity, arrests, or foiled plots, representing a measurable escalation in security response and public threat."
+ },
+ "D09.T04.C01.S04": {
+  "name": "Announce internal security posture or force deployment against militancy",
+  "category": "Counter-Terror & Security Operations",
+  "topic": "Counter-Terrorism & Internal Security Response",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves official government statements regarding troop movements, increased checkpoints, or heightened alert levels in response to perceived threats."
+ },
+ "D09.T04.C01.S05": {
+  "name": "Detect or intercept militant or handler communications",
+  "category": "Counter-Terror & Security Operations",
+  "topic": "Counter-Terrorism & Internal Security Response",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve intelligence breakthroughs, arrests based on intercepted data, or technical disruptions of militant networks, representing notable security escalations."
+ },
+ "D09.T04.C02.S01": {
+  "name": "Cooperate on counter-terrorism or intelligence sharing",
+  "category": "Counter-Terror Diplomacy & Legal Cooperation",
+  "topic": "Counter-Terrorism & Internal Security Response",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve routine intelligence exchanges, formal agreements, or bilateral cooperation meetings, which are standard administrative or diplomatic functions."
+ },
+ "D09.T04.C02.S02": {
+  "name": "Designate or list an individual or group as terrorist",
+  "category": "Counter-Terror Diplomacy & Legal Cooperation",
+  "topic": "Counter-Terrorism & Internal Security Response",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Designations are formal administrative/legal actions that signal policy shifts but are routine tools of statecraft used to trigger sanctions or legal frameworks."
+ },
+ "D09.T04.C02.S03": {
+  "name": "Seek, grant or refuse extradition of a wanted fugitive",
+  "category": "Counter-Terror Diplomacy & Legal Cooperation",
+  "topic": "Counter-Terrorism & Internal Security Response",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   3
+  ],
+  "spread": 1,
+  "rubric_note": "Extradition requests are standard legal/diplomatic procedures; while politically sensitive, they are routine components of international law enforcement cooperation."
+ },
+ "D09.T04.C02.S04": {
+  "name": "Demand action against terrorism or terror safe havens",
+  "category": "Counter-Terror Diplomacy & Legal Cooperation",
+  "topic": "Counter-Terrorism & Internal Security Response",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves diplomatic protests, formal requests for cooperation, or public statements regarding safe havens, which are standard tools of statecraft."
+ },
+ "D09.T04.C02.S05": {
+  "name": "Reject or deny a terrorism allegation or attribution",
+  "category": "Counter-Terror Diplomacy & Legal Cooperation",
+  "topic": "Counter-Terrorism & Internal Security Response",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 1,
+  "samples": [
+   1,
+   1,
+   1
+  ],
+  "spread": 0,
+  "rubric_note": "Typically involves diplomatic protests, formal denials, or official statements refuting accusations, which are routine diplomatic maneuvers rather than escalations."
+ },
+ "D09.T05.C01.S01": {
+  "name": "Procure or divert precursor chemicals for illicit drug production",
+  "category": "Drug Production & Trafficking",
+  "topic": "Narcotics & Illicit Drug Enforcement",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   2,
+   3
+  ],
+  "spread": 1,
+  "rubric_note": "Typical events involve law enforcement seizures of chemicals or investigations into shell companies, which are notable but rarely cause immediate large-scale violence."
+ },
+ "D09.T05.C01.S02": {
+  "name": "Distribute or sell narcotics through a retail, street or online market",
+  "category": "Drug Production & Trafficking",
+  "topic": "Narcotics & Illicit Drug Enforcement",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve routine law enforcement stings, street-level arrests, or seizures of small-to-medium quantities of narcotics."
+ },
+ "D09.T05.C02.S01": {
+  "name": "Launder proceeds of narcotics trade (hawala, shell firms, crypto, benami assets)",
+  "category": "Drug Finance",
+  "topic": "Narcotics & Illicit Drug Enforcement",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve law enforcement seizures, indictments of money launderers, or sanctions on specific shell companies/networks."
+ },
+ "D09.T05.C03.S01": {
+  "name": "Seize or interdict a narcotics shipment, consignment or stash",
+  "category": "Drug Enforcement",
+  "topic": "Narcotics & Illicit Drug Enforcement",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 2,
+  "samples": [
+   2,
+   2,
+   2
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve routine law enforcement operations, seizures of varying scales, and localized busts, often without direct combat or mass casualties."
+ },
+ "D09.T05.C03.S02": {
+  "name": "Disrupt a narcotics trafficking network or prosecute traffickers",
+  "category": "Drug Enforcement",
+  "topic": "Narcotics & Illicit Drug Enforcement",
+  "domain": "Terrorism, Insurgency & Internal Security",
+  "catch_all": false,
+  "intensity": 3,
+  "samples": [
+   3,
+   3,
+   3
+  ],
+  "spread": 0,
+  "rubric_note": "Typical events involve law enforcement raids, arrests of mid-level traffickers, or seizure of shipments, representing notable law enforcement actions."
+ }
+}

@@ -1,0 +1,11 @@
+# Keep the build context small and free of secrets.
+.env
+*.env
+!.env.example
+.git
+.gitignore
+README.md
+Makefile
+docker-compose*.yml
+**/*.log
+**/.DS_Store

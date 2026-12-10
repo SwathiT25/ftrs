@@ -1,0 +1,7 @@
+FROM fotress-snsf-fork-backend:20261006e
+WORKDIR /app
+COPY unified_chat ./unified_chat
+COPY evg_backend ./evg_backend
+COPY unified_api.py ./unified_api.py
+COPY unified_test_entrypoint.py ./unified_test_entrypoint.py
+CMD ["uvicorn", "unified_test_entrypoint:app", "--host", "0.0.0.0", "--port", "8300", "--workers", "1", "--log-level", "info"]

@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+auth/
+downloads/
+output/debug/
+output/logs/
+output/*_posts.json
+output/*_log.json

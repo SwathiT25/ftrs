@@ -1,0 +1,617 @@
+# GeoInt: backend + frontend + ingest (+ phoenix). The checkout directory may have any name.
+# This file is environment-neutral: EVERYTHING that differs between a laptop, a test server and production (project name, image tag, ports, networks,
+# subnets, host paths, secrets) comes from the env file (`GEOINT_ENV_FILE`, default `.env`; see .env.example and docs/DEPLOY.md). It will not start
+# without one. Use `tools/geoint.sh` (doctor / build / up / smoke / backup / rollback) instead of calling `docker compose` by hand.
+#   Two stacks on one host: give each its own COMPOSE_PROJECT_NAME, GEOINT_IMAGE_TAG, GEOINT_HOST_PORT(S), *_NETWORK_NAME and *_SUBNET.
+name: ${COMPOSE_PROJECT_NAME:-geoint}
+
+x-logging: &default-logging
+  driver: "json-file"
+  options:
+    max-size: "10m"
+    max-file: "3"        # docker logs are capped: 3 x 10 MB per container
+
+services:
+  # 1. Backend API (all application APIs + internal GPU change detection)
+  backend:
+    # The deployment .env is the only source of host paths, credentials, and
+    # service addresses.  Keeping this relative makes the same compose file
+    # portable to another checkout/server; there is no dependency on a
+    # developer's sibling Fortress checkout.
+    env_file:
+      - ${GEOINT_ENV_FILE:-.env}
+    build:
+      context: ./services/satellite_imagery_service/geoint
+      dockerfile: Dockerfile
+      args:
+        GITHUB_USER: ${GITHUB_USER:-}
+        YUKTA_REPO: ${YUKTA_REPO:-Kavin-kavi/yukta}
+        YUKTA_REF: ${YUKTA_REF:-main}
+        GEOINT_CUSTOMER_BUILD: ${GEOINT_CUSTOMER_BUILD:-fortress}
+        GEOINT_CUSTOMER_REV: ${GEOINT_CUSTOMER_REV:-unversioned}
+        AIRCRAFT_PIP: ${AIRCRAFT_PIP:-}      # runtime for the aircraft model: onnxruntime-gpu | ultralytics | empty (TorchScript needs none)
+      # The customer module built into THIS deployment's image (and only this one). Use `none` (set GEOINT_CUSTOMER_CONTEXT to an empty folder) for a
+      # GeoInt-only image (open workstation, no customer module).
+      additional_contexts:
+        # a local copy of the Yukta package (no GitHub token needed); the default is an empty folder, which means: fetch it from the private repository
+        yukta_src: ${YUKTA_SRC_DIR:-./services/satellite_imagery_service/geoint/customer-none}
+        customer: ${GEOINT_CUSTOMER_CONTEXT:-./services/satellite_imagery_service/fortress}
+      secrets:
+        - github_token
+    image: geoint-backend-mrs:${GEOINT_IMAGE_TAG:-local}
+    container_name: geoint-${GEOINT_IMAGE_TAG:-local}-backend-mrs
+    expose:
+      - "${GEOINT_backend:-${GEOINT_BACKEND:-8765}}"
+    environment: &backend-env
+      # Customer module and its Access Engine instance. GEOINT_CUSTOMER empty = GeoInt-only (open, no login).
+      # GEOINT_ACCESS_MODE=off|shadow|enforce overrides the module's access.json (off = today's behaviour).
+      GEOINT_CUSTOMER: ${GEOINT_CUSTOMER-Fortress_SICD}
+      GEOINT_CUSTOMER_DATA_DIR: ${GEOINT_CUSTOMER_DATA_DIR:-/data/customer}
+      # Nightly backups (./data/backups) and the audit anchors (next to the database): there is no data/customer folder any more.
+      GEOINT_BACKUP_DIR: /data/backups
+      GEOINT_AUDIT_ANCHORS_FILE: /app/db/audit-anchors.log
+      GEOINT_ACCESS_MODE: ${GEOINT_ACCESS_MODE:-}
+      # production = refuse to start on any unsafe security switch (platform/prod_guard.py); anything else only warns.
+      APP_ENV: ${APP_ENV:-production}
+      # Browser origins trusted by the CSRF Origin check (the addresses users open GeoInt at). Only these are trusted when set.
+      GEOINT_ACCESS_ALLOWED_ORIGINS: ${GEOINT_ACCESS_ALLOWED_ORIGINS:-}
+      GEOINT_PUBLIC_BASE_URL: ${GEOINT_PUBLIC_BASE_URL:-}
+      # The OSM collector (ingest container, below). The token it must send to /internal/v1/*, and where/how this backend asks it to run now.
+      GEOINT_INGEST_TOKEN: ${GEOINT_INGEST_TOKEN:-}
+      # What the OSM monitor watches without anyone drawing anything: every monitored place, and these OSM regions ("Name=relation id,Name=relation id").
+      FORTRESS_OSM_WATCH_PLACES: ${FORTRESS_OSM_WATCH_PLACES:-off}
+      FORTRESS_OSM_DEFAULT_RELATIONS: ${FORTRESS_OSM_DEFAULT_RELATIONS:-Arunachal Pradesh=2027346,Aksai Chin=2713465}
+      FORTRESS_OSM_TILESYNC_URL: ${FORTRESS_OSM_TILESYNC_URL:-}
+      FORTRESS_SATELLITE_TILES_URL: ${FORTRESS_SATELLITE_TILES_URL:-}
+      FORTRESS_SATELLITE_NATIVE_MAX_ZOOM: ${FORTRESS_SATELLITE_NATIVE_MAX_ZOOM:-14}
+      FORTRESS_SATELLITE_VIEW_MAX_ZOOM: ${FORTRESS_SATELLITE_VIEW_MAX_ZOOM:-20}
+      FORTRESS_WEATHER_UPSTREAM_URL: ${FORTRESS_WEATHER_UPSTREAM_URL:-}
+      FORTRESS_WEATHER_CONFIG_PATH: ${FORTRESS_WEATHER_CONFIG_PATH:-}
+      FORTRESS_WEATHER_DATA_DIR: ${FORTRESS_WEATHER_DATA_DIR:-}
+      FORTRESS_WEATHER_CACHE_DIR: ${FORTRESS_WEATHER_CACHE_DIR:-}
+      FORTRESS_WEATHER_DB_DSN: ${FORTRESS_WEATHER_DB_DSN:-}
+      FORTRESS_WEATHER_RENDER_WORKERS: ${FORTRESS_WEATHER_RENDER_WORKERS:-4}
+      GEOINT_INGEST_CONTROL_URL: ${GEOINT_INGEST_CONTROL_URL:-http://ingest:8780}
+      GEOINT_INGEST_CONTROL_TOKEN: ${GEOINT_INGEST_CONTROL_TOKEN:-}
+      # SNSF single sign-in: off | development (SNSF username/password on GeoInt's own login screen) | production. See docs/SICD_ACCESS_VIA_SNSF.md
+      GEOINT_SSO_MODE: ${GEOINT_SSO_MODE:-off}
+      GEOINT_SSO_SNSF_URL: ${GEOINT_SSO_SNSF_URL:-}
+      GEOINT_SSO_SNSF_URLS: ${GEOINT_SSO_SNSF_URLS:-}
+      GEOINT_SSO_SNSF_PUBLIC_URL: ${GEOINT_SSO_SNSF_PUBLIC_URL:-}
+      GEOINT_SSO_PUBLIC_URL: ${GEOINT_SSO_PUBLIC_URL:-}
+      GEOINT_SSO_CLIENT_SECRET: ${GEOINT_SSO_CLIENT_SECRET:-}
+      GEOINT_SSO_AUTO_APPROVE_ROLE: ${GEOINT_SSO_AUTO_APPROVE_ROLE-watchstander}
+      GEOINT_SSO_ROLE_MAP: ${GEOINT_SSO_ROLE_MAP:-}
+      GEOINT_SAT_DB_DSN: ${GEOINT_SAT_DB_DSN:-}
+      GEOINT_SSO_SNSF_APP_URL: ${GEOINT_SSO_SNSF_APP_URL:-}
+      GEOINT_SSO_SNSF_APP_PATH: ${GEOINT_SSO_SNSF_APP_PATH:-}
+      GEOINT_SSO_SYNC_MINUTES: ${GEOINT_SSO_SYNC_MINUTES:-10}
+      GEOINT_SSO_SESSION_CHECK_SECONDS: ${GEOINT_SSO_SESSION_CHECK_SECONDS:-30}
+      # true only when GeoInt is served over HTTPS on a DIFFERENT site than the SNSF page that frames it (cookies become SameSite=None; Secure; Partitioned)
+      GEOINT_COOKIE_CROSS_SITE: ${GEOINT_COOKIE_CROSS_SITE:-false}
+      GEOINT_ACCESS_DSN: ${GEOINT_ACCESS_DSN:-}
+      GEOINT_ACCESS_DB_PATH: ${GEOINT_ACCESS_DB_PATH:-}
+      ACCESS_PEPPER: ${ACCESS_PEPPER:-}
+      GEOINT_BOOTSTRAP_ADMIN_EMAIL: ${GEOINT_BOOTSTRAP_ADMIN_EMAIL:-}
+      GEOINT_BOOTSTRAP_ADMIN_PASSWORD: ${GEOINT_BOOTSTRAP_ADMIN_PASSWORD:-}
+      GEOINT_EXPOSE_DOCS: ${GEOINT_EXPOSE_DOCS:-}
+      GEOINT_RUNTIME_UID: ${GEOINT_RUNTIME_UID:-1002}
+      GEOINT_RUNTIME_GID: ${GEOINT_RUNTIME_GID:-1003}
+      LOG_LEVEL: ${GEOINT_LOG_LEVEL:-warning}
+      LOG_DIR: ${GEOINT_LOG_DIR:-/app/logs/backend}
+      CHATBOT_LOG_DIR: ${GEOINT_CHATBOT_LOG_DIR:-/app/logs/backend}
+      CHATBOT_LOG_LEVEL: ${GEOINT_CHATBOT_LOG_LEVEL:-warning}
+      CD_LOG_DIR: ${GEOINT_CD_LOG_DIR:-/app/logs/backend}
+      GEOINT_CD_OPTICAL_ALIGNMENT: ${GEOINT_CD_OPTICAL_ALIGNMENT:-false}
+      GEOINT_MASTER_DB_PATH: ${GEOINT_MASTER_DB_PATH:-/app/db/geoint_master.duckdb}
+      GEOINT_MOSAIC_DB_PATH: ${GEOINT_MOSAIC_DB_PATH:-${GEOINT_MASTER_DB_PATH:-/app/db/geoint_master.duckdb}}
+      GEOINT_ALERT_DB_PATH: ${GEOINT_ALERT_DB_PATH:-${GEOINT_MASTER_DB_PATH:-/app/db/geoint_master.duckdb}}
+      GEOINT_MOSAIC_MOUNT: ${GEOINT_MOSAIC_MOUNT:-/mnt/geoint-mosaics}
+      GEOINT_MOSAIC_SMB_USER: ${GEOINT_MOSAIC_SMB_USER:-}
+      GEOINT_MOSAIC_SMB_PASSWORD: ${GEOINT_MOSAIC_SMB_PASSWORD:-}
+      GEOINT_MOSAIC_SMB_DOMAIN: ${GEOINT_MOSAIC_SMB_DOMAIN:-}
+      GEOINT_MOSAIC_SMB_SERVER: ${GEOINT_MOSAIC_SMB_SERVER:-}
+      GEOINT_MOSAIC_SMB_SHARE: ${GEOINT_MOSAIC_SMB_SHARE:-}
+      GEOINT_MOSAIC_UNC_PREFIX: ${GEOINT_MOSAIC_UNC_PREFIX:-}
+      GEOINT_ANNOTATIONS_MOUNT: ${GEOINT_ANNOTATIONS_MOUNT:-/mnt/geoint-annotations}
+      GEOINT_NIGHTLIGHT_LINK_ROOTS: ${GEOINT_NIGHTLIGHT_LINK_MOUNT:-/mnt/geoint-nightlight-links}      # a symlink in the folder may point only here
+      GEOINT_NIGHTLIGHT_ROOT: ${GEOINT_NIGHTLIGHT_MOUNT:-/mnt/geoint-nightlight}      # the night-light products (read-only); empty folder = the night-light panel says no night is registered
+      GEOINT_ANNOTATIONS_UNC_PREFIX: ${GEOINT_ANNOTATIONS_UNC_PREFIX:-}
+      GEOINT_ANNOTATIONS_INGEST_SUBDIR: ${GEOINT_ANNOTATIONS_INGEST_SUBDIR:-}
+      # Change detection is a private process in this same backend container.
+      # The browser reaches it only through the backend /sidecar/ API.
+      GEOINT_CHANGE_DETECTION_URL: ${GEOINT_CHANGE_DETECTION_URL:-http://127.0.0.1:8000}
+      GEOINT_CD_DEVICE: ${GEOINT_CD_DEVICE:-cuda}
+      # Heavy picture work (change detection, the assistant's live comparison) must not take every core of a big host and starve the web API:
+      # each numeric library is limited to this many threads.
+      OMP_NUM_THREADS: ${GEOINT_CPU_THREADS:-16}
+      MKL_NUM_THREADS: ${GEOINT_CPU_THREADS:-16}
+      OPENBLAS_NUM_THREADS: ${GEOINT_CPU_THREADS:-16}
+      GEOINT_CD_IMG_SIZE: ${GEOINT_CD_IMG_SIZE:-256}
+      GEOINT_CD_MODELS: ${GEOINT_CD_MODELS:-mccanet}
+      GEOINT_CD_THRESHOLD: ${GEOINT_CD_THRESHOLD:-0.5}
+      # The inference route performs blocking PyTorch work.  It is served as a
+      # bounded synchronous FastAPI route so two location pairs can use the GPU
+      # concurrently without allowing an unbounded thread pool to OOM it.
+      GEOINT_CD_INFERENCE_WORKERS: ${GEOINT_CD_INFERENCE_WORKERS:-2}
+      GEOINT_CD_CLOUD_ENABLED: ${GEOINT_CD_CLOUD_ENABLED:-true}
+      GEOINT_CD_SMB_SERVER: ${GEOINT_CD_SMB_SERVER:-${GEOINT_MOSAIC_SMB_SERVER:-}}
+      GEOINT_CD_SMB_SHARE: ${GEOINT_CD_SMB_SHARE:-${GEOINT_MOSAIC_SMB_SHARE:-}}
+      GEOINT_CD_SMB_USER: ${GEOINT_CD_SMB_USER:-${GEOINT_MOSAIC_SMB_USER:-}}
+      GEOINT_CD_SMB_PASSWORD: ${GEOINT_CD_SMB_PASSWORD:-${GEOINT_MOSAIC_SMB_PASSWORD:-}}
+      WEIGHTS_DIR: ${GEOINT_CD_WEIGHTS_DIR:-/app/weights}
+      GEOINT_CD_OUTPUT_DIR: ${GEOINT_CD_OUTPUT_DIR:-/app/outputs}
+      GEOINT_CD_OUTPUT_TTL_SECONDS: ${GEOINT_CD_OUTPUT_TTL_SECONDS:-21600}
+      GEOINT_CD_OUTPUT_CLEANUP_INTERVAL_SECONDS: ${GEOINT_CD_OUTPUT_CLEANUP_INTERVAL_SECONDS:-900}
+      # Fortress operations live in their own DuckDB file and NAS roots.  The
+      # Planet key is backend-only and is never passed to the frontend.
+      FORTRESS_OPS_DB_PATH: ${FORTRESS_OPS_DB_PATH:-${GEOINT_MASTER_DB_PATH:-/app/db/geoint_master.duckdb}}
+      FORTRESS_CATALOG_DB_PATH: ${FORTRESS_CATALOG_DB_PATH:-${GEOINT_MASTER_DB_PATH:-/app/db/geoint_master.duckdb}}
+      FORTRESS_LOCK_DIR: ${FORTRESS_LOCK_DIR:-/tmp/geoint-fortress-locks}
+      GEOINT_CATALOG_LOCK_DIR: ${GEOINT_CATALOG_LOCK_DIR:-/tmp/geoint-catalog-locks}
+      FORTRESS_READ_LOCK_TIMEOUT_SECONDS: ${FORTRESS_READ_LOCK_TIMEOUT_SECONDS:-1.5}
+      FORTRESS_WRITE_LOCK_TIMEOUT_SECONDS: ${FORTRESS_WRITE_LOCK_TIMEOUT_SECONDS:-120}
+      FORTRESS_AUTO_INGEST_ON_STARTUP: ${FORTRESS_AUTO_INGEST_ON_STARTUP:-true}
+      FORTRESS_TIMEZONE: ${FORTRESS_TIMEZONE:-Asia/Kolkata}
+      FORTRESS_DEFAULT_SCAN_TIME: ${FORTRESS_DEFAULT_SCAN_TIME:-10:00}
+      FORTRESS_LIVE_IMAGE_ROOT: ${FORTRESS_LIVE_IMAGE_ROOT:-/mnt/fortress-live-images}
+      FORTRESS_CHANGE_OUTPUT_ROOT: ${FORTRESS_CHANGE_OUTPUT_ROOT:-/mnt/fortress-change-outputs}
+      # Pictures: monitored places in FORTRESS_LIVE_IMAGE_ROOT (GeoInt/locations), border-corridor blocks in FORTRESS_BORDER_IMAGE_ROOT (GeoInt/regions); both on the NAS, read-write.
+      FORTRESS_BORDER_IMAGE_ROOT: ${FORTRESS_BORDER_IMAGE_ROOT:-/mnt/fortress-border-images}
+      # on = refuse to write pictures unless the NAS marker file is present (a dropped NAS mount must not silently fall back to the local disk)
+      FORTRESS_REQUIRE_NAS_MARKER: ${FORTRESS_REQUIRE_NAS_MARKER:-off}
+      # Scan products are temporary: a run folder is removed after this many hours once the database fully holds the run (0 = keep).
+      FORTRESS_CHANGE_OUTPUT_TTL_HOURS: ${FORTRESS_CHANGE_OUTPUT_TTL_HOURS:-48}
+      FORTRESS_PLANET_API_KEY: ${FORTRESS_PLANET_API_KEY:-}
+      FORTRESS_PLANET_PLAN_ID: ${FORTRESS_PLANET_PLAN_ID:-}
+      FORTRESS_PLANET_REPORT_USER: ${FORTRESS_PLANET_REPORT_USER:-}
+      FORTRESS_DEFAULT_RADIUS_M: ${FORTRESS_DEFAULT_RADIUS_M:-3000}
+      FORTRESS_SCHEDULER_POLL_SECONDS: ${FORTRESS_SCHEDULER_POLL_SECONDS:-2}
+      FORTRESS_NO_DATA_RETRY_SECONDS: ${FORTRESS_NO_DATA_RETRY_SECONDS:-45}
+      FORTRESS_CHANGE_REQUEST_TIMEOUT_S: ${FORTRESS_CHANGE_REQUEST_TIMEOUT_S:-1800}
+      # Refuse a deployment with unusable localhost alert links. This must be
+      # the externally reachable HTTPS origin (or the intentional internal
+      # URL for a private deployment).
+      FORTRESS_PUBLIC_BASE_URL: ${FORTRESS_PUBLIC_BASE_URL:-${GEOINT_HOST:+http://${GEOINT_HOST}:${GEOINT_UI_PORT:-8396}}}   # unset = built from this server's GEOINT_HOST and the UI port (one value per server, no port repeated)
+      FORTRESS_PLANET_TILE_WORKERS: ${FORTRESS_PLANET_TILE_WORKERS:-12}
+      # Tile grid of a monitored place: tight = only the tile rows/columns the circle touches (e.g. 8 x 7); square = the older centred n x n square.
+      FORTRESS_TILE_GRID: ${FORTRESS_TILE_GRID:-tight}
+      # One-time regrid of the pictures a day's scans created (UTC date, e.g. 2026-11-12): surplus tiles move to a NAS backup folder, mosaics and records are
+      # redone, change results are re-run with e-mails off. A done-marker next to the database stops a repeat. Leave empty normally.
+      FORTRESS_REGRID_DATE: ${FORTRESS_REGRID_DATE:-}
+      FORTRESS_REGRID_DRY_RUN: ${FORTRESS_REGRID_DRY_RUN:-}
+      # Pictures people upload (a located picture becomes the imagery of one of their places) and comparisons without a position.
+      FORTRESS_UPLOAD_MAX_MB: ${FORTRESS_UPLOAD_MAX_MB:-300}
+      FORTRESS_UPLOAD_MAX_MEGAPIXELS: ${FORTRESS_UPLOAD_MAX_MEGAPIXELS:-100}
+      FORTRESS_UPLOAD_QUOTA_MB: ${FORTRESS_UPLOAD_QUOTA_MB:-5000}
+      FORTRESS_UPLOAD_MIN_COVER: ${FORTRESS_UPLOAD_MIN_COVER:-0.5}
+      FORTRESS_ANALYSIS_TTL_DAYS: ${FORTRESS_ANALYSIS_TTL_DAYS:-7}
+      FORTRESS_NEARBY_WINDOW_DAYS: ${FORTRESS_NEARBY_WINDOW_DAYS:-10}
+      FORTRESS_ANALYSIS_MAX_RUNNING: ${FORTRESS_ANALYSIS_MAX_RUNNING:-2}
+      # Limits for what a person can ask for: places they add, areas they draw or upload, how far apart two compared dates may be.
+      FORTRESS_MAX_PLACES_PER_USER: ${FORTRESS_MAX_PLACES_PER_USER:-50}
+      FORTRESS_AOI_MAX_KM2: ${FORTRESS_AOI_MAX_KM2:-2500}
+      FORTRESS_AOI_MIN_M2: ${FORTRESS_AOI_MIN_M2:-10000}
+      FORTRESS_AOI_MAX_TILES: ${FORTRESS_AOI_MAX_TILES:-2500}
+      FORTRESS_MAX_COMPARE_DAYS: ${FORTRESS_MAX_COMPARE_DAYS:-400}
+      FORTRESS_GEOREF_MAX_RMSE_PX: ${FORTRESS_GEOREF_MAX_RMSE_PX:-6}
+      FORTRESS_PLANET_HTTP_POOL_SIZE: ${FORTRESS_PLANET_HTTP_POOL_SIZE:-64}
+      FORTRESS_SCAN_WORKERS: ${FORTRESS_SCAN_WORKERS:-8}
+      FORTRESS_CD_CONCURRENCY: ${FORTRESS_CD_CONCURRENCY:-4}               # blocks running change detection at once; the others keep downloading meanwhile
+      FORTRESS_PLANET_TILE_HOSTS: ${FORTRESS_PLANET_TILE_HOSTS:-https://tiles0.planet.com,https://tiles1.planet.com,https://tiles2.planet.com,https://tiles3.planet.com}
+      GEOINT_CONVERSION_ROOTS: ${GEOINT_CONVERSION_ROOTS:-/data/workspace}
+      # 0 means unlimited browser quick-add upload size; set bytes to enforce a deployment quota.
+      GEOINT_QUICKADD_MAX_UPLOAD_BYTES: ${GEOINT_QUICKADD_MAX_UPLOAD_BYTES:-0}
+      # The frontend proxy forwards Host: 127.0.0.1. Extra public names can
+      # be added in .env; an empty value must not silently enable every Host.
+      GEOINT_TRUSTED_HOSTS: ${GEOINT_TRUSTED_HOSTS:-127.0.0.1,localhost,geoint-backend,geoint-backend-mrs,geoint-backend-nl,geoint-backend-osm,geoint-${GEOINT_IMAGE_TAG:-local}-backend,geoint-${GEOINT_IMAGE_TAG:-local}-backend-mrs,geoint-${GEOINT_IMAGE_TAG:-local}-backend-nl,geoint-${GEOINT_IMAGE_TAG:-local}-backend-osm}
+      GEOINT_MOSAIC_CACHE: ${GEOINT_MOSAIC_CACHE:-/var/cache/geoint-mosaics}
+      SATELLITE_DUCKDB_PATH: ${GEOINT_RAG_DUCKDB_PATH:-${GEOINT_MASTER_DB_PATH:-/app/db/geoint_master.duckdb}}
+      MOSAIC_ZOOM_LEVEL: ${GEOINT_MOSAIC_ZOOM_LEVEL:-15}
+      GEOINT_SERVICE_SCOPE: ${GEOINT_SERVICE_SCOPE:-mrs}
+      CD_SERVICE_URL: ${CD_SERVICE_URL:-http://127.0.0.1:8000/predict_paths/mccanet}
+      CD_OUTPUT_DIR: ${GEOINT_RAG_CD_OUTPUT_DIR:-/app/outputs}
+      CD_GENERATE_OUTPUTS: ${CD_GENERATE_OUTPUTS:-true}
+      CD_REQUEST_TIMEOUT_S: ${CD_REQUEST_TIMEOUT_S:-900}
+      LLM_BACKEND: ${LLM_BACKEND:-sglang}
+      LLM_MODEL_NAME: ${LLM_MODEL_NAME:-gemma-4-26b-a4b-it}
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://host.docker.internal:30004}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_TEMPERATURE: ${LLM_TEMPERATURE:-0.1}
+      LLM_SUMMARY_TEMPERATURE: ${LLM_SUMMARY_TEMPERATURE:-0.3}
+      # Assistant traces (Yukta agent + LLM calls) go to the Phoenix service below.
+      PHOENIX_COLLECTOR_ENDPOINT: ${PHOENIX_COLLECTOR_ENDPOINT:-http://phoenix:6006}
+      PHOENIX_PROJECT_NAME: ${PHOENIX_PROJECT_NAME:-geoint-assistant}
+      # SMTP transport and its default fallback recipients come from env_file.
+      # The Alert Email Configuration dialog persists the active recipients in
+      # the shared alert_config table and takes precedence over that fallback.
+      GEOINT_ALERT_TO_EMAILS: ${GEOINT_ALERT_TO_EMAILS:-}
+      GEOINT_ALERT_SCAN_INTERVAL_SECONDS: ${GEOINT_ALERT_SCAN_INTERVAL_SECONDS:-60}
+      # The UI is same-origin through nginx. Direct cross-origin access is
+      # opt-in via GEOINT_RAG_CORS_ORIGINS; wildcard CORS is unsafe in prod.
+      API_CORS_ORIGINS: ${GEOINT_RAG_CORS_ORIGINS:-}
+    volumes:
+      - ${GEOINT_CONVERSION_ROOT_HOST_PATH:-./data/workspace}:/data/workspace
+      # Both sources are host-level CIFS mounts; never mount NAS data inside the repo.
+      - ${GEOINT_MOSAIC_MOUNT_HOST_PATH}:${GEOINT_MOSAIC_MOUNT:-/mnt/geoint-mosaics}:ro
+      - ${GEOINT_ANNOTATIONS_MOUNT_HOST_PATH}:${GEOINT_ANNOTATIONS_MOUNT:-/mnt/geoint-annotations}:ro
+      - ${GEOINT_NIGHTLIGHT_HOST_PATH:-./data/nightlight}:${GEOINT_NIGHTLIGHT_MOUNT:-/mnt/geoint-nightlight}:ro
+      - ${GEOINT_NIGHTLIGHT_LINK_HOST_PATH:-./data/nightlight-links}:${GEOINT_NIGHTLIGHT_LINK_MOUNT:-/mnt/geoint-nightlight-links}:ro      # where symlinks inside the night-light folder point (same path as on the host)
+      # TEMPORARY chat change-detection results (images/ZIP shown in the assistant); deleted automatically after the TTL (6 h).
+      - ${GEOINT_CD_OUTPUT_DIR_HOST_PATH:-./data/tmp/cd-outputs}:/app/outputs
+      # GeoInt/locations on the NAS: every monitored place (history + new scans), read-write. The annotation/mosaic mounts above stay read-only.
+      - "${FORTRESS_LIVE_IMAGE_ROOT_HOST_PATH}:${FORTRESS_LIVE_IMAGE_ROOT:-/mnt/fortress-live-images}"
+      # New change-detection outputs of an administrator-started scan are added here (existing files are never rewritten).
+      - "${FORTRESS_CHANGE_OUTPUT_ROOT_HOST_PATH:-./data/tmp/fortress-change-outputs}:${FORTRESS_CHANGE_OUTPUT_ROOT:-/mnt/fortress-change-outputs}"
+      # GeoInt/regions on the NAS: border-corridor pictures, one folder per border region (<region>/zoom_<z>/<block>/<date>).
+      - "${FORTRESS_BORDER_IMAGE_ROOT_HOST_PATH:-./data/border-images}:${FORTRESS_BORDER_IMAGE_ROOT:-/mnt/fortress-border-images}:${FORTRESS_BORDER_IMAGE_ROOT_MODE:-rw}"
+      - ${GEOINT_MOSAIC_CACHE_HOST_PATH:-./data/cache/mosaics}:${GEOINT_MOSAIC_CACHE:-/var/cache/geoint-mosaics}
+      - ${GEOINT_LOG_HOST_PATH:-./data/logs}:/app/logs
+      - ${GEOINT_WEIGHTS_HOST_PATH}:${GEOINT_CD_WEIGHTS_DIR:-/app/weights}:ro
+      - ${GEOINT_DB_HOST_PATH:-./data/db}:/app/db
+      # Customer Data Home: the customer-owned access database, config, backups and exports.
+      - ${GEOINT_BACKUP_HOST_PATH:-./data/backups}:/data/backups
+    networks:
+      geoint-net:
+        aliases:
+          - satellite-service
+          - backend
+      ingest-link:                       # private link to the collector only (no internet, no other containers)
+        aliases:
+          - backend
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; urls=('http://127.0.0.1:8765/health','http://127.0.0.1:8000/health'); sys.exit(0 if all(urllib.request.urlopen(u, timeout=4).status==200 for u in urls) else 1)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 90s
+      retries: 3
+    logging: *default-logging
+    restart: unless-stopped
+    # DuckDB needs time to checkpoint on shutdown; Docker's default 10 s then SIGKILL can leave the database's indexes damaged
+    # (that is what stopped the service from starting on 2026-10-05).
+    stop_grace_period: 120s
+    init: true
+
+  # Sakthi one-time setup (on demand, not part of `up`): the restricted login + the satellite_users link table. Only needed when the gate says the table
+  # is missing:  docker compose run --rm sakthi-setup   (with GEOINT_SAT_ADMIN_DSN=postgresql://<admin>:<pw>@<host>:<port>/<db> in a file .env.admin or in
+  # front of the command). It reaches THIS container only, never the backend. Never put it in .env (the gate stops the deploy).
+  sakthi-setup:
+    profiles: ["setup"]
+    image: geoint-backend:${GEOINT_IMAGE_TAG:-local}
+    pull_policy: never            # the image is built by `backend` in the same `docker compose up --build`
+    container_name: geoint-${GEOINT_IMAGE_TAG:-local}-sakthi-setup
+    env_file:
+      - ${GEOINT_ENV_FILE:-.env}
+      - path: ${GEOINT_ADMIN_ENV_FILE:-.env.admin}     # optional: GEOINT_SAT_ADMIN_DSN=... (only this container reads it)
+        required: false
+    environment:
+      - GEOINT_SAT_ADMIN_DSN                           # or from the shell of this one deploy
+    entrypoint: ["python", "-B", "-m", "geoint.ops.sakthi_setup"]
+    networks:
+      - geoint-net
+    restart: "no"
+    init: true
+    logging: *default-logging
+
+  # 1b. Dedicated Night-Light Backend (VIIRS DNB analytics, RGB composites, maritime/boat detection, nightlight.duckdb)
+  backend-nl:
+    profiles: ["nl"]
+    env_file:
+      - ${GEOINT_ENV_FILE:-.env}
+    image: geoint-backend-nl:${GEOINT_IMAGE_TAG:-local}
+    pull_policy: never
+    container_name: geoint-${GEOINT_IMAGE_TAG:-local}-backend-nl
+    expose:
+      - "8766"
+    environment:
+      <<: *backend-env
+      PORT: "8766"
+      GEOINT_SERVICE_SCOPE: nightlight
+      GEOINT_AUTH_INTROSPECT_URL: http://backend:8765/internal/v1/auth/introspect
+      GEOINT_ALERTS_INTERNAL_URL: http://backend:8765/internal/v1/alerts/notice
+    volumes:
+      - ${GEOINT_CONVERSION_ROOT_HOST_PATH:-./data/workspace}:/data/workspace
+      - ${GEOINT_NIGHTLIGHT_HOST_PATH:-./data/nightlight}:${GEOINT_NIGHTLIGHT_MOUNT:-/mnt/geoint-nightlight}:ro
+      - ${GEOINT_NIGHTLIGHT_LINK_HOST_PATH:-./data/nightlight-links}:${GEOINT_NIGHTLIGHT_LINK_MOUNT:-/mnt/geoint-nightlight-links}:ro
+      - ${GEOINT_LOG_HOST_PATH:-./data/logs}:/app/logs
+      - ${GEOINT_DB_HOST_PATH:-./data/db}:/app/db
+      - ${GEOINT_BACKUP_HOST_PATH:-./data/backups}:/data/backups
+    networks:
+      geoint-net:
+        aliases:
+          - nightlight-service
+          - backend-nl
+      ingest-link:
+        aliases:
+          - backend-nl
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8766/health', timeout=4).status==200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    logging: *default-logging
+    restart: unless-stopped
+    stop_grace_period: 60s
+    init: true
+
+  # 1c. Dedicated OSM Border Monitor Backend (/fortress/osm*, /fortress/osm-monitor*, osm.duckdb)
+  backend-osm:
+    profiles: ["osm"]
+    env_file:
+      - ${GEOINT_ENV_FILE:-.env}
+    image: geoint-backend-osm:${GEOINT_IMAGE_TAG:-local}
+    pull_policy: never
+    container_name: geoint-${GEOINT_IMAGE_TAG:-local}-backend-osm
+    expose:
+      - "8767"
+    environment:
+      <<: *backend-env
+      PORT: "8767"
+      GEOINT_SERVICE_SCOPE: osm
+      FORTRESS_OPS_DB_PATH: /app/db/osm.duckdb
+      GEOINT_MASTER_DB_PATH: /app/db/osm.duckdb
+      GEOINT_AUTH_INTROSPECT_URL: http://backend:8765/internal/v1/auth/introspect
+      GEOINT_ALERTS_INTERNAL_URL: http://backend:8765/internal/v1/alerts/notice
+    volumes:
+      - ${GEOINT_CONVERSION_ROOT_HOST_PATH:-./data/workspace}:/data/workspace
+      - ${GEOINT_LOG_HOST_PATH:-./data/logs}:/app/logs
+      - ${GEOINT_DB_HOST_PATH:-./data/db}:/app/db
+      - ${GEOINT_BACKUP_HOST_PATH:-./data/backups}:/data/backups
+    networks:
+      geoint-net:
+        aliases:
+          - osm-service
+          - backend-osm
+      ingest-link:
+        aliases:
+          - backend-osm
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8767/health', timeout=4).status==200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    logging: *default-logging
+    restart: unless-stopped
+    stop_grace_period: 60s
+    init: true
+
+  # 2. Web Frontend (React + MapLibre)
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        GEOINT_APP_BASE: ${GEOINT_APP_BASE:-/}
+        VITE_GEE_OAUTH_CLIENT_ID: ${VITE_GEE_OAUTH_CLIENT_ID:-}
+        VITE_MAPILLARY_ACCESS_TOKEN: ${VITE_MAPILLARY_ACCESS_TOKEN:-}
+        VITE_WELCOME_DISABLED: ${VITE_WELCOME_DISABLED:-}
+        VITE_ASSISTANT_RAG_API_URL: ${VITE_ASSISTANT_RAG_API_URL:-/rag}
+        VITE_FORTRESS_DAILY_SCAN_UI_ENABLED: ${VITE_FORTRESS_DAILY_SCAN_UI_ENABLED:-false}
+        VITE_FORTRESS_ALERT_EMAIL_UI_ENABLED: ${VITE_FORTRESS_ALERT_EMAIL_UI_ENABLED:-false}
+        VITE_OSM_LIVE_SERVER_BASE_URL: ${VITE_OSM_LIVE_SERVER_BASE_URL:-${GEOINT_OSM_TILESERVER_URL:-}}
+        VITE_GEOCODING_BASE_URL: ${VITE_GEOCODING_BASE_URL:-${GEOINT_OSM_GEOCODING_URL:-}}
+        VITE_OSM_LIVE_SERVER_STYLE_URL: ${VITE_OSM_LIVE_SERVER_STYLE_URL:-}
+        VITE_GEOCODING_FORWARD_URL: ${VITE_GEOCODING_FORWARD_URL:-}
+        VITE_GEOCODING_REVERSE_URL: ${VITE_GEOCODING_REVERSE_URL:-}
+        # Same customer as the backend image (see GEOINT_CUSTOMER_BUILD above); `none` builds the open GeoInt workstation.
+        VITE_CUSTOMER: ${GEOINT_CUSTOMER_BUILD:-fortress}
+        GEOINT_CUSTOMER_REV: ${GEOINT_CUSTOMER_REV:-unversioned}
+    image: geoint-frontend:${GEOINT_IMAGE_TAG:-local}
+    container_name: geoint-${GEOINT_IMAGE_TAG:-local}-frontend
+    ports:
+      # Nginx listens on 80 inside the container; the host port is configurable.
+      - "${GEOINT_BIND_HOST:-0.0.0.0}:${GEOINT_UI_PORT:-8396}:80"
+      # HTTPS (self-signed until a real certificate is mounted at data/tls). HTTP above is unchanged.
+      - "${GEOINT_BIND_HOST:-0.0.0.0}:${GEOINT_TLS_PORT:-8743}:443"
+    environment:
+      # locked (default) applies the customer's frontend/<customer>/admin-profile.json and locks the
+      # deployment-wide menu/panel policy for every browser user. Set GEOINT_UI_PROFILE=open for
+      # local UI/profile editing. (GEOINT_DEPLOY_MODE=prod|dev is still understood.)
+      GEOINT_UI_PROFILE: ${GEOINT_UI_PROFILE:-}
+      GEOINT_DEPLOY_MODE: ${GEOINT_DEPLOY_MODE:-}
+      GEOINT_TLS: ${GEOINT_TLS:-on}
+      GEOINT_TLS_HOSTS: ${GEOINT_TLS_HOSTS:-}
+      GEOINT_FORCE_HTTPS: ${GEOINT_FORCE_HTTPS:-false}
+      GEOINT_TLS_PUBLIC_PORT: ${GEOINT_TLS_PORT:-8743}
+      GEOINT_AUTH_USER: ${GEOINT_AUTH_USER:-}
+      GEOINT_AUTH_PASSWORD: ${GEOINT_AUTH_PASSWORD:-}
+      # Who may show GeoInt in a frame. Left empty, it is the SNSF address of the single sign-on setting, so nothing is configured twice.
+      GEOINT_EMBED_ORIGINS: ${GEOINT_EMBED_ORIGINS:-${GEOINT_SSO_SNSF_URLS:-${GEOINT_SSO_SNSF_PUBLIC_URL:-${GEOINT_SSO_SNSF_URL:-}}}}
+      GEOINT_MODULE_API_PREFIX: ${GEOINT_MODULE_API_PREFIX:-}
+      GEOINT_MODULES: ${GEOINT_MODULES:-mrs,osm}      # which optional modules run (nl = night light): the browser hides the workspaces of modules that are off
+      GEOINT_AI_URL: ${GEOINT_AI_URL:-}
+      GEOINT_AI_PROXY_URL: ${GEOINT_AI_PROXY_URL:-}
+      GEOINT_AI_PROXY_TOKEN: ${GEOINT_AI_PROXY_TOKEN:-}
+      GEOINT_AI_MODEL: ${GEOINT_AI_MODEL:-}
+      GEOINT_TRUSTED_PROXIES: ${GEOINT_TRUSTED_PROXIES:-}
+      GEOINT_OSM_TILESERVER_URL: ${GEOINT_OSM_TILESERVER_URL:-}
+      GEOINT_OSM_GEOCODING_URL: ${GEOINT_OSM_GEOCODING_URL:-}
+      VITE_OSM_LIVE_SERVER_BASE_URL: ${VITE_OSM_LIVE_SERVER_BASE_URL:-${GEOINT_OSM_TILESERVER_URL:-}}
+      VITE_GEOCODING_BASE_URL: ${VITE_GEOCODING_BASE_URL:-${GEOINT_OSM_GEOCODING_URL:-}}
+      VITE_OSM_LIVE_SERVER_STYLE_URL: ${VITE_OSM_LIVE_SERVER_STYLE_URL:-}
+      VITE_GEOCODING_FORWARD_URL: ${VITE_GEOCODING_FORWARD_URL:-}
+      VITE_GEOCODING_REVERSE_URL: ${VITE_GEOCODING_REVERSE_URL:-}
+    volumes:
+      # Keep every frontend web-server log with the backend logs under data/logs.
+      - "${GEOINT_LOG_HOST_PATH:-./data/logs}/frontend:/var/log/nginx"
+      - "${GEOINT_TLS_HOST_PATH:-./data/tls}:/etc/nginx/tls"
+    networks:
+      - geoint-net
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1/healthz', timeout=4).status==200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 5s
+      retries: 3
+    logging: *default-logging
+    restart: unless-stopped
+    # Hardening: nginx only needs to bind port 80, switch its workers to an unprivileged user and write its logs.
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+      - SETUID
+      - SETGID
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+
+  # The OSM collector: the only part that calls the public OSM services (Overpass, the OSM API). The backend keeps its normal outbound access (mail etc.). Its own image, its own two networks:
+  #   ingest-egress  can reach the internet; nothing else is on it.
+  #   ingest-link    internal (no internet); shared ONLY with the backend. The collector reads the watched areas from the backend and hands the edits back
+  #                  over it; the backend asks it to run now over it. It holds no database, no GeoInt data and no user credentials.
+  # Everything else (backend, frontend) is not on ingest-egress. To move the collector to a sandbox host/DMZ instead, run services/ingestion_service/compose.yml
+  # there and point GEOINT_INGEST_CONTROL_URL here and INGEST_DELIVERY_BASE_URL there at each other; the two tokens are the whole trust relationship.
+  ingest:
+    build:
+      context: ./services/ingestion_service
+      args:
+        GEOINT_CUSTOMER_REV: ${GEOINT_CUSTOMER_REV:-unversioned}
+    image: geoint-ingest:${GEOINT_IMAGE_TAG:-local}
+    container_name: geoint-${GEOINT_IMAGE_TAG:-local}-ingest
+    user: "${GEOINT_RUNTIME_UID:-1002}:${GEOINT_RUNTIME_GID:-1003}"
+    environment:
+      INGEST_DELIVERY_BASE_URL: ${INGEST_DELIVERY_BASE_URL:-http://backend:8765}
+      INGEST_OSM_DELIVERY_BASE_URL: ${INGEST_OSM_DELIVERY_BASE_URL:-http://backend-osm:8767}
+      INGEST_DELIVERY_TOKEN: ${GEOINT_INGEST_TOKEN:-}
+      INGEST_CONTROL_TOKEN: ${GEOINT_INGEST_CONTROL_TOKEN:-}
+      INGEST_OVERPASS_URL: ${INGEST_OVERPASS_URL:-https://overpass-api.de/api/interpreter}
+      INGEST_OVERPASS_URLS: ${INGEST_OVERPASS_URLS:-}
+      INGEST_OSM_API_URL: ${INGEST_OSM_API_URL:-https://api.openstreetmap.org/api/0.6}
+      INGEST_EGRESS_EXTRA_HOSTS: ${INGEST_EGRESS_EXTRA_HOSTS:-}
+      INGEST_USER_AGENT: ${INGEST_USER_AGENT:-GeoInt-OSM-Monitor/1.0}
+      INGEST_OSM_RUN_AT: ${INGEST_OSM_RUN_AT:-daily:02:30:330}
+      INGEST_OSM_LOOKBACK_HOURS: ${INGEST_OSM_LOOKBACK_HOURS:-26}
+      INGEST_OSM_MAX_HISTORY_CALLS: ${INGEST_OSM_MAX_HISTORY_CALLS:-8000}      # per run: ~100 places and two large regions need more than the library default
+      # imagery_catalog: the NAS pictures, mounted READ-ONLY below. The server/share/prefix only make the stored picture path (never used to read).
+      INGEST_IMAGERY_ROOT: /mnt/imagery
+      INGEST_NAS_SERVER: ${GEOINT_MOSAIC_SMB_SERVER:-}
+      INGEST_NAS_SHARE: ${GEOINT_MOSAIC_SMB_SHARE:-}
+      INGEST_NAS_UNC_PREFIX: ${GEOINT_MOSAIC_UNC_PREFIX:-}
+      INGEST_ANNOTATIONS_ROOT: /mnt/nas-annotations
+      INGEST_NIGHTLIGHT_ROOT: /mnt/nightlight                  # night-light products, mounted below (written only by a run that processes downloaded granules)
+      INGEST_NIGHTLIGHT_RUN_AT: ${INGEST_NIGHTLIGHT_RUN_AT:-times:21:00,22:00,23:00,00:00,01:00,02:00,03:00,04:00,05:00,06:00,07:00,10:00,13:00,16:00,19:00@330}
+      # The NASA download (the JPSS pipeline, workers/jpss_download.py). OFF unless INGEST_NIGHTLIGHT_ACQUIRE=on; it logs in to NASA Earthdata with the two values below
+      # (put them in .env, never in this file) and writes the granules under /mnt/nightlight-data (raw/ and preprocessed/). Without the switch the feed only catalogues the folder.
+      INGEST_NIGHTLIGHT_ACQUIRE: ${INGEST_NIGHTLIGHT_ACQUIRE:-off}
+      INGEST_NIGHTLIGHT_PIPELINE: ${INGEST_NIGHTLIGHT_PIPELINE:-primary}
+      INGEST_NIGHTLIGHT_DATA: /mnt/nightlight-data
+      NASA_TOKEN: ${NASA_TOKEN:-}
+      EARTHDATA_USERNAME: ${EARTHDATA_USERNAME:-}
+      EARTHDATA_PASSWORD: ${EARTHDATA_PASSWORD:-}
+      HOME: /tmp                                              # the NASA client wants a writable home; the container is otherwise read-only
+    expose:
+      - "8780"                           # control API: link network only, never published to the host
+    volumes:
+      - geoint-ingest-ledger:/data/ingest
+      - ${GEOINT_MOSAIC_MOUNT_HOST_PATH}:/mnt/imagery:ro      # the pictures, read-only: this container can look, never change
+      - ${GEOINT_ANNOTATIONS_MOUNT_HOST_PATH}:/mnt/nas-annotations:ro
+      # the night-light folder: the collector is its ONLY writer (processed nights: nightly/, qa/, nightly_catalogue.csv) and writes only when a run is asked to process; GeoInt itself mounts it read-only
+      - ${GEOINT_NIGHTLIGHT_HOST_PATH:-./data/nightlight}:/mnt/nightlight
+      # the ONLY place this container writes besides its own ledger: the downloaded NASA granules (empty and unused until the switch above is on). Point it at the NAS raw folder to keep them there.
+      - ${GEOINT_NIGHTLIGHT_RAW_HOST_PATH:-./data/nightlight-raw}:/mnt/nightlight-data
+      - ${GEOINT_NIGHTLIGHT_LINK_HOST_PATH:-./data/nightlight-links}:${GEOINT_NIGHTLIGHT_LINK_MOUNT:-/mnt/geoint-nightlight-links}:ro
+    networks:
+      ingest-link:
+        aliases:
+          - ingest
+      ingest-egress: {}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8780/health/live', timeout=4).status==200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    logging: *default-logging
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 256
+    mem_limit: 1g
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  phoenix:
+    # Pinned to the digest that is deployed (was :latest, which can change under a restart).
+    image: arizephoenix/phoenix@sha256:22358dc39de9aa02d47afdd6ce659747f511bc887ebf927d74d695e34ec52c75
+    container_name: geoint-${GEOINT_IMAGE_TAG:-local}-phoenix
+    restart: unless-stopped
+    init: true
+    ports:
+      # The tracing UI has no login and holds LLM prompts, so it listens on this machine only.
+      # Reach it remotely with: ssh -L 6096:127.0.0.1:6096 <server>   (or set PHOENIX_BIND_HOST deliberately).
+      - "${PHOENIX_BIND_HOST:-127.0.0.1}:${PHOENIX_PORT:-6396}:6006"
+    environment:
+      PHOENIX_WORKING_DIR: /data
+    volumes:
+      - geoint-phoenix-data:/data
+    networks: [geoint-net]
+    logging: *default-logging
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:6006/healthz', timeout=4).status==200 else 1)"]   # the image has no shell: exec form only
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+
+secrets:
+  github_token:
+    environment: GITHUB_TOKEN
+
+volumes:
+  geoint-phoenix-data:
+  geoint-ingest-ledger:
+
+networks:
+  geoint-net:
+    name: ${GEOINT_NETWORK_NAME:-geoint-net}      # set in .env so two GeoInt stacks on one host never share a network (a shared one lets each frontend reach both backends)
+    driver: bridge
+    ipam:
+      config:
+        - subnet: ${GEOINT_SUBNET:-172.16.254.0/24}      # fixed, so Docker never picks a range that overlaps a LAN (an auto-picked range once cut this host off from its LAN)
+  ingest-link:
+    name: ${GEOINT_INGEST_LINK_NETWORK_NAME:-geoint-ingest-link}
+    driver: bridge
+    internal: true                                          # no route to the internet, by Docker's own rule
+    ipam:
+      config:
+        - subnet: ${GEOINT_INGEST_LINK_SUBNET:-172.16.247.0/24}
+  ingest-egress:
+    name: ${GEOINT_INGEST_EGRESS_NETWORK_NAME:-geoint-ingest-egress}
+    driver: bridge
+    ipam:
+      config:
+        - subnet: ${GEOINT_INGEST_EGRESS_SUBNET:-172.16.246.0/24}   # pin it: a firewall rule on this range can then limit the collector to the OSM hosts

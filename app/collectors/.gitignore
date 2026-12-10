@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+*.sqlite
+*.env
+!*.env.example
+secrets/*
+!secrets/README.md
+*.dec.env
+.pytest_cache/
+deploy/secrets/*
+!deploy/secrets/README.md
+deploy/shadow-schema/
+/deploy/secrets-shadow/*
+/deploy/secrets-landing/*
+deploy/rehearsal/out/
+lanes/social/server-files/

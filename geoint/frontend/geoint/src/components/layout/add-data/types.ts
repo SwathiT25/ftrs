@@ -1,0 +1,30 @@
+/**
+ * Shared types for the Add Data dialog and its per-source subcomponents.
+ */
+
+export type AddDataKind =
+  | "xyz"
+  | "wms"
+  | "wfs"
+  | "wmts"
+  | "ogc-features"
+  | "ogc-vector-tiles"
+  | "gpx"
+  | "georss"
+  | "delimited-text"
+  | "cad"
+  | "photos"
+  | "arcgis"
+  | "duckdb-ingest"
+  | "deckgl-viz"
+  | "video"
+  | "quick-add"
+  | "imagery-sources";
+
+/** A data source loadable either from a remote URL or a local file. */
+export type FeedMode = "url" | "file";
+export type GpxMode = FeedMode;
+export type GpxLayerKind = "waypoints" | "tracks" | "trackPoints" | "routes" | "routePoints";
+export type GeoRssMode = FeedMode;
+export type DelimitedTextMode = FeedMode;
+export type DelimitedTextDelimiter = "comma" | "tab" | "semicolon" | "pipe" | "custom";

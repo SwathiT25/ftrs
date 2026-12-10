@@ -1,0 +1,3 @@
+# Credentials blanked at import (file:line:rule). Values are never recorded.
+app/config.py:1:known-value
+app/config.py:132:known-value

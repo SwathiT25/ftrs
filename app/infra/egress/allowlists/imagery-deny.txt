@@ -1,0 +1,8 @@
+# Imagery lane: hosts the gateway refuses AT ONCE (403) instead of letting each request wait for a network timeout.
+# Per server, for hosts that are allow-listed but never answer from that network. Chaisvr (05/12): the three NASA hosts
+# below time out (site/firewall), CMR + Earthdata Cloud work. Check them on each new server before copying this list.
+# LF line endings only.
+placeholder.invalid
+ladsweb.modaps.eosdis.nasa.gov
+nrt3.modaps.eosdis.nasa.gov
+urs.earthdata.nasa.gov

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.bak*
+screenshot_*.png
+logs/
+.DS_Store
+e2e/out/

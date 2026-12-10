@@ -1,0 +1,12 @@
+[
+  {
+    "domain": "popularmyanmar.com",
+    "adapter": "feed",
+    "feed_url": "https://www.popularmyanmar.com/feed/",
+    "content_strategy": "trafilatura",
+    "note": "WordPress site. Live RSS feed confirmed (application/rss+xml, 40KB). 53 article candidates on homepage. Standard FeedAdapter applies.",
+    "language": "my",
+    "request_delay_seconds": 1.5,
+    "max_articles_per_run": 50
+  }
+]

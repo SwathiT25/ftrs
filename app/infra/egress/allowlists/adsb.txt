@@ -1,0 +1,13 @@
+# ADS-B lane (172.30.0.13). Source: doc 14 C9 + A1-A3. api.proxyscrape.com intentionally absent (banned).
+api.airplanes.live
+api.adsb.lol
+opendata.adsb.fi
+.flightradar24.com
+.opensky-network.org
+hexdb.io
+registry.faa.gov
+github.com
+raw.githubusercontent.com
+objects.githubusercontent.com
+api.planespotters.net
+.wikimedia.org

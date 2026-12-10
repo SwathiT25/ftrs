@@ -1,0 +1,27 @@
+{
+  "platform": "discord",
+  "source_format": "flat",
+  "output_filename": "discord_posts.json",
+  "dedup_key": "message_id",
+  "_note": "normalize() in ingest.py hardcodes the Discord field extraction directly (see _discord_row() and the 'elif platform == \"discord\":' branches) rather than driving it from field_map below — field_map is kept here for documentation/consistency with the other mapping files and so this file satisfies mapping['platform'] / mapping['field_map'], which normalize() reads unconditionally for every platform. Without this file existing at all, ingest.py logs '[SKIP] No mapping file' and Discord is skipped entirely every run. The raw records are the records of discord_scraper/discord_scraper/output/YYYY-MM/run_<timestamp>.json (discord_scraper/dscrape/output.py make_record(): one Discord message that matched config/keywords.json), merged by main.py's _discord_worker() into output/discord_scraper/discord_posts.json with ONE record per message_id (the earliest run that found it wins; first cycle: every run file, afterwards the runs of the last 3 days) — REPLACED every cycle. Each record also carries collected_at = the run's meta.generated_at (UTC), stamped by that merge. The scraper never writes the database (it only keeps its own seen.db for dedup), so ingest.py is the loader: the insert is ON CONFLICT DO NOTHING on discord_posts' UNIQUE message_id, so a message is stored once and its translated_content / embedding are never overwritten. discord_posts is the table the earlier Discord scraper filled; its columns are kept as they are. timestamp is the message time, naive UTC; collected_time is the run time, naive IST (the backend reads it as IST); keyword_used is the comma-separated list of matched keyword GROUP names; raw_json is the whole raw record.",
+  "field_map": {
+    "message_id":        { "source": "message_id",        "type": "string" },
+    "is_matched":        { "source": null,                "type": "boolean", "note": "derived: at least one keyword group matched" },
+    "keyword_used":      { "source": null,                "type": "string",  "note": "derived: matched keyword group names of config/keywords.json, comma separated" },
+    "author":            { "source": "author",            "type": "string" },
+    "server_id":         { "source": "server_id",         "type": "string" },
+    "server_name":       { "source": "server_name",       "type": "string" },
+    "channel_id":        { "source": "channel_id",        "type": "string" },
+    "channel_name":      { "source": "channel_name",      "type": "string" },
+    "url":               { "source": "url",               "type": "string" },
+    "content":           { "source": "content",           "type": "string" },
+    "timestamp":         { "source": "timestamp",         "type": "datetime", "format": "iso8601", "note": "stored as naive UTC" },
+    "collected_time":    { "source": "collected_at",      "type": "datetime", "format": "iso8601", "note": "run time (UTC) stored as naive IST wall clock" },
+    "raw_json":          { "source": "__whole_record" },
+    "kind":              { "source": "kind",              "type": "string", "note": "text | forum_post | thread" },
+    "parent_channel_id": { "source": "parent_channel_id", "type": "string" },
+    "matched":           { "source": "matched",           "type": "object", "default": {} },
+    "attachments":       { "source": "attachments",       "type": "list", "default": [] },
+    "embed_count":       { "source": "embed_count",       "type": "integer", "default": 0 }
+  }
+}

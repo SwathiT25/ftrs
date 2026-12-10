@@ -1,0 +1,103 @@
+# NightLight - the two services that need the internet / the heavy processing: crawler (NASA download) and preprocessing (raw -> processed layers).
+#   docker compose -f docker-compose.crawler-preprocessing.yml --env-file env/ingest.env up -d --build
+#   docker compose -f docker-compose.crawler-preprocessing.yml logs -f crawler
+#   docker compose -f docker-compose.crawler-preprocessing.yml logs -f preprocessing
+#   docker compose -f docker-compose.crawler-preprocessing.yml down
+# crawler       internet + write access to the NAS raw folder + the Earthdata credentials (env/crawler.env). Publishes _handoff/ready/<night>.json.
+# preprocessing no internet needed; write access to the NAS data/, outputs/ and raw/. Reads _handoff/ready, builds the layers, publishes _handoff/processed/<night>.json.
+# They never call each other: they meet in <DATA_DIR>/_handoff on the NAS. The NAS, data/ and outputs/ paths are the ones the application already uses, unchanged.
+# The project is mounted at the SAME absolute path as before because config.yaml, the stored state and the NAS links hold absolute paths.
+name: nightlight-ingest
+
+x-common: &common
+  user: "${APP_UID:-1002}:${APP_GID:-1003}"       # the host user: files written to the NAS never become root-owned
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: { max-size: "20m", max-file: "5" }
+
+services:
+  crawler:
+    <<: *common
+    image: nightlight-crawler:latest
+    container_name: nightlight-crawler
+    build:
+      context: ..
+      dockerfile: crawler/Dockerfile
+      args:
+        APP_UID: ${APP_UID:-1002}
+        APP_GID: ${APP_GID:-1003}
+    env_file:
+      - ./env/crawler.env
+    environment:
+      DATA_DIR: /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data
+      JPSS_STORE: fotress                                   # the production setting: the Fotress downloader first, download/download.py as the fallback (the original cycle)
+    volumes:
+      - /mnt/satellite_nets_2:/mnt/satellite_nets_2        # the NAS: raw granules and the _handoff folder
+      # Read-only: the original scheduler decides "does this night need processing / a cloud-mask update" by comparing the raw files with the processed night rasters.
+      - type: bind
+        source: /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/raw/nightly
+        target: /home/keerthana/thrisha/NightLight_Live/outputs/nightly
+        read_only: true
+        bind: { create_host_path: false }
+    mem_limit: 2g
+    cpus: 2
+    stop_grace_period: 30s
+
+  preprocessing:
+    <<: *common
+    image: nightlight-preprocessing:latest
+    container_name: nightlight-preprocessing
+    build:
+      context: ..
+      dockerfile: preprocessing/Dockerfile
+      args:
+        APP_UID: ${APP_UID:-1002}
+        APP_GID: ${APP_GID:-1003}
+    env_file:
+      - ./env/preprocessing.env
+    environment:
+      DATA_DIR: /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data
+      JPSS_STORE: fotress
+      JPSS_PROCESS_AFTER_DOWNLOAD: "1"                      # the production setting: without it the original cycle does not process (only downloads)
+      JPSS_NIGHTLIGHT_ROOT: /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Geoint_Night_Light
+    volumes:
+      # data/ and outputs/ live on the NAS; everything the pipeline saves goes there. create_host_path: false = if the NAS is not mounted the container refuses to start,
+      # instead of silently writing to the server's local disk. Change the two paths in env/ingest.env (NL_DATA_DIR / NL_OUTPUTS_DIR) to move them.
+      - type: bind
+        source: ${NL_DATA_DIR:-/mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/data}
+        target: /home/keerthana/thrisha/NightLight_Live/data
+        bind: { create_host_path: false }
+      - type: bind
+        source: ${NL_OUTPUTS_DIR:-/mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/outputs}
+        target: /home/keerthana/thrisha/NightLight_Live/outputs
+        bind: { create_host_path: false }
+      # These four output folders are stored in raw/ on the NAS (the NAS cannot keep the old symbolic links), so they are mounted in place:
+      - type: bind
+        source: /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/raw/nightly
+        target: /home/keerthana/thrisha/NightLight_Live/outputs/nightly
+        bind: { create_host_path: false }
+      - type: bind
+        source: /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/raw/composites
+        target: /home/keerthana/thrisha/NightLight_Live/outputs/composites
+        bind: { create_host_path: false }
+      - type: bind
+        source: /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/raw/pngs_raw
+        target: /home/keerthana/thrisha/NightLight_Live/outputs/pngs_raw
+        bind: { create_host_path: false }
+      - type: bind
+        source: /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/raw/pngs_raw_full
+        target: /home/keerthana/thrisha/NightLight_Live/outputs/pngs_raw_full
+        bind: { create_host_path: false }
+      - /mnt/satellite_nets_2:/mnt/satellite_nets_2        # the NAS: raw granules, processed results, the night-light convention folder, the _handoff folder
+    mem_limit: 14g                                          # one heavy processing job at a time (up to ~8 GB)
+    memswap_limit: 14g
+    cpus: 8
+    stop_grace_period: 90s                                  # let a running processing step finish its checkpoint
+
+# Pinned network range: Docker's automatic pick can overlap a LAN range and hijack routes to it. Change it in env/ingest.env if it clashes on your server.
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${NL_SUBNET:-10.203.0.0/24}

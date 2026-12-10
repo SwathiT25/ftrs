@@ -1,0 +1,13 @@
+# DEV/standalone compose for ingestion_service. Own project name and port so it can never collide with the GeoInt prod stack.
+name: ingestion_service_dev
+services:
+  ingest:
+    build: .
+    container_name: ingestion-service-dev
+    environment:
+      INGEST_DELIVERY_BASE_URL: ${INGEST_DELIVERY_BASE_URL:-}
+      INGEST_DELIVERY_TOKEN: ${INGEST_DELIVERY_TOKEN:-}
+    ports: ["127.0.0.1:8780:8780"]
+    volumes: ["ingest-ledger:/data/ingest"]
+volumes:
+  ingest-ledger: {}

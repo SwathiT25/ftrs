@@ -1,0 +1,156 @@
+{
+  "platform": "snapchat",
+  "source_format": "flat",
+  "id_strategy": {
+    "type": "hash",
+    "fields": [
+      "spotlight_url",
+      "posted_at",
+      "creator"
+    ]
+  },
+  "field_map": {
+    "platform": {
+      "source": null,
+      "default": "snapchat"
+    },
+    "post_id": {
+      "source": "__generated_id"
+    },
+    "post_url": {
+      "source": "spotlight_url",
+      "type": "string",
+      "default": ""
+    },
+    "author_username": {
+      "source": "creator",
+      "type": "string",
+      "default": ""
+    },
+    "author_display_name": {
+      "source": "creator",
+      "type": "string",
+      "default": ""
+    },
+    "author_profile_url": {
+      "source": "creator",
+      "type": "string",
+      "default": ""
+    },
+    "author_is_verified": {
+      "source": null,
+      "type": "bool",
+      "default": false
+    },
+    "page_name": {
+      "source": null,
+      "type": "string",
+      "default": ""
+    },
+    "page_url": {
+      "source": null,
+      "type": "string",
+      "default": ""
+    },
+    "title": {
+      "source": "title",
+      "type": "string",
+      "default": ""
+    },
+    "text": {
+      "source": "caption",
+      "type": "string",
+      "default": ""
+    },
+    "language": {
+      "source": "language",
+      "type": "string",
+      "default": ""
+    },
+    "hashtags": {
+      "source": "hashtags",
+      "type": "list_from_delimited_string",
+      "default": [],
+      "delimiter": ","
+    },
+    "external_links": {
+      "source": null,
+      "type": "list",
+      "default": []
+    },
+    "keyword_used": {
+      "source": "search_term",
+      "type": "string",
+      "default": ""
+    },
+    "image_urls": {
+      "source": null,
+      "type": "list",
+      "default": []
+    },
+    "video_urls": {
+      "source": "spotlight_url",
+      "type": "list_from_scalar",
+      "default": []
+    },
+    "likes": {
+      "source": "likes",
+      "type": "int",
+      "default": 0
+    },
+    "comments": {
+      "source": "comments",
+      "type": "int",
+      "default": 0
+    },
+    "shares": {
+      "source": "shares",
+      "type": "int",
+      "default": 0
+    },
+    "views": {
+      "source": "view_count",
+      "type": "int",
+      "default": 0
+    },
+    "reactions": {
+      "source": null,
+      "type": "int",
+      "default": 0
+    },
+    "published_at": {
+      "source": "posted_at",
+      "type": "datetime",
+      "default": null,
+      "format": "%Y-%m-%d"
+    },
+    "collected_at": {
+      "source": "collected_at_utc",
+      "type": "datetime",
+      "default": null,
+      "format": "iso8601"
+    },
+    "category": {
+      "source": null,
+      "type": "string",
+      "default": ""
+    },
+    "relevance_score": {
+      "source": null,
+      "type": "float",
+      "default": null
+    },
+    "raw": {
+      "source": "__whole_record"
+    }
+  },
+  "platform_metadata": {
+    "description": "Extra platform-specific fields that have no home in the unified schema. Preserved verbatim for downstream use.",
+    "fields": {
+      "anchor_text": "anchor_text",
+      "crawler_run_id": "crawler_run_id",
+      "scraped_at_utc": "scraped_at_utc"
+    }
+  },
+  "data_quality_notes": "author_username and author_display_name contain the full Snapchat profile URL (https://www.snapchat.com/@handle). Extract the handle after '/@' for a bare username. likes, comments, and shares are strings and may use K/M suffixes (e.g. '2.3K'). view_count is always empty — Snapchat Spotlight does not expose view counts publicly. anchor_text in platform_metadata holds the raw engagement string scraped from the search-results page (e.g. '13k 682 4' = approx views / likes / comments)."
+}

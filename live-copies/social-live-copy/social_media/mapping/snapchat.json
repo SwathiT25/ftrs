@@ -1,0 +1,32 @@
+{
+  "platform": "snapchat",
+  "source_format": "flat",
+  "output_filename": "snapchat_posts.json",
+  "dedup_key": "spotlight_url",
+  "_note": "normalize() in ingest.py hardcodes all Snapchat field extraction directly (see the 'elif platform == \"snapchat\":' branches) rather than driving it from field_map below — field_map is kept here for documentation/consistency with the other mapping files and so this file satisfies mapping['platform'] / mapping['field_map'], which normalize() reads unconditionally for every platform. Without this file existing at all, ingest.py logs '[SKIP] No mapping file' and Snapchat is skipped entirely every run.",
+  "field_map": {
+    "post_url":        { "source": "spotlight_url",     "type": "string" },
+    "title":           { "source": "title",             "type": "string" },
+    "text":            { "source": "caption",           "type": "string" },
+    "language":        { "source": "language",          "type": "string" },
+    "author_url":      { "source": "creator",           "type": "string" },
+    "keyword":         { "source": "search_term",       "type": "string" },
+    "created_at_utc":  { "source": "posted_at",         "type": "datetime", "format": "%Y-%m-%d" },
+    "scraped_at":      { "source": "scraped_at_utc",    "type": "datetime", "format": "iso8601" },
+    "ingested_at":     {
+      "source": "__runtime__",
+      "type": "datetime",
+      "format": "iso8601",
+      "_note": "Set by _snap_row() at ingest time via datetime.now(timezone.utc) — NOT read from the raw record. Added in v7 to fix ingested_at always being NULL."
+    },
+    "hashtags":         { "source": "hashtags",         "type": "list_from_delimited_string", "delimiter": ",", "default": [] },
+    "likes":            { "source": "likes",            "type": "int" },
+    "comments_count":   { "source": "comments",         "type": "int" },
+    "shares_count":     { "source": "shares",           "type": "int" },
+    "views_count":      { "source": "view_count",       "type": "int" },
+    "crawler_run_id":   { "source": "crawler_run_id",   "type": "string" },
+    "collected_at_utc": { "source": "collected_at_utc", "type": "datetime", "format": "iso8601" },
+    "embedded_comments":{ "source": "embedded_comments" },
+    "top_comments":     { "source": "top_comments",     "type": "list", "default": [] }
+  }
+}

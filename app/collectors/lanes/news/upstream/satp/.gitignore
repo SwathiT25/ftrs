@@ -1,0 +1,48 @@
+# Python caches & environments
+__pycache__/
+*.py[cod]
+*.pyo
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.claude/
+
+# Secrets & local environment files
+.env
+.env.*
+!.env.example
+.satp_env
+*.satp_env
+*.pem
+*.key
+
+# Databases, data dumps & spreadsheets
+*.db
+*.db-*
+*.sqlite
+*.sqlite*
+*.csv
+*.xlsx
+*.parquet
+*.json
+*.zip
+data/
+output/
+backups/
+
+# Runtime logs, PIDs & backups
+*.log
+*.pid
+*.bak
+*.bak*
+logs/
+
+# JS / Editor artifacts
+node_modules/
+.DS_Store
+.idea/
+.vscode/

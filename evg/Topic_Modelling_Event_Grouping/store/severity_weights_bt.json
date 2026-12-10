@@ -1,0 +1,106 @@
+{
+ "D01": {
+  "intensity": 0.22066,
+  "casualties": 0.14146,
+  "type_ladder": 0.11948,
+  "weapon_class": 0.17081,
+  "state_vs_state": 0.07862,
+  "civilian_targeting": 0.05765,
+  "crowd_size": 0.01374,
+  "actor_salience": 0.04698,
+  "target_criticality": 0.02305,
+  "location_sensitivity": 0.11382,
+  "novelty": 0.01374
+ },
+ "D02": {
+  "action_value": 0.24978,
+  "actor_salience": 0.13477,
+  "rupture": 0.16193,
+  "n_states": 0.12472,
+  "intensity": 0.13403,
+  "location_sensitivity": 0.04483,
+  "cross_border": 0.05592,
+  "novelty": 0.09403
+ },
+ "D03": {
+  "usd_abs": 0.04009,
+  "usd_vs_gdp": 0.10814,
+  "sanction_breadth": 0.11285,
+  "tariff": 0.25647,
+  "commodity_criticality": 0.20292,
+  "disruption_duration": 0.07375,
+  "actor_salience": 0.01685,
+  "intensity": 0.03028,
+  "cross_border": 0.14741,
+  "novelty": 0.01124
+ },
+ "D04": {
+  "incident_type": 0.09921,
+  "vessel_type": 0.04027,
+  "chokepoint": 0.14841,
+  "navy_vs_coast_guard": 0.02762,
+  "shipping_disruption": 0.18827,
+  "casualties": 0.13068,
+  "weapon_class": 0.08688,
+  "actor_salience": 0.07054,
+  "intensity": 0.1897,
+  "novelty": 0.01842
+ },
+ "D05": {
+  "strategic_weight": 0.14783,
+  "force_size": 0.09291,
+  "contract_value": 0.08252,
+  "contested_proximity": 0.1441,
+  "weapon_class": 0.11158,
+  "actor_salience": 0.14766,
+  "intensity": 0.08026,
+  "novelty": 0.10476,
+  "cross_border": 0.0884
+ },
+ "D06": {
+  "clash_ladder": 0.21146,
+  "casualties": 0.19791,
+  "area": 0.04231,
+  "militarisation": 0.03409,
+  "treaty_suspension": 0.15448,
+  "location_sensitivity": 0.1668,
+  "actor_salience": 0.01136,
+  "intensity": 0.06787,
+  "cross_border": 0.11371
+ },
+ "D07": {
+  "functional_impact": 0.21133,
+  "critical_sector": 0.08263,
+  "scale_records": 0.12464,
+  "duration": 0.07757,
+  "state_attribution": 0.10124,
+  "ransomware": 0.03499,
+  "intensity": 0.19596,
+  "actor_salience": 0.0362,
+  "cross_border": 0.09494,
+  "novelty": 0.04049
+ },
+ "D08": {
+  "pop_affected": 0.1804,
+  "deaths": 0.18556,
+  "access_constraints": 0.09807,
+  "hazard_type": 0.04443,
+  "ipc_phase": 0.10041,
+  "intensity": 0.07229,
+  "location_sensitivity": 0.11374,
+  "novelty": 0.08425,
+  "cross_border": 0.12085
+ },
+ "D09": {
+  "gti_index": 0.24209,
+  "attack_type": 0.17041,
+  "target_type": 0.03333,
+  "major_group": 0.08633,
+  "baseline_novelty": 0.09257,
+  "civilian_targeting": 0.09297,
+  "weapon_class": 0.09366,
+  "intensity": 0.10457,
+  "location_sensitivity": 0.07574,
+  "actor_salience": 0.00833
+ }
+}

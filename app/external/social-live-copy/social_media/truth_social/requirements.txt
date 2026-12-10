@@ -1,0 +1,7 @@
+truthbrush>=0.3.0
+python-dotenv>=1.0.0
+feedparser>=6.0.0
+
+# For utils/TruthSocialPipelineLogger.py (truth_social_pipeline_runs DB writes)
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.0

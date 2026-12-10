@@ -1,0 +1,4 @@
+*
+!backend/translator_backend
+!processing/translate/service
+**/__pycache__

@@ -1,0 +1,645 @@
+/* This page owns its own scroll region again: Summarizer.jsx composes its own
+   shell (Summarizer.module.css's .tabContent, `overflow: hidden`) rather than
+   AppShell, so without height:100% + overflow-y:auto here, content past the
+   viewport is silently clipped -- the exact failure mode this comment used to
+   warn about avoiding a *second* copy of. Matches the standalone
+   Summarizer-Dashboard's original Summarizer.module.css. */
+.root {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  background: var(--bg-void);
+  color: var(--text-primary);
+  padding: 24px 32px 64px;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+}
+
+.subtitle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.controls {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  border-radius: 8px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.controlsRow {
+  display: flex;
+  flex-wrap: wrap;
+  /* Every column here is the same shape -- one label, one control -- so
+     top-aligning is enough to keep the keyword input, the two date inputs,
+     and the button on one line. */
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.controlGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 220px;
+}
+
+.buttonGroup {
+  min-width: 0;
+}
+
+/* Reserves the label's height above the button without showing it, so the
+   button lines up with the labeled inputs beside it. */
+.invisible {
+  visibility: hidden;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.input {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-dim);
+  border-radius: 4px;
+  padding: 8px 10px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color var(--fast, 0.15s) ease;
+}
+.input:focus { border-color: var(--blue-electric); }
+
+.toggleGroup {
+  display: flex;
+  gap: 4px;
+}
+
+.modeBtn {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 5px 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-dim);
+  border-radius: 3px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.modeBtn:hover { color: var(--text-primary); }
+.modeBtnActive {
+  background: var(--blue-glow, rgba(37,99,235,0.15));
+  border-color: rgba(59,130,246,0.4);
+  color: var(--blue-electric);
+}
+
+.dateRangeRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rangeSep {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.hint {
+  font-size: 10px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.generateBtn {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 10px 20px;
+  background: var(--blue-electric);
+  border: none;
+  border-radius: 5px;
+  color: #fff;
+  cursor: pointer;
+  transition: filter var(--fast, 0.15s) ease;
+}
+.generateBtn:hover:not(:disabled) { filter: brightness(1.1); }
+.generateBtn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Elapsed + Cancel, one wrapping row under the Generate button. */
+.runStatus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+.elapsed {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+/* Danger-ghost: same mono/700/radius language as .generateBtn and .modeBtn,
+   but transparent with a --red-alert outline so it reads as secondary and
+   destructive. --red-alert / --red-glow switch with :root[data-theme]. */
+.cancelBtn {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  min-height: 34px;
+  padding: 6px 16px;
+  background: transparent;
+  border: 1px solid var(--red-alert);
+  border-radius: 5px;
+  color: var(--red-alert);
+  cursor: pointer;
+  transition: background var(--fast, 0.15s) ease, color var(--fast, 0.15s) ease;
+}
+.cancelBtn:hover { background: var(--red-glow, rgba(220,38,38,0.12)); }
+.cancelBtn:active { background: var(--red-alert); color: #fff; }
+.cancelBtn:focus-visible {
+  outline: 2px solid var(--red-alert);
+  outline-offset: 2px;
+}
+
+.error {
+  background: var(--red-glow, rgba(220,38,38,0.1));
+  border: 1px solid rgba(220,38,38,0.3);
+  color: var(--red-alert);
+  border-radius: 5px;
+  padding: 10px 14px;
+  font-size: 12px;
+  margin-bottom: 16px;
+}
+
+.loading {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: 30px 0;
+  text-align: center;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.reportCard {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.printHint {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.printMeta { display: none; }
+.printTarget[data-report-print-copy] { display: none; }
+
+@media print {
+  :global(body) * { visibility: hidden !important; }
+  :global(body) { background: #fff !important; color: #111 !important; }
+  .printTarget[data-report-print-copy], .printTarget[data-report-print-copy] * {
+    visibility: visible !important;
+    color: #111 !important;
+    background: transparent !important;
+    font-family: sans-serif !important;
+    box-shadow: none !important;
+  }
+  .printTarget[data-report-print-copy] {
+    display: block !important;
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    color: #111 !important;
+    font-family: sans-serif !important;
+    font-size: 11pt !important;
+  }
+  .printTarget button, .printTarget input, .printTarget select { display: none !important; }
+  .printTarget .sendRow, .printTarget .reportActions { display: none !important; }
+  .printTarget .allSourcesToggle { display: none !important; }
+  .printTarget[data-report-print-copy] .allSourcesList {
+    display: block !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .printTarget[data-report-print-copy] .reportCard,
+  .printTarget[data-report-print-copy] .allSourcesSection { overflow: visible !important; }
+  .printTarget[data-report-print-copy] .eventsList { display: block; }
+  .printTarget[data-report-print-copy] .eventCard { break-inside: avoid; margin-bottom: 12pt; }
+  .printTarget[data-report-print-copy] .allSourcesRow { display: block; break-inside: avoid; }
+  .printTarget[data-report-print-copy] .allSourcesLink {
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: anywhere;
+  }
+  .printTarget[data-report-print-copy] .eventLink::after,
+  .printTarget[data-report-print-copy] .allSourcesLink::after { content: ' (' attr(href) ')'; overflow-wrap: anywhere; }
+  .printTarget[data-report-print-copy] :global(table) { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .printTarget[data-report-print-copy] :global(th),
+  .printTarget[data-report-print-copy] :global(td) { border: 1px solid #888; padding: 4pt; overflow-wrap: anywhere; }
+  .printTarget[data-report-print-copy] :global(pre) { white-space: pre-wrap; }
+  .printTarget a { color: #0645ad !important; }
+  .printMeta { display: block; margin: 0 0 12px; font-size: 9pt; color: #333 !important; }
+  @page { size: A4; margin: 16mm; }
+}
+
+.reportHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border-dim);
+  background: var(--bg-elevated);
+}
+
+.reportTitle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.downloadBtn {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 6px 12px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-mid);
+  border-radius: 4px;
+  color: var(--green-ok);
+  cursor: pointer;
+}
+.downloadBtn:hover { border-color: var(--green-ok); }
+
+.reportActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Prominent "Alert user"-style recipient picker (S2Grid.module.css's
+   .leftPanel select) -- a labeled, full-width dropdown rather than the
+   compact inline select this used to be, so picking a recipient reads as
+   its own step once a report exists, not a header afterthought. */
+.sendRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-dim);
+}
+
+.sendRowField {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sendToHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tempEmailToggle {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  background: transparent;
+  border: 1px solid var(--border-dim);
+  border-radius: 4px;
+  color: var(--blue-electric);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tempEmailToggle:hover { border-color: var(--blue-electric); }
+
+.tempEmailHint {
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.recipientSelect {
+  width: 100%;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-dim);
+  border-radius: 4px;
+  outline: none;
+  transition: border-color var(--fast, 0.15s) ease;
+}
+.recipientSelect:focus { border-color: var(--blue-electric); }
+
+.sendBtn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 8px 16px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-mid);
+  border-radius: 4px;
+  color: var(--blue-electric);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sendBtn:hover:not(:disabled) { border-color: var(--blue-electric); }
+.sendBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.sendSuccess {
+  padding: 8px 18px;
+  font-size: 11.5px;
+  color: var(--green-ok);
+  background: var(--green-glow, rgba(5, 150, 105, 0.1));
+  border-bottom: 1px solid var(--border-dim);
+}
+
+.sendError {
+  padding: 8px 18px;
+  font-size: 11.5px;
+  color: var(--red-alert);
+  background: var(--red-glow, rgba(220, 38, 38, 0.1));
+  border-bottom: 1px solid var(--border-dim);
+}
+
+.reportBody {
+  padding: 18px 22px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+.reportBody :global(h1),
+.reportBody :global(h2),
+.reportBody :global(h3) {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  margin: 16px 0 8px;
+}
+.reportBody :global(p) { margin: 0 0 10px; }
+.reportBody :global(strong) { color: var(--text-primary); }
+.reportBody :global(ul),
+.reportBody :global(ol) { margin: 0 0 10px; padding-left: 20px; }
+.reportBody :global(li) { margin: 0 0 4px; }
+.reportBody :global(a) {
+  color: var(--blue-electric);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.reportBody :global(a:hover) { text-decoration: underline; }
+
+.eventsHeader {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.eventsList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
+}
+
+.eventCard {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  border-radius: 6px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  scroll-margin: 20px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.eventNumber {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* Toggled via plain classList (not a CSS-module import) from the report's
+   "#N" jump links, so it has to be a real global class name, not scoped. */
+:global(.summarizer-source-flash) {
+  border-color: var(--blue-electric) !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.35);
+}
+
+.eventDate {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+/* Shown only when no real dateline could be extracted from the article
+   itself -- distinct styling so "Scraped Jul 26" never reads as the actual
+   article date. */
+.eventDateScraped {
+  font-style: italic;
+  opacity: 0.75;
+}
+
+.eventTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.eventKeywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.eventKeywordTag {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--blue-glow, rgba(37,99,235,0.15));
+  color: var(--blue-electric);
+}
+
+.eventSnippet {
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.eventLink {
+  margin-top: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--blue-electric);
+  text-decoration: none;
+}
+.eventLink:hover { text-decoration: underline; }
+
+.empty {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 20px 0;
+}
+
+.allSourcesSection {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.allSourcesToggle {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 12px 18px;
+  background: var(--bg-elevated);
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  text-align: left;
+}
+.allSourcesToggle:hover { color: var(--text-primary); }
+
+.allSourcesPartialNote {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--text-muted);
+}
+
+.allSourcesList {
+  max-height: 420px;
+  overflow-y: auto;
+  padding: 8px 18px 14px;
+}
+
+.allSourcesRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border-dim);
+  font-size: 12px;
+}
+.allSourcesRow:last-child { border-bottom: none; }
+
+.allSourcesIndex {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.allSourcesLink {
+  color: var(--blue-electric);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+.allSourcesLink:hover { text-decoration: underline; }
+
+.allSourcesDomain {
+  font-size: 10px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.allSourcesKeywords {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--blue-electric);
+  flex-shrink: 0;
+}
+
+/* Which source family a result came from (GDELT / SATP / Trusted). */
+.kindBadge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border: 1px solid var(--border-dim);
+  border-radius: 10px;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  vertical-align: middle;
+}
+.kindBadge[data-kind='satp'] { border-color: #d9a441; color: #d9a441; }
+.kindBadge[data-kind='trusted'] { border-color: #3fb68b; color: #3fb68b; }

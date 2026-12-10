@@ -1,0 +1,88 @@
+# CI for the crawler revamp (plan 16 step 16). Runs on every push and pull request, both branches.
+# No secrets are used: every test is offline. Images are scanned, never pushed (no registry yet: Harbor is a later step).
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: kit
+        run: |
+          pip install -e "collectors/kit[test]"
+          python -m pytest -q collectors/kit/tests
+      - name: collectors tools
+        run: python -m pytest -q collectors/tools/tests
+      - name: egress tools
+        run: python -m pytest -q infra/egress/tests
+      - name: appside
+        if: hashFiles('appside/tests/*.py') != ''
+        run: |
+          pip install pytest "psycopg2-binary==2.9.10" "psycopg[binary]==3.3.9" "requests==2.34.2" "python-dotenv==1.2.4"
+          cd appside && python -m pytest -q tests
+
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: ruff (our code only; vendored upstream code is not linted)
+        run: |
+          pip install ruff==0.8.4
+          ruff check --select E9,F63,F7,F82 collectors/kit collectors/tools infra/egress/tools infra/db $( [ -d appside ] && echo appside --exclude appside/vendor )
+      - name: shellcheck (our scripts)
+        run: |
+          sudo apt-get install -y shellcheck >/dev/null
+          find collectors/deploy collectors/tools infra -name '*.sh' -not -path '*/upstream/*' -print0 | xargs -0 -r shellcheck -S error
+      - name: compose files parse
+        run: |
+          for f in collectors/deploy/compose/docker-compose.yml infra/egress/docker-compose.yml infra/monitoring/docker-compose.yml infra/relay/docker-compose.yml; do
+            [ -f "$f" ] || continue
+            touch "$(dirname "$f")/.env"
+            docker compose -f "$f" config -q && echo "ok $f"
+          done
+
+  secrets:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: gitleaks (whole history)
+        run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.21.2 detect --source /repo --redact --no-banner
+      - name: pattern scan (DSNs with passwords, literal secrets, session files)
+        run: python collectors/tools/secret_scan.py collectors/lanes --allow-file collectors/security/scan-allowlist.txt
+
+  scan:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trivy - Dockerfile and compose misconfiguration
+        run: docker run --rm -v "$PWD:/src" aquasec/trivy:0.57.1 config --severity HIGH,CRITICAL --exit-code 0 /src
+      - name: Trivy - dependency vulnerabilities in lock files
+        run: docker run --rm -v "$PWD:/src" aquasec/trivy:0.57.1 fs --scanners vuln --severity HIGH,CRITICAL --exit-code 0 /src
+      - name: SBOM (CycloneDX) of the repo
+        run: |
+          mkdir -p sbom
+          docker run --rm -v "$PWD:/src" anchore/syft:v1.18.1 dir:/src -o cyclonedx-json > sbom/repo.cdx.json
+      - uses: actions/upload-artifact@v4
+        with: {name: sbom, path: sbom/}
+
+  # Lane images are large (news 6 GB, social 5.9 GB): built and scanned on demand, not on every push.
+  images:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix: {lane: [adsb, imagery]}
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t fortress/collector-${{ matrix.lane }}:ci -f collectors/lanes/${{ matrix.lane }}/Dockerfile collectors
+      - run: docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.57.1 image --severity HIGH,CRITICAL --exit-code 0 fortress/collector-${{ matrix.lane }}:ci

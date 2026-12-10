@@ -1,0 +1,106 @@
+# NightLight JPSS Live  (split: frontend + backend)
+#   LIVE stack on port 8099 (restructured). The original single-container app is the copy on 8199 (scheduler off).
+#   docker compose up -d --build     start both services
+#   docker compose logs -f backend   follow the API / scheduler log
+#   docker compose logs -f frontend  follow the web server log
+#   docker compose down              stop
+# frontend = nginx, serves the static UI on port 8099 and forwards every other request to backend.
+# backend  = API + daily scheduler + processing (internal port only). The code is in the images.
+# data/ and outputs/ are mounted from the NAS; docs/ and .env from this folder.
+# The project is mounted at the SAME absolute path as on the host because config.yaml, the scheduler state and the NAS symlinks hold absolute paths.
+name: nightlight-split
+
+x-common: &common
+  image: nightlight-split-backend:latest
+  build:
+    context: .
+    args:
+      APP_UID: ${APP_UID:-1002}
+      APP_GID: ${APP_GID:-1003}
+  user: "${APP_UID:-1002}:${APP_GID:-1003}"       # the host user: files written to data/outputs/NAS never become root-owned
+  restart: unless-stopped
+  extra_hosts:
+    - "host.docker.internal:host-gateway"          # reach the TileServer GL on the host (port 8091)
+  volumes:
+    # data/ and outputs/ live on the NAS (//10.10.180.51/nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/{data,outputs}); everything the
+    # pipeline saves goes there. create_host_path: false = if the NAS is not mounted the container refuses to start, instead of silently
+    # writing to the server's local disk. Change the two paths in .env (NL_DATA_DIR / NL_OUTPUTS_DIR) to move them.
+    - type: bind
+      source: ${NL_DATA_DIR:-/mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/data}
+      target: /home/keerthana/thrisha/NightLight_JPSS_Live/data
+      bind: { create_host_path: false }
+    - type: bind
+      source: ${NL_OUTPUTS_DIR:-/mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/outputs}
+      target: /home/keerthana/thrisha/NightLight_JPSS_Live/outputs
+      bind: { create_host_path: false }
+    # These four output folders are stored in raw/ on the NAS (the NAS cannot keep the old symbolic links), so they are mounted in place:
+    - type: bind
+      source: /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/raw/nightly
+      target: /home/keerthana/thrisha/NightLight_JPSS_Live/outputs/nightly
+      bind: { create_host_path: false }
+    - type: bind
+      source: /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/raw/composites
+      target: /home/keerthana/thrisha/NightLight_JPSS_Live/outputs/composites
+      bind: { create_host_path: false }
+    - type: bind
+      source: /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/raw/pngs_raw
+      target: /home/keerthana/thrisha/NightLight_JPSS_Live/outputs/pngs_raw
+      bind: { create_host_path: false }
+    - type: bind
+      source: /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/raw/pngs_raw_full
+      target: /home/keerthana/thrisha/NightLight_JPSS_Live/outputs/pngs_raw_full
+      bind: { create_host_path: false }
+    - ./docs:/home/keerthana/thrisha/NightLight_JPSS_Live/docs
+    - ./.env:/home/keerthana/thrisha/NightLight_JPSS_Live/.env:ro      # secrets: edit this file, no rebuild needed
+    - /mnt/satellite_nets_2:/mnt/satellite_nets_2                      # the NAS: raw granules, processed results, the night-light convention folder
+  logging:
+    driver: json-file
+    options: { max-size: "20m", max-file: "5" }
+
+services:
+  backend:
+    <<: *common
+    container_name: nightlight-split-backend
+    expose:
+      - "8099"
+    environment:
+      JPSS_STORE: fotress
+      JPSS_NIGHTLIGHT_ROOT: /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Geoint_Night_Light
+      JPSS_PROCESS_AFTER_DOWNLOAD: "1"             # a night is processed as soon as it is downloaded, then again when its cloud masks arrive
+      JPSS_NO_SCHEDULER: "${JPSS_NO_SCHEDULER:-0}" # 1 = API/UI only, no hourly NASA check
+      JPSS_TILE_SERVER: http://host.docker.internal:8091
+    mem_limit: 14g                                  # API (~0.5 GB) + one heavy processing job at a time (up to ~8 GB)
+    memswap_limit: 14g
+    cpus: 8
+    stop_grace_period: 90s                          # let a running processing step finish its checkpoint
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8099/health"]
+      interval: 30s
+      timeout: 10s
+      start_period: 90s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+    image: nightlight-split-frontend:latest
+    container_name: nightlight-split-frontend
+    restart: unless-stopped
+    ports:
+      - "${API_PORT:-8099}:8099"
+    depends_on:
+      backend:
+        condition: service_healthy
+    mem_limit: 256m
+    cpus: 1
+    logging:
+      driver: json-file
+      options: { max-size: "20m", max-file: "5" }
+
+# Pinned network range: Docker's automatic pick (192.168.192.0/20) overlapped the LAN 192.168.200.x and could hijack routes to it.
+# 10.202.0.0/24 is unused (10.201 is production) on this host (checked against `ip route` and every Docker network).
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 10.202.0.0/24

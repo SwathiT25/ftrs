@@ -1,0 +1,34 @@
+{
+  "platform": "twitter_profile",
+  "_notes": [
+    "NEW mapping file (twitter's 10th-platform integration). Not a real",
+    "platform folder of its own -- output/twitter/profiles.json lives",
+    "alongside tweets.json in the same output/twitter/ directory (see",
+    "PLATFORM_OUTPUT_DIR_OVERRIDE in ingest.py, same pattern as",
+    "facebook_profile -> output/facebook/).",
+    "",
+    "twitter_profiles is a near-verbatim passthrough table -- profiles.json",
+    "records (twitter/src/database.py's `users` table, via",
+    "twitter/src/json_writer.py's write_profiles_json) already match the",
+    "target table almost column-for-column, so _twprofile_row() in",
+    "ingest.py reads straight from the raw record, not through",
+    "normalize()'s big unified-schema reshaping. normalize()'s",
+    "'twitter_profile' branch only exists to give dedupe_key_fn a stable",
+    "key (username).",
+    "",
+    "TYPE NOTE: 'verified' round-trips through twitter/src's local SQLite",
+    "database (no native boolean type) before landing in this JSON, so it",
+    "arrives as 0/1/null, not true/false -- coerced via _twitter_bool()."
+  ],
+  "field_map": {
+    "username":         { "source": "username", "type": "string" },
+    "display_name":     { "source": "display_name", "type": "string" },
+    "verified":         { "source": "verified", "type": "bool", "note": "derived in code via _twitter_bool() -- source is 0/1/null, not true/false" },
+    "followers_count":  { "source": "followers_count", "type": "int" },
+    "following_count":  { "source": "following_count", "type": "int" },
+    "bio":              { "source": "bio", "type": "string" },
+    "location":         { "source": "location", "type": "string" },
+    "join_date":        { "source": "join_date", "type": "string", "note": "kept as raw text (matches twitter/src's SQLite column type) -- Twitter's own account-creation date string, not parsed to a timestamp" },
+    "last_updated":     { "source": "last_updated", "type": "datetime", "format": "%Y-%m-%d %H:%M:%S", "note": "when twitter/src's SQLite row was last upserted" }
+  }
+}

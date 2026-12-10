@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ingestion-service"
+version = "0.1.0"
+description = "Scrapers/ingestors for GeoInt and Fortress: OSM update + monitor, night light. Own image, no business tables."
+requires-python = ">=3.10"
+dependencies = ["fastapi>=0.115.0", "uvicorn[standard]>=0.32.0", "httpx>=0.27.0", "shapely>=2.0",
+  # the JPSS download pipeline (infrastructure/nightlight/laads.py): Primary Bearer token CMR+NRT (requests), Secondary earthaccess, sun/moon ephemeris, cloud-mask probe (netCDF4)
+  "requests>=2.31", "earthaccess>=0.9.0", "ephem>=4.1", "numpy>=1.26", "netCDF4>=1.6",
+  # stage 2 (infrastructure/nightlight/process.py): the filters and the GeoTIFF of a night
+  "scipy>=1.11", "rasterio>=1.3",
+  # the shared night-light database (workers/nightlight.py: DuckDbKnownNights / DuckDbNightSink)
+  "duckdb>=1.0",
+  # the change-detection tools (tools/) and the night-light API code (service/jpss_live, service/viirs_india), copied from NightLight_Live
+  "pyyaml>=6.0", "psutil>=5.9", "pandas>=2.0", "polars>=1.0", "geopandas>=1.0", "pyogrio>=0.9", "pyproj>=3.6", "scikit-image>=0.22", "pillow>=10.0", "matplotlib>=3.8", "h5py>=3.10", "pydantic>=2.0",
+  # sentinel (the satellite basemap's internet-facing half): STAC search against Planetary Computer
+  "pystac>=1.10", "pystac-client>=0.8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+ingestion = "ingestion_service.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ingestion_service = ["migrations/*.sql"]

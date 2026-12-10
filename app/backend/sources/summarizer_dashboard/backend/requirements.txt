@@ -1,0 +1,44 @@
+# Trimmed from Fotress_SNSF/backend/requirements.txt: this service only
+# needs a FastAPI app, requests-based OpenSearch/reranker HTTP calls, and
+# yukta's VLLMClient (whose own external deps are just click/httpx/
+# openinference/opentelemetry/requests/yaml -- confirmed by grepping every
+# import in vendor/yukta), plus psycopg2-binary for the one read-only
+# ShaktiDB gdelt query behind the Daily Digest's Country filter picker
+# (news_backend/services/gdelt_filters.py). No FAISS, no pandas, no
+# mcp/openai/anthropic SDKs, no dev/test tooling -- none of those are
+# reachable from this backend's code paths.
+
+psycopg2-binary==2.9.12
+
+# apscheduler + tzdata: the daily digest cron job (news_backend/services/
+# scheduler.py). tzdata supplies the IANA tz database for Python's stdlib
+# zoneinfo, which Windows doesn't ship with -- needed for the CronTrigger's
+# timezone= to resolve "Asia/Kolkata" etc.
+apscheduler==3.11.3
+tzdata==2026.3
+tzlocal==5.4.4
+
+annotated-types==0.8.0
+anyio==4.14.2
+certifi==2026.7.22
+charset-normalizer==3.4.9
+click==8.4.2
+fastapi==0.140.13
+h11==0.16.0
+httpcore==1.0.9
+httpx==0.28.1
+idna==3.18
+openinference-instrumentation==0.1.54
+openinference-semantic-conventions==0.1.30
+opentelemetry-api==1.44.0
+pydantic==2.13.4
+pydantic_core==2.46.4
+python-dotenv==1.2.2
+PyYAML==6.0.3
+requests==2.34.2
+sniffio==1.3.1
+starlette==1.3.1
+typing_extensions==4.16.0
+typing-inspection==0.4.2
+urllib3==2.7.0
+uvicorn==0.51.0

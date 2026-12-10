@@ -1,0 +1,39 @@
+{
+  "mode": "enforce",
+  "protect_core_gis": true,
+  "store": {
+    "engine": "duckdb"
+  },
+  "password": {
+    "min_length": 10,
+    "max_length": 128,
+    "history": 5,
+    "max_age_days": null,
+    "blocklist": true
+  },
+  "lockout": {
+    "max_failures": 5,
+    "window_minutes": 15,
+    "base_lock_minutes": 5,
+    "max_lock_minutes": 240
+  },
+  "session": {
+    "idle_hours": 4,
+    "absolute_days": 1,
+    "max_concurrent": 5,
+    "bind_ip_subnet": false
+  },
+  "step_up_minutes": 10,
+  "invitation_hours": 72,
+  "reset": {
+    "self_service": true,
+    "minutes": 30
+  },
+  "ip_allowlist": [],
+  "external_email_recipients": true,
+  "two_person_admin_grants": true,
+  "locked": [
+    "protect_core_gis"
+  ],
+  "origin_check": "enforce"
+}

@@ -1,0 +1,60 @@
+# ADS-B one-way path (Shreya's design; ADSB_DIODE_PLAN.md). The lane (crawler zone) writes batches to the volume
+# fc-adsb-spool-out; adsb-diode (no network) moves them to fc-adsb-spool-in; adsb-consumer (processing zone, no route
+# out) runs every DB step and writes landing_flight as proc_adsb.
+# Order (teamrepo root):
+#   sh processing/adsb/make_proc_adsb_role.sh                                    # role, hba, adsb-consumer.env (600)
+#   docker compose -p fc-adsb-diode -f processing/adsb/adsb-diode.yml up -d       # init + mover + consumer
+#   docker compose -f compose.yaml ... --profile crawler up -d --no-deps adsb     # the lane, now collect-only
+name: fc-adsb-diode
+networks:
+  processing: {external: true, name: "${PROCESSING_NETWORK:-fc-processing}"}
+volumes:
+  spool-out: {name: fc-adsb-spool-out}
+  spool-in:  {name: fc-adsb-spool-in}
+x-locked: &locked
+  read_only: true
+  security_opt: ["no-new-privileges:true"]
+  logging: {driver: json-file, options: {max-size: "20m", max-file: "3"}}
+services:
+  spool-init:    # one shot: the spool folders belong to the lane user (10001), as do the collector and consumer
+    <<: *locked
+    image: ${MOVER_IMAGE:-fortress/collector-adsb:dev}   # any image with sh; reused so nothing is pulled
+    entrypoint: []
+    network_mode: none
+    user: "0:0"
+    cap_drop: [ALL]
+    cap_add: [CHOWN]
+    command: ["sh", "-c", "mkdir -p /out/inbox /in/inbox && chown -R 10001:10001 /out /in"]
+    volumes: ["spool-out:/out", "spool-in:/in"]
+  adsb-diode:
+    <<: *locked
+    image: ${MOVER_IMAGE:-fortress/collector-adsb:dev}
+    entrypoint: []
+    network_mode: none
+    user: "10001:10001"
+    cap_drop: [ALL]
+    restart: unless-stopped
+    depends_on: {spool-init: {condition: service_completed_successfully}}
+    command: ["sh", "/diode_move.sh"]
+    volumes: ["spool-out:/out", "spool-in:/in", "./diode_move.sh:/diode_move.sh:ro"]
+    mem_limit: 64m
+  adsb-consumer:
+    <<: *locked
+    image: ${ADSB_IMAGE:-fortress/collector-adsb:dev}
+    user: "10001:10001"
+    cap_drop: [ALL]
+    restart: unless-stopped
+    depends_on: {spool-init: {condition: service_completed_successfully}}
+    entrypoint: ["python", "-u", "-m", "adsb_backend.ingestor.diode_consumer"]
+    working_dir: /app/backend
+    env_file: [adsb-consumer.env]
+    environment:
+      PYTHONPATH: "/app/backend:/app/backend/adsb_backend"
+      ADSB_DIODE_OFFLINE: "true"
+      ADSB_DIODE_SPOOL_DIR: /data/spool
+      TZ: UTC
+    tmpfs: ["/tmp:size=256m,mode=1777"]
+    volumes: ["spool-in:/data/spool"]
+    networks: [processing]
+    mem_limit: 6g
+    pids_limit: 512

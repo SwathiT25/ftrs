@@ -1,0 +1,18 @@
+# Reviewed false positives for tools/secret_scan.py: exact relpath:line (forward slashes). Re-review on every re-import.
+# 01/12/2026: placeholders / fail-if-unset checks, no values.
+adsb/upstream/adsb-backend/backend/adsb_backend/DB/shaktidb-docker/README.md:213
+adsb/upstream/adsb-backend/backend/adsb_backend/DB/shaktidb-docker/SETUP.md:37
+adsb/upstream/adsb-backend/backend/adsb_backend/DB/shaktidb-docker/SETUP.md:41
+adsb/upstream/adsb-backend/backend/adsb_backend/ingestor/start_ingestor.sh:18
+news/upstream/gdelt/10-create-full-article-index.sh:14
+# 02/12/2026: env-NAME mappings (value is another variable name, not a secret) and "tiktoken==" lock lines.
+news/locks/gdelt-venv.txt:34
+news/locks/server/gdelt-venv.txt:38
+social/feeds.yaml:31
+social/feeds.yaml:36
+social/feeds.yaml:41
+social/feeds.yaml:46
+social/feeds.yaml:51
+social/feeds.yaml:56
+social/feeds.yaml:61
+social/feeds.yaml:66

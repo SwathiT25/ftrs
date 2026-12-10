@@ -1,0 +1,12 @@
+NEWS ITEM GUIDELINE v2
+
+A scraped web page may contain one news report, several unrelated reports (roundup, digest, press-release list), and non-news text (navigation, footer, agency boilerplate, link lists). Split it into NEWS ITEMS.
+
+1. LEAD-STORY RULE. The title and opening paragraphs define the lead story. Everything that explains, qualifies or follows from the lead story stays in the lead item: background and history (even about earlier related events or other countries), reactions, quotes, analysis, consequences, escalation, comparable incidents ("the latest in a series"), and what other actors did in response. Test: "Is this passage there because of the lead event?" If yes, it is NOT a new item.
+2. A news item reports ONE primary event or development: one actor set doing one action in one time/place frame, or one announcement/decision. Same action type + overlapping actors + same time and place => same item.
+3. SPLIT only when a later part is an independent report that does NOT depend on the lead event: a different incident with different actors, introduced by its own heading/dateline/separator or by "Separately / Also / Meanwhile / In other news", and it could be published on its own. Roundups, digests and lists of unrelated press-release actions split into one item per entry. Never split because a passage names a new person, place, number or past event.
+4. NON-NEWS (kind = non_news): boilerplate, navigation, ads, author bio, subscribe/"Read more"/"Read live coverage" prompts, agency footers (e.g. Targeted News Service blurb), copyright lines, tails of related-headline links or "recommended stories", syndication notes, and DUPLICATED text (a paragraph that repeats text already given earlier is non_news, never a new item).
+5. MULTI-PART ANNOUNCEMENT: one umbrella decision/announcement with several components (a funding package with housing + hospital + transit parts; one sanctions action on several entities) is ONE item. Components become separate events later.
+6. COMMENT/REACTION COMPILATIONS about one development (reader comments, expert quotes, tweets) are ONE item.
+7. Never cut inside a quotation. When unsure, prefer FEWER items: a false split is worse than a missed split.
+8. Every numbered unit belongs to exactly one range, either news or non_news. Ranges must be in order with no gaps or overlaps. If one unit mixes news text and a footer prompt, label it by its main content.

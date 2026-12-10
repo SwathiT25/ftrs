@@ -1,0 +1,31 @@
+{
+  "platform": "weibo",
+  "source_format": "flat",
+  "output_filename": "weibo_posts.json",
+  "dedup_key": "weiboId",
+  "_note": "normalize() in ingest.py hardcodes Weibo field extraction directly (see _weibo_row() and the 'elif platform == \"weibo\":' branches) rather than driving it from field_map below — field_map is kept here for documentation/consistency with the other mapping files and so this file satisfies mapping['platform'] / mapping['field_map'], which normalize() reads unconditionally for every platform. Without this file existing at all, ingest.py logs '[SKIP] No mapping file' and Weibo is skipped entirely every run. The raw records are the lines of Weibo/output/output.jsonl (the Apify 'Weibo Scraper' actor's items + _sourceKeyword/_fetchedAt, deduped by weiboId by the scraper itself), merged by main.py's _weibo_worker() into output/Weibo/weibo_posts.json (first cycle: the whole archive; afterwards the posts fetched in the last 7 days), which is REPLACED every cycle. The scraper never writes weibo_posts itself (only its own weibo_pipeline_runs row), so ingest.py is the loader: weibo_posts.weibo_id is UNIQUE and the insert is ON CONFLICT DO NOTHING, so a post is stored once and its translated_text / embedding are never overwritten. The actor returns every field twice (snake_case and camelCase: id/weiboId, user_id/userId, reposts_count/repostCount, ...); the left column is the weibo_posts column, 'source' the record name that is read first. Same mapping as Weibo/scripts/backfill_posts_to_db.py build_post_params() / the table in Weibo/README.md. postedAt is China Standard Time (UTC+8, no marker in the string) and is stored as timestamptz; _fetchedAt is ISO 8601 UTC. The three counters arrive as digit strings and are cast to integer. at_users is stored as the actor's atUsers list as-is (the separate at_users string is not used). The full record is kept in raw_json.",
+  "field_map": {
+    "weibo_id":           { "source": "weiboId",         "type": "string" },
+    "bid":                { "source": "bid",             "type": "string" },
+    "keyword":            { "source": "_sourceKeyword",  "type": "string" },
+    "author_id":          { "source": "userId",          "type": "string" },
+    "author_name":        { "source": "screenName",      "type": "string" },
+    "author_profile_url": { "source": "userPageUrl",     "type": "string" },
+    "post_url":           { "source": "weiboPageUrl",    "type": "string" },
+    "text":               { "source": "text",            "type": "string" },
+    "posted_at":          { "source": "postedAt",        "type": "datetime", "format": "%Y-%m-%d %H:%M", "note": "China Standard Time (UTC+8)" },
+    "source":             { "source": "source",          "type": "string" },
+    "forwarded":          { "source": "forwarded",       "type": "bool" },
+    "video_url":          { "source": "videoUrl",        "type": "string" },
+    "pics":               { "source": "pics",            "type": "list", "default": [] },
+    "topics":             { "source": "topics",          "type": "list", "default": [] },
+    "at_users":           { "source": "atUsers",         "type": "list", "default": [] },
+    "retweet_id":         { "source": "retweetId",       "type": "string" },
+    "reposts_count":      { "source": "repostCount",     "type": "int" },
+    "comments_count":     { "source": "commentCount",    "type": "int" },
+    "attitudes_count":    { "source": "attitudeCount",   "type": "int" },
+    "location":           { "source": "location",        "type": "string" },
+    "scraped_at":         { "source": "_fetchedAt",      "type": "datetime", "format": "iso8601" },
+    "raw_json":           { "source": "__whole_record" }
+  }
+}

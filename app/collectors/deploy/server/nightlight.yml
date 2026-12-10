@@ -1,0 +1,53 @@
+# Night Light (DatawhizThrisha/nightlight_satellite) in the CRAWLER zone: NASA download + VIIRS processing + its API/UI, as the
+# 03/12 demo asked (processing beside the crawlers, not on the app host). The app's Night Light page frames the UI (VITE_NIGHTLIGHT_URL).
+#  - backend : crawler network only (no route out); NASA LAADS / CMR / Earthdata through the gateway (imagery lane, allowlist imagery.txt)
+#  - frontend: the UI on NL_PORT (default 8199) of this host; also on the crawler network to reach the backend
+#  - storage : local folders mounted at the absolute paths the code expects (its NAS layout), until the NAS is mounted here
+# Run (from the folder with the repo checkout):  docker compose -p fc-nightlight -f <this file> up -d
+# Settings: NL_REPO (checkout), NL_STORE (local storage root), NL_ENV (its .env: EARTHDATA_*, GFW_API_TOKEN, AISSTREAM_API_KEY)
+# JPSS_NO_SCHEDULER=1 keeps the hourly NASA check off (set 0 once the Earthdata login is in NL_ENV).
+name: fc-nightlight
+x-paths:
+  - &app /home/keerthana/thrisha/NightLight_JPSS_Live
+  - &nas /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team
+networks:
+  crawler: {external: true}
+  ui: {}
+services:
+  backend:
+    image: fortress/nightlight-backend:dev
+    restart: unless-stopped
+    user: "${NL_UID:-1001}:${NL_GID:-1001}"
+    environment:
+      JPSS_STORE: fotress
+      JPSS_NIGHTLIGHT_ROOT: /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data   # production's NAS path (never Geoint_Night_Light)
+      JPSS_PROCESS_AFTER_DOWNLOAD: "1"
+      JPSS_NO_SCHEDULER: "${JPSS_NO_SCHEDULER:-1}"
+      JPSS_TILE_SERVER: "${NL_TILE_SERVER:-http://10.10.180.241:8091}"
+      HTTP_PROXY: http://egress:3128
+      HTTPS_PROXY: http://egress:3128
+      http_proxy: http://egress:3128
+      https_proxy: http://egress:3128
+      NO_PROXY: localhost,127.0.0.1
+    dns: [172.30.0.3]
+    volumes:
+      - ${NL_STORE:?set NL_STORE}/data:/home/keerthana/thrisha/NightLight_JPSS_Live/data
+      - ${NL_STORE:?set NL_STORE}/outputs:/home/keerthana/thrisha/NightLight_JPSS_Live/outputs
+      - ${NL_STORE:?set NL_STORE}/nas:/mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team
+      - ${NL_REPO:?set NL_REPO}/docs:/home/keerthana/thrisha/NightLight_JPSS_Live/docs
+      - ${NL_ENV:?set NL_ENV}:/home/keerthana/thrisha/NightLight_JPSS_Live/.env:ro
+    networks:
+      crawler: {ipv4_address: 172.30.0.24, aliases: [nightlight-backend]}
+    mem_limit: 14g
+    cpus: 8
+    stop_grace_period: 90s
+  frontend:
+    image: fortress/nightlight-frontend:dev
+    restart: unless-stopped
+    ports: ["${NL_PORT:-8199}:8099"]
+    networks:
+      crawler: {ipv4_address: 172.30.0.25}
+      ui: {}
+    extra_hosts: ["backend:172.30.0.24"]
+    depends_on: [backend]
+    mem_limit: 256m

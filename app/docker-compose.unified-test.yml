@@ -1,0 +1,54 @@
+name: fortress-unified-test
+services:
+  backend:
+    image: fortress-unified-test-backend:20261007
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.unified-test
+    container_name: fortress-unified-test-backend
+    env_file:
+      - ./backend/.env
+    environment:
+      TZ: Asia/Kolkata
+      UNIFIED_CHAT_ENABLED: "true"
+      UNIFIED_CHAT_HYBRID_ENABLED: "true"
+      UNIFIED_CHAT_SHADOW_ENABLED: "false"
+      UNIFIED_CHAT_WORKERS: "1"
+      WEB_CONCURRENCY: "1"
+      YUKTA_ROOT: /opt/yukta-forked-1
+      YUKTA_PYTHONPATH: /opt/yukta-forked-1
+      PYTHONPATH: /opt/yukta-forked-1
+      PHOENIX_ENABLED: "true"
+      PHOENIX_ENDPOINT: http://10.10.180.48:6018/v1/traces
+      PHOENIX_PROJECT_NAME: fortress-unified-test
+      OTEL_SERVICE_NAME: fortress-unified-test-backend
+      RAG_TRACE: "true"
+      RAG_TRACE_ENDPOINT: http://10.10.180.48:6018/v1/traces
+    ports:
+      - "8400:8300"
+    volumes:
+      - ./backend/data:/app/data:ro
+      - test-logs:/app/data/logs
+      - test-yukta:/app/data/yukta
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8300/health', timeout=5)"]
+      interval: 15s
+      timeout: 6s
+      retries: 5
+      start_period: 30s
+  frontend:
+    image: fortress-unified-test-frontend:20261007
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: fortress-unified-test-frontend
+    ports:
+      - "8401:80"
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+volumes:
+  test-logs:
+  test-yukta:

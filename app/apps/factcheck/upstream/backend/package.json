@@ -1,0 +1,17 @@
+{
+  "name": "evidence-desk-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "EDUI_SEMANTIC_URL=http://127.0.0.1:9 node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@fastify/rate-limit": "^11.2.2",
+    "@fastify/static": "^10.1.12",
+    "better-sqlite3": "^12.11.1",
+    "fastify": "^5.12.8",
+    "pg": "^8.23.1"
+  }
+}

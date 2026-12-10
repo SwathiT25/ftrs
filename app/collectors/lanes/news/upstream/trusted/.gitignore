@@ -1,0 +1,185 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# PyInstaller
+#  Usually these written to a sibling directory where the .py file is located
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Translation files
+*.mo
+*.pot
+
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+
+# Pipeline run logs (backend/pipeline_logger.py) -- year/month tree, one
+# TrustedSources.log per month, never committed.
+logs/
+db.sqlite3-journal
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+.pybuilder/
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+#   For a library or app, you might want to share your .python-version if you intend
+#   for other developers to use the same version of Python.
+# .python-version
+
+# pipenv
+#   According to pypa/pipenv#598, it is recommended to include Pipfile.lock in version control.
+#   However, in case of collaboration, if used with a database, you may need:
+#   Pipfile.lock
+
+# poetry
+#   Similar to Pipfile.lock, poetry.lock is database-dependent and may not be shared.
+#   poetry.lock
+
+# pdm
+#   Similar to Pipfile.lock, pdm.lock may not be shared.
+#   pdm.lock
+
+# PEP 582; used by e.g. github.com/pdm-project/pdm
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Environments & Secrets
+.env
+.env.*
+!.env.example
+*.ovpn
+vpn/*.ovpn
+.venv/
+.venv_temp/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.claude/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# VS Code settings
+.vscode/
+
+# IntelliJ / PyCharm settings
+.idea/
+
+# Local databases & backups
+*.db
+*.db-*
+*.sqlite
+*.sqlite*
+*.db.gz
+keyword_scraper.db*
+keywordscout_dedup_seed.db.gz
+backups/
+
+# Backups, rollbacks & logs
+*.bak
+*.bak*
+*.rollback
+config/backups/
+*.log
+logs/
+
+# Spreadsheets & generated audit/report artifacts
+*.xlsx
+failure_recovery_reports/
+isolated_config/
+output/
+tower2_table_counts.json
+tools/verify_all_sites_output.json
+.verify_tmp/
+M2_*.md
+PAZIL_*.md
+PREMA_*.md
+SQLITE_*.md
+Third_Set_*.md
+TRUSTED_SOURCES_*.md
+
+# Tor binaries and downloaded artifacts
+backend/tor/
+
+# Node/Vite dependencies & build outputs
+node_modules/
+frontend/node_modules/
+frontend/dist/
+.DS_Store
+.vercel
+
+# ExpressVPN OpenVPN configs (contain account-specific keys)
+vpn/*.ovpn

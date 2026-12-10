@@ -1,0 +1,2039 @@
+/* S2 grid page — rewritten from S2_Grid-main/static/style.css against the
+   platform's design tokens, so the page follows the light/dark theme defined in
+   src/index.css instead of the standalone app's fixed dark palette.
+
+   The map itself stays dark in both themes: it is a data surface with its own
+   severity colours, and inverting it would put green/yellow/red on a white
+   ground where the tiers stop reading as tiers. */
+
+.shell {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-void);
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  min-height: 0;
+  /* Containing block for .edgeToggle, which floats as an absolutely
+     positioned circle over the rail/center boundary rather than taking up
+     flex space -- see .edgeToggle below. */
+  position: relative;
+}
+
+/* ---- rails ---- */
+
+.leftPanel,
+.rightPanel {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background: var(--bg-panel);
+  font-size: 12px;
+}
+
+.leftPanel {
+  width: var(--s2-left-w, 320px);
+  border-right: 1px solid var(--border-dim);
+}
+
+.rightPanel {
+  /* Matches the standalone UI's #metrics: 400px, wider than the left rail --
+     it has to fit the tile grid and six chart cards. The click-through event
+     list and news panel live in the LEFT rail (below the legend), same as
+     #panel/#news in the original -- only the metrics themselves are here. */
+  width: var(--s2-right-w, 400px);
+  border-left: 1px solid var(--border-dim);
+  padding-bottom: 16px;
+}
+
+.center {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.map {
+  flex: 1;
+  min-height: 0;
+  /* Leaflet needs a painted ground under the vector layers; the basemap
+     geojson draws land on top of this. */
+  background: #0b1220;
+}
+
+/* The status line lives at the bottom of the LEFT rail (footer#status in the
+   original), not under the map -- see .statusFooter below. */
+
+/* ---- click-through panel + status footer (left rail) ---- */
+
+.panelSection {
+  padding: 12px;
+  border-top: 1px solid var(--border-dim);
+}
+
+.panelSectionTitle {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.panelSectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.panelSectionHeader .panelSectionTitle {
+  margin-bottom: 0;
+}
+
+.panelWhere {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.statusFooter {
+  padding: 10px 12px;
+  border-top: 1px solid var(--border-dim);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.tagGrowing {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: #e3b23c;
+  border: 1px solid rgba(227, 178, 60, 0.5);
+}
+
+/* ---- headers ---- */
+
+.panelHeader,
+.mxHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  border-bottom: 1px solid var(--border-dim);
+  position: sticky;
+  top: 0;
+  background: var(--bg-panel);
+  z-index: 2;
+}
+
+.panelTitle {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+}
+
+.panelTitleSub {
+  margin-left: 6px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--text-muted);
+}
+
+.panelSub {
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ---- filters ---- */
+
+.filters {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.filterBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.picks {
+  display: flex;
+  gap: 6px;
+}
+
+.picks button,
+.ghost {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--blue-electric);
+}
+
+.picks button:hover,
+.ghost:hover {
+  text-decoration: underline;
+}
+
+.tickList {
+  max-height: 190px;
+  overflow-y: auto;
+  border: 1px solid var(--border-dim);
+  border-radius: 4px;
+  background: var(--bg-surface);
+}
+
+.tickRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border-dim);
+}
+
+.tickRow:last-child {
+  border-bottom: none;
+}
+
+.tickRow:hover {
+  background: var(--bg-hover);
+}
+
+.tickCode {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--blue-electric);
+  flex-shrink: 0;
+  width: 34px;
+}
+
+.tickName {
+  flex: 1;
+  min-width: 0;
+  font-size: 11px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tickCount {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.hint {
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  padding: 4px 0;
+}
+
+.tickList .hint {
+  padding: 8px;
+}
+
+.datePick {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.datePick > input,
+.datePick > :global(.date-input) {
+  flex: 1;
+  min-width: 0;
+}
+
+.datePick > button {
+  width: 28px;
+  flex-shrink: 0;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  border-radius: 4px;
+}
+
+.datePick > button:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.priorityRow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+  border: 1px solid var(--border-dim);
+  border-radius: 5px;
+  background: var(--bg-surface);
+}
+
+.priorityHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.priorityToggle {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.priorityToggle button,
+.priorityActions button {
+  padding: 3px 8px;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  border-radius: 4px;
+}
+
+.priorityToggle button:hover:not(:disabled),
+.priorityActions button:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+
+.priorityToggle button:disabled,
+.priorityActions button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.priorityActions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.rangeRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.rangeRow > label {
+  width: 34px;
+  flex-shrink: 0;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.rangeRow > :global(.date-input) {
+  flex: 1;
+  min-width: 0;
+}
+
+.rangeLen {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.datePick > button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.toggles label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+/* Form controls shared across both rails. */
+.leftPanel :global(.date-input),
+.leftPanel input[type='text']:not([data-date-text]),
+.leftPanel select,
+.textInput {
+  padding: 5px 7px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  border-radius: 4px;
+  width: 100%;
+}
+
+.leftPanel input:focus:not([data-date-text]),
+.leftPanel :global(.date-input):focus-within,
+.leftPanel select:focus {
+  outline: none;
+  border-color: var(--border-accent);
+}
+
+/* ---- legend ---- */
+
+.legend {
+  padding: 12px;
+  border-top: 1px solid var(--border-dim);
+}
+
+.legend h2 {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.legend ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.sw {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+/* Hexes match the standalone UI's --green/--yellow/--red exactly (style.css),
+   validated there for contrast against the map's dark surface -- do not swap
+   in a brighter/more-saturated palette without re-running that check. */
+.swGreen { background: #2ea86a; }
+.swYellow { background: #e3b23c; }
+.swRed { background: #e0483c; }
+
+/* The growth-halo legend swatch: same translucent-ring look as the halo drawn
+   around a growing dot/cell on the map itself. */
+.swHalo {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-block;
+  background: rgba(224, 72, 60, 0.28);
+  border: 1px solid rgba(224, 72, 60, 0.5);
+}
+
+.cut {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- threshold bars (GoldsteinThresholdBar.jsx, AggregationThresholdBar.jsx) ---- */
+/* Shared styling for both of the legend's user-adjustable threshold sliders: Goldstein's own
+   red/green cutoffs on the -10..+10 scale, and 'count' mode's own critical/elevated
+   corroboration counts. Each native <input type="range"> only exposes its actual browser-drawn
+   thumb to clicks (everything else on the input is transparent + pointer-events: none) so that
+   when two are stacked on one track (Goldstein's red+green), they never intercept each other's
+   drags. */
+
+/* Horizontal padding is 10px (>= half the 18px knob) so a thumb at either end of its range has
+   room to render without clipping -- it must live here, not on .thresholdTrackWrap, because a
+   native <input type="range">'s own percentage positioning ignores its containing block's
+   padding (it resolves against the padding box), so insetting the wrap alone would desync the
+   visible track from where the browser actually places each thumb. */
+.thresholdBar {
+  padding: 8px 10px 2px;
+}
+
+.thresholdLabelRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.thresholdTierLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.thresholdTrackWrap {
+  position: relative;
+  height: 26px;
+}
+
+/* Full width, edge to edge -- matches the range input(s) below exactly (all are 0-100% of this
+   same wrap), so a gradient fill's colour boundaries always land under the thumb that owns them. */
+.thresholdTrack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 11px;
+  height: 5px;
+  border-radius: 3px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.thresholdRange {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 26px;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  pointer-events: none;
+}
+
+/* Kill every default browser track/border/focus decoration -- notably Firefox's dotted
+   focus-inner box, which otherwise reads as a stray dashed line under the bar. Both get an
+   explicit height so the thumb-centring math below (margin-top, WebKit only -- Firefox centres
+   its thumb on -moz-range-track automatically) is exact rather than guessing the UA default. */
+.thresholdRange::-webkit-slider-runnable-track {
+  background: transparent;
+  border: none;
+  height: 100%;
+}
+
+.thresholdRange::-moz-range-track {
+  background: transparent;
+  border: none;
+  height: 5px;
+}
+
+.thresholdRange::-moz-focus-outer {
+  border: 0;
+}
+
+/* The knob itself: an 18px ring in the threshold's own colour around a dark fill, well past the
+   5px track's own thickness, with a drop shadow for a visibly "liftable" affordance -- distinct
+   enough from the flat gradient bar underneath to read as a handle, not decoration. Bigger and
+   brighter on hover/drag (cursor: grab/grabbing) so the interaction is obvious even before the
+   first drag. `currentColor` reads `color` from .thresholdRangeRed/.thresholdRangeYellow/
+   .thresholdRangeGreen below, so both pseudo-elements only need writing once. */
+.thresholdRange::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  pointer-events: auto;
+  width: 18px;
+  height: 18px;
+  /* (runnable-track height 26px - thumb height 18px) / 2 -- centres the knob on the track;
+     WebKit positions ::-webkit-slider-thumb via margin relative to the track box, unlike
+     Firefox which centres -moz-range-thumb on -moz-range-track automatically. */
+  margin-top: 4px;
+  border-radius: 50%;
+  background: var(--bg-page, #0b0f14);
+  border: 3px solid currentColor;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.3);
+  cursor: grab;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.thresholdRange::-moz-range-thumb {
+  pointer-events: auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bg-page, #0b0f14);
+  border: 3px solid currentColor;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.3);
+  cursor: grab;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.thresholdRange:hover::-webkit-slider-thumb,
+.thresholdRange:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.2);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7), 0 0 0 3px rgba(255, 255, 255, 0.12);
+}
+
+.thresholdRange:hover::-moz-range-thumb,
+.thresholdRange:focus-visible::-moz-range-thumb {
+  transform: scale(1.2);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7), 0 0 0 3px rgba(255, 255, 255, 0.12);
+}
+
+.thresholdRange:active::-webkit-slider-thumb {
+  cursor: grabbing;
+  transform: scale(1.05);
+}
+
+.thresholdRange:active::-moz-range-thumb {
+  cursor: grabbing;
+  transform: scale(1.05);
+}
+
+.thresholdRangeRed {
+  color: #e0483c;
+}
+
+.thresholdRangeYellow {
+  color: #e3b23c;
+}
+
+.thresholdRangeGreen {
+  color: #2ea86a;
+}
+
+.thresholdScaleRow {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.thresholdReset {
+  margin-top: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-mid);
+  border-radius: 4px;
+}
+
+.thresholdReset:hover {
+  background: var(--bg-hover);
+}
+
+/* AggregationThresholdBar stacks two single-handle rows (critical, elevated) rather than one
+   double-handle track, so each row needs its own top margin beyond the first. */
+.thresholdRow + .thresholdRow {
+  margin-top: 10px;
+}
+
+/* ---- alert bell + builder ---- */
+
+.bellBtn {
+  position: relative;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  border-radius: 6px;
+}
+
+.bellBtn:hover {
+  background: var(--bg-hover);
+}
+
+.bellBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+}
+
+/* the alert button carries its name, not an icon: auto width, one line */
+.bellBtn {
+  width: auto;
+  padding: 0 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bellBtnUnread {
+  color: #e3b23c;
+  border-color: rgba(227, 178, 60, 0.6);
+}
+
+.bellBadge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 15px;
+  padding: 0 3px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 15px;
+  color: #fff;
+  background: var(--red-alert);
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bellPanel {
+  padding: 12px;
+  border-bottom: 1px solid var(--border-dim);
+  background: var(--bg-elevated);
+}
+
+.bellList {
+  max-height: 170px;
+  overflow-y: auto;
+  margin: 6px 0 12px;
+}
+
+.bellItem {
+  display: block;
+  width: 100%;
+  padding: 6px 8px;
+  margin-bottom: 4px;
+  border-radius: 4px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.bellItem:hover {
+  background: var(--bg-hover);
+}
+
+.bellItemTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bellRule {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.bellTime {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.sevRed { color: #e0483c; }
+.sevYellow { color: #e3b23c; }
+
+.bellItemBody {
+  margin-top: 2px;
+  font-size: 10.5px;
+  color: var(--text-secondary);
+}
+
+/* One .bellEntry per alerts.log row: the clickable .bellItem (navigates the map), plus an
+   optional collapsed-by-default unique-URL list (tier_urls) below it -- a separate sibling
+   block, not nested inside .bellItem, since a <button> can't contain another <button>. */
+.bellEntry {
+  margin-bottom: 4px;
+}
+
+.bellEntry .bellItem {
+  margin-bottom: 2px;
+}
+
+.bellUrlsToggle {
+  display: block;
+  width: 100%;
+  padding: 3px 8px;
+  font-size: 9.5px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bellUrlsToggle:hover {
+  color: var(--text-secondary);
+}
+
+.bellUrlsList {
+  list-style: none;
+  padding: 2px 8px 4px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bellUrlsList li {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.bellUrlsList a {
+  font-size: 10px;
+  color: var(--blue-electric);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.bellUrlsList a:hover {
+  text-decoration: underline;
+}
+
+.bellUrlsTime {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+.alertBuilder {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-dim);
+}
+
+.typeToggle {
+  display: flex;
+  gap: 4px;
+}
+
+.inlineRow {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.inlineRow input {
+  flex: 1;
+  min-width: 0;
+}
+
+.inlineRow .ghost {
+  flex-shrink: 0;
+}
+
+.inlineRow .ghost:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+.typeToggle button {
+  flex: 1;
+  padding: 5px;
+  cursor: pointer;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  border-radius: 4px;
+}
+
+.typeOn {
+  color: #fff !important;
+  background: var(--blue-electric) !important;
+  border-color: var(--blue-electric) !important;
+}
+
+.ghostFull {
+  padding: 6px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--blue-electric);
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-mid);
+  border-radius: 4px;
+}
+
+.ghostFull:hover {
+  background: var(--bg-hover);
+}
+
+/* Active "select grid cells" mode -- same on-state language as the metrics
+   timeline buttons, but in the region-picker's own purple. */
+.ghostFullOn {
+  padding: 6px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 4px;
+  background: rgba(176, 131, 255, 0.14);
+  color: var(--purple, #b083ff);
+  border: 1px dashed var(--purple, #b083ff);
+}
+
+.primaryBtn {
+  padding: 7px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--blue-electric);
+  border: none;
+  border-radius: 4px;
+}
+
+.primaryBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ruleList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.ruleItem {
+  padding: 7px 9px;
+  border-radius: 4px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  cursor: pointer;
+}
+
+.ruleItemInactive {
+  opacity: 0.5;
+}
+
+.ruleRow1 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ruleName {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-primary);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.typeBadge {
+  margin-left: 5px;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #e3b23c;
+  border: 1px solid #e3b23c;
+  border-radius: 3px;
+  padding: 1px 5px;
+}
+
+.userBadge {
+  flex-shrink: 0;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--purple, #b083ff);
+  border: 1px solid var(--purple, #b083ff);
+  border-radius: 3px;
+  padding: 1px 5px;
+}
+
+.ruleScope {
+  color: var(--text-muted);
+  font-size: 11px;
+  margin-top: 2px;
+  overflow-wrap: break-word;
+}
+
+.ruleDetail {
+  margin: 6px 0 0;
+  padding: 6px 0 0;
+  border-top: 1px solid var(--border-dim);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ruleActions {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.ruleActions button {
+  background: none;
+  border: 1px solid var(--border-dim);
+  color: var(--text-muted);
+  border-radius: 5px;
+  padding: 3px 7px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.ruleActions button:hover {
+  color: var(--text-primary);
+  border-color: var(--blue-electric);
+}
+
+.errorText {
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--red-alert);
+  padding: 4px 0;
+}
+
+/* ---- metrics rail ---- */
+
+.spans {
+  display: flex;
+  gap: 3px;
+  padding: 10px 12px 0;
+}
+
+.spans button {
+  flex: 1;
+  padding: 5px 0;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  border-radius: 4px;
+}
+
+.spans button:hover {
+  background: var(--bg-hover);
+}
+
+.spanOn {
+  color: #fff !important;
+  background: var(--blue-electric) !important;
+  border-color: var(--blue-electric) !important;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 12px;
+}
+
+.tile {
+  padding: 8px;
+  border-radius: 5px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+}
+
+.tileValue {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.tileLabel {
+  margin-top: 2px;
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.chartCard {
+  margin: 0 12px 10px;
+  padding: 10px;
+  border-radius: 5px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+}
+
+.chartTitle {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.spark {
+  width: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.tierBars {
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  height: 54px;
+}
+
+.tierBar {
+  flex: 1;
+  min-width: 1px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.tierBar span {
+  display: block;
+  width: 100%;
+}
+
+.tierLegend {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.tierLegend span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ---- clicked-through event list ---- */
+
+.eventList {
+  max-height: 260px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Bumps api_events' own `limit` query param up to its ceiling (see S2Grid.jsx's
+   MAX_EVENTS_LIMIT) -- same blue-accent language as .primaryBtn, full-width since it
+   sits directly under the scrollable event list rather than beside other controls. */
+.loadMoreBtn {
+  margin-top: 8px;
+  width: 100%;
+  padding: 7px;
+  cursor: pointer;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--blue-electric);
+  background: transparent;
+  border: 1px solid var(--blue-electric);
+  border-radius: 4px;
+}
+
+.loadMoreBtn:hover:not(:disabled) {
+  background: var(--blue-electric);
+  color: #fff;
+}
+
+.loadMoreBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.eventRow {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.eventDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.eventBody {
+  min-width: 0;
+  flex: 1;
+}
+
+.eventTitle {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.eventCode {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+/* "N events = N URLs" -- same pill language as .userBadge/.typeBadge, in the
+   map's own accent blue so it reads as a data-integrity readout, not a tag. */
+.eventsUrlBadge {
+  flex-shrink: 0;
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--blue-electric);
+  border: 1px solid var(--blue-electric);
+  border-radius: 3px;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+
+.eventNum {
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-dim);
+  border-radius: 3px;
+  padding: 1px 4px;
+  min-width: 16px;
+  text-align: center;
+}
+
+.eventUrlRow {
+  margin-top: 4px;
+  word-break: break-all;
+}
+
+.eventUrlLink {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 4px;
+  font-size: 10.5px;
+  color: var(--blue-electric);
+  text-decoration: underline;
+}
+
+/* ---- narrow screens ---- */
+/* Matches the standalone UI's two breakpoints: the right rail alone narrows
+   at 1200px (both rails stay docked, three columns), and only below 900px
+   does the three-column layout stop working, at which point it stacks in
+   DOM order -- filters, map, metrics -- same as #side/#map/#metrics did. */
+@media (max-width: 1200px) {
+  .rightPanel,
+  .railRight {
+    width: 330px;
+  }
+
+  .railRight > * {
+    width: 330px;
+  }
+}
+
+@media (max-width: 900px) {
+  .body {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .leftPanel,
+  .rightPanel,
+  .railLeft,
+  .railRight {
+    width: 100%;
+    border: none;
+    border-top: 1px solid var(--border-dim);
+    overflow: visible;
+    max-height: 60vh;
+  }
+
+  .railLeft > *,
+  .railRight > * {
+    width: 100%;
+  }
+
+  .center {
+    min-height: 55vh;
+  }
+
+  .panelHeader,
+  .mxHead {
+    position: static;
+  }
+
+  .edgeToggle {
+    display: none;
+  }
+}
+
+/* ================================================================
+   Collapsible rails
+
+   Ported from the standalone S2_Grid UI's dock.js. The toggle is a flex item
+   sitting between the rail and the map rather than an absolutely positioned
+   tab, so it tracks the seam for free instead of needing the rail's width
+   duplicated in a `left:` offset.
+   ================================================================ */
+.railLeft,
+.railRight {
+  display: flex;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: width 180ms ease;
+}
+
+.railLeft {
+  width: var(--s2-left-w, 320px);
+}
+
+.railRight {
+  width: var(--s2-right-w, 400px);
+}
+
+.railLeft.collapsed,
+.railRight.collapsed {
+  width: 0;
+}
+
+/* The panel keeps its full width while the wrapper clips it, so the contents
+   slide off the edge instead of reflowing to nothing on the way out. */
+.railLeft > * {
+  width: var(--s2-left-w, 320px);
+  flex-shrink: 0;
+}
+
+.railRight > * {
+  width: var(--s2-right-w, 400px);
+  flex-shrink: 0;
+}
+
+/* A floating circle centered on the rail/center boundary, overlapping both
+   sides, rather than the thin full-height bar this used to be -- easier to
+   spot and grab. Positioned absolutely against .body (see above) so it
+   doesn't consume flex space or get clipped by .railLeft/.railRight's own
+   overflow: hidden (it's a sibling of those, not a descendant). */
+.edgeToggle {
+  position: absolute;
+  top: 20px;
+  /* When a rail is collapsed, this sits right where S2Map's own Leaflet
+     zoom control renders (top-left/top-right corners of the map pane) --
+     Leaflet's control container is z-index: 1000, which otherwise painted
+     straight over this button and made it unclickable. */
+  z-index: 1100;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-mid);
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1;
+  box-shadow: var(--panel-shadow);
+  transition: left 180ms ease, right 180ms ease, top 180ms ease, background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.edgeToggle:hover {
+  background: var(--bg-hover);
+  color: var(--blue-electric);
+  border-color: var(--border-accent);
+}
+
+/* translateX(-50%) centers the circle on `left`, so collapsed still needs a
+   left value of its own radius (not 0) -- 0 would've put the circle's
+   center at the viewport edge and pushed half of it off-screen. */
+.edgeToggleLeft {
+  left: var(--s2-left-w, 320px);
+  transform: translateX(-50%);
+}
+
+.edgeToggleLeft.collapsed {
+  left: 16px;
+  /* Leaflet's zoom control sits at the map's top-left corner (~10px inset,
+     ~62px tall for both +/- buttons) -- pushed below it so the two don't
+     visually stack even though the z-index fix above keeps this clickable
+     either way. */
+  top: 92px;
+}
+
+.edgeToggleRight {
+  right: var(--s2-right-w, 400px);
+  transform: translateX(50%);
+}
+
+.edgeToggleRight.collapsed {
+  right: 16px;
+}
+
+/* ================================================================
+   Stored location metrics  (/api/s2/location)
+   ================================================================ */
+.statRows {
+  display: flex;
+  flex-direction: column;
+  margin-top: 6px;
+}
+
+.statRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: 'label value' 'sub sub';
+  gap: 1px 8px;
+  padding: 6px 0;
+  border-top: 1px solid var(--border-dim);
+  /* Each row carries its definition in a title tooltip -- the standalone UI's
+     stat rows did the same, and the numbers are meaningless without them. */
+  cursor: help;
+}
+
+.statRow:first-child {
+  border-top: none;
+}
+
+.statLabel {
+  grid-area: label;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.statValue {
+  grid-area: value;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.statSub {
+  grid-area: sub;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* An event row is a button now (it scopes the news panel), so the browser's
+   button chrome has to be undone before the flex layout above applies. */
+.eventRow {
+  width: 100%;
+  padding: 5px 4px;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.eventRow:hover {
+  background: var(--bg-panel);
+}
+
+.eventRowOn {
+  background: var(--bg-panel);
+  box-shadow: inset 2px 0 0 var(--blue-electric);
+}
+
+/* ================================================================
+   Map chrome: the bottom-left cell-size/coordinate readout, place-name
+   labels and coarse-zoom cell-count labels. Ported from style.css's
+   .scalebar / .maplabel / .lbl-country / .lbl-state / .celllabel -- these
+   are plain Leaflet divIcon/control HTML, not React components, so they
+   stay outside CSS Modules' scoping (see S2Map.jsx's :global usage).
+   ================================================================ */
+:global(.s2-scalebar) {
+  background: rgba(22, 27, 34, 0.85);
+  border: 1px solid var(--border-dim);
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+}
+:global(.s2-scalebar b) {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+:global(.s2-maplabel) {
+  width: auto !important;
+  height: auto !important;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  margin: 0 !important;
+  pointer-events: none;
+  text-shadow: 0 0 4px #0b1220, 0 0 8px #0b1220;
+}
+:global(.s2-lbl-country) {
+  color: #b9c5d1;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+:global(.s2-lbl-state) {
+  color: #8fa0b2;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+:global(.s2-celllabel) {
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ================================================================
+   Hand-drawn SVG charts (charts.js), ported from style.css's #metrics
+   section. Plain global class names, same reasoning as the map labels
+   above -- the drawing code is vanilla DOM, not JSX, so it cannot reach
+   CSS Modules' scoped names.
+   ================================================================ */
+:global(.s2-chart-head) {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+:global(.s2-chart-title) {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+:global(.s2-chart-sub) {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+:global(.s2-chart-legend) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 5px 0 2px;
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+:global(.s2-chart-legend i) {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  margin-right: 4px;
+  vertical-align: 0;
+}
+:global(svg.s2-chart) {
+  display: block;
+  margin-top: 4px;
+  overflow: visible;
+}
+:global(svg.s2-chart .s2-tick) {
+  fill: var(--text-muted);
+  font-size: 9.5px;
+  font-family: var(--font-ui);
+}
+:global(svg.s2-chart .s2-dlabel) {
+  fill: var(--text-primary);
+  font-size: 10px;
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+:global(.s2-rankbars) {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+:global(.s2-rb) {
+  display: grid;
+  grid-template-columns: 96px 1fr 42px;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+}
+:global(.s2-rb-label) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+:global(.s2-rb-track) {
+  background: var(--bg-elevated);
+  border-radius: 3px;
+  height: 9px;
+  overflow: hidden;
+  display: block;
+}
+:global(.s2-rb-track i) {
+  display: block;
+  height: 100%;
+  border-radius: 0 3px 3px 0;
+}
+:global(.s2-rb-value) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+:global(.s2-viztip) {
+  position: fixed;
+  z-index: 9999;
+  display: none;
+  pointer-events: none;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-dim);
+  border-radius: 6px;
+  padding: 7px 9px;
+  font-size: 11.5px;
+  color: var(--text-primary);
+  line-height: 1.5;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  max-width: 240px;
+  font-family: var(--font-ui);
+}
+:global(.s2-hint) {
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  padding: 4px 0;
+}
+
+/* A category code is "D01.T06.C02" (11 chars), wider than the 34px root/event code badge -- so this is its
+   own class and .eventCode / .tickCode stay as they are. */
+.eventClassCode {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--blue-electric);
+  margin-right: 4px;
+  white-space: nowrap;
+}
+
+.domainMix {
+  display: flex;
+  height: 10px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+
+.domainMix > span {
+  display: block;
+  min-width: 1px;
+}
+
+.domainLegend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 8px;
+  margin-top: 6px;
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.domainLegend li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  min-width: 0;
+}
+
+.domainLegend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.domainLegend em {
+  font-style: normal;
+  color: var(--text-muted);
+  margin-left: auto;
+  font-family: var(--font-mono);
+}
+
+.articleList {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 10.5px;
+}
+
+.articleList li {
+  padding: 3px 0;
+  border-top: 1px solid var(--border-dim);
+  overflow-wrap: anywhere;
+}
+
+/* ---- drag-to-resize left rail ---- */
+.resizing .railLeft,
+.resizing .railRight,
+.resizing .edgeToggleLeft,
+.resizing .edgeToggleRight {
+  transition: none;
+}
+
+.resizing {
+  cursor: col-resize;
+  user-select: none;
+}
+
+.resizeHandle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--s2-left-w, 320px);
+  width: 8px;
+  transform: translateX(-50%);
+  z-index: 1050;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.resizeHandle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 3px;
+  width: 2px;
+  height: 36px;
+  margin-top: -18px;
+  border-radius: 1px;
+  background: var(--border-mid);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.resizeHandle:hover::after,
+.resizing .resizeHandle::after {
+  opacity: 1;
+  background: var(--blue-electric);
+}
+
+@media (max-width: 900px) {
+  .resizeHandle { display: none; }
+}
+
+/* ---- taxonomy (v4.1) alerts ---- */
+.alertPick { border: 1px solid var(--border-dim); border-radius: 6px; padding: 4px 6px 6px; }
+.alertPick > summary { cursor: pointer; font-size: 11px; color: var(--text-secondary); padding: 2px 0; }
+.alertPick[open] > summary { margin-bottom: 4px; }
+.v41Notice { margin: 4px 0 0; padding: 4px 6px; font-size: 10.5px; line-height: 1.45; color: var(--text-secondary); border-left: 3px solid var(--blue-electric); background: rgba(80, 140, 255, 0.08); }
+.ownerBadge { margin-left: 6px; padding: 0 5px; font-size: 9.5px; border: 1px solid var(--border-dim); border-radius: 8px; color: var(--text-muted); }
+.scopeToggle { display: inline-flex; gap: 2px; }
+.scopeToggle button { font-size: 10px; padding: 1px 6px; cursor: pointer; background: var(--bg-surface); border: 1px solid var(--border-dim); color: var(--text-secondary); border-radius: 4px; }
+.ruleItemEditing { outline: 1px solid var(--blue-electric); }
+.srcItem { margin-bottom: 6px; }
+.srcTitle { font-weight: 600; }
+.srcMeta { font-size: 10px; line-height: 1.45; color: var(--text-muted); word-break: break-word; }
+
+.editInline { margin-top: 8px; padding: 8px; border-top: 1px solid var(--border-dim); display: flex; flex-direction: column; gap: 6px; }
+
+/* ---- alert popup: top right, at sign-in and when new alerts arrive (below the top bar, under the validation drawer) ---- */
+.alertPopup {
+  position: fixed;
+  top: calc(var(--topbar-h, 56px) + 10px);
+  right: 14px;
+  z-index: 1900;
+  width: 320px;
+  max-width: calc(100vw - 28px);
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-mid, rgba(255, 255, 255, 0.22));
+  background: var(--bg-elevated, #0f1626);
+  color: var(--text-primary);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+.alertPopup[data-tone='new'] { border-color: var(--red-alert); border-top-width: 3px; box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.35), 0 8px 28px rgba(239, 68, 68, 0.28); }
+.alertPopupHead { display: flex; align-items: flex-start; gap: 10px; }
+.alertPopupIcon { display: inline-flex; margin-top: 2px; color: var(--text-muted); }
+.alertPopup[data-tone='new'] .alertPopupIcon { color: var(--red-alert); }
+.alertPopupTitles { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; font-size: 12.5px; }
+.alertPopupTitles span { font-size: 11px; color: var(--text-muted); }
+.alertPopupClose { border: 0; background: none; color: var(--text-muted); font-size: 18px; line-height: 1; cursor: pointer; padding: 0 2px; }
+.alertPopupClose:hover { color: var(--text-primary); }
+.alertPopupList { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; max-height: 180px; overflow-y: auto; }
+.alertPopupList li { display: flex; flex-direction: column; gap: 1px; padding: 6px 8px; border-radius: 6px; background: var(--bg-surface, rgba(255, 255, 255, 0.04)); font-size: 11.5px; }
+.alertPopupRule { font-weight: 600; }
+.alertPopupLine { color: var(--text-muted); }
+.alertPopupList .alertPopupMore { background: none; color: var(--text-muted); padding: 0 8px; }
+.alertPopupView {
+  margin-top: 10px; width: 100%; padding: 6px 10px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+  color: var(--text-primary); background: var(--bg-surface, rgba(255, 255, 255, 0.06));
+  border: 1px solid var(--border-mid, rgba(255, 255, 255, 0.22)); border-radius: 8px;
+}
+.alertPopupView:hover { background: var(--bg-hover); }
+.bellPanelTitle { margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; }
+
+/* ---- top-bar bell: today's unread alerts ---- */
+.topBell {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 28px; padding: 0; border-radius: 20px; cursor: pointer;
+  background: var(--bg-surface); border: 1px solid var(--border-mid); color: var(--text-secondary);
+  box-shadow: var(--card-shadow);
+}
+.topBell:hover { background: var(--bg-hover); color: var(--text-primary); border-color: var(--border-glow); }
+.topBellOn {
+  color: #fff; background: var(--red-alert); border-color: var(--red-alert);
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.3), 0 0 12px rgba(239, 68, 68, 0.6);
+  animation: bellGlow 2.4s ease-in-out infinite;
+}
+.topBellOn:hover { color: #fff; background: #f05252; border-color: #f87171; }
+@keyframes bellGlow { 50% { box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.12), 0 0 18px rgba(239, 68, 68, 0.85); } }
+@media (prefers-reduced-motion: reduce) { .topBellOn { animation: none; } }
+.topBellBadge {
+  position: absolute; top: -6px; right: -6px; min-width: 16px; padding: 0 4px;
+  font-family: var(--font-mono); font-size: 9px; font-weight: 700; line-height: 16px; text-align: center;
+  color: var(--red-alert); background: #fff; border: 1px solid var(--red-alert); border-radius: 8px; font-variant-numeric: tabular-nums;
+}
+
+/* linked articles of one notified event (collapsed by default) */
+.srcArticles { margin: 2px 0 0; font-size: 10px; }
+.srcArticles summary { cursor: pointer; color: var(--blue-electric, #4c8dff); }
+
+/* ---- notification centre: Unseen / Seen / By date, top right ---- */
+.alertCenter {
+  position: fixed;
+  top: calc(var(--topbar-h, 56px) + 10px);
+  right: 14px;
+  z-index: 1900;
+  width: 400px;
+  max-width: calc(100vw - 28px);
+  max-height: calc(100vh - var(--topbar-h, 56px) - 28px);
+  display: flex; flex-direction: column;
+  padding: 10px 12px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-mid, rgba(255, 255, 255, 0.22));
+  background: var(--bg-elevated, #0f1626);
+  color: var(--text-primary);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+.alertCenter[data-unseen='true'] { border-color: var(--red-alert); border-top-width: 3px; box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.35), 0 8px 28px rgba(239, 68, 68, 0.28); }
+.alertCenter[data-unseen='true'] .alertPopupIcon { color: var(--red-alert); }
+.centerTabs { display: flex; gap: 4px; margin: 10px 0 8px; padding: 3px; border-radius: 8px; background: var(--bg-surface, rgba(255, 255, 255, 0.05)); }
+.centerTabs button {
+  flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 5px 8px; border: 0; border-radius: 6px;
+  background: none; color: var(--text-secondary); font: inherit; font-size: 12px; cursor: pointer;
+}
+.centerTabs button:hover { color: var(--text-primary); }
+.centerTabs .centerTabOn { background: var(--bg-hover, rgba(255, 255, 255, 0.1)); color: var(--text-primary); font-weight: 600; }
+.centerCount { min-width: 16px; padding: 0 5px; border-radius: 8px; font-family: var(--font-mono); font-size: 10px; line-height: 16px; color: #fff; background: var(--red-alert); }
+.centerBody { overflow-y: auto; min-height: 60px; display: flex; flex-direction: column; gap: 6px; padding-right: 2px; }
+.centerEntry { position: relative; }
+.centerEntry[data-seen='false'] { border-left: 3px solid var(--red-alert); padding-left: 6px; }
+.unseenDot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--red-alert); margin-left: 4px; vertical-align: middle; }
+.centerEntry > .unseenDot { position: absolute; top: 8px; right: 6px; margin: 0; }
+.dayRow { display: flex; flex-wrap: wrap; gap: 5px; }
+.dayChip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 11px;
+  color: var(--text-secondary); background: var(--bg-surface, rgba(255, 255, 255, 0.04)); border: 1px solid var(--border-dim, rgba(255, 255, 255, 0.14));
+}
+.dayChip b { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-primary); }
+.dayChip:hover { border-color: var(--border-mid, rgba(255, 255, 255, 0.3)); }
+.dayChipOn { color: var(--text-primary); border-color: var(--blue-electric, #4c8dff); background: rgba(76, 141, 255, 0.12); }
+.dayPick { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--text-muted); }
+
+/* ---- clickable events in an alert, and Report Generator alerts in the centre ---- */
+.srcClickable { cursor: pointer; border-radius: 6px; padding: 4px 6px; margin-left: -6px; margin-right: -6px; }
+.srcClickable:hover, .srcClickable:focus-visible { background: rgba(76, 141, 255, 0.1); outline: none; }
+.srcTrack { margin-left: 8px; font-size: 10px; font-weight: 500; color: var(--blue-electric, #4c8dff); white-space: nowrap; }
+.centerNote { margin: 8px 0 0; padding: 6px 8px; border-radius: 6px; font-size: 11px; line-height: 1.4; color: #e3b23c; background: rgba(227, 178, 60, 0.1); }
+.reportCard {
+  display: flex; flex-direction: column; gap: 4px; width: 100%; padding: 8px 10px; text-align: left; font: inherit; cursor: pointer;
+  color: var(--text-primary); background: var(--bg-surface, rgba(255, 255, 255, 0.04)); border: 1px solid var(--border-dim, rgba(255, 255, 255, 0.14)); border-radius: 8px;
+}
+.reportCard:hover { border-color: var(--blue-electric, #4c8dff); }
+.reportCard[data-seen='false'] { border-left: 3px solid #e3b23c; }
+.reportCardOn { border-color: var(--blue-electric, #4c8dff); background: rgba(76, 141, 255, 0.1); }
+.reportCardTop { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; font-size: 12.5px; }
+.reportCardTop time { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); white-space: nowrap; }
+.reportCardBadges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 10.5px; color: var(--text-muted); }
+.reportCardText { font-size: 11.5px; line-height: 1.45; color: var(--text-secondary); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.reportCardOpen { font-size: 10.5px; color: var(--blue-electric, #4c8dff); }
+.viewerKind { font-style: normal; padding: 0 7px; border-radius: 999px; font-size: 10px; border: 1px solid var(--border-mid, rgba(255, 255, 255, 0.25)); }
+.viewerKind[data-source='news'] { color: #4c8dff; border-color: rgba(76, 141, 255, 0.6); }
+.viewerKind[data-source='social'] { color: #b48cff; border-color: rgba(180, 140, 255, 0.6); }
+
+/* the side panel: beside the centre, scrolls on its own */
+.reportViewer {
+  position: fixed; top: calc(var(--topbar-h, 56px) + 10px); right: calc(14px + 400px + 10px); z-index: 1900;
+  width: min(560px, calc(100vw - 460px)); max-height: calc(100vh - var(--topbar-h, 56px) - 28px); display: flex; flex-direction: column;
+  border-radius: 10px; border: 1px solid var(--border-mid, rgba(255, 255, 255, 0.22)); background: var(--bg-elevated, #0f1626);
+  color: var(--text-primary); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+.viewerHead { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px 10px; border-bottom: 1px solid var(--border-dim, rgba(255, 255, 255, 0.14)); }
+.viewerTitles { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.viewerTitles span { font-size: 11px; color: var(--text-muted); }
+.viewerBody { overflow-y: auto; padding: 10px 14px 16px; scroll-behavior: smooth; }
+.viewerMeta { margin: 0 0 8px; font-size: 11px; line-height: 1.5; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.viewerJump { position: sticky; top: -10px; z-index: 1; display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 0; margin-bottom: 4px; background: var(--bg-elevated, #0f1626); }
+.viewerJump button { padding: 3px 10px; border-radius: 999px; font: inherit; font-size: 11px; cursor: pointer; color: var(--text-secondary); background: var(--bg-surface, rgba(255, 255, 255, 0.05)); border: 1px solid var(--border-dim, rgba(255, 255, 255, 0.14)); }
+.viewerJump button:hover { color: var(--text-primary); border-color: var(--blue-electric, #4c8dff); }
+.viewerSection { margin-bottom: 18px; scroll-margin-top: 48px; }
+.viewerSection h4 { margin: 0 0 8px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
+.viewerNote { margin: 10px 14px; font-size: 12px; color: var(--text-muted); }
+.reportMd { font-size: 13px; line-height: 1.65; color: var(--text-primary); overflow-wrap: anywhere; }
+.reportMd p { margin: 0 0 10px; }
+.reportMd strong { color: var(--text-primary); }
+.reportMd ul, .reportMd ol { margin: 0 0 10px; padding-left: 20px; }
+.reportMd li { margin-bottom: 4px; }
+.reportMd h1, .reportMd h2, .reportMd h3 { font-size: 13.5px; margin: 14px 0 6px; }
+.citation { font-size: 10.5px; font-weight: 600; vertical-align: super; line-height: 0; padding: 0 2px; text-decoration: none; color: var(--blue-electric, #4c8dff); }
+.refList { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.refList li { display: flex; gap: 10px; padding: 7px 8px; border-radius: 8px; transition: background 0.4s; scroll-margin-top: 48px; }
+.refList li[data-flash='on'] { background: rgba(227, 178, 60, 0.22); }
+.refNo { flex: 0 0 auto; min-width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 6px; font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted); background: var(--bg-surface, rgba(255, 255, 255, 0.06)); }
+.refTitle { font-size: 12.5px; line-height: 1.4; color: var(--blue-electric, #4c8dff); overflow-wrap: anywhere; }
+.refMeta { margin-top: 2px; font-size: 10.5px; color: var(--text-muted); }
+.viewerConfig { margin: 0; display: grid; gap: 6px; font-size: 12px; }
+.viewerConfig div { display: flex; gap: 10px; }
+.viewerConfig dt { flex: 0 0 90px; color: var(--text-muted); }
+.viewerConfig dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 980px) {
+  .reportViewer { right: 14px; width: calc(100vw - 28px); z-index: 1950; }
+}
+
+/* kind filter: All / Instability analysis / Report generator, with counts */
+.sourceBar { display: flex; flex-wrap: wrap; gap: 4px; }
+.sourceBar button {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; font: inherit; font-size: 11px; cursor: pointer;
+  color: var(--text-secondary); background: var(--bg-surface, rgba(255, 255, 255, 0.04)); border: 1px solid var(--border-dim, rgba(255, 255, 255, 0.14));
+}
+.sourceBar button b { font-family: var(--font-mono); font-size: 10px; color: var(--text-primary); }
+.sourceBar .sourceOn { color: var(--text-primary); border-color: var(--blue-electric, #4c8dff); background: rgba(76, 141, 255, 0.12); }
+
+/* By date, layer 1: the two kinds of alert, kept apart */
+.kindRow { display: flex; gap: 6px; }
+.kindRow button {
+  flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 7px 10px; border-radius: 8px; font: inherit; font-size: 12px; cursor: pointer;
+  color: var(--text-secondary); background: var(--bg-surface, rgba(255, 255, 255, 0.04)); border: 1px solid var(--border-dim, rgba(255, 255, 255, 0.14));
+}
+.kindRow button b { font-family: var(--font-mono); font-size: 11px; color: var(--text-primary); }
+.kindRow .kindOn { color: var(--text-primary); font-weight: 600; border-color: var(--blue-electric, #4c8dff); background: rgba(76, 141, 255, 0.14); }
+
+/* shown for a few seconds after an alert rule was saved (the Alert setting panel closes) */
+.savedNote { padding: 8px 16px; font-size: 13px; background: rgba(46, 168, 106, 0.16); border-bottom: 1px solid var(--green-ok, #2ea86a); color: var(--text-primary); }
+
+/* the right rail's drag handle: on its left edge, mirrored from the left one */
+.resizeHandleRight { left: auto; right: var(--s2-right-w, 400px); transform: translateX(50%); }
+
+/* ---- scrollbars: thick and highlighted wherever a rail scrolls (Firefox: scrollbar-width auto + colour; Chrome/Safari: the -webkit rules) ---- */
+.railLeft, .railRight {
+  scrollbar-width: auto;
+  scrollbar-color: var(--blue-electric, #4c8dff) rgba(76, 141, 255, 0.16);
+}
+.railLeft::-webkit-scrollbar, .railLeft *::-webkit-scrollbar,
+.railRight::-webkit-scrollbar, .railRight *::-webkit-scrollbar { width: 14px; height: 14px; }
+.railLeft::-webkit-scrollbar-track, .railLeft *::-webkit-scrollbar-track,
+.railRight::-webkit-scrollbar-track, .railRight *::-webkit-scrollbar-track { background: rgba(76, 141, 255, 0.16); border-left: 1px solid var(--border-mid, rgba(255, 255, 255, 0.18)); }
+.railLeft::-webkit-scrollbar-thumb, .railLeft *::-webkit-scrollbar-thumb,
+.railRight::-webkit-scrollbar-thumb, .railRight *::-webkit-scrollbar-thumb {
+  background: var(--blue-electric, #4c8dff); background-clip: padding-box; border: 2px solid transparent; border-radius: 8px; min-height: 56px;
+}
+.railLeft::-webkit-scrollbar-thumb:hover, .railLeft *::-webkit-scrollbar-thumb:hover,
+.railRight::-webkit-scrollbar-thumb:hover, .railRight *::-webkit-scrollbar-thumb:hover { background: #7fb0ff; background-clip: padding-box; }
+
+/* ---- Alert setting: the form and the lists scroll INSIDE the panel (the panel itself does not grow); same look in Classic and All sources ---- */
+.alertScroll { max-height: min(68vh, calc(100vh - 230px)); overflow-y: auto; overscroll-behavior: contain; padding: 8px 6px 8px 8px; border: 1px solid var(--border-dim); border-radius: 8px; }
+.alertListScroll { max-height: 32vh; overflow-y: auto; overscroll-behavior: contain; margin-top: 10px; padding-right: 6px; }
+.alertCheck { display: flex; align-items: center; gap: 8px; font-size: 12.5px; margin: 5px 0; cursor: pointer; color: var(--text-primary); }
+.alertCheck input { margin: 0; accent-color: var(--blue-electric, #4c8dff); }
+.alertInline { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; padding: 2px 0 4px 24px; }
+.alertInline input, .alertCheck + .hint input { width: 64px; }
+.cellChips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.cellChip { cursor: pointer; font: inherit; font-size: 11.5px; padding: 3px 9px; border-radius: 999px; background: transparent; color: var(--blue-electric, #58a6ff); border: 1px solid var(--blue-electric, #4c8dff); }
+.cellChip:hover { background: rgba(76, 141, 255, 0.15); }
+
+/* the Normal / Elevated / Critical legend in one row */
+.legendInline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; list-style: none; margin: 8px 0 4px; padding: 0; font-size: 12.5px; }
+.legendInline li { display: inline-flex; align-items: center; gap: 6px; }
+
+/* the severity filter: three toggle chips in ONE row (Normal, Elevated, Critical); they are also the legend */
+.sevChips { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px; margin: 8px 0 4px; }
+.sevChip { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; font: inherit; font-size: 12.5px; cursor: pointer; color: var(--text-secondary); background: transparent; border: 1px solid var(--border-mid, rgba(255, 255, 255, 0.22)); border-radius: 999px; opacity: 0.6; }
+.sevChip:hover { opacity: 0.9; }
+.sevChipOn { opacity: 1; color: var(--text-primary); background: rgba(76, 141, 255, 0.16); border-color: var(--blue-electric, #4c8dff); }
+.sevChip .sw { margin: 0; }

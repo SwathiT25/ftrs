@@ -1,0 +1,2 @@
+"""Alert domain models."""
+__all__: list = []

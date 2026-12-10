@@ -1,0 +1,9 @@
+# Template: render_am.sh fills ${OPS_ALERT_EMAIL}, ${MAIL_DOMAIN}, ${SMARTHOST} from monitoring/.env at start.
+route: {receiver: ops-mail, group_by: [alertname, lane], group_wait: 1m, repeat_interval: 4h}
+receivers:
+  - name: ops-mail
+    email_configs:
+      - to: "${OPS_ALERT_EMAIL}"
+        from: "fortress-alerts@${MAIL_DOMAIN}"
+        smarthost: "${SMARTHOST}"   # the DMZ relay (relay:25); it alone holds the SMTP credentials
+        require_tls: false

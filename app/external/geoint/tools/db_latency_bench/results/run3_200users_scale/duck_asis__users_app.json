@@ -1,0 +1,62 @@
+{
+ "engine": "duck_asis",
+ "phase": "users",
+ "mix": "app",
+ "wall_s": 266.9,
+ "data": {
+  "100": {
+   "n": 720,
+   "mean": 4208.168457010389,
+   "p50": 305.39694902836345,
+   "p95": 28002.0081962546,
+   "p99": 34266.716933542026,
+   "min": 2.1760850213468075,
+   "max": 38997.75548098842,
+   "users": 100,
+   "seconds": 71.5,
+   "throughput_rps": 10.1,
+   "offered_rps": 33.3,
+   "errors": 0,
+   "first_error": "",
+   "pool": null,
+   "pool_wait_p95_ms": null,
+   "slo_ok": false
+  },
+  "200": {
+   "n": 750,
+   "mean": 12457.765505983727,
+   "p50": 5503.8804145006,
+   "p95": 52858.068335420096,
+   "p99": 58639.915344581816,
+   "min": 2.3451829911209643,
+   "max": 60790.529579040594,
+   "users": 200,
+   "seconds": 82.6,
+   "throughput_rps": 9.1,
+   "offered_rps": 66.7,
+   "errors": 0,
+   "first_error": "",
+   "pool": null,
+   "pool_wait_p95_ms": null,
+   "slo_ok": false
+  },
+  "400": {
+   "n": 887,
+   "mean": 31432.325662806707,
+   "p50": 19993.39332798263,
+   "p95": 85776.45506572444,
+   "p99": 95156.12133336485,
+   "min": 2.3268419899977744,
+   "max": 101027.20501698786,
+   "users": 400,
+   "seconds": 112.5,
+   "throughput_rps": 7.9,
+   "offered_rps": 133.3,
+   "errors": 0,
+   "first_error": "",
+   "pool": null,
+   "pool_wait_p95_ms": null,
+   "slo_ok": false
+  }
+ }
+}

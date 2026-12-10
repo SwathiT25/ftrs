@@ -1,0 +1,7 @@
+threads (8,) memory ('12.7 GiB',)
+W4 param envelope                                               169.6 ms
+W4 literal envelope                                             131.0 ms
+W4 plain count(*) literal                                        82.2 ms
+W4 bbox columns (no spatial fn)                                  17.9 ms
+W5c as benchmarked                                              710.9 ms
+W5c via bbox prefilter (&& style)                               725.4 ms

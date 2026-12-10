@@ -1,0 +1,95 @@
+# The Fortress app (unchanged Fotress_07122026 source) against the TEST environment (Chaisvr landing DB + app-os + shared model endpoints).
+#   python deploy/app-fortress/make_backend_env.py
+#   docker build -f deploy/app-fortress/Dockerfile.backend -t fortress-app-backend:fotress-07122026 "$FORTRESS_APP_DIR/backend"
+#   docker build -f "$FORTRESS_APP_DIR/Dockerfile.frontend" -t fortress-app-frontend:fotress-07122026 "$FORTRESS_APP_DIR"
+#   docker compose -p fc-app -f deploy/app-fortress/compose.yml up -d
+# UI http://<this host>:8311   API http://<this host>:8310   Test mail: docker exec fc-app-mail-sink-1 cat /data/mail.jsonl
+# `fc-shadow_lan` carries the alias `app-os` (collectors/deploy/server/preproc.yml). The existing fc-shadow-backend/frontend (:8301) are not touched.
+name: fc-app
+networks:
+  # explicit small subnet: docker's default /20 pick (192.168.192.0/20) swallowed the Chaisvr LAN 192.168.200.0/24 and cut the host off from the landing DB
+  app:
+    internal: true
+    ipam: {config: [{subnet: 10.231.0.0/24}]}
+  lan: {external: true, name: fc-shadow_lan}
+volumes:
+  backend-data: {}
+  mail: {}
+  factcheck-data: {}
+services:
+  backend:
+    image: fortress-app-backend:fotress-07122026
+    restart: unless-stopped
+    mem_limit: ${APP_BACKEND_MEM:-2g}
+    networks:
+      app: {aliases: [backend]}
+      lan: {}
+    ports: ["${APP_BACKEND_PORT:-8310}:8300"]
+    volumes:
+      - ./backend.env:/app/.env:ro                  # unified_api.py loads backend/.env with override=True, so the file itself has to be replaced
+      - backend-data:/app/data
+      - ../../processing/evg/evg_worker/state:/evgstate:ro   # progress.json written by the EVG worker (EVG_PROGRESS_FILE)
+    environment: {TZ: Asia/Kolkata}
+    depends_on: [mail-sink]
+  frontend:
+    image: fortress-app-frontend:fotress-07122026
+    restart: unless-stopped
+    mem_limit: 256m
+    networks: [app, lan]
+    ports: ["${APP_FRONTEND_PORT:-8311}:80"]
+    # The image defaults /api/factcheck to the team's PRODUCTION Evidence Desk (192.168.200.23:8767), which reads production and writes its labels.
+    # In the test environment it must be our own engine below, on the Chaisvr landing DBs.
+    environment: {FACTCHECK_UPSTREAM: "${APP_FACTCHECK_UPSTREAM:-http://evidence-desk:8767}"}
+    depends_on: [backend, evidence-desk]
+  # Fake News & Propaganda: the Evidence Desk engine (apps/factcheck/upstream = fnpEngine @ fe81ff2, unchanged). Reads OUR landing DBs as the
+  # read-only role app_factcheck (processing/secrets/factcheck.env, from `python processing/tools/make_processing_env.py`), never production.
+  # Labels: EDUI_LABELS_PG=0, the Chaisvr instance is the one writer of human_labels (two writers would collide on label ids).
+  evidence-desk:
+    image: fortress/factcheck-api:v1
+    restart: unless-stopped
+    mem_limit: 1g
+    env_file: [{path: ../../processing/secrets/factcheck.env, required: true}]
+    environment:
+      EDUI_HOST: 0.0.0.0
+      EDUI_PORT: "8767"
+      EDUI_SEMANTIC_URL: http://evidence-desk-semantic:8768
+      EDUI_AUTH: fortress
+      EDUI_FORTRESS_URL: http://backend:8300
+      EDUI_BRIEF_URL: http://10.10.180.241:30004/v1
+      EDUI_BRIEF_MODEL: gemma-4-26b-a4b-it
+      EDUI_EMBED_URL: http://192.168.200.22:11450/v1
+      EDUI_RERANK_URL: http://192.168.200.23:8772
+      EDUI_PROP_URL: http://10.10.180.241:8771
+      EDUI_SYNC: "1"
+      EDUI_LABELS_PG: "${FACTCHECK_LABELS_PG:-0}"
+    volumes: [factcheck-data:/app/data]
+    networks: {app: {aliases: [evidence-desk]}, lan: {}}
+    security_opt: ["no-new-privileges:true"]
+    depends_on: {evidence-desk-semantic: {condition: service_healthy}}
+  evidence-desk-semantic:
+    image: fortress/factcheck-semantic:v1
+    restart: unless-stopped
+    mem_limit: 1536m
+    environment:
+      EDUI_SEM_HOST: 0.0.0.0
+      EDUI_REMOTE_FALLBACK: "0"
+      EDUI_SEM_THREADS: "4"
+      EDUI_EMBED_URL: http://192.168.200.22:11450/v1
+      EDUI_RERANK_URL: http://192.168.200.23:8772
+      EDUI_PROP_URL: http://10.10.180.241:8771
+    volumes: [factcheck-data:/app/data]
+    networks: {app: {aliases: [evidence-desk-semantic]}, lan: {}}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8768/status', timeout=5)"]
+      interval: 15s
+      timeout: 8s
+      retries: 6
+      start_period: 20s
+    security_opt: ["no-new-privileges:true"]
+  mail-sink:
+    image: python:3.12-slim
+    restart: unless-stopped
+    mem_limit: 64m
+    networks: {app: {aliases: [fc-mail-sink]}}
+    command: ["python", "/srv/mail_sink.py"]
+    volumes: ["./mail_sink.py:/srv/mail_sink.py:ro", "mail:/data"]

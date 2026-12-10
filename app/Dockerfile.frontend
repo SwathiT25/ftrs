@@ -1,0 +1,34 @@
+# Build Stage
+FROM node:22-alpine AS builder
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm ci --legacy-peer-deps
+
+COPY . .
+
+RUN npm run build
+
+
+# Runtime Stage
+FROM nginx:1.28-alpine
+
+RUN rm -rf /usr/share/nginx/html/*
+
+COPY --from=builder /app/dist/ /usr/share/nginx/html/
+# Static files must be world-readable for the nginx worker: a build context checked out under a
+# restrictive umask once shipped mode-600 GeoJSON/icons and every one of them returned 403.
+RUN chmod -R a+rX /usr/share/nginx/html
+
+# nginx.conf is a template: the image's entrypoint fills in ${FACTCHECK_UPSTREAM} (only variables matching
+# NGINX_ENVSUBST_FILTER are touched, so nginx's own $variables stay as they are) and writes conf.d/default.conf.
+ENV FACTCHECK_UPSTREAM=http://192.168.200.23:8767 \
+    TILES_UPSTREAM=http://10.10.180.241:8091 \
+    NGINX_ENVSUBST_FILTER=^(FACTCHECK|TILES)_
+COPY nginx.conf /etc/nginx/templates/default.conf.template
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]

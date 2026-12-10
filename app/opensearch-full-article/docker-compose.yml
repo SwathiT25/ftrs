@@ -1,0 +1,65 @@
+services:
+  opensearch:
+    image: ${OPENSEARCH_IMAGE:-opensearchproject/opensearch:2.19.4}
+    container_name: ${OPENSEARCH_CONTAINER_NAME:-full-article-opensearch}
+    environment:
+      - cluster.name=${OPENSEARCH_CLUSTER_NAME:-full-article-search}
+      - node.name=${OPENSEARCH_NODE_NAME:-full-article-node1}
+      - discovery.type=single-node
+      - bootstrap.memory_lock=true
+      - OPENSEARCH_INITIAL_ADMIN_PASSWORD=${OPENSEARCH_INITIAL_ADMIN_PASSWORD:?Set a strong OPENSEARCH_INITIAL_ADMIN_PASSWORD in .env}
+      - OPENSEARCH_JAVA_OPTS=-Xms${OPENSEARCH_HEAP:-4g} -Xmx${OPENSEARCH_HEAP:-4g}
+      # Keep native k-NN memory bounded. The application also performs
+      # fail-open, index-scoped cache eviction when stats report pressure.
+      - knn.memory.circuit_breaker.enabled=true
+      - knn.memory.circuit_breaker.limit=${KNN_MEMORY_LIMIT:-50%}
+      - knn.circuit_breaker.unset.percentage=${KNN_CIRCUIT_UNSET_PERCENTAGE:-75}
+      - knn.cache.item.expiry.enabled=true
+      - knn.cache.item.expiry.minutes=${KNN_CACHE_EXPIRY:-60m}
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    ports:
+      - "${OPENSEARCH_BIND_ADDRESS:-0.0.0.0}:${OPENSEARCH_PORT:-9200}:9200"
+      - "${OPENSEARCH_METRICS_PORT:-9600}:9600"
+    volumes:
+      - opensearch-data:/usr/share/opensearch/data
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          curl -ksSf --user "admin:$${OPENSEARCH_INITIAL_ADMIN_PASSWORD}"
+          "https://localhost:9200/_cluster/health?wait_for_status=yellow"
+          >/dev/null || exit 1
+      interval: 20s
+      timeout: 10s
+      retries: 15
+      start_period: 60s
+
+  create-index:
+    image: ${OPENSEARCH_INIT_IMAGE:-curlimages/curl:8.12.1}
+    container_name: ${OPENSEARCH_INIT_CONTAINER_NAME:-full-article-opensearch-init}
+    depends_on:
+      opensearch:
+        condition: service_healthy
+    environment:
+      OS_URL: https://opensearch:9200
+      OS_ADMIN_PASSWORD: ${OPENSEARCH_INITIAL_ADMIN_PASSWORD:?Set a strong OPENSEARCH_INITIAL_ADMIN_PASSWORD in .env}
+      OS_INDEX: ${FULL_ARTICLE_INDEX:-full-articles-v1}
+      OS_ALIAS: ${FULL_ARTICLE_ALIAS:-full-articles}
+      VECTOR_DIMENSION: ${VECTOR_DIMENSION:-1024}
+      INDEX_SHARDS: ${INDEX_SHARDS:-1}
+      INDEX_REPLICAS: ${INDEX_REPLICAS:-0}
+    volumes:
+      - ./init:/init:ro
+    entrypoint: ["/bin/sh", "/init/10-create-full-article-index.sh"]
+    restart: "no"
+
+volumes:
+  opensearch-data:
+    name: ${OPENSEARCH_VOLUME_NAME:-full-article-opensearch-data}

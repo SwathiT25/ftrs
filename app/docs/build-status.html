@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortress · crawler separation · build status</title>
+<style>
+:root{
+  --bg:#f7f7f5;--surface:#ffffff;--ink:#1d1f23;--ink2:#555b66;--ink3:#8a909b;--line:#e4e4e0;--chip:#f0f0ec;
+  --done:#1f7a4d;--done-bg:#e3f3ea;--part:#a15c00;--part-bg:#fcefd9;--wait:#6a3fb5;--wait-bg:#eee7fa;
+  --todo:#55606e;--todo-bg:#eceff2;--block:#b42318;--block-bg:#fde7e4;--crawl:#2f6fdb;--app:#1f7a4d;--prod:#b42318;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 16px rgba(0,0,0,.05);
+}
+[data-theme=dark]{
+  --bg:#121417;--surface:#1b1e23;--ink:#eceef1;--ink2:#b3b9c3;--ink3:#7d8591;--line:#2c3038;--chip:#242830;
+  --done:#4cc38a;--done-bg:#173326;--part:#f0a64a;--part-bg:#3a2a12;--wait:#b394f2;--wait-bg:#2a2240;
+  --todo:#9aa4b1;--todo-bg:#262b33;--block:#f2786b;--block-bg:#3d1c19;--crawl:#6fa0ff;--app:#4cc38a;--prod:#f2786b;
+  --shadow:0 1px 2px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:22px 32px 0;max-width:1280px;margin:auto}
+h1{font-size:22px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.sub{color:var(--ink2);margin:0 0 16px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+button.theme{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--line);max-width:1280px;margin:auto;padding:0 32px;overflow-x:auto}
+nav button{border:0;background:none;color:var(--ink2);padding:10px 14px;font:inherit;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+nav button.on{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+main{max-width:1280px;margin:auto;padding:20px 32px 60px}
+section{display:none}section.on{display:block}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:16px 18px}
+.grid{display:grid;gap:14px}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.g5,.g3,.g2{grid-template-columns:1fr 1fr}}
+.tile .n{font-size:30px;font-weight:650;line-height:1.1}.tile .l{color:var(--ink2);font-size:13px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.s-done{color:var(--done);background:var(--done-bg)}.s-part{color:var(--part);background:var(--part-bg)}
+.s-wait{color:var(--wait);background:var(--wait-bg)}.s-todo{color:var(--todo);background:var(--todo-bg)}.s-block{color:var(--block);background:var(--block-bg)}
+.callout{border-left:4px solid var(--prod);background:var(--surface);border-radius:8px;padding:12px 16px;margin:0 0 16px;box-shadow:var(--shadow)}
+.callout b{color:var(--prod)}
+h2{font-size:16px;margin:22px 0 10px;font-weight:650}
+h3{font-size:14px;margin:0 0 6px}
+.muted{color:var(--ink2)}.small{font-size:12.5px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;align-items:center}
+.filters button{border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:999px;padding:4px 12px;cursor:pointer;font:inherit;font-size:13px}
+.filters button.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.filters input{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:5px 10px;font:inherit;min-width:220px}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media(max-width:1100px){.board{grid-template-columns:1fr 1fr}}
+.col{background:var(--chip);border-radius:12px;padding:10px}
+.col h4{margin:2px 4px 10px;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 11px;margin-bottom:8px;cursor:pointer;transition:transform .08s}
+.item:hover{transform:translateY(-1px);border-color:var(--ink3)}
+.item .t{font-weight:600;font-size:13.5px;line-height:1.35}
+.item .m{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.tag{font-size:11.5px;color:var(--ink2);background:var(--chip);border-radius:6px;padding:1px 7px}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(460px,92vw);background:var(--surface);border-left:1px solid var(--line);box-shadow:-8px 0 30px rgba(0,0,0,.12);transform:translateX(100%);transition:transform .18s;visibility:hidden;z-index:5;padding:22px;overflow:auto}
+.drawer.on{transform:none;visibility:visible}
+.drawer .x{float:right;border:0;background:none;font-size:20px;color:var(--ink2);cursor:pointer}
+.drawer dl{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;margin:14px 0}
+.drawer dt{color:var(--ink3);font-size:12.5px}.drawer dd{margin:0}
+svg text{font-family:inherit}
+.flow{width:100%;height:auto}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0 0}
+.legend span{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;color:var(--ink2)}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:10px}
+.seg button{border:0;background:var(--surface);color:var(--ink2);padding:6px 12px;cursor:pointer;font:inherit;font-size:13px}
+.seg button.on{background:var(--ink);color:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink3);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px}
+.steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+@media(max-width:1000px){.steps{grid-template-columns:1fr 1fr}}
+.step{border-radius:10px;padding:10px;border:1px solid var(--line);background:var(--surface)}
+.step .k{font-weight:700;font-size:13px}
+.bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden;display:flex;gap:2px;margin:8px 0 4px}
+.bar i{display:block;height:100%}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div>
+      <h1>Crawler separation · build status</h1>
+      <p class="sub">Fortress v1.0 → v2 · state on <b>03/12/2026 00:00 IST</b> · click any card for details</p>
+    </div>
+    <button class="theme" onclick="toggleTheme()" aria-label="Toggle dark mode">◐ Theme</button>
+  </div>
+</header>
+<nav id="tabs"></nav>
+<main>
+
+<section id="overview">
+  <div class="callout"><b>Production rule (from 02/12):</b> nothing changes in the production databases. All further building, copying, separation and
+  mirroring happens in databases we create (landing + app copy). The only write ever made to production: the three additive lane roles, 01/12 23:45 IST, with your yes (no rows, no ownership change).</div>
+  <div class="grid g5" id="tiles"></div>
+  <h2>Progress by area</h2>
+  <div class="card"><div id="areaBars"></div>
+    <div class="legend" id="legend1"></div></div>
+  <h2>Not done yet: what each one needs</h2>
+  <p class="muted small" style="margin-top:-4px">Everything that can be built on our side is built and runs in the demo. Each item here is missing something only a person or a server can supply.</p>
+  <div class="card"><table id="needTable"></table></div>
+  <h2>What still needs a person</h2>
+  <div class="card"><table id="approvalsShort"></table></div>
+</section>
+
+<section id="architecture">
+  <div class="seg" id="archSeg"></div>
+  <div class="card"><svg class="flow" id="archSvg" viewBox="0 0 1180 470" role="img" aria-label="Architecture diagram"></svg>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--crawl)"></i>Crawler zone (internet-facing)</span>
+      <span><i class="sw" style="background:var(--app)"></i>App zone (air-gapped)</span>
+      <span><i class="sw" style="background:var(--prod)"></i>Production databases (untouched)</span>
+      <span><i class="sw" style="background:var(--ink3)"></i>Dashed = planned, not built</span>
+    </div></div>
+  <p class="muted small" id="archNote"></p>
+</section>
+
+<section id="board">
+  <div class="filters" id="boardFilters"></div>
+  <div class="board" id="boardCols"></div>
+</section>
+
+<section id="lanes">
+  <div class="card"><table id="laneTable"></table></div>
+  <p class="muted small">Green = works exactly as before after the separation (doc 14 §7) and the T1 write rate is within ±30 %. "Shadow" = run on our scratch / landing DB with real internet collection.</p>
+</section>
+
+<section id="branches">
+  <div class="card"><svg class="flow" id="branchSvg" viewBox="0 0 1180 520" role="img" aria-label="Branches"></svg></div>
+  <h2>Repositories</h2>
+  <div class="card"><table id="repoTable"></table></div>
+</section>
+
+<section id="v2">
+  <p class="muted">Strangler plan: the new path grows next to the old one, table by table, and the old one is removed only when the new one is proven. Each step is reversible.</p>
+  <div class="steps" id="steps"></div>
+  <h2>What runs locally right now</h2>
+  <div class="card"><table id="liveTable"></table></div>
+</section>
+
+<section id="approvals">
+  <div class="card"><table id="approvalsFull"></table></div>
+</section>
+
+<section id="prodlog">
+  <p class="muted">Every action against the production databases, ever, in this work. Reads are statistics/catalog only (no data rows), with read-only sessions.</p>
+  <div class="card"><table id="prodTable"></table></div>
+</section>
+</main>
+
+<aside class="drawer" id="drawer" aria-hidden="true"><button class="x" onclick="closeDrawer()" aria-label="Close">×</button><div id="drawerBody"></div></aside>
+
+<script>
+var ST={done:{l:"Done",i:"✓"},part:{l:"Partial",i:"◐"},wait:{l:"Waiting approval",i:"⏸"},todo:{l:"Not started",i:"○"},block:{l:"Blocked",i:"✕"}};
+var ORDER=["done","part","wait","block","todo"];
+var AREAS=["Egress gateway","Kit & images","Lanes","Databases","App side","Ops & CI","Docs & repo"];
+var ITEMS=[
+ // Egress
+ {a:"Egress gateway",s:"done",t:"Squid / Dante / Unbound / nftables, per-lane ports & allow-lists",d:"One way out for every crawler. Ports: 3128 direct, 3129 VPN, 3130 WARP, 3131 news open-web. Checks: news 11/11, ADS-B 10/10.",w:"fortress-deploy/egress",n:"c1b39c8"},
+ {a:"Egress gateway",s:"done",t:"Every refusal says why, is retried, and the gap vs the original is reported",d:"X-Fortress-Deny + log reason per refusal. fetch_gap_report.py: per-URL outcome and retries, gap vs the original crawler, hosts to review for the allow-list, retry queue + per-window retry commands. 01/12 run: 0 misses caused by our rules.",w:"deploy 09e91b0"},
+ {a:"Egress gateway",s:"done",t:"DNS / throughput fix for the GDELT burst (G-71)",d:"15,940 DNS failures/day on defaults. Unbound 4 threads + caches + 2nd upstream, Squid 4 workers. 500-parallel burst: 15 % → 82 % (host direct 83 %).",w:"egress/unbound.conf.template, squid.conf",n:"02/12"},
+ {a:"Egress gateway",s:"wait",t:"CloakBrowser / Botasaurus honour the proxy",need:"KeywordScout owner: claim the free CloakBrowser licence key (G-74). Botasaurus is verified.",d:"Botasaurus VERIFIED 02/12: built from the team's Dockerfile, its browser fetched pages through the news port (500+ requests from 172.30.0.15 in the gateway log, 'Example Domain' returned). CloakBrowser: launched its browser with no proxy; our sidecar build pins the base and hands the gateway to launch() (tested); its licence check already goes through the gateway. It needs a free licence key since 0.7.x, and the LIVE server's CloakBrowser fails every fetch for that reason (G-74). Waiting on the owner's key for the last check.",w:"lanes/news/sidecars",n:"02/12 eve"},
+ // Kit
+ {a:"Kit & images",s:"done",t:"Kit v2: schedules, supervisor, ledger, /metrics, secrets from files",d:"Runs every feed unchanged (legacy command adapter). PGAPPNAME=<lane>.<feed>. 30 tests.",w:"collectors/kit"},
+ {a:"Kit & images",s:"done",t:"WRITE_MODE direct | shadow | landing with leak guard",d:"Shadow/landing runs are refused if any DB, OpenSearch or mail target points outside the allowed sinks (production can never be hit by a test run).",w:"kit/shadow_guard.py"},
+ {a:"Kit & images",s:"done",t:"6 images: base-http, base-browser, news, social, adsb, imagery",d:"Non-root, read-only root fs, caps dropped, memory/pids limits.",w:"lanes/*/Dockerfile"},
+ {a:"Kit & images",s:"done",t:"SOPS-encrypted secrets per zone",d:"SOPS + age, one key per zone (crawler / app) + an offline ops key. Verified: round trip; the crawler key CANNOT read an app secret; the ops key recovers; a failed decrypt leaves nothing. Compose already reads secrets from FC_SECRETS_PATH (point it at the decrypted tmpfs).",w:"infra/secrets-sops",n:"02/12 eve"},
+ // Lanes
+ {a:"Lanes",s:"part",t:"News · GDELT",need:"DevOps: a Linux crawler host for the fair article verdict (the laptop's Docker network is the limit). Parked by you.",d:"Built on PAZIL'S TESTED VERSION since 02/12 22:00 (Paz123git/gdelt_scraper@33f34b5 + our fixes; the later commit that drops queued URLs when a site fails is left out); 6/6 tests pass; running in the stack. Events, mentions, GKG identical to live, file by file (120 files). Articles: 71 % of live on the laptop: Docker Desktop NAT limits it, verdict must run on the Linux crawler host (G-71). Now writing into landing.",w:"lanes/news (gdelt)"},
+ {a:"Lanes",s:"done",t:"News · SATP",d:"Resumes from the production checkpoint (not from 2000). Writes into landing.",w:"lanes/news (satp)"},
+ {a:"Lanes",s:"done",t:"News · trusted sites (KeywordScout)",d:"Versions locked from the tested image (Q-X19); the kit will not start it unless its Postgres answers, so it can no longer fall back silently to a local SQLite file (requires_tcp, G-63).",w:"collectors 9b2ae32"},
+ {a:"Lanes",s:"done",t:"News · opensearch-sync → app side (Q-X20)",d:"Runs on the app side against the app copy, configured from env (no /home/pazil files, no /proc DSN scan, prod defaults refused). SATP indexed from replicated rows. Ends exception E4.",w:"appside 64b0c81"},
+ {a:"Lanes",s:"part",t:"ADS-B ingestor + registry sync",need:"ADS-B owner: the rules switch + alert_outbox inside their ingestor; owner shreya: FR24 decision (G-70).",d:"12k+ flights per sweep through the gateway, runs as collector_adsb, writes into landing. Rules: the app-side MIL parity worker runs the team's code on the app copy (see App side); moving delivery out of the crawler needs the owner. FR24 website scraping is a legal decision for the owner (G-70).",w:"lanes/adsb"},
+ {a:"Lanes",s:"part",t:"Social (18 platforms)",need:"pazil, at cutover: the logged-in sessions for the other platforms (copying them earlier can log the accounts out).",d:"PUBLIC PLATFORMS RUN NOW (02/12 22:06): Mastodon, the team's own worker + ingest unchanged, collected through the gateway: 437 posts in landing_social as collector_social, replicated to the app copy (437 = 437). Hashtags (233) read from monitor_targets, seeded in the landing copy from the server config. Mappings + configs copied read-only from the server on 02/12 (gitignored). The logged-in sessions are copied only at cutover, after the server's cron stops: using them from a second place can log the accounts out (G-66). Translation + embedding already run on the app side (G-68, done).",w:"lanes/social/CUTOVER_FILES.md"},
+ {a:"Lanes",s:"done",t:"Imagery (SICD) through landing",d:"SICD unchanged; only its delivery address changes to the crawler-zone relay. Verified with the REAL osm_sync: watch area read from the relay, Overpass through the gateway (imagery IP), unit landed, replicated, forwarded to the app's imagery service; a second run sends nothing twice.",w:"lanes/imagery/landing_relay + appside imagery_forward",n:"02/12 eve"},
+ // Databases
+ {a:"Databases",s:"done",t:"Lane roles on production (additive)",d:"collector_news (53 tables), collector_social (64 crawl tables + 4 partitions; no access to users/social_posts), collector_adsb (60 tables — this is the ADS-B one, in shaktidb_flight). Non-superuser, verified. Not used by anything yet.",w:"infra/db/apply_lane_roles.py",n:"01/12 23:45"},
+ {a:"Databases",s:"wait",t:"Ownership hand-over on production (G-65)",need:"You, after the demo: it changes production table owners (your rule: nothing changes in production before).",d:"REHEARSED on a production-like copy (ADS-B): 8/8 PASS on 02/12: the production role script (16 s), cutover before the hand-over refused (must be owner; the crawler still writes, so the failure is silent), 60 tables handed over in 0.7 s, crawler collects as collector_adsb, old account still writes, rollback works. On production: after the demo, with your yes.",w:"collectors deploy/rehearsal"},
+ {a:"Databases",s:"wait",t:"Crawlers switch to the new roles on production",need:"You, after the demo, lane by lane.",d:"Cutover and rollback rehearsed on the copy (ADS-B). On production: lane by lane, after the demo, with your yes.",w:"deploy/rehearsal/rehearse_adsb_cutover.sh"},
+ {a:"Databases",s:"done",t:"Landing DB (crawler zone) with envelope + real keys",d:"Same structure as production + _ingest_seq, _collected_at, _lane, _feed, _run_id, _content_hash, _schema_version, filled automatically. Publishes crawl tables only (news 46, social 63, ADS-B 22).",w:"collectors/deploy/compose/landing"},
+ {a:"Databases",s:"done",t:"App copy pulls from landing (logical replication)",d:"The air-gapped side opens the connection over a separate transfer network. Identical counts, lag < 1 s, 0 tables behind.",w:"landing/subscribe.sh"},
+ {a:"Databases",s:"wait",t:"Rotate news-media / social-media passwords (G-69)",need:"DB owner. Parked by you.",d:"Both equal their account names and are superusers. DB owner action.",w:"GAP_REPORT G-69"},
+ {a:"Databases",s:"block",t:"Landing on a real crawler-zone server, wal_level=logical (Q-V1)",need:"DBA: a server. Parked by you.",d:"No server access from our side yet. Everything else for it is scripted and runs on the laptop.",w:"landing.yml"},
+ {a:"Databases",s:"done",t:"Control channel: targets, requests, reference documents",d:"The app side writes INTO landing (same direction as the pull; nothing in the crawler zone reaches the app). One lane per DB; inputs bounded by CHECKs; request kinds validated in code (fr24_lookup, aircraft_photo, refetch_url, planet_scene), bad ones refused with the reason; the app may only cancel a queued request; status comes back by replication. Used live by imagery (watch areas, known lists).",w:"landing/control.sql, kit control.py",n:"02/12 eve"},
+ {a:"Databases",s:"block",t:"NAS /landing share for large files",need:"DevOps: storage.",d:"Needs storage from DevOps. Imagery metadata already goes through landing; the pictures stay on the NAS the scanner reads today.",w:"plan 15 §8"},
+ // App side
+ {a:"App side",s:"done",t:"fortress-sanitize library (G-47)",d:"Strips scripts/tags, invisible & direction-changing characters, flags model-directed text, caps size. 9 tests.",w:"appside/fortress_sanitize",n:"02/12"},
+ {a:"App side",s:"done",t:"News importer with quarantine",d:"Pulled articles → sanitize → clean.news_articles; hostile rows → appside.quarantine with their crawler run. 1,356 imported clean; a synthetic hostile row was quarantined end to end.",w:"appside/importer/news.py",n:"02/12"},
+ {a:"App side",s:"done",t:"Landing → app lag check",d:"Rows, sequence and freshness per published table; read-only.",w:"appside/importer/lagcheck.py"},
+ {a:"App side",s:"done",t:"GDELT OpenSearch indexing moves to the app side",d:"Built and verified end to end: the team's own indexer, unchanged, on sanitized rows only. 5,068 docs = 5,068 clean rows; quarantined rows never indexed; resumes from its checkpoint. Laptop uses a test embedder; the server uses BGE-M3.",w:"appside d083cbb"},
+ {a:"App side",s:"part",t:"ADS-B rules on the app side: MIL parity worker",need:"ADS-B owner: the same switch; until then it runs in parity and sends nothing.",d:"Built and run: the team's mil_rules + backfill record builder, vendored unchanged, over the replicated history (14,847 military rows in 6 s); it SENDS NOTHING and reports parity per rule and hour (0 = 0 on the local data: no aircraft there passes the trust gates; the unit test proves MIL-002 fires through this path). Moving delivery out of the ingestor (switch + alert_outbox) needs the ADS-B owner.",w:"appside enrich/adsb_mil_parity.py",n:"02/12 eve"},
+ {a:"App side",s:"done",t:"Social enrichment on the app side (G-68)",d:"Translation: the server's own scripts (newer than git), vendored + scrubbed, run on the app copy; real fastText detected Hindi/English; model baked in. Embedding + FAISS: the server-only stage-5 scripts, vendored, ran on the app copy (1024-dim vectors, index updated). Landing publishes posts WITHOUT language/translated_*/embedding, so replication never overwrites them (verified). Found: live social embedding failing since October (G-77).",w:"appside enrich/social_translate.py, social_embed.py",n:"02/12 eve"},
+ {a:"App side",s:"done",t:"fortress-app air-gap fixes",d:"Our three commits exported as final files (no history; a patch would carry the removed secrets), scanned clean, in the private repo: app-patches/.",w:"Revamp app-patches/",n:"02/12 eve"},
+ // Ops
+ {a:"Ops & CI",s:"done",t:"Monitoring: Prometheus, Grafana, Alertmanager, Loki",d:"Running locally against both zones. Fixed: Prometheus never expanded ${VARS} (now file_sd), the freshness alert used an undefined metric (now column-free pg_stat writes per table, no owner input needed), Alertmanager could not expand env. Added: air-gap replication lag + worker alerts, Loki + promtail for gateway refusals.",w:"infra/monitoring",n:"02/12 eve"},
+ {a:"Ops & CI",s:"done",t:"Before-baseline (T0) snapshots",d:"T0, +1h, +6h, +9h, +21h, +24h taken (read-only statistics). Prod Postgres restarted 01/12 14:43 IST, so there are two windows: T0→+9h and +21h→+24h; they agree (raw.gdelt_mentions 13,308 vs 12,357 rows/h).",w:"docs/prod/_local/baseline"},
+ {a:"Ops & CI",s:"done",t:"CI: tests, lint, gitleaks + pattern scan, Trivy, SBOM",d:"GitHub Actions on every push; every step run locally first (kit 50, appside 46, relay 10, tools, egress; scans clean). Lane images scanned on demand. A registry (Harbor) comes with the servers.",w:".github/workflows/ci.yml",n:"02/12 eve"},
+ {a:"Ops & CI",s:"block",t:"Pre-prod / staging environment (G-48)",need:"DevOps: servers.",d:"Needs servers. Until then the laptop v2 stack (both zones, monitoring, rehearsal) is where every change is proven first.",w:"—"},
+ {a:"Ops & CI",s:"block",t:"Linux crawler host",need:"DevOps. Parked by you.",d:"Needed for the real GDELT article verdict and the shadow week. DevOps (servers around 02/12).",w:"Q-X14"},
+ // Docs
+ {a:"Docs & repo",s:"done",t:"Crawling analysis page (39 sources, 217 tables)",d:"Interactive, per lane: sources, method, keys, tables, dedupe, failures, across the air gap.",w:"docs/crawling-analysis.html"},
+ {a:"Docs & repo",s:"done",t:"Gap report: 77 gaps (14 P0, 48 P1, 15 P2)",d:"02/12 evening: G-77 live social embedding failing since October, G-74 CloakBrowser licence (broken on the live server), G-75 landing social schema lacked a trigger helper (fixed), G-76 hard-coded DB password default in the live translation code. G-73 decided: ACLED + factcheck join in the next version.",w:"docs/prod/GAP_REPORT.md"},
+ {a:"Lanes",s:"done",t:"Social server checked over SSH (read-only)",d:"Live path and cron found; 20/21 G-66 items present; 26 .env files; configs copied to a gitignored folder only; logins copied only at cutover (copying them now could log accounts out). Server pip freeze taken for every crawler (Q-X19 target). New G-73: ACLED + factcheck crawlers run there outside the plan.",w:"lanes/social/CUTOVER_FILES.md"},
+ {a:"Docs & repo",s:"done",t:"Demo: two zones, one command",d:"deploy/demo/demo.sh up | status | isolation (11 proofs) | hostile | flow | imagery | enrich (translation + embedding + MIL parity) | monitor | all. Run sheet as a page: docs/prod/DEMO_RUNBOOK.html (checklist, commands with copy buttons, what to say, what they should see, if something breaks, if asked, what is not done and why).",w:"collectors deploy/demo, DEMO_RUNBOOK.html",n:"02/12 21:30"},
+ {a:"Docs & repo",s:"done",t:"Database plan page: future shape + upgrade path",d:"Interactive: today vs future diagram, where each table goes, who can do what, one row's journey, S0-S6 with rollbacks, DB upgrades alongside, decisions needed.",w:"docs/prod/architecture/db-future.html",n:"02/12 22:15"},
+ {a:"Docs & repo",s:"done",t:"Handover: crawler entity and app side as two deployables",d:"What each unit runs, the one contract between them, what scales how, what is left for deployment/containerising.",w:"Revamp docs/HANDOVER.md",n:"02/12 22:15"},
+ {a:"Ops & CI",s:"done",t:"Two-server deployment package (for Swathy)",d:"Same containers as the laptop: collectors deploy/server/crawler.yml + app.yml + README, appside deploy/appside.server.yml (workers as scheduled loops), setup_app_db.sh (tested). Two private bundles per zone (new-DB passwords only, table structure, social mappings + Mastodon seed).",w:"collectors deploy/server, appside deploy",n:"03/12 00:00"},
+ {a:"Ops & CI",s:"done",t:"Proof the separated version keeps what the teams built",d:"tools/verify_preserved.sh: 6/6 lanes byte-identical to the team's frozen commit + only our listed fixes. demo.sh verify: tables, columns, identical row counts on both sides, every crawler writing, every crawl table of the production structure: 11 PASS.",w:"collectors tools/verify_preserved.sh, demo.sh verify",n:"03/12 00:00"},
+ {a:"Docs & repo",s:"done",t:"Fortress-Crawler-Revamp pushed (private)",d:"Pushed 03/12 00:00: main/v1.0 4cd27b4, v2 0efccff. main = v1.0/separated-same-db; v2/db-separation with landing + appside. gitleaks clean, vault-value scan clean.",w:"github.com/Thiruvikramanpravartak/Fortress-Crawler-Revamp"},
+];
+var APPROVALS=[
+ {who:"You (after the demo)",what:"Ownership hand-over on the production DBs (G-65)",why:"Needed before crawlers can run as the new roles; changes table owners with brief locks",s:"wait"},
+ {who:"You (after the demo)",what:"Switch crawlers to the new roles, lane by lane (cutover)",why:"The roles exist but nothing uses them",s:"wait"},
+ {who:"DB owner",what:"Rotate the news-media and social-media passwords (G-69)",why:"They equal their account names; superusers",s:"wait"},
+ {who:"DB owner / DBA",what:"Landing DB on a crawler-zone server, wal_level=logical (Q-V1)",why:"No server access from our side yet; scripts are ready",s:"block"},
+ {who:"You",what:"Revoke the GitHub token found in the pasted frontend env",why:"Exposed in chat",s:"wait"},
+ {who:"pazil (at cutover)",what:"Social logins (G-66): copy after the server's cron stops. SSH access done; mappings + configs already copied (02/12)",why:"Social collects nothing without them; copying earlier can log the accounts out",s:"wait"},
+ {who:"Lead",what:"News open-web exception: approved (peer); condition met: reasons, retries, fetch-gap report",why:"Keep the report with each shadow run",s:"done"},
+ {who:"Owner (shreya)",what:"FR24 website endpoints: licence or accept the risk (G-70)",why:"Against FR24's terms; IP ban risk",s:"wait"},
+ {who:"Us",what:"Q-X19…21 answered on our side (locks + start check; app-side opensearch-sync; env overlay)",why:"No change in the teams' repos",s:"done"},
+ {who:"ADS-B owner",what:"Rules switch + alert_outbox in the ingestor (design steps 1-2), so delivery can move to the app side",why:"The parity worker is built and runs; only the move needs their code",s:"wait"},
+ {who:"Owner (KeywordScout)",what:"Claim the free CloakBrowser licence key (G-74)",why:"CloakBrowser fails every fetch on the live server today",s:"wait"},
+ {who:"You",what:"Password rotation (G-69), landing server, Linux host: you will say when",why:"Parked by you on 02/12",s:"wait"},
+ {who:"DevOps",what:"Linux crawler host",why:"Real GDELT article verdict; shadow week",s:"block"},
+];
+var PROD=[
+ {when:"30/11–02/12",what:"Read-only statistics snapshots (pg_stat_user_tables, connections) T0…+24h",rows:"none",change:"none"},
+ {when:"01/12",what:"Read-only catalog reads for the schema (tools/shadow_schema.py) and checkpoint copy for SATP (one row per table, read)",rows:"read only",change:"none"},
+ {when:"01/12 22:3x",what:"Read-only GDELT comparison: processed-file counts, scraped URLs by key",rows:"read only",change:"none"},
+ {when:"01/12 23:45",what:"CREATE ROLE collector_news / collector_social / collector_adsb + GRANTs + default privileges (dry run first, rolled back)",rows:"none",change:"3 new roles (additive, approved)"},
+ {when:"from 02/12",what:"Rule: nothing changes in production",rows:"—",change:"—"},
+];
+var LANES=[
+ ["News · GDELT","✓","✓ collector_news","✓ events/mentions/GKG = live; articles 71 % (laptop)","✓ writing","part"],
+ ["News · SATP","✓","✓","✓ resumes from checkpoint","✓ writing","done"],
+ ["News · trusted","✓","✓","✓ versions locked + start check (Q-X19)","✓","done"],
+ ["ADS-B","✓","✓ collector_adsb","✓ 12k flights/sweep","✓ writing + replicated; MIL parity app side","part"],
+ ["Social","✓","✓ ingest as role","◐ Mastodon (public): 437 posts; the rest need the logins (G-66)","✓ landing → app copy (437 = 437)","part"],
+ ["Imagery","✓","✓ collector_imagery","✓ real osm_sync through the gateway","✓ relay → landing → app forwarder","done"],
+];
+var REPOS=[
+ ["Fortress-Crawler-Revamp","GitHub (private)","main = v1.0/separated-same-db · v2/db-separation","collectors/ + infra/ (+ appside/ on v2)"],
+ ["fortress-collectors","local","main · v2/landing","kit, lanes, compose, landing + control channel, imagery relay, demo, rehearsal"],
+ ["fortress-deploy","local","main","egress gateway, DB roles, monitoring (Prometheus, Grafana, Alertmanager, Loki), SOPS"],
+ ["fortress-appside","local (new 02/12)","main","sanitize, importer, lag check, indexer, imagery forwarder, social translate + embed, MIL parity"],
+ ["forks/News_Media","local fork","sep/v1.0-gdelt","GDELT fixes (proxy, refusal reasons, OpenSearch switch)"],
+ ["fortress-app","local only","sep/v1.0-airgap","app air-gap fixes; history has secrets → not pushed"],
+ ["FORTRESS-PROD-READY","local","prod-readiness/analysis","analysis, gap report, these pages"],
+];
+var STEPS=[
+ ["S0","v1.0 separated, same DBs, lane roles","part","Roles created; cutover after demo"],
+ ["S1","Classify tables (crawl/app/derived/junk)","done","217 tables classified in the analysis page"],
+ ["S2","Landing DB + envelope + real keys","part","Local done (+ control channel, imagery); real host pending (DBA)"],
+ ["S3","Parallel run: landing → app copy, compare","part","Local: 0 tables behind, lag < 1 s"],
+ ["S4","Switch lane by lane, direct write stops","todo","After S3 week on real hosts"],
+ ["S5","Split app tables out of crawl schemas","todo","Compatibility views"],
+ ["S6","Close: no route crawler→app DBs, rotate","todo","Pen test, superusers retired"],
+];
+var LIVE=[
+ ["fc-shadow-imagery-relay-1","Crawler zone","SICD's delivery API + watch areas, writes landing_imagery"],
+ ["fortress-egress (squid, unbound, dante)","Crawler zone","the only way out"],
+ ["fc-shadow-news-1","Crawler zone","GDELT, SATP, trusted → landing_news"],
+ ["fc-shadow-adsb-1","Crawler zone","ADS-B ingestor → landing_flight"],
+ ["fc-shadow-landing-pg-1","Crawler zone","landing_news / landing_social / landing_flight, publications"],
+ ["fc-shadow-app-pg-1","App zone","app_news / app_social / app_flight, subscriptions (pull) + clean/appside schemas"],
+ ["fortress/appside workers","App zone","on demand: importer, GDELT indexer, imagery forwarder, social translate + embed, MIL parity"],
+ ["fc-appside app-os + embed","App zone","the app's OpenSearch + embedder stand-in (BGE-M3 on the server)"],
+ ["fc-appside-imagery-owner, fc-appside-translate-svc","App zone (test)","stand-ins for the app's imagery service and translator"],
+ ["fortress-monitoring","Ops","Prometheus, Grafana :3001, Alertmanager, Loki + promtail, sql_exporter (fixed IPs .40-.42)"],
+ ["fc-shadow-shadow-mail-1","Sink","catches every alert mail of the test run"],
+];
+
+function $(id){return document.getElementById(id)}
+function badge(s){return '<span class="badge s-'+s+'">'+ST[s].i+' '+ST[s].l+'</span>'}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+var TABS=[["overview","Overview"],["architecture","Architecture"],["board","Work board"],["lanes","Lanes"],["branches","Branches & repos"],["v2","v2 steps & live stack"],["approvals","Waiting on people"],["prodlog","Production log"]];
+$("tabs").innerHTML=TABS.map(function(t,i){return '<button data-t="'+t[0]+'" class="'+(i?'':'on')+'">'+t[1]+'</button>'}).join("");
+$("tabs").onclick=function(e){var b=e.target.closest("button");if(!b)return;
+  document.querySelectorAll("nav button").forEach(function(x){x.classList.toggle("on",x===b)});
+  document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id===b.dataset.t)});};
+$("overview").classList.add("on");
+function openTab(id){var b=document.querySelector('nav button[data-t="'+id+'"]');if(b)b.click()}
+window.addEventListener("load",function(){if(location.hash)openTab(location.hash.slice(1))});
+$("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(b)history.replaceState(null,"","#"+b.dataset.t)});
+
+// tiles
+var cnt={};ITEMS.forEach(function(i){cnt[i.s]=(cnt[i.s]||0)+1});
+$("tiles").innerHTML=ORDER.map(function(s){return '<div class="card tile"><div class="n" style="color:var(--'+s+')">'+(cnt[s]||0)+'</div><div class="l">'+ST[s].i+' '+ST[s].l+'</div></div>'}).join("");
+// area bars
+$("areaBars").innerHTML=AREAS.map(function(a){var its=ITEMS.filter(function(i){return i.a===a});
+  var segs=ORDER.map(function(s){var n=its.filter(function(i){return i.s===s}).length;return n?'<i title="'+ST[s].l+': '+n+'" style="flex:'+n+';background:var(--'+s+')"></i>':''}).join("");
+  var d=its.filter(function(i){return i.s==="done"}).length;
+  return '<div style="display:grid;grid-template-columns:150px 1fr 70px;gap:12px;align-items:center;margin:6px 0"><div>'+a+'</div><div class="bar">'+segs+'</div><div class="muted small">'+d+'/'+its.length+' done</div></div>'}).join("");
+$("legend1").innerHTML=ORDER.map(function(s){return '<span><i class="sw" style="background:var(--'+s+')"></i>'+ST[s].i+' '+ST[s].l+'</span>'}).join("");
+function apprRows(list){return '<tr><th>Who</th><th>What</th><th>Why</th><th>State</th></tr>'+list.map(function(r){return '<tr><td>'+esc(r.who)+'</td><td>'+esc(r.what)+'</td><td class="muted">'+esc(r.why)+'</td><td>'+badge(r.s)+'</td></tr>'}).join("")}
+$("approvalsShort").innerHTML=apprRows(APPROVALS.slice(0,5));
+$("needTable").innerHTML='<tr><th>State</th><th>Item</th><th>Needs</th></tr>'+ITEMS.filter(function(i){return i.s!=="done"}).sort(function(a,b){return ORDER.indexOf(a.s)-ORDER.indexOf(b.s)}).map(function(i){return '<tr><td>'+badge(i.s)+'</td><td><b>'+esc(i.t)+'</b></td><td class="muted">'+esc(i.need||"")+'</td></tr>'}).join("");
+$("approvalsFull").innerHTML=apprRows(APPROVALS);
+
+// board
+var fArea="All",fText="";
+function renderBoard(){
+  $("boardFilters").innerHTML=["All"].concat(AREAS).map(function(a){return '<button class="'+(a===fArea?'on':'')+'" data-a="'+a+'">'+a+'</button>'}).join("")+'<input id="q" placeholder="Search…" value="'+esc(fText)+'">';
+  var its=ITEMS.filter(function(i){return (fArea==="All"||i.a===fArea)&&(!fText||(i.t+" "+i.d+" "+i.w).toLowerCase().indexOf(fText.toLowerCase())>=0)});
+  $("boardCols").innerHTML=ORDER.map(function(s){var col=its.filter(function(i){return i.s===s});
+    return '<div class="col"><h4>'+badge(s)+'<span class="muted">'+col.length+'</span></h4>'+col.map(function(i){return '<div class="item" data-k="'+ITEMS.indexOf(i)+'"><div class="t">'+esc(i.t)+'</div><div class="m"><span class="tag">'+esc(i.a)+'</span>'+(i.n?'<span class="tag">'+esc(i.n)+'</span>':'')+'</div></div>'}).join("")+'</div>'}).join("");
+  var q=$("q");q.oninput=function(){fText=q.value;var p=q.selectionStart;renderBoard();$("q").focus();$("q").setSelectionRange(p,p)};
+}
+$("boardFilters").onclick=function(e){var b=e.target.closest("button");if(b){fArea=b.dataset.a;renderBoard()}};
+document.addEventListener("click",function(e){var it=e.target.closest(".item");if(it)openItem(ITEMS[+it.dataset.k])});
+function openItem(i){$("drawerBody").innerHTML='<h3>'+esc(i.t)+'</h3>'+badge(i.s)+'<p>'+esc(i.d)+'</p><dl><dt>Area</dt><dd>'+esc(i.a)+'</dd><dt>Where</dt><dd class="mono">'+esc(i.w||"—")+'</dd>'+(i.n?'<dt>When / ref</dt><dd>'+esc(i.n)+'</dd>':'')+(i.need?'<dt>Needs</dt><dd>'+esc(i.need)+'</dd>':'')+'</dl>';
+  $("drawer").classList.add("on");$("drawer").setAttribute("aria-hidden","false")}
+function closeDrawer(){$("drawer").classList.remove("on");$("drawer").setAttribute("aria-hidden","true")}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDrawer()});
+renderBoard();
+
+// lanes
+$("laneTable").innerHTML='<tr><th>Lane</th><th>Image</th><th>Runs as its own role</th><th>Shadow result</th><th>Landing (v2)</th><th>Status</th></tr>'+LANES.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+badge(r[5])+'</td></tr>'}).join("");
+$("repoTable").innerHTML='<tr><th>Repo</th><th>Where</th><th>Branches</th><th>Holds</th></tr>'+REPOS.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td class="mono">'+r[2]+'</td><td class="muted">'+r[3]+'</td></tr>'}).join("");
+$("steps").innerHTML=STEPS.map(function(s){return '<div class="step" style="border-top:4px solid var(--'+s[2]+')"><div class="k">'+s[0]+'</div><div class="small">'+s[1]+'</div><div style="margin:6px 0">'+badge(s[2])+'</div><div class="muted small">'+s[3]+'</div></div>'}).join("");
+$("liveTable").innerHTML='<tr><th>Container</th><th>Zone</th><th>Role</th></tr>'+LIVE.map(function(r){return '<tr><td class="mono">'+r[0]+'</td><td>'+r[1]+'</td><td class="muted">'+r[2]+'</td></tr>'}).join("");
+$("prodTable").innerHTML='<tr><th>When</th><th>Action</th><th>Rows touched</th><th>Change</th></tr>'+PROD.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>'}).join("");
+
+// architecture diagram
+function box(x,y,w,h,title,lines,color,planned){
+  var s='<g><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10" fill="var(--surface)" stroke="'+color+'" stroke-width="'+(planned?1.5:2)+'"'+(planned?' stroke-dasharray="6 4"':'')+'/>';
+  s+='<text x="'+(x+12)+'" y="'+(y+22)+'" font-size="13.5" font-weight="650" fill="var(--ink)">'+title+'</text>';
+  (lines||[]).forEach(function(l,i){s+='<text x="'+(x+12)+'" y="'+(y+42+i*17)+'" font-size="12" fill="var(--ink2)">'+l+'</text>'});
+  return s+'</g>'}
+function zone(x,y,w,h,label,color){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="14" fill="'+color+'" fill-opacity=".06" stroke="'+color+'" stroke-opacity=".35"/><text x="'+(x+14)+'" y="'+(y+20)+'" font-size="12" font-weight="700" fill="'+color+'" letter-spacing=".04em">'+label+'</text>'}
+function arrow(x1,y1,x2,y2,label,color,dash){var id="m"+Math.random().toString(36).slice(2,7);
+  return '<defs><marker id="'+id+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="'+color+'"/></marker></defs><line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="2"'+(dash?' stroke-dasharray="6 4"':'')+' marker-end="url(#'+id+')"/>'+(label?(x1===x2?'<text x="'+(x1+8)+'" y="'+((y1+y2)/2+4)+'" font-size="11.5" fill="var(--ink2)">'+label+'</text>':'<text x="'+((x1+x2)/2)+'" y="'+((y1+y2)/2-7)+'" font-size="11.5" text-anchor="middle" fill="var(--ink2)">'+label+'</text>'):'')}
+var VIEWS={
+ before:{note:"Before: crawlers live on several servers next to the app, log in as superusers, write straight into the production DBs, and reach the internet directly (some through free public proxies).",
+  draw:function(){return zone(20,30,1140,420,"TODAY · ONE MIXED NETWORK","var(--ink3)")+
+   box(60,80,250,110,"Crawler scripts",["social, GDELT, SATP, trusted, ADS-B","run on app servers / laptops","superuser logins in code"],"var(--crawl)")+
+   box(60,260,250,90,"Internet",["direct, + free proxies"],"var(--ink3)")+
+   box(470,80,260,150,"Production DBs",["shaktidb_news, _social, _flight","crawl + app tables mixed","no row lineage"],"var(--prod)")+
+   box(880,80,250,150,"App",["reads the same DBs","also calls the internet","(FR24, photos, LLM defaults)"],"var(--app)")+
+   arrow(185,190,185,258,"","var(--ink3)")+arrow(310,135,468,150,"writes as superuser","var(--prod)")+arrow(878,150,732,150,"reads","var(--app)")+arrow(1000,232,1000,300,"internet","var(--ink3)")+
+   '<text x="1000" y="320" font-size="12" text-anchor="middle" fill="var(--ink3)">internet</text>'}},
+ v1:{note:"v1.0 (built, branch main): every crawler in one service behind the egress gateway, each lane with its own limited role. Still writes the production DBs directly — the roles exist on production but are not used until the cutover after the demo.",
+  draw:function(){return zone(20,30,560,420,"CRAWLER ZONE","var(--crawl)")+zone(600,30,560,420,"APP ZONE","var(--app)")+
+   box(50,70,240,120,"fortress-collectors",["kit v2 · 4 lanes · 6 images","shadow / landing guard","PGAPPNAME = lane.feed"],"var(--crawl)")+
+   box(320,70,230,120,"Egress gateway",["Squid · Unbound · Dante","per-lane ports & allow-lists","refusal reasons logged"],"var(--crawl)")+
+   box(320,300,230,70,"Internet",[""],"var(--ink3)")+
+   box(640,70,240,150,"Production DBs",["lane roles created (additive)","collector_news / _social / _adsb","not used yet — cutover later"],"var(--prod)")+
+   box(900,250,230,110,"App",["air-gap fixes in fortress-app","(local, not deployed)"],"var(--app)",true)+
+   arrow(290,130,318,130,"","var(--crawl)")+arrow(435,192,435,298,"only way out","var(--crawl)")+arrow(170,192,640,190,"direct write (E1–E2, until cutover)","var(--prod)",true)+arrow(1015,248,880,180,"reads","var(--app)",true)}},
+ v2:{note:"v2 (built and running locally, branch v2/db-separation): crawlers write ONLY to a landing DB in the crawler zone; the app side pulls the crawl tables over a separate transfer network, cleans them and quarantines anything hostile, and does all enrichment (indexing, translation, embedding, MIL rules). It also writes 'what to collect' rows INTO landing (control channel), in the same direction as the pull. Production is not involved.",
+  draw:function(){return zone(20,30,520,420,"CRAWLER ZONE (internet-facing)","var(--crawl)")+zone(640,30,520,420,"APP ZONE (air-gapped)","var(--app)")+
+   box(50,70,220,110,"Lanes (news, ADS-B, imagery)",["WRITE_MODE=landing","roles: collector_*","run id in every row"],"var(--crawl)")+
+   box(300,70,210,90,"Egress gateway",["the only way out"],"var(--crawl)")+
+   box(50,250,460,130,"landing-pg",["landing_news · _social · _flight · _imagery","+ envelope: _ingest_seq, _collected_at, _feed, _run_id, _content_hash","publication: crawl tables only · control: targets, requests"],"var(--crawl)")+
+   box(680,250,450,130,"app-pg (app copy)",["app_news · app_social · app_flight","subscription it opens itself (pull) · lag < 1 s","clean.news_articles · appside.quarantine"],"var(--app)")+
+   box(680,70,210,110,"appside workers",["sanitize · import · quarantine","index · translate · embed","MIL parity · imagery fwd"],"var(--app)")+
+   box(920,70,210,110,"App",["reads clean tables","(next: point the app here)"],"var(--app)",true)+
+   arrow(270,125,298,125,"","var(--crawl)")+arrow(160,182,160,248,"writes","var(--crawl)")+
+   arrow(678,290,512,290,"pull","var(--app)")+arrow(678,350,512,350,"control rows","var(--app)")+arrow(785,248,785,182,"reads raw","var(--app)")+arrow(890,125,918,125,"","var(--app)",true)+
+   '<rect x="546" y="392" width="88" height="44" rx="8" fill="var(--chip)"/><text x="590" y="410" text-anchor="middle" font-size="11" fill="var(--ink2)">transfer</text><text x="590" y="426" text-anchor="middle" font-size="11" fill="var(--ink2)">network</text>'}}
+};
+var cur="v2";
+function renderArch(){$("archSeg").innerHTML=[["before","Before"],["v1","v1.0 · separated, same DBs"],["v2","v2 · landing + pull (running locally)"]].map(function(v){return '<button data-v="'+v[0]+'" class="'+(v[0]===cur?'on':'')+'">'+v[1]+'</button>'}).join("");
+  $("archSvg").innerHTML=VIEWS[cur].draw();$("archNote").textContent=VIEWS[cur].note}
+$("archSeg").onclick=function(e){var b=e.target.closest("button");if(b){cur=b.dataset.v;renderArch()}};
+renderArch();
+
+// branches diagram
+(function(){
+ var s='',y0=60,gap=74;
+ var rows=[
+  {n:"main = v1.0/separated-same-db",c:"var(--crawl)",pts:[["30/11","plan"],["01/12","kit + lanes"],["01/12","gateway"],["01/12","roles script"],["01/12 eve","pushed"],["02/12","GDELT fixes"]],st:"done"},
+  {n:"v2/db-separation",c:"var(--app)",from:2,pts:[["01/12","plan S0–S6"],["01/12 night","landing + pull"],["02/12","appside"],["02/12","OpenSearch → app"]],st:"part"},
+  {n:"v1.1 · real boundary (planned)",c:"var(--ink3)",from:5,pts:[["after demo","cutover"],["","owner hand-over"],["","exceptions end"]],st:"todo",planned:true},
+  {n:"v2 S4–S6 (planned)",c:"var(--ink3)",from:3,from2:1,pts:[["","switch per lane"],["","split app tables"],["","close & rotate"]],st:"todo",planned:true},
+ ];
+ rows.forEach(function(r,ri){var y=y0+ri*gap*1.4;var x0=r.from?120+r.from*120:120;
+  s+='<text x="20" y="'+(y-18)+'" font-size="13" font-weight="650" fill="var(--ink)">'+r.n+'</text>';
+  var x1=x0+(r.pts.length-1)*150;
+  s+='<line x1="'+x0+'" y1="'+y+'" x2="'+(x1+40)+'" y2="'+y+'" stroke="'+r.c+'" stroke-width="3"'+(r.planned?' stroke-dasharray="7 5"':'')+'/>';
+  if(ri>0){var py=y0+(ri===3?1:0)*gap*1.4;s+='<path d="M'+(x0-60)+','+py+' C'+(x0-30)+','+py+' '+(x0-30)+','+y+' '+x0+','+y+'" fill="none" stroke="'+r.c+'" stroke-width="2.5"'+(r.planned?' stroke-dasharray="7 5"':'')+'/>'}
+  r.pts.forEach(function(p,i){var x=x0+i*150;
+   s+='<circle cx="'+x+'" cy="'+y+'" r="8" fill="'+(r.planned?'var(--surface)':r.c)+'" stroke="'+r.c+'" stroke-width="2.5"/>';
+   s+='<text x="'+x+'" y="'+(y+26)+'" font-size="12" text-anchor="middle" fill="var(--ink)">'+p[1]+'</text>';
+   if(p[0])s+='<text x="'+x+'" y="'+(y+42)+'" font-size="11" text-anchor="middle" fill="var(--ink3)">'+p[0]+'</text>'});
+ });
+ s+='<text x="20" y="505" font-size="12" fill="var(--ink3)">Filled dot = committed · hollow / dashed = planned · source repos sync into Fortress-Crawler-Revamp with git subtree (collectors/, infra/, appside/)</text>';
+ $("branchSvg").innerHTML=s;
+})();
+
+function toggleTheme(){var d=document.documentElement;d.dataset.theme=d.dataset.theme==="dark"?"":"dark";renderArch()}
+if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark";
+</script>
+</body>
+</html>

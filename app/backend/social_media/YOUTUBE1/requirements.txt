@@ -1,0 +1,12 @@
+#Youtube
+google-api-python-client 
+pandas 
+python-dotenv 
+tqdm
+psycopg2-binary 
+sqlalchemy
+playwright
+googlesearch-python
+apscheduler
+ddgs
+

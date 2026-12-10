@@ -1,0 +1,31 @@
+# Landing DB gateway: lets a SECOND server (e.g. the GPU server running the app / indexer / EVG) read our landing DB on
+# Chaisvr without moving it. nginx stream on the lan network, published on the host's LAN address:
+#     <chaisvr>:15432  ->  fc-shadow-landing-pg-1:5432
+# What gets through is decided by landing-pg's own pg_hba: connections arrive from this container's lan address
+# (172.25.0.0/16), where only app_service / app_puller / app_controller (landing_news, _social, _flight) and preproc
+# (landing_news) are allowed, each with its password. Admin and collector accounts stay rejected (last hba line).
+# DBGATE_ALLOW narrows which client addresses may connect at all (space separated CIDRs; default: private ranges).
+#   docker compose -p fc-dbgate -f collectors/deploy/server/db-gateway.yml up -d
+#   DBGATE_ALLOW="10.8.0.5/32" docker compose -p fc-dbgate -f collectors/deploy/server/db-gateway.yml up -d   # one client only
+name: fc-dbgate
+networks:
+  lan: {external: true, name: fc-shadow_lan}
+services:
+  gateway:
+    image: nginx:1.28-alpine
+    restart: unless-stopped
+    environment:
+      ALLOW: "${DBGATE_ALLOW:-10.0.0.0/8 172.16.0.0/12 192.168.0.0/16}"
+      UPSTREAM: "${DBGATE_UPSTREAM:-fc-shadow-landing-pg-1:5432}"
+    ports: ["${DBGATE_PORT:-15432}:5432"]
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        a=""; for n in $$ALLOW; do a="$$a allow $$n;"; done
+        printf 'worker_processes 1; events {} stream { resolver 127.0.0.11 valid=10s; server { listen 5432;%s deny all; proxy_connect_timeout 5s; proxy_timeout 24h; proxy_socket_keepalive on; set $$u %s; proxy_pass $$u; } }\n' "$$a" "$$UPSTREAM" > /etc/nginx/nginx.conf
+        nginx -t && exec nginx -g 'daemon off;'
+    networks: [lan]
+    read_only: true
+    tmpfs: ["/var/cache/nginx", "/var/run", "/etc/nginx"]
+    mem_limit: 128m
+    security_opt: ["no-new-privileges:true"]

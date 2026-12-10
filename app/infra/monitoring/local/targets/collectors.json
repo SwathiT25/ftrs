@@ -1,0 +1,4 @@
+[
+  {"targets": ["news:8780"], "labels": {"lane": "news"}},
+  {"targets": ["adsb:8780"], "labels": {"lane": "adsb"}}
+]

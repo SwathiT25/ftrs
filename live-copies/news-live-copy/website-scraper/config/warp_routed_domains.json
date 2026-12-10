@@ -1,0 +1,8 @@
+{
+  "_note": "Domains routed through the Cloudflare WARP SOCKS5 proxy (docker-compose.yml's 'warp' service, http://localhost:1080) instead of a direct connection. Confirmed live 2026-08-20: dawn.com and brecorder.com serve a Cloudflare Managed Challenge to every other transport (plain requests, curl_cffi TLS impersonation, Singapore ExpressVPN, CloakBrowser stealth mode) but return real content through WARP -- Cloudflare-protected origins evidently trust Cloudflare's own network more than an arbitrary VPN/residential exit. mizzima.com and bdnews24.com were tested the same way and are NOT listed here because they remained challenged through WARP too (3/3 attempts each) -- don't add them without new evidence. 2026-11-30: myanmar-now.org added -- returns HTTP 429 to every direct request from this server (curl_cffi chrome124 and safari184 alike, 5/5 failed pipeline runs) but a clean 200 with the real homepage through the WARP proxy.",
+  "domains": [
+    "dawn.com",
+    "brecorder.com",
+    "myanmar-now.org"
+  ]
+}

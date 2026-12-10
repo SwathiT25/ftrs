@@ -1,0 +1,18 @@
+{
+  "_note": "Despite the filename, this is the de-facto 'route this domain through the Singapore ExpressVPN exit node' set -- it is consumed only by url_classifier.is_chinese_url(), and every one of that function's call sites (queue_manager.py's adapter-dispatch VPN wrap, its crawl-phase VPN/normal partition, and its VPN-failure marking) is purely a VPN-routing gate. Non-Chinese domains that are unreachable without the tunnel therefore belong here too.",
+  "domains": [
+    "chinadaily.com.cn",
+    "cgtn.com",
+    "globaltimes.cn",
+    "fmprc.gov.cn",
+    "stats.gov.cn",
+    "thebalochistanpost.net",
+    "scmp.com",
+    "chinamil.com.cn",
+    "mrtv.gov.mm"
+  ],
+  "_domains_note": "thebalochistanpost.net is not Chinese; it is blocked by an ISP-level DNS sinkhole on the current network (verified 2026-08-20: it, dawn.com and brecorder.com all resolved to the same non-routable address, and it returned a clean 200 with same-day articles the moment the Singapore tunnel was up). dawn.com/brecorder.com are deliberately NOT listed: the VPN does make them resolve, but they then serve a Cloudflare Managed Challenge, so routing them through the tunnel buys nothing.",
+  "tlds": [
+    ".cn"
+  ]
+}

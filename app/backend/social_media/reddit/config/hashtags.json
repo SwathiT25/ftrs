@@ -1,0 +1,8 @@
+{
+    "hashtags": [
+        {"id": 1, "hashtag": "india", "enabled": true},
+        {"id": 2, "hashtag": "worldnews", "enabled": false},
+        {"id": 3, "hashtag": "IndianDefense", "enabled": false},
+        {"id": 4, "hashtag": "cybersecurity", "enabled": false}
+    ]
+}

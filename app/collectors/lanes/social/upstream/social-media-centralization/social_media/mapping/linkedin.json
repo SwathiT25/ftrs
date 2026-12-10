@@ -1,0 +1,288 @@
+{
+  "platform": "linkedin",
+  "_meta": {
+    "purpose": "Config file for MAPPING_DIR/linkedin.json, consumed by ingest.py's run_ingest(). Its existence is required for the linkedin platform to be processed at all — run_ingest() skips any platform whose mapping/<platform>.json is missing, regardless of raw data being present.",
+    "verified_against": "output/linkedin/linkedin_results_20260806.jsonl (6 records) + linkedin_pipeline_v5.py's extract_record()/write_jsonl() source, post schema-rewrite",
+    "sample_size": 6,
+    "date_range": "2026-08-06 (single day, small sample — field presence/enum notes below should be treated as code-verified, not statistically exhaustive)",
+    "important_implementation_note": "ingest.py's normalize() currently hardcodes all LinkedIn field logic directly in per-platform if/elif branches (post_id via _linkedin_post_id(), hashtags/external_links via _linkedin_hashtags()/_linkedin_external_links(), etc.) rather than dispatching through this field_map via the generic coerce()/_coerce() helper. This file is still required (see purpose above) and is kept accurate as the authoritative source-mapping reference — if normalize() is ever refactored to be config-driven for linkedin, these rules are ready to use as-is.",
+    "schema_rewrite_2026_08_06": "linkedin_pipeline_v5.py and linkedin_source_monitor_v2.py were rewritten with a new record shape that matches the linkedin_posts Postgres table 1:1. Renamed/removed fields vs. the prior mapping: 'url' -> 'post_url', 'author_or_page' -> 'author_page', 'published_date' -> 'posted_at', 'collected_at' -> 'scraped_at', 'reaction_count_hint' -> 'reaction_count', 'comment_count_hint' -> 'comment_count'. The top-level 'platform' field the scraper used to hardcode into every record is GONE (not written at all). 'activity_urn' is GONE as a stored field too — it's now only ever computed in-memory by the scraper (extract_activity_urn(url), used for run-time dedup) and never persisted to JSONL, so ingest.py must re-derive it from post_url itself (see post_id below) rather than reading it. Two genuinely new fields were added: 'comments' (a list of {author, text, date} dicts scraped straight from the post's embedded JSON-LD, no login required) and 'comments_extracted' (int count of that list). ingest.py's _linkedin_post_id()/normalize() and this mapping were both updated together to match."
+  },
+  "field_map": {
+    "platform": {
+      "source": null,
+      "type": "string",
+      "notes": "no longer written by the scraper at all (was hardcoded 'linkedin' in the pre-rewrite schema) — always derive from context (mapping['platform']), never from the raw record"
+    },
+    "post_id": {
+      "source": "post_url",
+      "type": "string",
+      "fallback": "activity_urn is no longer a stored field — derive it from post_url using the scraper's own two regexes (urn:li:activity:\\d+, then activity-(\\d+)); if neither matches, fall back to the last path segment (slug) of post_url; if post_url has no slug, fall back to a sha256 content hash of (post_url, posted_at, author_page)",
+      "notes": "implemented in ingest.py via _linkedin_post_id(), which re-derives the urn from post_url rather than reading a precomputed field — matches linkedin_pipeline_v5.py's extract_activity_urn() logic exactly so ids stay stable"
+    },
+    "post_url": {
+      "source": "post_url",
+      "type": "string",
+      "notes": "renamed from 'url' in the pre-rewrite schema; always populated in sample (6/6), always a linkedin.com URL"
+    },
+    "content_type": {
+      "source": "content_type",
+      "type": "string",
+      "default": "post",
+      "enum": ["post", "article", "feed_activity"],
+      "notes": "sample only contained 'post' (6/6), but 'article'/'feed_activity' are real reachable values in the scraper's classify_url() — do not treat 'post' as the only value"
+    },
+    "author_id": {
+      "source": null,
+      "type": "string",
+      "notes": "no native LinkedIn member/page id is captured anywhere in raw output — always null"
+    },
+    "author_name": {
+      "source": "author_page",
+      "type": "string",
+      "notes": "renamed from 'author_or_page' in the pre-rewrite schema; non-null on 6/6 sampled records — the scraper has a 3-tier fallback (JSON-LD author -> title-parsed author -> author parsed from the URL slug) that guarantees a value"
+    },
+    "author_url": {
+      "source": null,
+      "type": "string",
+      "notes": "not captured — always null"
+    },
+    "author_profile_picture": {
+      "source": null,
+      "type": "string",
+      "notes": "not captured — always null"
+    },
+    "is_author_verified": {
+      "source": null,
+      "type": "bool",
+      "notes": "not captured — always null"
+    },
+    "title": {
+      "source": "title",
+      "type": "string",
+      "notes": "populated on 6/6 sampled records; derived by derive_title() — page-title snippet, then JSON-LD headline, then a trimmed first-sentence preview of main_text, each step rejected if it's just a prefix of the post body"
+    },
+    "text": {
+      "source": "main_text",
+      "type": "string",
+      "notes": "confirmed correct, no HTML-stripping needed (unlike reddit's RSS-sourced text)"
+    },
+    "language": {
+      "source": null,
+      "type": "string",
+      "notes": "not captured — always null"
+    },
+    "hashtags": {
+      "source": "hashtags",
+      "type": "list_from_delimited_string",
+      "delimiter": ", ",
+      "strip_chars": "#",
+      "notes": "raw field is a single comma-space-joined STRING that still includes the '#' prefix on every tag (e.g. \"#Accountability, #AntiCorruption\"), NOT a pre-split array. Null on 6/6 sampled records this run (small sample — do not treat as always-null, prior larger sample saw ~44% null). Implemented in code via _linkedin_hashtags() (regex extraction) rather than this rule, but this rule produces an equivalent result."
+    },
+    "category": {
+      "source": null,
+      "type": "string",
+      "notes": "not captured — always null"
+    },
+    "keyword": {
+      "source": "keyword",
+      "type": "string",
+      "notes": "the search keyword that produced this record; always populated in sample (6/6)"
+    },
+    "likes": {
+      "source": "reaction_count",
+      "type": "int",
+      "default": null,
+      "notes": "renamed from 'reaction_count_hint' in the pre-rewrite schema; populated on 6/6 sampled records — parsed from JSON-LD/visible-text heuristics, not a guaranteed exact count. default must stay null (not 0) so 'no reactions' isn't confused with 'count unavailable'."
+    },
+    "comments_count": {
+      "source": "comment_count",
+      "type": "int",
+      "default": null,
+      "notes": "renamed from 'comment_count_hint' in the pre-rewrite schema; populated on 6/6 sampled records — default kept null for consistency/safety even though not empirically required"
+    },
+    "shares_count": {
+      "source": null,
+      "type": "int",
+      "notes": "not captured — always null"
+    },
+    "views_count": {
+      "source": null,
+      "type": "int",
+      "notes": "not captured — always null"
+    },
+    "reactions": {
+      "source": null,
+      "type": "string",
+      "notes": "no reaction-type breakdown — always null"
+    },
+    "vote_ratio": {
+      "source": null,
+      "type": "float",
+      "notes": "reddit-only concept — always null"
+    },
+    "relevance_score": {
+      "source": null,
+      "type": "int",
+      "notes": "not captured — always null"
+    },
+    "matched_keywords": {
+      "source": null,
+      "type": "list",
+      "notes": "not captured — always null"
+    },
+    "media_url": {
+      "source": "media_url",
+      "type": "string",
+      "notes": "populated on 6/6 sampled records — sourced from the page's og:image meta tag, so it's a feed-share/article-cover thumbnail, not necessarily the literal in-post image"
+    },
+    "media": {
+      "source": null,
+      "type": "string",
+      "notes": "no structured media object for this platform (unlike telegram) — always null"
+    },
+    "attachments": {
+      "source": null,
+      "type": "list",
+      "notes": "no attachments array captured — always null"
+    },
+    "external_links": {
+      "source": "external_links",
+      "type": "list_from_delimited_string",
+      "delimiter": ", ",
+      "strip_chars": "",
+      "notes": "raw field is a single comma-space-joined STRING of URLs (e.g. \"https://ow.ly/x3z550ZijiN, https://ow.ly/AF6N50ZijiO\"), NOT a pre-split array. Null on 6/6 sampled records this run (small sample — do not treat as always-null, prior larger sample saw ~64% null). Implemented in code via _linkedin_external_links() (regex extraction) rather than this rule, but this rule produces an equivalent result."
+    },
+    "created_at_utc": {
+      "source": "posted_at",
+      "type": "datetime",
+      "format": "%Y-%m-%d",
+      "notes": "renamed from 'published_date' in the pre-rewrite schema; date-only string 'YYYY-MM-DD', no time component"
+    },
+    "created_at_ist": {
+      "source": null,
+      "derived": true,
+      "type": "datetime",
+      "notes": "computed by ingest.py as created_at_utc + 5:30, not read from a raw field"
+    },
+    "display_time": {
+      "source": null,
+      "type": "string",
+      "notes": "telegram-only concept — always null for linkedin"
+    },
+    "scraped_at": {
+      "source": "scraped_at",
+      "type": "datetime",
+      "format": "iso8601",
+      "notes": "renamed from 'collected_at' in the pre-rewrite schema (same value shape, just a new key). Raw value is a naive (no-timezone) 'YYYY-MM-DD HH:MM:SS.ffffff' string, e.g. '2026-08-06 11:31:53.376587' — NOT a '+00:00'/'Z'-suffixed ISO-8601 string. The scraper explicitly strips tzinfo before writing. Python's fromisoformat still parses the space-separated format correctly; _parse_dt then treats the naive result as UTC, which matches how it was actually collected."
+    },
+    "updated_at": {
+      "source": null,
+      "type": "datetime",
+      "notes": "not captured — always null"
+    },
+    "platform_channel": {
+      "source": null,
+      "type": "string",
+      "notes": "no channel/community concept for linkedin — posts are attributed to a person or page via author_name only. Always null."
+    },
+    "platform_channel_id": {
+      "source": null,
+      "type": "string",
+      "notes": "not captured — always null"
+    },
+    "parent_post_id": {
+      "source": null,
+      "type": "string",
+      "notes": "youtube-only concept — always null for linkedin"
+    },
+    "is_reply": {
+      "source": null,
+      "type": "bool",
+      "notes": "youtube-only concept — always null for linkedin"
+    },
+    "is_video": {
+      "source": null,
+      "type": "bool",
+      "notes": "no video indicator field captured — always null"
+    },
+    "is_ad": {
+      "source": null,
+      "type": "bool",
+      "notes": "not captured — always null"
+    },
+    "flair": {
+      "source": "content_type",
+      "type": "string",
+      "notes": "mirrors the raw content_type value ('post' / 'article' / 'feed_activity')"
+    },
+    "location": {
+      "source": null,
+      "type": "string",
+      "notes": "not captured — always null"
+    },
+    "date_confidence": {
+      "source": "date_confidence",
+      "type": "string",
+      "enum": ["exact", "approximate", "inferred"],
+      "notes": "'exact' on 6/6 sampled records — 'approximate'/'inferred' are valid values the scraper's own extract_json_ld_date() logic can produce but were not observed in this sample"
+    },
+    "crawler_run_id": {
+      "source": null,
+      "type": "string",
+      "notes": "snapchat-only concept — always null for linkedin"
+    },
+    "platform_metadata": {
+      "source": "__composite",
+      "type": "object",
+      "composed_of": {
+        "content_type": "content_type",
+        "date_confidence": "date_confidence",
+        "comments": "comments",
+        "comments_extracted": "comments_extracted"
+      },
+      "notes": "built directly by normalize() as {content_type, date_confidence, comments, comments_extracted} — not expressible as a single dotted 'source' path, since it aggregates multiple raw fields into one JSON object. 'comments'/'comments_extracted' are new in the schema rewrite (embedded JSON-LD comment bodies — {author, text, date} dicts — scraped with no login required); there was no home for them in the pre-rewrite mapping so they're captured here rather than dropped. Non-empty 'comments' on 1/6 sampled records; 'comments_extracted' populated (int, including 0) on 6/6."
+    },
+    "aggression_detected": {
+      "source": null,
+      "type": "bool",
+      "notes": "telegram-only pipeline — always null for linkedin"
+    },
+    "aggression_score": {
+      "source": null,
+      "type": "float",
+      "notes": "telegram-only pipeline — always null for linkedin"
+    },
+    "violence_score": {
+      "source": null,
+      "type": "float",
+      "notes": "telegram-only pipeline — always null for linkedin"
+    },
+    "credibility_score": {
+      "source": null,
+      "type": "float",
+      "notes": "telegram-only pipeline — always null for linkedin"
+    },
+    "entities": {
+      "source": null,
+      "type": "list",
+      "notes": "telegram-only pipeline — always null for linkedin"
+    }
+  },
+  "known_data_quality_issue": {
+    "description": "LinkedIn 404 / login-wall pages can be captured as content_type='article' with title == 'Top Content on LinkedIn' rather than real Pulse article content",
+    "detection_rule": "content_type == 'article' AND post_id starts with 'derived-from-url:' or 'linkedin-hash:' (i.e. no urn:li:activity match on post_url) AND title == 'Top Content on LinkedIn'",
+    "recommendation": "filter out or flag downstream — this pattern did not appear in the 6-record sample verified here, but is a known failure mode worth guarding against in the ETL rather than assuming absence",
+    "status": "not currently filtered by ingest.py's normalize() — the record would be ingested as-is with a derived (non-urn) post_id"
+  },
+  "summary_of_corrections_vs_prior_schema_docs": [
+    "Schema rewrite (2026-08-06): 'url'->'post_url', 'author_or_page'->'author_page', 'published_date'->'posted_at', 'collected_at'->'scraped_at', 'reaction_count_hint'->'reaction_count', 'comment_count_hint'->'comment_count'",
+    "top-level 'platform' field removed entirely from the raw record — never read from record, always supplied from context",
+    "'activity_urn' removed as a stored field — post_id now re-derives it from post_url in ingest.py (_linkedin_post_id) using the scraper's own regexes, instead of reading a precomputed column",
+    "new fields added: 'comments' (embedded JSON-LD comment bodies) and 'comments_extracted' (count) — both surfaced under platform_metadata since there's no dedicated unified-schema column for them",
+    "hashtags: comma-space-joined string with '#' prefixes retained — not a pre-split, '#'-stripped array (unchanged behavior, new key name inherited as-is)",
+    "external_links: comma-space-joined string — not a pre-split array (unchanged behavior)",
+    "content_type: only 'post' observed in this small 6-record sample, but 'article'/'feed_activity' remain real reachable values — don't hardcode a 1-value enum",
+    "load_records() (fixed 2026-07-24, still correct): linkedin is a JSONL-directory platform (JSONL_DIR_PLATFORMS) — ingest.py loads every linkedin_results_*.jsonl file present in output/linkedin/ regardless of filename/date"
+  ]
+}

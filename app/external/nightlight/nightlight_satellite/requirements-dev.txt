@@ -1,0 +1,4 @@
+-r requirements.txt
+# tests: PYTHONPATH=service python -m pytest service/tests
+pytest
+httpx==0.28.1

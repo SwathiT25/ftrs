@@ -1,0 +1,189 @@
+/* News Monitoring (the ported monitoring-ui), styled with Fortress's own tokens.
+ *
+ * Same fence as src/pages/AdsBData/adsb.css, because this is the second Tailwind app in the repo:
+ *  - tailwindcss/preflight is NOT imported (its bare-element reset would restyle every CSS-module page); the part of it this UI relies
+ *    on is restated below, scoped under .newsmon-root.
+ *  - source scanning is pinned to ./app with source(none). Without it Tailwind walks the whole repo and emits a utility for every
+ *    class-shaped string it finds in every other page.
+ *  - utilities are imported UNLAYERED: src/index.css has an unlayered `* { margin: 0; padding: 0 }`, and any unlayered rule beats any
+ *    layered one, so layered utilities would have every padding/margin/gap utility zeroed (see adsb.css for the measurement).
+ *
+ * Utilities are global class names (.flex, .hidden ...) and cannot be scoped without a prefix. That is safe for the same reason it is
+ * safe for ADS-B: no markup outside the two ported apps uses a bare Tailwind utility name as a class (checked with
+ * scripts/check-tailwind-leaks.mjs, see CLAUDE.md).
+ */
+@import 'tailwindcss/theme.css' layer(theme);
+
+/* Keep ADS-B's font override: both apps emit the same :root theme tokens, and whichever stylesheet loads last would otherwise decide
+ * the font of `font-sans` for the other one. */
+@theme {
+  --font-sans: 'DM Sans', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@import 'tailwindcss/utilities.css' source(none);
+
+@layer theme, base, components;
+@source './app';
+
+@layer base {
+  .newsmon-root :where(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: inherit;
+    margin: 0;
+  }
+
+  .newsmon-root :where(p, figure, blockquote, dl, dd, hr, pre) {
+    margin: 0;
+  }
+
+  .newsmon-root :where(ol, ul, menu) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .newsmon-root :where(button, input, optgroup, select, textarea) {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+    border: 0;
+  }
+
+  .newsmon-root :where(button, [type='button'], [type='reset'], [type='submit']) {
+    appearance: button;
+    cursor: pointer;
+  }
+
+  /* Tailwind's border utilities assume a solid default, so `border` alone
+   * paints a line. Without this the ported UI loses most of its panel edges. */
+  .newsmon-root :where(*, *::before, *::after) {
+    border-width: 0;
+    border-style: solid;
+    border-color: currentColor;
+  }
+
+  .newsmon-root :where(img, svg, video, canvas, audio, iframe, embed, object) {
+    display: block;
+    vertical-align: middle;
+  }
+
+  .newsmon-root :where(img, video) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .newsmon-root :where(table) {
+    border-collapse: collapse;
+    border-color: inherit;
+    text-indent: 0;
+  }
+
+  .newsmon-root :where(a) {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  /* ::placeholder is a pseudo-ELEMENT, and :where() only accepts selectors —
+   * wrapping it produced an empty :where() and a css-syntax-error at minify.
+   * Written out directly instead; the .newsmon-root prefix already scopes it. */
+  .newsmon-root ::placeholder {
+    opacity: 1;
+    color: color-mix(in oklab, currentColor 50%, transparent);
+  }
+}
+
+/* ── Token bridge ──────────────────────────────────────────────────────────
+ * The ported screens were written against their own palette (--surface, --accent, --status-*). They are pointed at Fortress's tokens
+ * here, once, so every colour follows the platform's light/dark switch (TopBar sets data-theme on <html>) and nothing in ./app has
+ * its own palette. --bg-elevated, --text-primary, --text-secondary and --text-muted already exist in Fortress with the same meaning
+ * and are inherited, not redeclared (redeclaring a variable in terms of itself is a cycle). The *-bg tints are derived with color-mix
+ * so they read correctly on both themes. */
+.newsmon-root {
+  --bg: var(--bg-base);
+  --surface: var(--bg-surface);
+  --surface-hover: var(--bg-hover);
+  --border: var(--border-mid);
+  --border-soft: var(--border-dim);
+  --accent: var(--blue-electric);
+  --accent-2: var(--purple);
+  --accent-soft: color-mix(in srgb, var(--blue-electric) 14%, transparent);
+
+  --status-healthy: var(--green-ok);
+  --status-success: var(--green-ok);
+  --status-warning: var(--amber);
+  --status-critical: var(--red-alert);
+  --status-running: var(--blue-electric);
+  --status-interrupted: var(--orange);
+  --status-stopped: var(--purple);
+  --status-stalled: color-mix(in srgb, var(--red-alert) 70%, var(--purple));
+  --status-empty: var(--cyan);
+  --status-not-reporting: var(--text-muted);
+  --status-remaining: var(--text-secondary);
+  --status-not-integrated: var(--text-dim);
+  --status-healthy-bg: color-mix(in srgb, var(--status-healthy) 13%, transparent);
+  --status-warning-bg: color-mix(in srgb, var(--status-warning) 14%, transparent);
+  --status-critical-bg: color-mix(in srgb, var(--status-critical) 13%, transparent);
+  --status-running-bg: color-mix(in srgb, var(--status-running) 14%, transparent);
+  --status-interrupted-bg: color-mix(in srgb, var(--status-interrupted) 15%, transparent);
+  --status-stopped-bg: color-mix(in srgb, var(--status-stopped) 15%, transparent);
+  --status-stalled-bg: color-mix(in srgb, var(--status-stalled) 15%, transparent);
+  --status-empty-bg: color-mix(in srgb, var(--status-empty) 14%, transparent);
+  --status-not-reporting-bg: color-mix(in srgb, var(--status-not-reporting) 16%, transparent);
+  --status-remaining-bg: color-mix(in srgb, var(--status-remaining) 12%, transparent);
+  --status-not-integrated-bg: color-mix(in srgb, var(--status-not-integrated) 12%, transparent);
+
+  --shadow-card: var(--card-shadow);
+  --shadow-card-hover: var(--panel-shadow);
+  --newsmon-overlay: rgba(2, 6, 23, 0.55);
+
+  /* Fortress corners are tighter than the original's 12-16px cards. Tailwind's rounded-* utilities read these, so every card and
+   * button in ./app follows without touching its markup. */
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 5px;
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
+
+  /* Page frame: fills the area under the platform TopBar and scrolls inside, like every other module. */
+  position: relative;
+  flex: 1 1 auto;          /* it sits in the Monitoring pane (a flex row): fill all of it, not just as wide as its content */
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--text-primary);
+  background: var(--bg-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* IBM Plex Mono is not loaded by the platform; Fortress's mono stack is. */
+.newsmon-root .font-mono-data { font-family: var(--font-mono); }
+
+/* Fortress's section-label treatment: mono, small, uppercase, tracked. */
+.newsmon-root .newsmon-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.newsmon-root :focus-visible { outline: 2px solid var(--blue-electric); outline-offset: 2px; }
+
+/* Scrollbars, matching the rest of the platform's quiet ones. */
+.newsmon-root ::-webkit-scrollbar { width: 10px; height: 10px; }
+.newsmon-root ::-webkit-scrollbar-track { background: transparent; }
+.newsmon-root ::-webkit-scrollbar-thumb { background: var(--border-mid); border-radius: 6px; }
+.newsmon-root ::-webkit-scrollbar-thumb:hover { background: var(--border-glow); }
+
+/* Native controls follow the theme (src/index.css sets color-scheme on :root; inputs here set their own background). */
+.newsmon-root :where(input, select, textarea) { color: var(--text-primary); }

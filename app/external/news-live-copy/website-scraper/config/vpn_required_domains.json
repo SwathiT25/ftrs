@@ -1,0 +1,125 @@
+{
+  "_note": "Stage 4 authoritative VPN / regional network isolation list. Consumed by backend/url_classifier.py, backend/queue_manager.py (Queue 2 separate VPN queue), failure recovery service, and Stage 4/5 Excel reports.",
+  "domains": [
+    {
+      "domain": "cmemo.org.cn",
+      "url": "https://www.cmemo.org.cn/CN/1004-132X/home.shtml",
+      "region": "China (Mainland PRC)",
+      "restriction_type": "Regional Network / Firewall Drop",
+      "evidence": "Direct HTTPS times out (curl 28 Connection timed out after 6000ms); Cloudflare WARP proxy succeeded HTTP 200 in probe.",
+      "requires_expressvpn": true,
+      "warp_capable": true,
+      "skip_retries_without_vpn": true
+    },
+    {
+      "domain": "chinamil.com.cn",
+      "url": "http://www.chinamil.com.cn/",
+      "region": "China (Mainland PRC Military Portal)",
+      "restriction_type": "Mainland China IP / Origin Restriction",
+      "evidence": "Apex chinamil.com.cn returns HTTP 522 across direct and WARP; deep endpoints throttle/timeout without regional VPN.",
+      "requires_expressvpn": true,
+      "warp_capable": false,
+      "skip_retries_without_vpn": true
+    },
+    {
+      "domain": "chinadaily.com.cn",
+      "url": "https://www.chinadaily.com.cn/",
+      "region": "China (Mainland PRC)",
+      "restriction_type": "Chinese State Portal / Deep-Link Throttling",
+      "evidence": "In config/chinese_sources.json; forum/archive subpaths timeout externally (bbs.chinadaily.com.cn).",
+      "requires_expressvpn": true,
+      "warp_capable": false,
+      "skip_retries_without_vpn": true
+    },
+    {
+      "domain": "fmprc.gov.cn",
+      "url": "https://www.fmprc.gov.cn/en/",
+      "region": "China (Ministry of Foreign Affairs)",
+      "restriction_type": "Chinese Gov Edge Throttling",
+      "evidence": "In config/chinese_sources.json; multi-page crawl exceeds timeout externally.",
+      "requires_expressvpn": true,
+      "warp_capable": false,
+      "skip_retries_without_vpn": true
+    },
+    {
+      "domain": "lk.china-embassy.gov.cn",
+      "url": "https://lk.china-embassy.gov.cn/eng/",
+      "region": "China (PRC Embassy Sri Lanka)",
+      "restriction_type": "Chinese Gov Domain / External Timeout",
+      "evidence": ".cn PRC mission domain routed in Chinese VPN pool; multi-page crawl times out externally.",
+      "requires_expressvpn": true,
+      "warp_capable": false,
+      "skip_retries_without_vpn": true
+    },
+    {
+      "domain": "energymin.gov.lk",
+      "url": "https://energymin.gov.lk/",
+      "region": "Sri Lanka (Government Network 222.165.190.235)",
+      "restriction_type": "Regional IP Filtering / TCP SYN Drop",
+      "evidence": "Direct TCP connect to 222.165.190.235 ports 443 and 80 TimeoutError; WARP SOCKS5 curl (97) cannot complete connection.",
+      "requires_expressvpn": true,
+      "warp_capable": false,
+      "skip_retries_without_vpn": true
+    },
+    {
+      "domain": "news.navy.lk",
+      "url": "https://news.navy.lk/",
+      "region": "Sri Lanka (Sri Lanka Navy 202.124.168.200)",
+      "restriction_type": "Military Origin Refusal / IP Whitelist",
+      "evidence": "Direct TCP connect to 202.124.168.200 ports 443 and 80 ConnectionRefusedError; WARP SOCKS5 curl (97) failed.",
+      "requires_expressvpn": true,
+      "warp_capable": false,
+      "skip_retries_without_vpn": true
+    },
+    {
+      "domain": "afd.gov.bd",
+      "url": "https://afd.gov.bd/news-events",
+      "region": "Bangladesh (Armed Forces Division)",
+      "restriction_type": "Military Origin / Cloudflare Edge Timeout",
+      "evidence": "Cloudflare 443 TCP open (104.21.32.80) but origin read times out across curl_cffi HTTP/1.1, requests, and WARP.",
+      "requires_expressvpn": true,
+      "warp_capable": false,
+      "skip_retries_without_vpn": true
+    },
+    {
+      "domain": "mrtv.gov.mm",
+      "url": "https://www.mrtv.gov.mm/mm",
+      "region": "Myanmar (State Broadcaster 103.89.50.12)",
+      "restriction_type": "ExpressVPN Singapore Routed + TLS Mismatch",
+      "evidence": "Listed in config/chinese_sources.json Singapore ExpressVPN list; origin has SSL cert mismatch and 404 on subpath templates.",
+      "requires_expressvpn": true,
+      "warp_capable": false,
+      "skip_retries_without_vpn": true
+    },
+    {
+      "domain": "dawn.com",
+      "url": "https://www.dawn.com",
+      "region": "Pakistan",
+      "restriction_type": "ISP DNS Sinkhole / Cloudflare Managed Challenge",
+      "evidence": "Configured in config/warp_routed_domains.json; works locally via social-media-warp (127.0.0.1:1080).",
+      "requires_expressvpn": false,
+      "warp_capable": true,
+      "skip_retries_without_vpn": false
+    },
+    {
+      "domain": "brecorder.com",
+      "url": "https://www.brecorder.com/",
+      "region": "Pakistan",
+      "restriction_type": "ISP DNS Sinkhole / Cloudflare Managed Challenge",
+      "evidence": "Configured in config/warp_routed_domains.json; works locally via social-media-warp (127.0.0.1:1080).",
+      "requires_expressvpn": false,
+      "warp_capable": true,
+      "skip_retries_without_vpn": false
+    },
+    {
+      "domain": "thebalochistanpost.net",
+      "url": "https://thebalochistanpost.net/",
+      "region": "Pakistan / ExpressVPN Singapore",
+      "restriction_type": "ISP DNS Sinkhole",
+      "evidence": "Configured in config/chinese_sources.json for ExpressVPN Singapore routing.",
+      "requires_expressvpn": true,
+      "warp_capable": false,
+      "skip_retries_without_vpn": true
+    }
+  ]
+}

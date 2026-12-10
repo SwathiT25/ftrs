@@ -1,0 +1,13 @@
+{
+  "huggingface": {
+    "bge-reranker-v2-m3": {"repo": "BAAI/bge-reranker-v2-m3", "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"},
+    "laya": {"repo": "convaiinnovations/laya", "revision": "e333cb7c823cd1787276228260f56d02fbf5180b",
+             "allow": ["multilingual/encoder/config.json", "multilingual/tokenizer/*"]}
+  },
+  "checkpoint": {
+    "path": "prop_span_v1/model.pt",
+    "bytes": 1227845075,
+    "sha256": "480be90de8cd7bef7859627399e3cdfe8ce54591e2c4bd252aa64e9ee051567c"
+  },
+  "note": "bge-m3 (BAAI/bge-m3 @ 5617a9f61b028005a4858fdac845db406aefb181) is not needed here: embeddings come from the shared hosted bge-m3, truncated to 128 tokens."
+}

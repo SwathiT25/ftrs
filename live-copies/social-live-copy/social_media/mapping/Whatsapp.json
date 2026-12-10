@@ -1,0 +1,107 @@
+{
+  "platform": "whatsapp",
+  "description": "Maps raw records from Whatsapp/data-scraping.py (merged into output/whatsapp/whatsapp_posts.json by main.py's _whatsapp_worker()) onto the unified social_posts schema, AND documents how those normalized fields land in the real whatsapp_posts Postgres table. NOTE: ingest.py's normalize() hardcodes the real per-field logic for every platform (including whatsapp) directly in Python -- this field_map exists for documentation / future-compatibility only, mirroring the shape of every other platform's mapping file.",
+
+  "db_table": "whatsapp_posts",
+  "db_columns_verified_2026-08-10": [
+    "id (BIGSERIAL PRIMARY KEY, not in insert column list)",
+    "channel_id TEXT",
+    "message_id TEXT",
+    "language TEXT",
+    "caption TEXT",
+    "text TEXT",
+    "media_link TEXT",
+    "external_link TEXT",
+    "posted_at TIMESTAMPTZ",
+    "scraped_at TIMESTAMPTZ",
+    "entities JSONB (live column not in the user-supplied CREATE TABLE; always left NULL by ingest.py today -- WhatsApp has no entity-extraction step)"
+  ],
+
+  "field_map": {
+    "post_id": {
+      "source": "message_id",
+      "type": "string",
+      "db_column": "message_id"
+    },
+    "platform_channel": {
+      "source": "channel",
+      "type": "string",
+      "db_column": "channel_id",
+      "notes": "The scraper only ever supplies a channel NAME (e.g. 'Aaj Tak'), not a numeric id -- db_column is called channel_id for consistency with telegram_posts' naming, but it holds the same broadcast-channel name as author_name below, not a real id."
+    },
+    "author_name": {
+      "source": "channel",
+      "type": "string"
+    },
+    "text": {
+      "source": "text",
+      "type": "html_strip",
+      "default": "",
+      "db_column": "text"
+    },
+    "caption": {
+      "source": "caption",
+      "type": "string",
+      "db_column": "caption",
+      "notes": "Stored verbatim in its own DB column (added 2026-08-10). 'caption' duplicates/expands 'text' (title + body + rendered timestamp text baked in by the scraper) so it is intentionally NOT used as the normalized text field -- 'text' still populates the text column, 'caption' now populates the caption column alongside it."
+    },
+    "language": {
+      "source": "language",
+      "type": "string",
+      "db_column": "language"
+    },
+    "created_at_utc": {
+      "source": "timestamp",
+      "type": "datetime",
+      "format": "iso8601",
+      "db_column": "posted_at",
+      "notes": "Currently always null in the scraper's output -- record.message_datetime (literal string 'None' when unset) is used as a fallback by ingest.py's _whatsapp_created_dt() helper. Both are unreliable right now; posted_at will commonly be empty until the scraper starts populating a real timestamp."
+    },
+    "scraped_at": {
+      "source": "scraped_at",
+      "type": "datetime",
+      "format": "%Y-%m-%d %H:%M:%S.%f",
+      "db_column": "scraped_at"
+    },
+    "media_image_url": {
+      "source": "media.image_url",
+      "type": "string"
+    },
+    "media_video_url": {
+      "source": "media.video_url",
+      "type": "string"
+    },
+    "media_audio_url": {
+      "source": "media.audio_url",
+      "type": "string"
+    },
+    "media_document_url": {
+      "source": "media.document_url",
+      "type": "string",
+      "notes": "The four media_*_url fields above are combined into a single flattened value (first non-null of image/video/audio/document) that lands in db_column media_link -- whatsapp_posts has one media_link TEXT column, not four."
+    },
+    "external_links": {
+      "source": "external_links",
+      "type": "list",
+      "default": [],
+      "db_column": "external_link",
+      "notes": "Only the FIRST url in the list is stored (external_link is a single TEXT column, not an array)."
+    },
+    "content_language_confidence": {
+      "source": "content_language_confidence",
+      "type": "float",
+      "db_column": null,
+      "notes": "No matching column exists on the real whatsapp_posts table (verified 2026-08-10) -- unlike telegram_posts, there is no platform_metadata/JSONB bag on this table to hold it either, so this value is computed by normalize() but currently dropped before the DB insert. Kept here for documentation / future-compatibility only."
+    }
+  },
+
+  "dedup_key": "message_id",
+  "content_type_default": "message",
+
+  "unmapped_notes": [
+    "No post_url is available in whatsapp-data.json (WhatsApp Web channel messages have no stable public link the scraper captures), so post_url stays null for every whatsapp record -- and there is no post_url column on whatsapp_posts to store it in anyway.",
+    "No engagement metrics (likes/comments/shares/views) are present in the raw data, and whatsapp_posts has no columns for them -- nothing to map.",
+    "author_id / author_url / author_profile_picture / is_author_verified are not derivable from this feed (channel is a broadcast name, not a user) and stay null -- and whatsapp_posts has no columns for them either.",
+    "message_id has NO unique/exclusion constraint on the live table (only the surrogate 'id' is a PRIMARY KEY, confirmed 2026-08-10) -- ingest.py therefore uses a plain INSERT (ON CONFLICT DO NOTHING) rather than an upsert for this table, same as instagram_posts/snapchat_posts/telegram_posts/reddit_posts. See ingest.py's OPTIONAL_UNIQUE_CONSTRAINT_MIGRATIONS if you want real upsert behavior later."
+  ]
+}

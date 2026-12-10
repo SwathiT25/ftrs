@@ -1,0 +1,15 @@
+# Secrets
+config/config.json
+config/facebook_profile.json
+
+# Collected data (large, regenerated at runtime)
+data/*.json
+
+# Logs
+logs/*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

@@ -1,0 +1,22 @@
+.shell {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-void);
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.bottomRow {
+  height: var(--bottom-h);
+  display: flex;
+  border-top: 1px solid var(--border-dim);
+  flex-shrink: 0;
+}

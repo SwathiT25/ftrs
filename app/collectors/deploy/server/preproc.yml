@@ -1,0 +1,61 @@
+# Pre-processing zone on ONE server (the V.2 drawing): our own OpenSearch `full-articles` (stored bge-m3 embeddings),
+# filled from landing_news.raw.scraped_articles by the team's own indexing script (fortress-appside/vendor, unchanged),
+# read by GDELT_Topic_Metrics_Pipeline, which writes tmc.* back into landing_news (what the S2 map reads).
+# OpenSearch is published on 127.0.0.1 only (the pipeline runs on the host).
+#   docker compose -p fc-preproc -f collectors/deploy/server/preproc.yml up -d app-os
+#   docker compose -p fc-preproc -f collectors/deploy/server/preproc.yml run --rm index-init
+#   docker compose -p fc-preproc -f collectors/deploy/server/preproc.yml up -d indexer   (or: bash deploy/stack.sh up preproc)
+# Settings (root .env): APPSIDE_DIR = absolute path of the fortress-appside checkout.
+name: fc-preproc
+networks:
+  lan: {external: true, name: fc-shadow_lan}
+volumes: {app-os: {}, indexer-state: {}}
+services:
+  app-os:
+    image: opensearchproject/opensearch:2.19.1
+    networks: {lan: {aliases: [app-os]}}
+    ports: ["127.0.0.1:19200:9200"]
+    mem_limit: 8g
+    restart: unless-stopped
+    environment:
+      discovery.type: single-node
+      OPENSEARCH_JAVA_OPTS: -Xms4g -Xmx4g
+      DISABLE_INSTALL_DEMO_CONFIG: "false"
+    env_file: ../secrets-landing/app-os.env
+    volumes: [app-os:/usr/share/opensearch/data]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -ks -o /dev/null -w '%{http_code}' -u admin:$$OPENSEARCH_INITIAL_ADMIN_PASSWORD https://localhost:9200/_cluster/health | grep -q 200"]
+      interval: 10s
+      retries: 30
+  index-init:
+    image: opensearchproject/opensearch:2.19.1
+    networks: [lan]
+    entrypoint: ["bash", "/opt/index/10-create-full-article-index.sh"]
+    environment: {OS_URL: "https://app-os:9200", OS_INDEX: full-articles-v1, OS_ALIAS: full-articles, VECTOR_DIMENSION: "1024"}
+    env_file: ../secrets-landing/indexer.env
+    volumes: ["${APPSIDE_DIR:?set APPSIDE_DIR}/vendor/10-create-full-article-index.sh:/opt/index/10-create-full-article-index.sh:ro"]
+  indexer:      # was a hand-run `docker run` on Chaisvr (fc-preproc-indexer); same image, user, volume, loop and settings
+    image: ${APPSIDE_IMAGE:-fortress/appside:dev}
+    networks: [lan]
+    user: "10002"
+    restart: unless-stopped
+    working_dir: /opt/appside
+    entrypoint: ["sh", "-c"]
+    command: ["while true; do python -m vendor.opensearch_ingestion --source-table scraped_articles --limit 100000000 --checkpoint-file /state/scraped_articles.json --resume; sleep 300; done"]
+    environment:
+      PGHOST: ${INDEXER_PGHOST:-fc-shadow-landing-pg-1}
+      PGPORT: "${INDEXER_PGPORT:-5432}"
+      PGDATABASE: landing_news
+      PGUSER: preproc
+      OPENSEARCH_URL: https://app-os:9200
+      OPENSEARCH_INDEX: full-articles
+      OPENSEARCH_USER: admin
+      EMBEDDING_URL: ${EMBEDDING_URL:-http://192.168.200.22:11450/v1/embeddings}
+      EMBEDDING_MODEL: bge-m3
+      TIKTOKEN_CACHE_DIR: /opt/appside/tiktoken
+      PYTHONUNBUFFERED: "1"
+      TRANSLATE_PYTHON: /opt/venv-translate/bin/python
+      EMBED_PYTHON: /opt/venv-embed/bin/python
+    env_file: ../secrets-landing/preproc-indexer.env      # PGPASSWORD, OPENSEARCH_PASSWORD
+    volumes: [indexer-state:/state]
+    depends_on: [app-os]

@@ -1,0 +1,2018 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NightLight · NOAA-20/21 GIS Workstation</title>
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="vendor/maplibre5/maplibre-gl.css?v=5.6.0">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23f59e0b'>✦</text></svg>">
+  <link rel="alternate icon" href="favicon.ico">
+  <link rel="stylesheet" href="styles.css?v=restyle-12">
+  <!-- Commented out per user request
+  <link rel="stylesheet" href="rgb_composite.css?v=restyle-6">
+  -->
+  <link rel="stylesheet" href="change_dashboard.css?v=restyle-6">
+  <link rel="stylesheet" href="pipeline_health.css?v=restyle-6">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="economic_boom.css?v=restyle-6">
+  <link rel="stylesheet" href="pixel_change.css?v=restyle-6">
+</head>
+<body class="gis-app">
+  <!-- A. Top bar (about 44px tall, fixed) -->
+  <header class="gis-topbar">
+    <div class="topbar-left">
+      <div class="brand-line">
+        <span class="brand-mark">✦</span>
+        <h1 class="topbar-title">Nightlight</h1>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <!-- 1. Message Icon Button (Retention & Storage Policy) - Icon only, no words -->
+      <button id="topbarRetentionMsgBtn" class="topbar-icon-only-btn" type="button" title="NAS Storage Retention Notice" aria-label="Storage Retention Message">
+        <svg class="topbar-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span class="topbar-badge-indicator" title="Retention notice available"></span>
+      </button>
+
+      <!-- 2. Alert Icon Button (System Alerts) - Icon only, no words -->
+      <button id="topbarAlertNoticeBtn" class="topbar-icon-only-btn" type="button" title="System Alerts" aria-label="System Alerts">
+        <svg class="topbar-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+        <span class="topbar-badge-indicator alert" title="Alerts"></span>
+      </button>
+    </div>
+
+    <!-- Popover 1: Storage Retention Message Box -->
+    <div id="topbarRetentionPopover" class="topbar-popover-box" role="dialog" aria-label="Storage Retention Message">
+      <div class="popover-header">
+        <div class="popover-title-wrap">
+          <span style="font-size:14px;">💬</span>
+          <h3 class="popover-title">Storage Retention &amp; Lifecycle</h3>
+        </div>
+        <button id="topbarRetentionCloseBtn" type="button" class="btn-micro" title="Close Message">✕</button>
+      </div>
+      <div class="popover-body">
+        <!-- Interactive Pending Retention Alert (Moved from top banner to inside message box) -->
+        <div id="retentionMsgBoxAlert" class="retention-msgbox-alert" style="display: none;">
+          <div style="display:flex; align-items:flex-start; gap:8px;">
+            <span style="font-size:16px; line-height:1;">⚠️</span>
+            <div style="flex:1;">
+              <strong id="retentionAlertHeadline" style="color:var(--amber); font-size:12px; display:block; margin-bottom:3px;">NAS 90-Day Retention Notice</strong>
+              <span id="retentionAlertDetail" style="color:var(--text-secondary); font-size:11px; line-height:1.45; display:block;">
+                Data older than 90 days is pending review.
+              </span>
+            </div>
+          </div>
+          <div class="retention-msgbox-actions">
+            <button type="button" id="retentionBannerBtnYes" class="btn-retention-yes" style="font-size:11px; padding:4px 8px;">✓ Delete from NAS</button>
+            <button type="button" id="retentionBannerBtnNo" class="btn-retention-no" style="font-size:11px; padding:4px 8px;">✕ Keep in NAS</button>
+            <button type="button" id="retentionBannerBtnManage" class="btn-retention-manage" style="font-size:11px; padding:4px 8px;">Review All</button>
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:flex-start; gap:10px; margin-bottom:10px;">
+          <span style="font-size:18px; line-height:1;">💾</span>
+          <div>
+            <strong style="color:var(--text-primary); font-size:12px;">Storage Lifecycle Policy</strong>
+            <p style="margin:4px 0 0; color:var(--text-secondary); font-size:11px; line-height:1.5;">
+              Raw daily VIIRS granules older than 90 days are evaluated for archival. Multi-night cloud-filtered composites and calibrated radiance baselines remain permanently archived.
+            </p>
+          </div>
+        </div>
+        <div id="retentionEngineBadge" style="background:color-mix(in srgb, var(--cyan) 8%, transparent); border:1px solid color-mix(in srgb, var(--cyan) 25%, transparent); border-radius:5px; padding:7px 10px; font-size:11px; color:var(--cyan); font-family:var(--font-mono);">
+          ✦ Retention Engine: ACTIVE · 90-Day Ingestion Window
+        </div>
+      </div>
+      <div class="popover-footer">
+        <button type="button" id="popoverGoDataHubBtn" class="btn-micro" style="background:color-mix(in srgb, var(--cyan) 15%, transparent); border:1px solid var(--cyan); color:var(--cyan); padding:4px 10px; font-weight:700;">Open Data Hub</button>
+        <button type="button" id="popoverDismissRetentionBtn" class="btn-micro" style="padding:4px 10px;">Dismiss</button>
+      </div>
+    </div>
+
+    <!-- Popover 2: System Alerts Message Box -->
+    <div id="topbarAlertPopover" class="topbar-popover-box" role="dialog" aria-label="System Alerts">
+      <div class="popover-header">
+        <div class="popover-title-wrap">
+          <span style="font-size:14px;">🔔</span>
+          <h3 class="popover-title">System Alerts</h3>
+        </div>
+        <button id="topbarAlertCloseBtn" type="button" class="btn-micro" title="Close Alerts">✕</button>
+      </div>
+      <div class="popover-body">
+        <div style="display:flex; align-items:flex-start; gap:10px; margin-bottom:10px;">
+          <span style="font-size:18px; line-height:1;">⚡</span>
+          <div>
+            <strong style="color:var(--amber); font-size:12px;">Real-Time Anomaly &amp; Threshold Alerting</strong>
+            <p style="margin:4px 0 0; color:var(--text-secondary); font-size:11px; line-height:1.5;">
+              This feature will be implemented soon. Automatic multi-spectral radiance surge detection and perimeter breach alerts are currently undergoing integration.
+            </p>
+          </div>
+        </div>
+        <div style="background:color-mix(in srgb, var(--amber) 8%, transparent); border:1px solid color-mix(in srgb, var(--amber) 25%, transparent); border-radius:5px; padding:7px 10px; font-size:11px; color:var(--amber); font-family:var(--font-mono);">
+          ✦ Status: Module implementation in progress
+        </div>
+      </div>
+      <div class="popover-footer">
+        <button type="button" id="popoverDismissAlertBtn" class="btn-micro" style="padding:4px 10px;">Close</button>
+      </div>
+    </div>
+    <div class="topbar-right" style="display: none;" hidden aria-hidden="true">
+      <span class="live-dot">LOCAL DATA</span>
+      <span id="runWindowStatus" class="status success">NOAA-21 · configured study window</span>
+      <span id="dataLocation" class="path-note" title="Loading configured data source…">Loading configured data source…</span>
+    </div>
+  </header>
+
+  <!-- Top retention banner removed per user request and consolidated inside topbar message box -->
+  <div id="nasRetentionAlertBanner" style="display:none !important;" hidden aria-hidden="true"></div>
+
+  <!-- Workstation Body: Rail + Collapsible Panel + Full Map -->
+  <div class="gis-workstation">
+    <!-- B. Left icon rail (NightLight Navigation) -->
+    <nav class="gis-rail" aria-label="Nightlight navigation modes">
+      <!-- 1. LAYERS -->
+      <button class="rail-tab window active" data-window="layersWindow" data-tab="layersWindow" title="Map Layers" type="button">
+        <svg class="rail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <span class="rail-label">LAYERS</span>
+      </button>
+
+      <!-- 2. INTENSITY -->
+      <button class="rail-tab window" data-window="analysisWindow" data-tab="analysisWindow" title="Physical Radiance Intensity Tiers" type="button">
+        <svg class="rail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c0 4.5-3.5 8-8 8 4.5 0 8 3.5 8 8 0-4.5 3.5-8 8-8-4.5 0-8-3.5-8-8z"/></svg>
+        <span class="rail-label">INTENSITY</span>
+      </button>
+
+      <!-- 3. CHANGE DETECTION -->
+      <button class="rail-tab window" data-window="changeWindow" data-tab="changeWindow" title="Change Detection &amp; Monitoring" type="button">
+        <svg class="rail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 0 0 20z"/></svg>
+        <span class="rail-label">CHANGE DETECTION</span>
+      </button>
+
+      <!-- ECONOMIC BOOM TAB (commented out for now per user request)
+      <button class="rail-tab window" data-window="economicBoomWindow" data-tab="economicBoomWindow" title="Economic Boom: Asia night-light growth 2019-2025" type="button">
+        <svg class="rail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 6"/><polyline points="15 6 21 6 21 12"/></svg>
+        <span class="rail-label">ECONOMIC BOOM</span>
+      </button>
+      -->
+
+      <!-- 5. DATA HUB -->
+      <button class="rail-tab window" data-window="downloadWindow" data-tab="downloadWindow" title="Data Hub: Automated NASA Ingestion & Storage Lifecycle" type="button">
+        <svg class="rail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span class="rail-label">DATA HUB</span>
+        <span id="railRetentionAlertBadge" class="rail-retention-badge" style="display:none;" title="NAS Retention Alerts Pending">!</span>
+      </button>
+
+      <!-- RGB TAB (commented out per user request)
+      <button class="rail-tab window" data-window="rgbWindow" data-tab="rgbWindow" title="RGB Temporal Composite" type="button">
+        <svg class="rail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>
+        <span class="rail-label">RGB</span>
+      </button>
+      -->
+    </nav>
+
+    <!-- C. Collapsible Side Panel (380–420px wide) -->
+    <aside id="gisPanel" class="gis-panel">
+      <div class="panel-header">
+        <h2 id="panelTitle" class="panel-title">MAP LAYERS</h2>
+        <div class="panel-actions">
+          <button id="panelCollapseBtn" class="panel-icon-btn" title="Collapse side panel" aria-label="Collapse panel" type="button">◀</button>
+          <button id="panelCloseBtn" class="panel-icon-btn" title="Close side panel" aria-label="Close panel" type="button">✕</button>
+        </div>
+      </div>
+
+      <div class="panel-content">
+        <!-- TAB · RGB TEMPORAL COMPOSITE (commented out per user request)
+        <section id="rgbWindow" class="window-pane hidden" hidden>
+          <section class="card" id="rgbCard">
+            <div class="card-heading">
+              <div><p class="eyebrow">DNB · CLOUD-MASKED · LOG10 · GLOBAL STRETCH</p><h2>RGB Temporal Composite</h2></div>
+              <span id="rgbBadge" class="status">loading…</span>
+            </div>
+            <div id="rgbEmpty" class="layer-meta-val" style="display:none;"></div>
+            <div id="rgbBody" style="display:none;">
+              <div class="rgb-sec">BASE MAP</div>
+              <div class="rgb-seg" id="rgbBase">
+                <button type="button" data-base="osm" class="on">Street</button>
+                <button type="button" data-base="imagery">Satellite</button>
+                <button type="button" data-base="dark">Dark</button>
+              </div>
+              <div class="rgb-sec">DATES <small id="rgbDatesNote"></small></div>
+              <div id="rgbDates" class="rgb-dates"></div>
+              <label class="aoi-tl-focus"><input type="checkbox" id="rgbSkipCloudy"> Skip cloudy days (&gt; <span id="rgbCloudThr">50</span>%)</label>
+              <div class="rgb-sec">MODE</div>
+              <div class="rgb-seg" id="rgbMode">
+                <button type="button" data-mode="sliding" class="on">Sliding</button>
+                <button type="button" data-mode="random">Random</button>
+                <button type="button" data-mode="custom">Pick 3</button>
+              </div>
+              <div id="rgbSlideRow" class="rgb-row">
+                <button type="button" id="rgbPrev" class="btn-micro">◀</button>
+                <input type="range" id="rgbSlider" min="0" max="0" value="0" style="flex:1;">
+                <button type="button" id="rgbNext" class="btn-micro">▶</button>
+                <button type="button" id="rgbPlay" class="btn-micro">▶ Play</button>
+              </div>
+              <div id="rgbRandRow" class="rgb-row" style="display:none;">
+                <button type="button" id="rgbRandom" class="btn-micro">🎲 Randomise</button>
+                <select id="rgbRandList" style="flex:1;"></select>
+              </div>
+              <div id="rgbCustomHint" class="layer-meta-val" style="display:none;">Click any three dates above (earliest → R, middle → G, latest → B).</div>
+              <div id="rgbRoles" class="rgb-roles"></div>
+              <div class="rgb-sec">VIEW</div>
+              <div class="rgb-seg" id="rgbView">
+                <button type="button" data-view="rgb" class="on">RGB composite</button>
+                <button type="button" data-view="std">Change intensity</button>
+              </div>
+              <div class="rgb-row"><span class="layer-meta-val">Opacity</span>
+                <input type="range" id="rgbOpacity" min="10" max="100" value="90" style="flex:1;"></div>
+              <div class="rgb-sec">LEGEND</div>
+              <div id="rgbLegend" class="rgb-legend"></div>
+              <div id="rgbStretch" class="layer-meta-val" style="margin-top:8px;"></div>
+            </div>
+          </section>
+        </section>
+        -->
+
+        <!-- TAB 0 · MAP LAYERS PANEL (Fotress_SICD LayerPanel pattern) -->
+        <section id="layersWindow" class="window-pane active layers-panel-redesign">
+          <section class="card panel-layers-card">
+            <!-- Hidden radios for backward compatibility with app.js sync -->
+            <input type="radio" name="baseLayerSelect" id="baseLayerDark" value="dark" checked style="display:none;" hidden aria-hidden="true">
+            <input type="radio" name="baseLayerSelect" id="baseLayerLight" value="light" style="display:none;" hidden aria-hidden="true">
+            <input type="radio" name="baseLayerSelect" id="baseLayerImagery" value="imagery" style="display:none;" hidden aria-hidden="true">
+            <input type="radio" name="baseLayerSelect" id="baseLayerOsm" value="dark" style="display:none;" hidden aria-hidden="true">
+            <input type="radio" name="baseLayerSelect" id="baseLayerBlank" value="blank" style="display:none;" hidden aria-hidden="true">
+            <input type="radio" name="baseLayerSelect" id="baseLayerCustom" value="custom" style="display:none;" hidden aria-hidden="true">
+
+            <!-- OVERLAY STACK (Top of panel = Top on map) -->
+            <div class="panel-layer-group" id="layersOverlayStack">
+              <div class="layer-group-header">
+                <span class="layer-group-title">OVERLAYS</span>
+              </div>
+
+              <!-- 1. India Boundary Card -->
+              <div class="layer-item-card" data-layer-card="india" data-pane="indiaBoundaryPane">
+                <div class="layer-item-main">
+                  <span class="layer-grip-svg" title="Overlay layer">⋮⋮</span>
+                  <label class="layer-toggle-wrap" title="Toggle India Boundary">
+                    <input type="checkbox" id="panelLayerIndia" checked>
+                    <span class="layer-eye-icon" aria-hidden="true"></span>
+                  </label>
+                  <span class="layer-swatch-square swatch-india-sq"></span>
+                  <span class="layer-title-text">Border shapefile (India)</span>
+                  <span class="layer-type-pill">VECTOR</span>
+                </div>
+                <div class="layer-inline-slider-wrap">
+                  <span class="slider-mini-label">Opacity</span>
+                  <input type="range" id="panelIndiaOpacitySlider" class="layer-mini-slider" min="0.1" max="1.0" step="0.05" value="1.0" aria-label="India boundary opacity">
+                  <span id="panelIndiaOpacityVal" class="slider-mini-val mono">1.00</span>
+                </div>
+                <div class="layer-card-actions" data-actions-for="overlay" data-target="india"></div>
+              </div>
+
+              <!-- 2. DNB Layer Card -->
+              <div class="layer-item-card" data-layer-card="dnb" data-pane="overlayPane">
+                <div class="layer-item-main">
+                  <span class="layer-grip-svg" title="Overlay layer">⋮⋮</span>
+                  <label class="layer-toggle-wrap" title="Toggle DNB Layer">
+                    <input type="checkbox" id="layersSyncDnbCb" checked>
+                    <span class="layer-eye-icon" aria-hidden="true"></span>
+                  </label>
+                  <span class="layer-swatch-raster" title="Raster">🖼</span>
+                  <span class="layer-title-text">DNB Layer</span>
+                  <span id="layersSyncDnbDateNote" class="layer-meta-val mono">—</span>
+                </div>
+                <div class="layer-inline-slider-wrap">
+                  <span class="slider-mini-label">Opacity</span>
+                  <input type="range" id="layersSyncDnbOpacity" class="layer-mini-slider" min="0.1" max="1.0" step="0.05" value="0.85" aria-label="DNB Layer opacity">
+                  <span id="layersSyncDnbOpacityVal" class="slider-mini-val mono">0.85</span>
+                </div>
+                <div class="layer-card-actions" data-actions-for="overlay" data-target="dnb"></div>
+              </div>
+
+              <!-- 3. Cloud Confidence Mask Card -->
+              <div class="layer-item-card" data-layer-card="cloud" data-pane="filterMasks" title="Pixels flagged or removed by cloud confidence mask">
+                <div class="layer-item-main">
+                  <span class="layer-grip-svg" title="Overlay layer">⋮⋮</span>
+                  <label class="layer-toggle-wrap" title="Toggle Cloud Confidence Mask">
+                    <input type="checkbox" id="panelMaskCloud">
+                    <span class="layer-eye-icon" aria-hidden="true"></span>
+                  </label>
+                  <span class="layer-swatch-dot swatch-cloud"></span>
+                  <span class="layer-title-text">Cloud Confidence Mask</span>
+                  <span id="panelMaskCloudNote" class="layer-meta-val mono">—</span>
+                </div>
+                <div class="layer-inline-slider-wrap">
+                  <span class="slider-mini-label">Opacity</span>
+                  <input type="range" id="panelMaskCloudOpacitySlider" class="layer-mini-slider" min="0.1" max="1.0" step="0.05" value="0.85" aria-label="Cloud mask opacity">
+                  <span id="panelMaskCloudOpacityVal" class="slider-mini-val mono">0.85</span>
+                </div>
+                <div class="layer-card-actions" data-actions-for="overlay" data-target="cloud"></div>
+                <input type="checkbox" id="panelLayerCloudMask" style="display:none;" hidden aria-hidden="true">
+              </div>
+
+              <!-- 4. Observation Quality Mask Card -->
+              <div class="layer-item-card" data-layer-card="quality" data-pane="filterMasks" title="Observation quality flags (moonlight, stray light, flare)">
+                <div class="layer-item-main">
+                  <span class="layer-grip-svg" title="Overlay layer">⋮⋮</span>
+                  <label class="layer-toggle-wrap" title="Toggle Observation Quality Mask">
+                    <input type="checkbox" id="panelMaskQuality">
+                    <span class="layer-eye-icon" aria-hidden="true"></span>
+                  </label>
+                  <span class="layer-swatch-dot swatch-qa"></span>
+                  <span class="layer-title-text">Observation Quality Mask</span>
+                  <span id="panelMaskQualityNote" class="layer-meta-val mono">—</span>
+                </div>
+                <div class="layer-inline-slider-wrap">
+                  <span class="slider-mini-label">Opacity</span>
+                  <input type="range" id="panelMaskQualityOpacitySlider" class="layer-mini-slider" min="0.1" max="1.0" step="0.05" value="0.85" aria-label="Quality mask opacity">
+                  <span id="panelMaskQualityOpacityVal" class="slider-mini-val mono">0.85</span>
+                </div>
+                <div class="layer-card-actions" data-actions-for="overlay" data-target="quality"></div>
+                <input type="checkbox" id="panelLayerQaMask" style="display:none;" hidden aria-hidden="true">
+              </div>
+            </div>
+
+            <!-- Compatibility hidden inputs preserved for existing app.js hooks -->
+            <div hidden aria-hidden="true">
+              <input type="checkbox" id="layersSyncIntensityCb" checked>
+              <input type="range" id="layersSyncIntensityOpacity" min="0.1" max="1.0" step="0.05" value="0.9">
+              <span id="layersSyncIntensityOpacityVal">0.90</span>
+              <input type="checkbox" id="panelLayer12DayComposite">
+              <input type="checkbox" id="panelLayerRawDnb">
+              <input type="checkbox" id="panelLayerDnb">
+              <input type="checkbox" id="panelIntensityDnbRaster">
+              <input type="range" id="panelCompositeOpacitySlider" min="0.1" max="1.0" step="0.05" value="0.85">
+              <span id="panelCompositeOpacityVal">85%</span>
+            </div>
+
+            <!-- BASEMAPS (QGIS/ArcGIS-style multi-basemap selection) -->
+            <div class="panel-layer-group layers-background-group">
+              <div class="layer-group-header">
+                <span class="layer-group-title">BASEMAPS</span>
+                <button type="button" id="panelOpenBasemapBtn" class="layer-card-btn basemap-open-btn" title="Open basemap picker" aria-label="Open basemap picker">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>
+                </button>
+              </div>
+
+              <div id="basemapsStack" class="basemaps-stack">
+                <!-- 1. OSM Dark -->
+                <div class="layer-item-card" data-basemap-card="dark">
+                  <div class="layer-item-main">
+                    <span class="layer-grip-svg" title="Reorder basemap">⋮⋮</span>
+                    <label class="layer-toggle-wrap" title="Toggle OSM Dark">
+                      <input type="checkbox" id="panelBasemapDarkCb" checked>
+                      <span class="layer-eye-icon" aria-hidden="true"></span>
+                    </label>
+                    <span class="layer-swatch-dot swatch-base-dark"></span>
+                    <span class="layer-title-text">OSM Dark</span>
+                    <span class="layer-type-pill">BASEMAP</span>
+                  </div>
+                  <div class="layer-inline-slider-wrap">
+                    <span class="slider-mini-label">Opacity</span>
+                    <input type="range" id="panelBasemapDarkOpacity" class="layer-mini-slider" min="0" max="1" step="0.05" value="1" aria-label="OSM Dark opacity">
+                    <span id="panelBasemapDarkOpacityVal" class="slider-mini-val mono">1.00</span>
+                  </div>
+                  <div class="layer-card-actions" data-actions-for="basemap" data-target="dark"></div>
+                </div>
+
+                <!-- 2. OSM Light (chosen in Change basemap; kept hidden in the sidebar) -->
+                <div class="layer-item-card is-hidden" data-basemap-card="light" hidden>
+                  <div class="layer-item-main">
+                    <span class="layer-grip-svg" title="Reorder basemap">⋮⋮</span>
+                    <label class="layer-toggle-wrap" title="Toggle OSM Light">
+                      <input type="checkbox" id="panelBasemapLightCb">
+                      <span class="layer-eye-icon" aria-hidden="true"></span>
+                    </label>
+                    <span class="layer-swatch-dot swatch-base-light"></span>
+                    <span class="layer-title-text">OSM Light</span>
+                    <span class="layer-type-pill">BASEMAP</span>
+                  </div>
+                  <div class="layer-inline-slider-wrap">
+                    <span class="slider-mini-label">Opacity</span>
+                    <input type="range" id="panelBasemapLightOpacity" class="layer-mini-slider" min="0" max="1" step="0.05" value="1" aria-label="OSM Light opacity">
+                    <span id="panelBasemapLightOpacityVal" class="slider-mini-val mono">1.00</span>
+                  </div>
+                  <div class="layer-card-actions" data-actions-for="basemap" data-target="light"></div>
+                </div>
+
+                <!-- 3. ESRI Satellite (chosen in Change basemap; kept hidden in the sidebar) -->
+                <div class="layer-item-card is-hidden" data-basemap-card="imagery" hidden>
+                  <div class="layer-item-main">
+                    <span class="layer-grip-svg" title="Reorder basemap">⋮⋮</span>
+                    <label class="layer-toggle-wrap" title="Toggle ESRI Satellite">
+                      <input type="checkbox" id="panelBasemapImageryCb">
+                      <span class="layer-eye-icon" aria-hidden="true"></span>
+                    </label>
+                    <span class="layer-swatch-dot swatch-base-sat"></span>
+                    <span class="layer-title-text">ESRI Satellite</span>
+                    <span class="layer-type-pill">BASEMAP</span>
+                  </div>
+                  <div class="layer-inline-slider-wrap">
+                    <span class="slider-mini-label">Opacity</span>
+                    <input type="range" id="panelBasemapImageryOpacity" class="layer-mini-slider" min="0" max="1" step="0.05" value="1" aria-label="ESRI Satellite opacity">
+                    <span id="panelBasemapImageryOpacityVal" class="slider-mini-val mono">1.00</span>
+                  </div>
+                  <div class="layer-card-actions" data-actions-for="basemap" data-target="imagery"></div>
+                </div>
+
+                <!-- 4. Custom URL Basemap (visible when configured via Basemap Picker) -->
+                <div class="layer-item-card is-hidden" id="panelBasemapCustomCard" data-basemap-card="custom" hidden>
+                  <div class="layer-item-main">
+                    <span class="layer-grip-svg" title="Reorder basemap">⋮⋮</span>
+                    <label class="layer-toggle-wrap" title="Toggle Custom Basemap">
+                      <input type="checkbox" id="panelBasemapCustomCb">
+                      <span class="layer-eye-icon" aria-hidden="true"></span>
+                    </label>
+                    <span class="layer-swatch-dot swatch-base-custom"></span>
+                    <span class="layer-title-text" id="panelBasemapCustomTitle">Custom URL</span>
+                    <span class="layer-type-pill">BASEMAP</span>
+                  </div>
+                  <div class="layer-inline-slider-wrap">
+                    <span class="slider-mini-label">Opacity</span>
+                    <input type="range" id="panelBasemapCustomOpacity" class="layer-mini-slider" min="0" max="1" step="0.05" value="1" aria-label="Custom basemap opacity">
+                    <span id="panelBasemapCustomOpacityVal" class="slider-mini-val mono">1.00</span>
+                  </div>
+                  <div class="layer-card-actions" data-actions-for="basemap" data-target="custom"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Maritime group removed from the panel. Hidden inputs stay (unchecked) because app.js still reads these ids. -->
+            <div hidden aria-hidden="true">
+              <input type="checkbox" id="panelLayerCandidates">
+            </div>
+          </section>
+        </section>
+
+        <!-- TAB 1 · DATA HUB PANEL -->
+        <section id="downloadWindow" class="window-pane hidden" hidden>
+
+            <!-- NASA notice, shown above everything else in the Data Hub -->
+            <div class="dh-notice" id="dhNasaNotice" role="status" aria-live="polite">
+              <svg class="dh-notice-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+              <div class="dh-notice-body">
+                <p class="dh-notice-text">Cessation of Suomi National Polar-orbiting Partnership (S-NPP) data to users on November 02, 2026</p>
+                <a class="dh-notice-link" href="https://www.earthdata.nasa.gov/data/alerts-outages/cessation-suomi-national-polar-orbiting-partnership-s-npp-data-users-november" target="_blank" rel="noopener noreferrer">See more <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+
+            <!-- 4-Tile System Health Strip (Always Visible) -->
+            <div class="dh-health-strip" id="dhHealthStrip" aria-label="System Health Summary">
+              <div class="dh-kpi-tile" id="dhTileHealth" title="Overall NASA → Processing → DB health">
+                <span class="dh-kpi-lbl">HEALTH</span>
+                <strong class="dh-kpi-val" id="dhKpiHealthVal">Checking…</strong>
+              </div>
+              <div class="dh-kpi-tile" id="dhTilePipeline" title="Automated daily ingestion stage">
+                <span class="dh-kpi-lbl">PIPELINE</span>
+                <strong class="dh-kpi-val" id="dhKpiPipelineVal">Idle</strong>
+              </div>
+              <div class="dh-kpi-tile" id="dhTileNext" title="Next scheduled 06:00 IST run">
+                <span class="dh-kpi-lbl">NEXT RUN</span>
+                <strong class="dh-kpi-val mono" id="dhKpiNextVal">—</strong>
+              </div>
+              <div class="dh-kpi-tile" id="dhTileLast" title="Last completed download">
+                <span class="dh-kpi-lbl">LAST SYNC</span>
+                <strong class="dh-kpi-val mono" id="dhKpiLastVal">—</strong>
+              </div>
+            </div>
+
+            <!-- Segmented Sub-Navigation Pills -->
+            <div class="data-hub-subnav" role="tablist" aria-label="Data Hub Sections">
+              <button type="button" id="dhSubnavIngest" class="dh-subnav-btn active" role="tab" aria-selected="true" data-pane="dhPaneIngest">
+                <svg class="dh-subnav-svg" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 7.5L8 11l3.5-3.5M2.5 13.5h11"/></svg>
+                <span>Download</span>
+              </button>
+              <button type="button" id="dhSubnavPipeline" class="dh-subnav-btn" role="tab" aria-selected="false" data-pane="dhPanePipeline">
+                <svg class="dh-subnav-svg" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 8h3l2-4.5 3 9 2-4.5h3"/></svg>
+                <span>Pipeline &amp; Health</span>
+              </button>
+              <button type="button" id="dhSubnavStorage" class="dh-subnav-btn" role="tab" aria-selected="false" data-pane="dhPaneStorage">
+                <svg class="dh-subnav-svg" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="8" cy="4" rx="5.5" ry="2"/><path d="M2.5 4v8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2V4"/><path d="M2.5 8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2"/></svg>
+                <span>Storage</span>
+                <span id="dhStorageAlertBadge" class="dh-subnav-badge" style="display:none;">0</span>
+              </button>
+            </div>
+
+            <!-- ================= SUB-PANE 1: INGEST & DOWNLOAD ================= -->
+            <div id="dhPaneIngest" class="dh-subpane active">
+              <!-- Search & download, laid out as numbered steps (area -> time -> data sources -> download), like the Copernicus / Earthdata browsers -->
+              <div class="dh-steps">
+
+                <!-- 1 · AREA OF INTEREST -->
+                <section class="dh-step">
+                  <header class="dh-step-head"><span class="dh-step-num">1</span><h3>Area of interest</h3></header>
+                  <div class="dh-step-body">
+                <!-- AOI & BBOX Spatial Filtering Card (Progressive Disclosure) -->
+                <div id="aoiSelectionCard" style="background:color-mix(in srgb, var(--bg-card) 85%, transparent); border:1px solid var(--border-mid); border-radius:6px; padding:8px 10px; margin-bottom:10px;">
+                  <!-- Sleek Active Geometry Summary Capsule (Always Visible) -->
+                  <div id="aoiGeomInfoCard" class="aoi-summary-capsule" style="margin-bottom:6px;">
+                    <div class="aoi-capsule-top" style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+                      <div class="aoi-capsule-identity" style="display:flex; align-items:center; gap:6px;">
+                        <span class="aoi-capsule-icon">📍</span>
+                        <span id="aoiGeometryMeta" class="aoi-capsule-name" style="font-weight:700; font-size:11px; color:var(--text-primary);">India (Mainland, Islands, EEZ)</span>
+                      </div>
+                      <div style="display:flex; align-items:center; gap:6px;">
+                        <span id="aoiGeometryType" class="aoi-capsule-badge" style="font-size:9px;">DEFAULT BBOX</span>
+                        <button type="button" id="aoiToggleToolsBtn" class="btn-micro" style="font-size:10px; padding:2px 7px; color:var(--blue-electric); border-color:var(--cyan); background:color-mix(in srgb, var(--cyan) 15%, transparent);" title="Open drawing & coordinate tools">
+                          <span>✏️ Edit AOI</span> <span id="aoiChevron">▾</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="aoi-capsule-metrics" style="display:flex; align-items:center; gap:6px; font-size:10px; color:var(--muted);">
+                      <span class="aoi-metric-cell">
+                        <span class="aoi-metric-lbl" style="font-size:9px; color:var(--text-muted);">AREA</span>
+                        <strong id="aoiAreaKm2" class="aoi-metric-val" style="color:var(--text-primary); font-size:11px;">11,441,321 km²</strong>
+                      </span>
+                      <span class="aoi-metric-sep">·</span>
+                      <span class="aoi-metric-cell" style="flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                        <span id="aoiTypeLabel" class="aoi-metric-lbl" style="font-size:9px; color:var(--text-muted);">BOUNDS</span>
+                        <span class="aoi-bounds-compact" style="font-family:var(--font-mono); font-size:10px; color:var(--text-secondary);">
+                          <span id="aoiWest">67.5000° E</span>, <span id="aoiSouth">5.5000° N</span> → <span id="aoiEast">98.5000° E</span>, <span id="aoiNorth">38.0000° N</span>
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- Action Toolbar: Focus, Reset, Export GeoJSON -->
+                  <div style="display:flex; gap:6px;">
+                    <button type="button" id="aoiFocusBtn" class="btn-micro" style="flex:1; font-size:10px; padding:4px 6px;" title="Focus Map on Active AOI">
+                      🎯 Focus
+                    </button>
+                    <button type="button" id="aoiResetBtn" class="btn-micro" style="flex:1; font-size:10px; padding:4px 6px;" title="Reset to Predefined Default BBOX">
+                      🔄 Reset
+                    </button>
+                    <button type="button" id="aoiExportGeoJsonBtn" class="btn-micro" style="flex:1.2; font-size:10px; padding:4px 6px; color:var(--blue-electric); border-color:var(--cyan);" title="Export current AOI geometry as GeoJSON">
+                      📥 GeoJSON
+                    </button>
+                  </div>
+
+                  <!-- Collapsible Tools Drawer (Expands on "Edit AOI") -->
+                  <div id="aoiToolsDrawer" style="display:none; margin-top:8px; padding-top:8px; border-top:1px dashed var(--border-mid);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                      <span style="font-size:10px; text-transform:uppercase; font-weight:700; color:var(--text);">Spatial Geometry Tools</span>
+                      <span id="aoiStatusBadge" class="status" style="color:var(--gold); border-color:var(--gold); font-size:9px;">DEFAULT BBOX</span>
+                    </div>
+
+                    <!-- Selection Method Tabs -->
+                    <div style="display:flex; gap:4px; margin-bottom:8px;">
+                      <button type="button" id="aoiTabDraw" class="aoi-method-tab active" data-aoi-tab="draw" style="flex:1; font-size:10px; padding:3px 6px;">✏️ Draw</button>
+                      <button type="button" id="aoiTabCoord" class="aoi-method-tab" data-aoi-tab="coord" style="flex:1; font-size:10px; padding:3px 6px;">🌐 Coord</button>
+                      <button type="button" id="aoiTabCountry" class="aoi-method-tab" data-aoi-tab="country" style="flex:1; font-size:10px; padding:3px 6px;">🗺️ Country</button>
+                    </div>
+
+                    <!-- TAB 1: Draw on Map -->
+                    <div id="aoiPaneDraw" class="aoi-pane">
+                      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:4px; margin-bottom:6px;">
+                        <button type="button" id="aoiDrawPolyBtn" class="aoi-tool-btn" style="font-size:10px; padding:4px 2px;" title="Click multiple vertices on map to form a polygon">
+                          <span>🔺 Poly</span>
+                        </button>
+                        <button type="button" id="aoiDrawRectBtn" class="aoi-tool-btn" style="font-size:10px; padding:4px 2px;" title="Click two opposite corners on map to form a rectangle">
+                          <span>⬛ Rect</span>
+                        </button>
+                        <button type="button" id="aoiDrawCircleBtn" class="aoi-tool-btn" style="font-size:10px; padding:4px 2px;" title="Click center point on map to draw a circular buffer">
+                          <span>⭕ Circle</span>
+                        </button>
+                      </div>
+                      <div style="display:flex; gap:4px; margin-bottom:6px;">
+                        <button type="button" id="aoiEditGeomBtn" class="aoi-tool-btn" style="flex:1; font-size:10px; padding:4px 6px;" title="Toggle draggable handles on current geometry">
+                          <span>✏️ Edit</span>
+                        </button>
+                        <button type="button" id="aoiDeleteGeomBtn" class="aoi-tool-btn" style="flex:1; font-size:10px; padding:4px 6px; color:var(--red-alert);" title="Clear geometry and reset to default">
+                          <span>🗑️ Clear</span>
+                        </button>
+                      </div>
+                      <button type="button" id="aoiDrawBtn" style="display:none;"></button>
+                    </div>
+
+                    <!-- TAB 2: Coordinate-Based Buffer -->
+                    <div id="aoiPaneCoord" class="aoi-pane" style="display:none;">
+                      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:6px;">
+                        <label style="font-size:9px; color:var(--muted);">
+                          Lat (°N)
+                          <input id="aoiCoordLat" type="number" step="0.0001" placeholder="28.6139" style="width:100%; font-size:10px; padding:3px 5px; font-family:var(--font-mono); background:var(--bg-card); border:1px solid var(--border-mid); border-radius:4px; color:var(--text-primary); margin-top:2px;">
+                        </label>
+                        <label style="font-size:9px; color:var(--muted);">
+                          Lon (°E)
+                          <input id="aoiCoordLon" type="number" step="0.0001" placeholder="77.2090" style="width:100%; font-size:10px; padding:3px 5px; font-family:var(--font-mono); background:var(--bg-card); border:1px solid var(--border-mid); border-radius:4px; color:var(--text-primary); margin-top:2px;">
+                        </label>
+                      </div>
+                      <div style="display:grid; grid-template-columns:1.2fr 0.8fr; gap:6px; margin-bottom:6px;">
+                        <label style="font-size:9px; color:var(--muted);">
+                          Radius
+                          <input id="aoiCoordRadius" type="number" min="0.1" step="0.1" value="50" style="width:100%; font-size:10px; padding:3px 5px; font-family:var(--font-mono); background:var(--bg-card); border:1px solid var(--border-mid); border-radius:4px; color:var(--text-primary); margin-top:2px;">
+                        </label>
+                        <label style="font-size:9px; color:var(--muted);">
+                          Unit
+                          <select id="aoiCoordUnit" style="width:100%; font-size:10px; padding:3px 3px; background:var(--bg-card); border:1px solid var(--border-mid); border-radius:4px; color:var(--text-primary); margin-top:2px;">
+                            <option value="km" selected>km</option>
+                            <option value="m">m</option>
+                          </select>
+                        </label>
+                      </div>
+                      <div style="display:flex; gap:6px; margin-bottom:6px;">
+                        <button type="button" id="aoiPickCoordMapBtn" class="aoi-tool-btn" style="flex:1; font-size:10px; padding:4px;" title="Click on map to set Lat/Lon">
+                          📍 Pick Map
+                        </button>
+                        <button type="button" id="aoiGenerateCoordBtn" class="aoi-tool-btn" style="flex:1.3; background:var(--cyan); font-weight:600; border-color:var(--blue-electric); font-size:10px; padding:4px;" title="Generate circular buffer">
+                          ⚡ Generate
+                        </button>
+                      </div>
+                      <div id="aoiCoordValidationMsg" style="display:none; font-size:10px; color:var(--red-alert); margin-bottom:4px;"></div>
+                    </div>
+
+                    <!-- TAB 3: Country-Based Selection -->
+                    <div id="aoiPaneCountry" class="aoi-pane" style="display:none;">
+                      <div style="margin-bottom:6px;">
+                        <div class="aoi-dropdown-container" id="aoiDropdownContainer">
+                          <button type="button" id="aoiDropdownTrigger" class="aoi-dropdown-trigger" aria-haspopup="listbox" aria-expanded="false" style="padding:4px 8px; font-size:10px;">
+                            <span id="aoiDropdownSelectedText" class="aoi-dropdown-label">-- Choose Country --</span>
+                            <span id="aoiDropdownCountBadge" class="aoi-dropdown-count-pill" style="display:none;">0</span>
+                            <span class="aoi-dropdown-arrow">▼</span>
+                          </button>
+                          <div id="aoiDropdownMenu" class="aoi-dropdown-menu" style="display:none;">
+                            <div class="aoi-dropdown-search-wrap">
+                              <input id="aoiCountrySearchInput" type="text" placeholder="🔍 Search country..." class="aoi-dropdown-search" autocomplete="off" style="font-size:10px; padding:4px 6px;">
+                            </div>
+                            <div class="aoi-dropdown-quick-bar">
+                              <button type="button" id="aoiDropdownSelectAllBtn" class="aoi-quick-btn" style="font-size:9px;">Select All</button>
+                              <button type="button" id="aoiDropdownClearAllBtn" class="aoi-quick-btn" style="font-size:9px;">Clear All</button>
+                              <span id="aoiDropdownMatchCount" class="aoi-match-count" style="font-size:9px;">60</span>
+                            </div>
+                            <div id="aoiDropdownItems" class="aoi-dropdown-items" role="listbox"></div>
+                          </div>
+                          <select id="aoiCountrySelect" style="display:none;"></select>
+                        </div>
+                      </div>
+
+                      <div style="display:flex; gap:4px; margin-bottom:6px;">
+                        <button type="button" id="aoiSelectAllCountriesBtn" class="aoi-tool-btn" style="flex:1; font-size:10px; padding:4px 6px; background:color-mix(in srgb, var(--cyan) 25%, transparent); border-color:var(--cyan); color:var(--blue-electric);">
+                          🌐 All Asia
+                        </button>
+                        <button type="button" id="aoiClearCountriesBtn" class="aoi-tool-btn" style="font-size:10px; padding:4px 6px; color:var(--red-alert);" title="Deselect all countries">
+                          ✕ Clear
+                        </button>
+                      </div>
+                      <div id="aoiSelectedCountryTags" style="display:flex; flex-wrap:wrap; gap:3px; margin-bottom:4px; min-height:18px; max-height:60px; overflow-y:auto;"></div>
+                    </div>
+
+                    <!-- Manual Coordinate Tuning Collapsible -->
+                    <details style="font-size:10px; margin-top:4px;">
+                      <summary style="cursor:pointer; color:var(--muted); font-size:10px; user-select:none;">Manual BBOX Tuning ▾</summary>
+                      <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; margin-top:4px; padding:4px 6px; background:color-mix(in srgb, var(--bg-void) 30%, transparent); border-radius:4px;">
+                        <label style="font-size:9px;">West Lon<input id="inputAoiWest" type="number" step="0.01" value="67.5" style="font-size:10px; padding:2px 4px;"></label>
+                        <label style="font-size:9px;">North Lat<input id="inputAoiNorth" type="number" step="0.01" value="38.0" style="font-size:10px; padding:2px 4px;"></label>
+                        <label style="font-size:9px;">East Lon<input id="inputAoiEast" type="number" step="0.01" value="98.5" style="font-size:10px; padding:2px 4px;"></label>
+                        <label style="font-size:9px;">South Lat<input id="inputAoiSouth" type="number" step="0.01" value="5.5" style="font-size:10px; padding:2px 4px;"></label>
+                      </div>
+                    </details>
+                  </div>
+                </div>
+
+                  </div>
+                </section>
+
+                <!-- 2 · TIME RANGE -->
+                <section class="dh-step">
+                  <header class="dh-step-head"><span class="dh-step-num">2</span><h3>Time range</h3></header>
+                  <div class="dh-step-body">
+                    <div class="dh-presets">
+                      <button type="button" class="dl-preset-pill active" data-preset="latest">Latest</button>
+                      <button type="button" class="dl-preset-pill" data-preset="last3">Past 3 nights</button>
+                      <button type="button" class="dl-preset-pill" data-preset="last7">Past 7 nights</button>
+                      <button type="button" class="dl-preset-pill" data-preset="last14">Past 14 nights</button>
+                    </div>
+                    <div class="dh-dates">
+                      <label>From<input id="dlStartDate" type="date" value="2026-11-01"></label>
+                      <label>To<input id="dlEndDate" type="date" value="2026-11-12"></label>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- 3 · DATA SOURCES -->
+                <section class="dh-step">
+                  <header class="dh-step-head"><span class="dh-step-num">3</span><h3>Data sources</h3></header>
+                  <div class="dh-step-body">
+                    <div class="dh-src-title">Satellites</div>
+                    <label class="dh-src-row"><input id="dlSatNOAA20" type="checkbox" checked><span class="dh-src-name">NOAA-20</span><span class="dh-src-meta">VIIRS</span></label>
+                    <label class="dh-src-row"><input id="dlSatNOAA21" type="checkbox" checked><span class="dh-src-name">NOAA-21</span><span class="dh-src-meta">VIIRS</span></label>
+                    <div id="dlProductsWrap">
+                      <div class="dh-src-title">Products</div>
+                      <label class="dh-src-row"><input id="dlProdDNB" type="checkbox" checked><span class="dh-src-name">DNB radiance + geolocation</span><span class="dh-src-meta">VJ102 / VJ103</span></label>
+                      <label class="dh-src-row"><input id="dlProdCLD" type="checkbox" checked><span class="dh-src-name">Cloud mask</span><span class="dh-src-meta">CLDMSK</span></label>
+                      <label class="dh-src-row"><input id="dlProdIMG" type="checkbox" checked><span class="dh-src-name">Imagery 375 m</span><span class="dh-src-meta">IMG</span></label>
+                      <label class="dh-src-row"><input id="dlProdMOD" type="checkbox" checked><span class="dh-src-name">Moderate bands 750 m</span><span class="dh-src-meta">MOD</span></label>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- ACTIONS -->
+                <div class="dh-actions">
+                  <button id="dlDryRunBtn" type="button" class="dh-btn-search" title="Search NASA and count what is available (nothing is downloaded)">Search</button>
+                  <button id="dlStartBtn" type="button" class="dh-btn-download">Download</button>
+                  <button id="dlStopBtn" type="button" class="dh-btn-stop" style="display:none;">Stop</button>
+                </div>
+
+                <!-- DOWNLOADS -->
+                <section class="dh-step" id="dlProgressCard">
+                  <header class="dh-step-head">
+                    <span class="dh-step-num dh-step-icon">&#8595;</span><h3>Downloads</h3>
+                    <span id="dhResultsPill" class="status" hidden></span>
+                    <span id="dlConsoleStatus" class="status dh-head-right">IDLE</span>
+                  </header>
+                  <div class="dh-step-body">
+                    <div id="dlProgressBarWrap" class="dh-progress"><div id="dlProgressBar"></div></div>
+                    <div class="dh-counters">
+                      <span>Done <b id="dlMetricCompleted">0</b></span>
+                      <span>Queue <b id="dlMetricPending">0</b></span>
+                      <span>Errors <b id="dlMetricErrors">0</b></span>
+                      <span id="dlMetricStatus" hidden>IDLE</span>
+                    </div>
+                    <details class="dh-log">
+                      <summary>Log</summary>
+                      <div class="dh-log-tools"><button type="button" id="dlClearLogBtn" class="btn-micro" style="font-size:9px;">Clear</button></div>
+                      <pre id="downloadLog" class="download-log">Ready.</pre>
+                    </details>
+                  </div>
+                </section>
+              </div>
+
+              <!-- Removed from the page but kept hidden because app.js still reads these ids: the old mode tabs (the Screened / Preprocessed mode is not used), Black Marble monthly / yearly products (only the Economic Boom page used them), the dry-run tick box (the Search button does the same). -->
+              <div hidden aria-hidden="true">
+                <span id="dlModeBadge"></span>
+                <button type="button" id="dlModeAllDataBtn" class="dl-mode-tab active"></button>
+                <button type="button" id="dlModePreprocBtn" class="dl-mode-tab"></button>
+                <input id="dlProdBMM" type="checkbox"><input id="dlProdBMY" type="checkbox"><input id="dlDryRun" type="checkbox">
+              </div>
+
+              <!-- Granule Manifest & Log Card: hidden on purpose (app.js still writes into its ids: dlResultsCount, dlTabCandidates, dlTabManifest, dlTableHead, dlTableBody), so the markup stays and only the display is off -->
+              <section class="card result-card" id="dlManifestCard" hidden style="margin-top:12px; display:none;" aria-hidden="true">
+                <div class="card-heading">
+                  <h2>Granule Manifest &amp; Log</h2>
+                  <span id="dlResultsCount" class="status">0 GRANULES</span>
+                </div>
+                <div style="display:flex; gap:6px; margin: 8px 0;">
+                  <button type="button" id="dlTabCandidates" class="dl-table-tab active" style="font-size:10px; padding:4px 8px;">Candidates Screen</button>
+                  <button type="button" id="dlTabManifest" class="dl-table-tab" style="font-size:10px; padding:4px 8px;">Downloaded Manifest</button>
+                </div>
+                <div class="table-wrap" style="max-height:220px;">
+                  <table>
+                    <thead id="dlTableHead">
+                      <tr><th>Sat</th><th>Night</th><th>Key</th><th>Overlap</th><th>Clear</th><th>Score</th><th>Status</th></tr>
+                    </thead>
+                    <tbody id="dlTableBody">
+                      <tr><td colspan="7" class="empty">No download records yet. Run a preview or download above.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+
+            <!-- ================= SUB-PANE 2: PIPELINE ENGINE ================= -->
+            <div id="dhPanePipeline" class="dh-subpane hidden" hidden>
+              <!-- SECTION 1: AUTOMATED DAILY INGESTION PIPELINE (Compact Bar) -->
+              <section class="dh-step dh-ingest" id="autoPipelineCard" style="margin-top:8px; margin-bottom:10px;">
+                <header class="dh-step-head">
+                  <h3>Daily ingestion</h3>
+                  <span id="autoPipelineBadge" class="status success dh-head-right">Active</span>
+                  <label class="switch-wrap dh-ingest-switch" title="Turn the daily automatic download and processing on or off">
+                    <input type="checkbox" id="autoPipelineToggle" checked>
+                    <span class="switch-slider"></span>
+                  </label>
+                </header>
+                <div class="dh-step-body">
+                  <dl class="dh-kv">
+                    <dt>Status</dt><dd id="autoPipelineStage">Idle</dd>
+                    <dt>Schedule</dt><dd id="autoPipelineSchedule">Daily, 06:00 IST</dd>
+                    <dt>Next run</dt><dd id="autoPipelineNextRun">&mdash;</dd>
+                    <dt>Last download</dt><dd id="autoPipelineLastDownload">&mdash;</dd>
+                    <dt>Last result</dt><dd id="autoPipelineLastResult">&mdash;</dd>
+                  </dl>
+                  <div class="dh-ingest-actions">
+                    <button type="button" id="autoPipelineRunNowBtn" class="dh-btn-download">Run now</button>
+                    <button type="button" id="autoPipelineToggleLogsBtn" class="dh-btn-search" title="Show or hide the live pipeline log">View log</button>
+                  </div>
+                  <pre id="autoPipelineLogView" class="dh-ingest-log" style="display:none;"></pre>
+                </div>
+              </section>
+
+              <!-- SECTION 1b: PIPELINE HEALTH DASHBOARD (filled by pipeline_health.js) -->
+              <section class="dh-step ph" id="pipelineHealthCard" style="margin-bottom:10px;">
+                <header class="dh-step-head">
+                  <h3>Pipeline health</h3>
+                  <span id="pipelineHealthPill" class="ph-pill" style="--c:var(--text-muted);margin-left:auto;">…</span>
+                </header>
+                <div class="dh-step-body">
+                  <div id="pipelineHealthMini" class="ph-note" style="margin:0 0 8px;">Checking the whole chain, NASA to database…</div>
+                  <button type="button" id="pipelineHealthOpen" class="dh-btn-download" style="width:100%;">Open health dashboard</button>
+                </div>
+              </section>
+
+              <!-- Master Pipeline Engine (Stages 0-7) removed from the page: it was the one-off 12-night pilot run (src/viirs_india/run_pipeline.py);
+                   the daily cycle does not call it. Kept hidden because app.js still reads these ids; the API route stays too. -->
+              <div hidden aria-hidden="true">
+              <section class="card" id="pipelineCard" style="border-left: 3px solid var(--green-ok); margin-bottom:12px; padding:10px 12px;">
+                <div class="card-heading" style="margin-bottom:8px;">
+                  <div>
+                    <p class="eyebrow" style="margin:0 0 2px 0;">MASTER PIPELINE ENGINE</p>
+                    <h2 style="margin:0; font-size:13px; color:var(--text-primary);">Processing Pipeline (Stages 0→7)</h2>
+                  </div>
+                  <span id="pipelineStatusBadge" class="status">IDLE</span>
+                </div>
+
+                <!-- Dedicated Run Pipeline Button -->
+                <div style="margin-bottom:8px;">
+                  <button id="pipelineRunBtn" class="primary" style="width:100%; background:var(--green-ok); font-weight:700; padding:9px 12px; font-size:12px; display:flex; align-items:center; justify-content:center; gap:8px; box-shadow:none; border:1px solid var(--green-ok); border-radius:6px; cursor:pointer;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    <span>🚀 Run Processing Pipeline (Stages 0→7)</span>
+                  </button>
+                  <button id="pipelineStopBtn" type="button" style="display:none; width:100%; color:var(--bad); border-color:var(--bad); padding:7px 10px; font-size:11px; margin-top:4px; border-radius:6px;">
+                    ✕ Cancel Pipeline Execution
+                  </button>
+                </div>
+
+                <!-- Compact Mini Stage Tracker & Details Toggle -->
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  <div id="pipelineMiniTracker" class="pipeline-mini-tracker">
+                    <span class="mini-node" data-mini-stage="0" title="Phase 0: Raw Acquisition">0</span>
+                    <span class="mini-node" data-mini-stage="1" title="Phase 1: Preprocessing">1</span>
+                    <span class="mini-node" data-mini-stage="2" title="Phase 2: Intercalibration">2</span>
+                    <span class="mini-node" data-mini-stage="3" title="Phase 3: Compositing">3</span>
+                    <span class="mini-node" data-mini-stage="4" title="Phase 4: Fire/Gas Flares">4</span>
+                    <span class="mini-node" data-mini-stage="5" title="Phase 5: Fishing Vessels">5</span>
+                    <span class="mini-node" data-mini-stage="6" title="Phase 6: Diwali Impact">6</span>
+                    <span class="mini-node" data-mini-stage="7" title="Phase 7: Status Reporting">7</span>
+                  </div>
+                  <button type="button" id="pipelineToggleStagesBtn" class="btn-micro" style="font-size:10px; padding:2px 7px;">Stages ▾</button>
+                </div>
+
+                <!-- Pipeline Execution Stepper (Collapsible) -->
+                <div class="pipeline-stepper" id="pipelineStepper" style="display:none; flex-direction:column; gap:4px; margin-bottom:8px; font-size:10px;">
+                  <div class="pipeline-step-row" data-stage="0" style="display:flex; align-items:center; gap:8px; padding:4px 6px; border-radius:4px; background:color-mix(in srgb, var(--bg-card) 60%, transparent);">
+                    <span class="step-indicator" style="width:16px; height:16px; border-radius:50%; background:var(--bg-hover); color:var(--text-secondary); display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:700;">0</span>
+                    <span class="step-text" style="flex:1;">Phase 0: Raw Acquisition &amp; Verification</span>
+                    <span class="step-badge status" style="font-size:9px; padding:1px 4px;">QUEUED</span>
+                  </div>
+                  <div class="pipeline-step-row" data-stage="1" style="display:flex; align-items:center; gap:8px; padding:4px 6px; border-radius:4px; background:color-mix(in srgb, var(--bg-card) 60%, transparent);">
+                    <span class="step-indicator" style="width:16px; height:16px; border-radius:50%; background:var(--bg-hover); color:var(--text-secondary); display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:700;">1</span>
+                    <span class="step-text" style="flex:1;">Phase 1: Nightly Swath Preprocessing (12 Nights)</span>
+                    <span class="step-badge status" style="font-size:9px; padding:1px 4px;">QUEUED</span>
+                  </div>
+                  <div class="pipeline-step-row" data-stage="2" style="display:flex; align-items:center; gap:8px; padding:4px 6px; border-radius:4px; background:color-mix(in srgb, var(--bg-card) 60%, transparent);">
+                    <span class="step-indicator" style="width:16px; height:16px; border-radius:50%; background:var(--bg-hover); color:var(--text-secondary); display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:700;">2</span>
+                    <span class="step-text" style="flex:1;">Phase 2: Sensor Deming Intercalibration</span>
+                    <span class="step-badge status" style="font-size:9px; padding:1px 4px;">QUEUED</span>
+                  </div>
+                  <div class="pipeline-step-row" data-stage="3" style="display:flex; align-items:center; gap:8px; padding:4px 6px; border-radius:4px; background:color-mix(in srgb, var(--bg-card) 60%, transparent);">
+                    <span class="step-indicator" style="width:16px; height:16px; border-radius:50%; background:var(--bg-hover); color:var(--text-secondary); display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:700;">3</span>
+                    <span class="step-text" style="flex:1;">Phase 3: Compositing &amp; Dual Lit Detection (EOG DR / MAD)</span>
+                    <span class="step-badge status" style="font-size:9px; padding:1px 4px;">QUEUED</span>
+                  </div>
+                  <div class="pipeline-step-row" data-stage="4" style="display:flex; align-items:center; gap:8px; padding:4px 6px; border-radius:4px; background:color-mix(in srgb, var(--bg-card) 60%, transparent);">
+                    <span class="step-indicator" style="width:16px; height:16px; border-radius:50%; background:var(--bg-hover); color:var(--text-secondary); display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:700;">4</span>
+                    <span class="step-text" style="flex:1;">Phase 4: VNF Active Fire &amp; Gas Flare Monitoring</span>
+                    <span class="step-badge status" style="font-size:9px; padding:1px 4px;">QUEUED</span>
+                  </div>
+                  <div class="pipeline-step-row" data-stage="5" style="display:flex; align-items:center; gap:8px; padding:4px 6px; border-radius:4px; background:color-mix(in srgb, var(--bg-card) 60%, transparent);">
+                    <span class="step-indicator" style="width:16px; height:16px; border-radius:50%; background:var(--bg-hover); color:var(--text-secondary); display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:700;">5</span>
+                    <span class="step-text" style="flex:1;">Phase 5: Fishing Vessel Detection (VBD)</span>
+                    <span class="step-badge status" style="font-size:9px; padding:1px 4px;">QUEUED</span>
+                  </div>
+                  <div class="pipeline-step-row" data-stage="6" style="display:flex; align-items:center; gap:8px; padding:4px 6px; border-radius:4px; background:color-mix(in srgb, var(--bg-card) 60%, transparent);">
+                    <span class="step-indicator" style="width:16px; height:16px; border-radius:50%; background:var(--bg-hover); color:var(--text-secondary); display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:700;">6</span>
+                    <span class="step-text" style="flex:1;">Phase 6: Diwali Festival Impact Analysis</span>
+                    <span class="step-badge status" style="font-size:9px; padding:1px 4px;">QUEUED</span>
+                  </div>
+                  <div class="pipeline-step-row" data-stage="7" style="display:flex; align-items:center; gap:8px; padding:4px 6px; border-radius:4px; background:color-mix(in srgb, var(--bg-card) 60%, transparent);">
+                    <span class="step-indicator" style="width:16px; height:16px; border-radius:50%; background:var(--bg-hover); color:var(--text-secondary); display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:700;">7</span>
+                    <span class="step-text" style="flex:1;">Phase 7: Automated Status &amp; Pilot QA Reporting</span>
+                    <span class="step-badge status" style="font-size:9px; padding:1px 4px;">QUEUED</span>
+                  </div>
+                </div>
+
+                <!-- Pipeline Progress Bar & Timer -->
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; font-size:9px; color:var(--muted);">
+                  <span id="pipelineProgressText">Progress: 0%</span>
+                  <span id="pipelineDurationText">Duration: 0.0s</span>
+                </div>
+                <div style="background:var(--bg-base); border:1px solid var(--border-dim); border-radius:4px; height:5px; overflow:hidden; margin-bottom:6px;">
+                  <div id="pipelineProgressBar" style="background:var(--green-ok); height:100%; width:0%; transition:width 0.3s ease;"></div>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                  <span class="muted" style="font-size:9px; font-family:var(--font-mono);">PIPELINE LOG</span>
+                  <button type="button" id="pipelineClearLogBtn" class="btn-micro" style="font-size:9px; padding:1px 5px;">Clear</button>
+                </div>
+                <pre id="pipelineLog" class="download-log" style="max-height:110px; min-height:60px; font-family:var(--font-mono); font-size:10px; line-height:1.35; background:var(--bg-void); color:var(--green-ok); border:1px solid var(--border-dim); padding:6px 8px; border-radius:6px; overflow-y:auto; white-space:pre-wrap; margin:0;">Pipeline ready. Click 'Run Pipeline' to execute.</pre>
+
+                <!-- Outputs showcase when finished -->
+                <div id="pipelineOutputsWrap" style="display:none; margin-top:8px; padding:8px; background:var(--bg-card); border:1px solid var(--green-ok); border-radius:6px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                    <span style="font-size:11px; font-weight:700; color:var(--green-ok);">✓ Pipeline Outputs Generated</span>
+                    <span class="status success" style="font-size:9px;">COMPLETE</span>
+                  </div>
+                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:10px;">
+                    <button type="button" class="btn-jump-tab" data-tab="layersWindow" style="text-align:left; padding:5px 8px;">🗺️ View Composites</button>
+                  </div>
+                </div>
+              </section>
+              </div>
+            </div>
+
+            <!-- ================= SUB-PANE 3: STORAGE & RETENTION ================= -->
+            <div id="dhPaneStorage" class="dh-subpane hidden" hidden>
+              <!-- SECTION: 20-DAY RETENTION & STORAGE LIFECYCLE MANAGER -->
+              <section class="card" id="nasRetentionCard" style="border-left: 3px solid var(--amber); margin-top:8px; margin-bottom: 12px; padding:10px 12px;">
+                <div class="card-heading" style="margin-bottom: 6px;">
+                  <div>
+                    <p class="eyebrow" style="margin:0 0 2px 0;">DATA HUB STORAGE LIFECYCLE</p>
+                    <h2 style="margin:0; font-size:13px; color:var(--text-primary);">90-Day Retention &amp; Cleanup</h2>
+                  </div>
+                  <span id="retentionStatusBadge" class="status warning">⚠️ 28 PENDING ALERTS</span>
+                </div>
+
+                <!-- Single-Row Flex Metrics Strip -->
+                <div class="ret-metrics-strip" style="display:flex; align-items:center; justify-content:space-between; background:var(--bg-base); border:1px solid var(--border-dim); border-radius:6px; padding:6px 10px; margin-bottom:8px; font-size:11px;">
+                  <div style="display:flex; flex-direction:column; align-items:center;">
+                    <span style="font-size:8px; color:var(--muted); text-transform:uppercase;">Pending</span>
+                    <span id="retMetricPending" style="font-size:12px; font-weight:700; color:var(--amber); font-family:var(--font-mono);">28</span>
+                  </div>
+                  <div style="width:1px; height:20px; background:var(--bg-hover);"></div>
+                  <div style="display:flex; flex-direction:column; align-items:center;">
+                    <span style="font-size:8px; color:var(--muted); text-transform:uppercase;">Size</span>
+                    <span id="retMetricPendingSize" style="font-size:11px; font-weight:700; color:var(--amber); font-family:var(--font-mono);">272.9 GB</span>
+                  </div>
+                  <div style="width:1px; height:20px; background:var(--bg-hover);"></div>
+                  <div style="display:flex; flex-direction:column; align-items:center;">
+                    <span style="font-size:8px; color:var(--muted); text-transform:uppercase;">Kept</span>
+                    <span id="retMetricKept" style="font-size:12px; font-weight:700; color:var(--green-ok); font-family:var(--font-mono);">5</span>
+                  </div>
+                  <div style="width:1px; height:20px; background:var(--bg-hover);"></div>
+                  <div style="display:flex; flex-direction:column; align-items:center;">
+                    <span style="font-size:8px; color:var(--muted); text-transform:uppercase;">Freed</span>
+                    <span id="retMetricFreed" style="font-size:11px; font-weight:700; color:var(--blue-electric); font-family:var(--font-mono);">0 MB</span>
+                  </div>
+                </div>
+
+                <!-- Bulk Actions & Filters -->
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
+                  <div style="display:flex; gap:3px;">
+                    <button type="button" id="retFilterPendingBtn" class="dl-preset-pill active" style="font-size:9px; padding:2px 6px;">⚠️ Alerts</button>
+                    <button type="button" id="retFilterAllBtn" class="dl-preset-pill" style="font-size:9px; padding:2px 6px;">All Dates</button>
+                  </div>
+                  <div style="display:flex; gap:4px;">
+                    <button type="button" id="retBulkKeepBtn" class="btn-micro" style="color:var(--green-ok); border-color:color-mix(in srgb, var(--green-ok) 30%, transparent); font-size:10px; padding:2px 6px;" title="Keep all pending dates in NAS">✓ Keep All</button>
+                    <button type="button" id="retBulkDeleteBtn" class="btn-micro" style="color:var(--red-alert); border-color:color-mix(in srgb, var(--red-alert) 30%, transparent); font-size:10px; padding:2px 6px;" title="Delete all pending dates from NAS">✕ Delete All</button>
+                    <button type="button" id="retScanBtn" class="btn-micro" style="padding:2px 5px;" title="Rescan NAS dates and ages">🔄</button>
+                  </div>
+                </div>
+
+                <!-- Retention Dates Interactive Table -->
+                <div class="table-wrap" style="max-height:280px; overflow-y:auto; border:1px solid var(--border-dim); border-radius:6px;">
+                  <table style="width:100%; border-collapse:collapse; font-size:10px;">
+                    <thead style="position:sticky; top:0; background:var(--bg-base); z-index:2;">
+                      <tr>
+                        <th style="padding:4px 6px; text-align:left;">Date</th>
+                        <th style="padding:4px 6px; text-align:center;">Age</th>
+                        <th style="padding:4px 6px; text-align:right;">Raw</th>
+                        <th style="padding:4px 6px; text-align:right;">Proc</th>
+                        <th style="padding:4px 6px; text-align:center;">Status</th>
+                        <th style="padding:4px 6px; text-align:center;">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="retentionTableBody">
+                      <tr><td colspan="6" class="empty" style="text-align:center; padding:12px;">Loading retention lifecycle records…</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+        </section>
+
+        <!-- TAB 2 · UNIFIED INTENSITY MODULE -->
+        <section id="analysisWindow" class="window-pane hidden" hidden>
+          <!-- Compact Mode Header -->
+          <div class="ui-panel-subbar">
+            <span class="ui-subbar-dot"></span>
+            <span class="ui-subbar-title">VIIRS DNB · Daily Swath Pass</span>
+            <button type="button" id="intensityModeDailyBtn" class="int-seg-btn is-active" style="display:none;" hidden aria-hidden="true">Daily Swath Pass</button>
+          </div>
+
+          <!-- 1. TEMPORAL DATE EXPLORER -->
+          <section class="card ui-pro-card" id="intensityTemporalCard" style="margin-bottom:10px;">
+            <div class="card-heading" style="margin-bottom:8px;">
+              <div>
+                <p class="eyebrow" style="margin:0 0 2px 0;">01 · TEMPORAL</p>
+                <h3 style="margin:0; font-size:13px; font-weight:600; color:var(--text);">Observation Date</h3>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span id="intensityDatesCount" class="status">20 NIGHTS</span>
+                <button type="button" id="intensityLatestBtn" class="btn-micro ui-pill-btn" title="Jump to latest available date">Latest</button>
+              </div>
+            </div>
+
+            <!-- Date Indicator Pill with Calendar Trigger & Stepper Controls -->
+            <div class="intensity-date-bar">
+              <button type="button" id="intensityPrevDateBtn" class="intensity-stepper-btn" title="Previous Date" aria-label="Previous Date">
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"/></svg>
+              </button>
+              <button type="button" id="intensityDatePillBtn" class="intensity-date-pill-btn" title="Click to toggle Observation Calendar">
+                <svg class="cal-btn-svg" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M5 1.5v2.5M11 1.5v2.5M2 6.5h12"/></svg>
+                <span id="intensitySelectedDatePill" class="intensity-date-text mono">2026-11-22 · NOAA-21</span>
+                <span class="intensity-cal-badge">CAL</span>
+              </button>
+              <button type="button" id="intensityNextDateBtn" class="intensity-stepper-btn" title="Next Date" aria-label="Next Date">
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg>
+              </button>
+            </div>
+            <!-- Hidden native select for backward compatibility -->
+            <select id="intensityDateSelect" style="display:none;" hidden aria-hidden="true">
+              <option value="">Loading processed dates…</option>
+            </select>
+
+            <!-- Collapsible Mini Calendar Container (collapsed by default for above-the-fold radiance tiers) -->
+            <details id="intensityCalendarDetails" class="intensity-calendar-details" style="margin-bottom:6px;">
+              <summary class="cal-summary-header">
+                <span style="display:flex; align-items:center; gap:6px;">
+                  <span class="cal-chevron">▾</span>
+                  <span style="font-weight:600; letter-spacing:0.3px;">OBSERVATION CALENDAR</span>
+                </span>
+                <span id="calCollapseDateBadge" class="status ui-date-chip">2026-11-22</span>
+              </summary>
+
+              <!-- Mini Calendar -->
+              <div class="intensity-calendar" id="intensityCalendar" style="margin-top:6px;">
+                <div class="cal-header">
+                  <button type="button" id="calPrevMonthBtn" class="cal-nav-btn" title="Previous month" aria-label="Previous month">
+                    <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3L5 8l5 5"/></svg>
+                  </button>
+                  <span id="intensityCalendarMonth" class="cal-month-label">November 2026</span>
+                  <button type="button" id="calNextMonthBtn" class="cal-nav-btn" title="Next month" aria-label="Next month">
+                    <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3l5 5-5 5"/></svg>
+                  </button>
+                </div>
+                <div class="cal-weekdays">
+                  <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+                </div>
+                <div class="cal-grid" id="intensityCalendarGrid">
+                  <!-- Dynamically populated -->
+                </div>
+                <div class="cal-legend">
+                  <span class="cal-legend-item"><span class="cal-dot cal-dot-noaa20"></span> NOAA-20</span>
+                  <span class="cal-legend-item"><span class="cal-dot cal-dot-noaa21"></span> NOAA-21</span>
+                  <span class="cal-legend-item"><span class="cal-dot cal-dot-both"></span> Both</span>
+                </div>
+              </div>
+            </details>
+
+            <!-- Shown when the selected night was processed before NASA published its cloud masks (filled by app.js: updateCloudNotice) -->
+            <div id="intensityCloudNotice" class="cloud-notice" hidden></div>
+
+            <!-- Selected Night Info Strip -->
+            <div id="intensityNightInfo" class="intensity-night-info" style="margin-top:6px;"></div>
+
+            <!-- Raw DNB layer toggle -->
+            <label id="rawDnbLayerRow" style="display:flex; align-items:center; gap:7px; margin:6px 0 4px 0; padding:4px 8px; border:1px solid var(--border-mid); border-radius:4px; background:color-mix(in srgb, var(--bg-card) 60%, transparent); cursor:pointer;" title="Show the raw VIIRS DNB for the selected night: no cloud, moonlight or quality filtering.">
+              <input type="checkbox" id="intensityToggleRawDnb" style="accent-color:var(--amber); width:14px; height:14px; cursor:pointer;">
+              <span style="font-size:11px; color:var(--amber); font-weight:600;">Raw DNB</span>
+              <span class="muted" style="font-size:10px;">unfiltered radiance</span>
+              <span id="rawDnbStatus" class="mono" style="margin-left:auto; font-size:10px; color:var(--muted);"></span>
+            </label>
+
+
+            <div hidden aria-hidden="true"><button type="button" id="intensitySelectMergedBtn"></button><button type="button" id="calMergedBtn"></button></div>
+            <!-- Hidden: preserve old IDs -->
+            <div style="display:none;" hidden aria-hidden="true">
+              <div id="intensityOverpassPanel"></div>
+              <div id="intensityDateChips" class="intensity-date-chips"></div>
+            </div>
+          </section>
+
+          <!-- Calibrated Intensity layer (moved here from the Layers panel) -->
+          <section class="card" id="intensityLayerCard" style="margin-bottom:10px;">
+            <div class="panel-layer-group" style="margin:0;">
+              <!-- Calibrated Intensity Card -->
+              <div class="layer-item-card master-card">
+                <div class="layer-item-main">
+                  <label class="layer-toggle-wrap" title="Toggle Calibrated Intensity Overlay">
+                    <input type="checkbox" id="panelLayerIntensityMaster">
+                    <span class="layer-eye-btn">👁</span>
+                  </label>
+                  <span class="layer-swatch-dot swatch-clusters"></span>
+                  <span class="layer-title-text" style="font-weight:700;">Calibrated Intensity</span>
+                  <span id="panelIntensityTotalBadge" class="status" style="font-size:9px; font-family:var(--font-mono);">100.4k</span>
+                </div>
+
+                <!-- Master Opacity Slider -->
+                <div class="layer-inline-slider-wrap">
+                  <span class="slider-mini-label">Opacity</span>
+                  <input type="range" id="panelIntensityOpacitySlider" class="layer-mini-slider" min="0.1" max="1.0" step="0.05" value="0.9" aria-label="Intensity opacity">
+                  <span id="panelIntensityOpacityVal" class="slider-mini-val mono">90%</span>
+                </div>
+
+                <!-- Tiers Tree -->
+                <div id="panelIntensitySubgroup" class="layer-tiers-tree">
+                  <div class="layer-tier-row">
+                    <label class="tier-toggle-label">
+                      <input type="checkbox" id="panelIntensityLow" checked>
+                      <span class="layer-tier-dot dot-low"></span>
+                      <span class="tier-name">Low (&lt;5 nW)</span>
+                    </label>
+                    <span id="panelCountLow" class="tier-count mono">—</span>
+                  </div>
+                  <div class="layer-tier-row">
+                    <label class="tier-toggle-label">
+                      <input type="checkbox" id="panelIntensityAvg" checked>
+                      <span class="layer-tier-dot dot-avg"></span>
+                      <span class="tier-name">Avg (5–30 nW)</span>
+                    </label>
+                    <span id="panelCountAvg" class="tier-count mono">—</span>
+                  </div>
+                  <div class="layer-tier-row">
+                    <label class="tier-toggle-label">
+                      <input type="checkbox" id="panelIntensityHigh" checked>
+                      <span class="layer-tier-dot dot-high"></span>
+                      <span class="tier-name">High (≥30 nW)</span>
+                    </label>
+                    <span id="panelCountHigh" class="tier-count mono">—</span>
+                  </div>
+                </div>
+                <div class="layer-actions-row">
+                  <button type="button" id="panelIntensityShowAll" class="btn-micro">Show All Tiers</button>
+                  <button type="button" id="panelIntensityHideAll" class="btn-micro">Hide All Tiers</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. RADIANCE TIERS & LAYER CONTROLS -->
+          <section class="card" id="intensityClassificationCard" style="margin-bottom:10px; display:none;" hidden aria-hidden="true">
+            <!-- Hidden: preserve old IDs for JS compatibility -->
+            <div style="display:none;" hidden aria-hidden="true">
+              <span id="intensityOpacityValue">90%</span>
+              <input type="range" id="intensityOpacitySlider" min="0.1" max="1.0" step="0.05" value="0.9">
+              <input type="checkbox" id="intensityToggleDnbRaster">
+              <span id="intensityDnbStatus"></span>
+              <span id="intensityModeBadge"></span>
+              <div id="rowCategoryDnb"></div>
+              <div id="rowCategoryLow"><input type="checkbox" id="intensityToggleLow" checked></div>
+              <div id="rowCategoryAvg"><input type="checkbox" id="intensityToggleAvg" checked></div>
+              <div id="rowCategoryHigh"><input type="checkbox" id="intensityToggleHigh" checked></div>
+              <div id="intensityDistributionBar">
+                <div id="distSegLow"><span id="distPctLow"></span></div>
+                <div id="distSegAvg"><span id="distPctAvg"></span></div>
+                <div id="distSegHigh"><span id="distPctHigh"></span></div>
+              </div>
+              <div id="intensitySynthesisCard">
+                <input type="checkbox" id="layerToggleMerged">
+                <span id="intensityMergedStatus"></span>
+                <details id="intensityMethodologyDrawer"></details>
+              </div>
+            </div>
+          </section>
+
+          <!-- Hidden compatibility elements to support legacy references -->
+          <div style="display:none;" hidden aria-hidden="true">
+            <select id="dnbDateSelect"></select>
+            <p id="dnbDateMeta"></p>
+            <input id="radianceClassFilter" type="range" min="0" max="3" step="1" value="0">
+            <output id="radianceFilterValue"></output>
+            <p id="radianceScaleMeta"></p>
+            <span id="dnbOverlayStatus"></span>
+            <input id="rawDnbToggle" type="checkbox">
+            <input id="cleanDnbToggle" type="checkbox">
+            <input id="candidateLightToggle" type="checkbox">
+            <select id="candidateCloudPolicy"></select>
+            <select id="candidateStatusFilter"></select>
+            <select id="candidateBrightnessFilter"></select>
+            <p id="candidateLightMeta"></p>
+            <input id="cloudMaskToggle" type="checkbox">
+            <input id="qaMaskToggle" type="checkbox">
+            <select id="qaCategory"></select>
+            <p id="qaLayerMeta"></p>
+            <p id="inspectionLayerMeta"></p>
+            <input id="borderLightToggle" type="checkbox">
+            <p id="borderLightMeta"></p>
+            <span id="worldMapCellCount"></span>
+            <span id="worldMapMedian"></span>
+            <span id="worldMapPeak"></span>
+            <span id="worldMapPeakNote"></span>
+            <span id="worldMapNights"></span>
+            <input id="dnbOpacity" type="range">
+            <output id="dnbOpacityValue"></output>
+            <svg id="analysisMap"></svg>
+            <span id="mapStatus"></span>
+            <span id="mapInterpretation"></span>
+            <p id="mapNote"></p>
+            <select id="mapLayer"></select>
+            <button id="refreshMap"></button>
+            <select id="analysisNight"></select>
+            <span id="tableStatus"></span>
+            <input id="tableFilter">
+            <button id="exportTable"></button>
+            <thead id="tableHead"></thead>
+            <tbody id="tableRows"></tbody>
+            <span id="patternStatus"></span>
+            <thead id="patternHead"></thead>
+            <tbody id="patternRows"></tbody>
+            <svg id="radialChart"></svg>
+            <svg id="rankSizeChart"></svg>
+          </div>
+
+        </section>
+
+        <!-- TAB 6 · CHANGE DETECTION WORKSTATION -->
+        <section id="changeWindow" class="window-pane hidden" hidden>
+          <!-- Tactical Command Strip: Title, Status Badge, and Full Dashboard Launcher -->
+          <div class="cd-command-strip">
+            <div class="cd-cs-meta">
+              <span class="cd-pulse-dot"></span>
+              <div class="cd-cs-text">
+                <div class="cd-cs-title">BBOX HEAT-MAP CHANGE DETECTION</div>
+              </div>
+            </div>
+            <button type="button" id="cdOpenBtn" class="cd-dash-launch-btn" title="Open comprehensive scatter plot, region rankings &amp; fade log">
+              <span class="cd-btn-icon">🛰️</span>
+              <span>Nightlight Intelligence Hub</span>
+            </button>
+          </div>
+
+          <!-- SECTION 1: TARGET SCOPE & DYNAMIC BBOX -->
+          <section class="card cd-section-card ui-pro-card" id="cdTargetSection">
+            <div class="card-heading" style="margin-bottom:8px;">
+              <div>
+                <p class="eyebrow" style="margin:0 0 2px 0;">01 · SPATIAL SCOPE</p>
+                <h3 style="margin:0; font-size:13px; font-weight:600; color:var(--text);">Target Site &amp; BBOX</h3>
+              </div>
+              <span id="regionTlBadge" class="status">NO TARGET</span>
+            </div>
+
+            <!-- Segmented Mode Switcher -->
+            <div class="cd-mode-switcher">
+              <button type="button" id="cdModePresetsBtn" class="cd-mode-btn active">
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="2"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2"/></svg>
+                <span id="cdPresetsCountLabel">Presets (20)</span>
+              </button>
+              <button type="button" id="cdModeDrawBtn" class="cd-mode-btn">
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l3.5-8L13 5.5 10.5 13z"/></svg>
+                <span>Custom Draw</span>
+              </button>
+            </div>
+
+            <!-- PANE A: STRATEGIC PRESET SITES -->
+            <div id="cdPanePresets" class="cd-target-pane">
+              <div class="cd-select-row">
+                <select id="aoiTlRegion" aria-label="Monitored region" style="display:none;" hidden aria-hidden="true">
+                  <option value="">Select target AOI…</option>
+                </select>
+                <div id="cdRegionDropdown" class="cd-dd">
+                  <button type="button" id="cdRegionDdBtn" class="cd-dd-trigger" aria-haspopup="listbox" aria-expanded="false">
+                    <svg class="cd-dd-pin" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.5a6 6 0 1 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg>
+                    <span id="cdRegionDdLabel" class="cd-dd-label">Select target AOI…</span>
+                    <svg class="cd-dd-chev" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+                  </button>
+                  <div id="cdRegionDdMenu" class="cd-dd-menu" role="listbox" hidden></div>
+                </div>
+                <button type="button" id="regionTlClear" class="aoi-banner-btn danger cd-clear-btn" title="Clear active target">Clear</button>
+              </div>
+
+              <!-- Dynamic BBOX Sizing Control -->
+              <div class="cd-radius-box">
+                <div class="cd-radius-header">
+                  <span class="cd-radius-label">BBOX RADIUS:</span>
+                  <div class="cd-radius-readout">
+                    <input type="number" id="cdRadiusInput" class="cd-radius-num mono" min="5" max="50" step="5" value="20" aria-label="BBOX radius in km" title="Type radius in km (5–50)">
+                    <span class="cd-radius-unit mono">km</span>
+                    <span id="cdRadiusVal" class="mono cd-radius-val">20 km (1,600 km²)</span>
+                  </div>
+                </div>
+                <div class="cd-radius-pills">
+                  <button type="button" class="cd-radius-pill" data-radius="5">5 km</button>
+                  <button type="button" class="cd-radius-pill" data-radius="10">10 km</button>
+                  <button type="button" class="cd-radius-pill active" data-radius="20">20 km</button>
+                  <button type="button" class="cd-radius-pill" data-radius="50">50 km</button>
+                </div>
+                <input type="range" id="cdRadiusSlider" min="5" max="50" step="5" value="20" class="cd-range-slider">
+              </div>
+              <div class="layer-meta-val" id="regionRadiusNote" style="font-size:10px; line-height:1.4; color:var(--muted); margin:0;"></div>
+            </div>
+
+            <!-- PANE B: CUSTOM DRAWING TOOLS -->
+            <div id="cdPaneDraw" class="cd-target-pane" style="display:none;">
+              <div class="cd-select-row">
+                <select id="aoiTlTool" aria-label="Drawing tool" class="cd-custom-select">
+                  <option value="">Choose drawing tool…</option>
+                  <option value="point">Select Point (Pixel Analysis)</option>
+                  <option value="polygon">Draw Polygon</option>
+                  <option value="rectangle">Draw Rectangle</option>
+                </select>
+                <button type="button" id="aoiTlFinish" class="aoi-banner-btn primary" hidden>Finish</button>
+                <button type="button" id="aoiTlUndo" class="aoi-banner-btn" hidden>Undo</button>
+                <button type="button" id="aoiTlClear" class="aoi-banner-btn danger cd-clear-btn" hidden>Clear</button>
+              </div>
+              <div id="aoiTlHint" class="layer-meta-val" style="font-size:10px; white-space:normal; margin:4px 0; color:var(--muted);"></div>
+              <!-- heat-map build of the drawn area (progress), filled by app.js: cdCustomHeat -->
+              <div id="cdAoiBuild" class="cd-aoi-build" hidden>
+                <div class="cd-aoi-build-t"><span id="cdAoiBuildTxt"></span><b id="cdAoiBuildPct"></b></div>
+                <div class="cd-aoi-build-bar"><i id="cdAoiBuildBar"></i></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 01B: TEMPORAL WINDOW RANGE CALENDAR (REVEALED AFTER AOI SELECT / DRAW) -->
+          <section class="card cd-section-card cd-range-card ui-pro-card" id="cdTemporalRangeSection" style="display:none;" hidden aria-hidden="true">
+            <div class="card-heading" style="margin-bottom:8px;">
+              <div>
+                <p class="eyebrow" style="margin:0 0 2px 0;">02 · TEMPORAL WINDOW</p>
+                <h3 style="margin:0; font-size:13px; font-weight:600; color:var(--text);">Analysis Date Range</h3>
+              </div>
+              <span id="cdDateRangeBadge" class="status">0 NIGHTS</span>
+            </div>
+
+            <!-- Selected Start -> End Endpoint Display -->
+            <div class="cd-range-endpoints">
+              <button type="button" id="cdStartEndpointBtn" class="cd-endpoint-box is-active" title="Pick Start Date">
+                <span class="cd-endpoint-cap">FROM</span>
+                <span id="cdStartDateVal" class="cd-endpoint-date mono">—</span>
+              </button>
+              <span class="cd-endpoint-arrow" aria-hidden="true">➔</span>
+              <button type="button" id="cdEndEndpointBtn" class="cd-endpoint-box" title="Pick End Date">
+                <span class="cd-endpoint-cap">TO</span>
+                <span id="cdEndDateVal" class="cd-endpoint-date mono">—</span>
+              </button>
+              <div class="cd-range-night-pill mono" title="Nights included in range">
+                <span id="cdSelectedDaysCount">0</span><span>N</span>
+              </div>
+            </div>
+
+            <!-- Quick Range Window Presets -->
+            <div class="cd-quick-range-bar" role="group" aria-label="Quick date range presets">
+              <button type="button" class="cd-quick-pill active" data-cd-range="all">All Available</button>
+              <button type="button" class="cd-quick-pill" data-cd-range="14d">Last 14d</button>
+              <button type="button" class="cd-quick-pill" data-cd-range="7d">Last 7d</button>
+              <button type="button" class="cd-quick-pill" data-cd-range="latest">Latest Night</button>
+            </div>
+
+            <!-- Tactical Dual-Date Range Calendar -->
+            <div class="cd-range-cal" id="cdCalendarWrap">
+              <div class="cd-rcal-top">
+                <button type="button" id="cdCalPrevMonth" class="cd-rcal-nav" title="Previous Month">◀</button>
+                <span id="cdCalMonthLabel" class="cd-rcal-month">November 2026</span>
+                <button type="button" id="cdCalNextMonth" class="cd-rcal-nav" title="Next Month">▶</button>
+              </div>
+              <div id="cdCalMonthChips" class="cd-rcal-months-strip" aria-label="Jump to month with data"></div>
+              <div class="cd-rcal-weekdays">
+                <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+              </div>
+              <div id="cdCalGrid" class="cd-rcal-grid"></div>
+              <div id="cdCalGuideNote" class="cd-rcal-guide">Click start date and end date on highlighted days.</div>
+            </div>
+
+            <!-- Explicit Submit Action -->
+            <button type="button" id="cdSubmitAnalysisBtn" class="cd-submit-btn">
+              <svg class="cd-submit-icon" viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M4.5 3.2l8 4.8-8 4.8V3.2z"/></svg>
+              <span id="cdSubmitBtnText">Submit &amp; Run Change Analysis</span>
+            </button>
+          </section>
+
+          <!-- SECTION 2: ANOMALY TELEMETRY & ALERT RADAR -->
+          <section class="card cd-section-card ui-pro-card" id="cdAlertSection">
+            <div class="card-heading" style="margin-bottom:8px;">
+              <div>
+                <p class="eyebrow" style="margin:0 0 2px 0;">03 · HEAT MAP &amp; SPIKES</p>
+                <h3 style="margin:0; font-size:13px; font-weight:600; color:var(--text);">Night Heat Map &amp; Telemetry</h3>
+              </div>
+              <span id="cdBadge" class="status">IDLE</span>
+            </div>
+
+            <!-- Tactical Anomaly Alert Banner -->
+            <div id="cdSpikeAlertBox" class="cd-spike-banner">
+              <div class="cd-spike-content">
+                <div class="cd-spike-header">
+                  <span id="cdSpikeTitle">SPIKE RADAR · red = peak</span>
+                  <label class="cd-spike-toggle-label ui-switch">
+                    <input type="checkbox" id="regionSpikesToggle" checked>
+                    <span class="ui-switch-track"></span>
+                    <span>Overlay</span>
+                  </label>
+                </div>
+                <div id="regionSpikeInfo" class="cd-spike-desc"></div>
+              </div>
+            </div>
+
+            <!-- Multi-Site Threat Counter Strip: removed from the page; kept hidden because change_dashboard.js still fills these ids -->
+            <div hidden aria-hidden="true">
+              <div class="cd-threat-strip" id="cdTiles"></div>
+              <div id="cdMiniNote"></div>
+            </div>
+          </section>
+
+          <!-- SECTION 3: the 'Night by night' heading, the four cards and the peak chart are hidden on purpose (the ids inside are still used by app.js / pixel_change.js, so the markup stays and only the display is off); the Export Suite row below stays visible -->
+          <section class="card cd-section-card" id="cdAnalyticsSection">
+            <div class="card-heading" style="margin-bottom:6px; display:none;" hidden aria-hidden="true">
+              <div>
+                <p class="eyebrow" style="margin:0 0 2px 0;">SECTION 03 · NIGHT BY NIGHT</p>
+                <h3 style="margin:0; font-size:12px; color:var(--text);">Peak Intensity &amp; Clear Nights</h3>
+              </div>
+              <span id="aoiTlBadge" class="status">READY</span>
+            </div>
+
+            <!-- NEW: peak intensity per night + KPIs (filled by pixel_change.js) -->
+            <div id="pcKpis" class="pc-kpis" hidden style="display:none;" aria-hidden="true"></div>
+            <div id="pcPeakChart" class="pc-peakchart" hidden style="display:none;" aria-hidden="true"></div>
+            <div id="cdOldAnalytics" hidden style="display:none;" aria-hidden="true">
+            <!-- Metric Selector Dropdown -->
+            <div style="margin-bottom:6px;">
+              <select id="aoiTlMetric" aria-label="Metric" class="cd-custom-select" style="width:100%;">
+                <option value="mean_all">Average brightness (nW/cm²/sr)</option>
+                <option value="total_est">Estimated total light flux</option>
+                <option value="lit_density">Lit area share (%)</option>
+                <option value="max">Peak radiance (nW/cm²/sr)</option>
+                <option value="high">High-intensity active cells</option>
+              </select>
+            </div>
+
+            <!-- Radiance Trend Chart -->
+            <div id="aoiTlChart" class="aoi-tl-chart" style="height:125px; margin-bottom:8px;"></div>
+
+            <!-- Structured 2x2 KPI Intelligence Deck -->
+            <div id="cdKpiGrid" class="cd-kpi-grid">
+              <div class="cd-kpi-card">
+                <span class="cd-kpi-label">Current Radiance</span>
+                <strong id="cdKpiCurrent" class="mono cd-kpi-val cyan">—</strong>
+                <span id="cdKpiChange" class="mono cd-kpi-sub">vs Baseline</span>
+              </div>
+              <div class="cd-kpi-card">
+                <span class="cd-kpi-label">Peak Radiance</span>
+                <strong id="cdKpiPeak" class="mono cd-kpi-val rose">—</strong>
+                <span id="cdKpiPeakDate" class="mono cd-kpi-sub">Max Spot</span>
+              </div>
+              <div class="cd-kpi-card">
+                <span class="cd-kpi-label">Lit Coverage</span>
+                <strong id="cdKpiLitShare" class="mono cd-kpi-val amber">—</strong>
+                <span id="cdKpiLitCells" class="mono cd-kpi-sub">Active Cells</span>
+              </div>
+              <div class="cd-kpi-card">
+                <span class="cd-kpi-label">Data Quality</span>
+                <strong id="cdKpiObsShare" class="mono cd-kpi-val emerald">—</strong>
+                <span id="cdKpiSatellite" class="mono cd-kpi-sub">Satellite Pass</span>
+              </div>
+            </div>
+
+            <!-- Toggles & Options Row -->
+            <div class="cd-toggles-row">
+              <label class="cd-toggle-label" title="Keep natural surroundings visible">
+                <input type="checkbox" id="aoiTlFocus">
+                <span>Focus Mask</span>
+              </label>
+              <label class="cd-toggle-label" title="Apply QA cloud/moonlight quality filters">
+                <input type="checkbox" id="regionTlProcessed">
+                <span>Quality Masked</span>
+              </label>
+            </div>
+
+            </div>
+
+            <!-- Export Suite -->
+            <div class="cd-export-bar cd-export-grid">
+              <button type="button" id="cdExportCsvBtn" class="cd-export-btn" title="Download the peak-intensity table (every night: status, peak nW and where, mean, lit pixels, flag)">
+                <span>📥</span> Peak table CSV
+              </button>
+              <button type="button" id="cdExportGeoJsonBtn" class="cd-export-btn" title="Download the new spikes as GeoJSON points (location, date, before / after nW)">
+                <span>🗺️</span> Spikes GeoJSON
+              </button>
+              <button type="button" id="cdExportPngBtn" class="cd-export-btn" title="Download BBOX visual snapshot as lossless PNG">
+                <span>🖼️</span> Export PNG
+              </button>
+              <button type="button" id="cdExportJpegBtn" class="cd-export-btn" title="Download BBOX visual snapshot as JPEG">
+                <span>📷</span> Export JPEG
+              </button>
+            </div>
+
+            <!-- Hidden compatibility containers -->
+            <div style="display:none;" hidden aria-hidden="true">
+              <button type="button" id="aoiTlPlay"></button>
+              <input type="range" id="aoiTlSlider" min="0" max="0" value="0">
+              <span id="aoiTlDate"></span>
+              <section id="regionTimelineCard"></section>
+              <section id="areaAnalysisSection"></section>
+              <div id="regionTlHintSlot"></div>
+              <div id="regionTlResultSlot"></div>
+              <div id="aoiTlResult"></div>
+              <div id="aoiTlReadout"></div>
+              <div id="aoiTlNote"></div>
+            </div>
+          </section>
+        </section>
+
+        <!-- TAB · ECONOMIC BOOM (Asia, VJ146A4 annual 2019-2025) -->
+        <section id="economicBoomWindow" class="window-pane hidden" hidden>
+          <section class="card" id="ebStatusCard">
+            <div class="eb-head"><div><p class="eyebrow">VJ146A4 · NEARNADIR SNOW-FREE · ASIA</p><h2>Economic Boom</h2></div><span id="ebBadge" class="status">LOADING</span></div>
+            <p class="eb-foot">Nighttime-light growth as a proxy for economic activity (not a direct measure).</p>
+            <div id="ebNotReady" class="eb-note" hidden></div>
+          </section>
+          <section class="card" id="ebLayerCard">
+            <div class="eb-head"><h3>Map layer</h3><span id="ebBreaks" class="eb-mono"></span></div>
+            <div class="eb-seg" id="ebLayerSeg" role="radiogroup" aria-label="Economic Boom layer"></div>
+            <div class="eb-seg small" id="ebYearSeg" role="radiogroup" aria-label="Year"></div>
+            <label class="eb-row">Opacity <input type="range" id="ebOpacity" min="0" max="1" step="0.05" value="0.8"><span id="ebOpacityVal" class="eb-mono">80%</span></label>
+            <div class="eb-sub">Base map</div>
+            <div class="eb-seg small" id="ebBaseSeg"><button type="button" data-base="osm" class="on">OpenStreetMap</button><button type="button" data-base="dark">Dark</button></div>
+            <div class="eb-sub">Compare years</div>
+            <label class="eb-row eb-check"><input type="checkbox" id="ebSwipeChk"> Swipe compare</label>
+            <div class="eb-row" id="ebSwipeBox" hidden><select id="ebYearA" aria-label="Left year"></select><span class="eb-mono">◀ swipe ▶</span><select id="ebYearB" aria-label="Right year"></select></div>
+            <label class="eb-row eb-check"><input type="checkbox" id="ebFlareChk"> Show removed gas-flare pixels</label>
+            <div id="ebLegend" class="eb-legend"></div>
+            <div class="eb-sub">Zoom to hotspot</div>
+            <div id="ebHotspots" class="eb-chips"></div>
+          </section>
+          <section class="card">
+            <div class="eb-head"><h3 id="ebTopTitle">Top 20 nighttime-light growth</h3>
+              <div class="eb-seg small" id="ebLevelSeg"><button type="button" data-lvl="adm1" class="on">States / provinces</button><button type="button" data-lvl="adm0">Countries</button></div></div>
+            <div class="eb-row eb-focus"><label>Focus <select id="ebFocus" aria-label="Region focus"></select></label><label>Show <select id="ebTopN" aria-label="How many"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option><option value="100">100</option><option value="0">All</option></select></label><button type="button" class="btn-micro" id="ebClearHl" title="Remove the location pin and bbox from the map">Clear pin</button></div>
+            <div class="eb-seg small" id="ebRankSeg"><button type="button" data-rank="combined" class="on">Combined</button><button type="button" data-rank="abs">Absolute</button><button type="button" data-rank="pct">% growth</button></div>
+            <div id="ebTopChart" class="eb-chart"></div>
+            <p class="eb-foot" id="ebTopNote"></p>
+          </section>
+          <section class="card">
+            <div class="eb-head"><h3>Asia: nighttime light by Jenks class</h3></div>
+            <div id="ebYearChart" class="eb-chart"></div>
+          </section>
+          <section class="card">
+            <div class="eb-head"><h3>Figures</h3></div>
+            <div class="eb-chips"><a class="btn-micro" id="ebFigOverview" href="/outputs/economic_boom/fig_asia_overview.png" target="_blank" rel="noopener">Asia overview ↗</a>
+              <a class="btn-micro" id="ebFigHotspots" href="/outputs/economic_boom/fig_hotspots.png" target="_blank" rel="noopener">Hotspot insets ↗</a>
+              <a class="btn-micro" href="/outputs/economic_boom/adm1_stats.csv" download>ADM1 CSV ↓</a>
+              <a class="btn-micro" href="/outputs/economic_boom/adm0_stats.csv" download>ADM0 CSV ↓</a></div>
+          </section>
+          <details class="card eb-method"><summary>Methodology</summary>
+            <ol>
+              <li><b>Input:</b> VJ146A4 annual Black Marble tiles (NOAA-20), layer <code>NearNadir_Composite_Snow_Free</code>, 2019-2025, 160 tiles per year.</li>
+              <li><b>Cleaning:</b> fill values removed, quality flag = 0 only, land/coastal pixels only, inside Asian country polygons (Natural Earth), radiance &lt; 0.5 nW/cm²/sr not lit, gas-flare heuristic in oil/gas provinces (removed pixels can be viewed with the QA checkbox).</li>
+              <li><b>Trend:</b> per pixel Mann-Kendall and Sen's slope over 7 years; relative slope = slope / mean radiance (% per year), capped at ±100 %/yr. Dark-but-observed years count as 0. <b>Strong</b> p &lt; 0.05, <b>weak</b> 0.05 ≤ p &lt; 0.10, p ≥ 0.10 not shown. Pixels dark in 2019 and lit in 2025 are a separate <b>newly lit</b> class.</li>
+              <li><b>Classes:</b> light classes use 3 Jenks natural breaks on log radiance (~1 M-pixel sample per year, pooled). Trend Low/Mid/High use Jenks breaks on the relative slope of the significant increasing pixels.</li>
+              <li><b>Regions:</b> sum of light, class shares, absolute and % change, mean relative Sen slope for each country and state/province. Ranking only includes regions with ≥ 500 lit pixels in 2019 and 2019 total light above the 25th percentile; lists by absolute growth, % growth and combined rank (average of both ranks, default). First-year mean radiance &lt; 1 nW is flagged low-base growth.</li>
+              <li><b>Map:</b> pre-built XYZ tiles (not the raw raster); unlit and non-significant pixels are transparent. Layers show 2019 and 2025 classes and the growth trend classes.</li>
+            </ol>
+          </details>
+        </section>
+      </div>
+    </aside>
+
+    <!-- D. Map area (fills entire remaining space) -->
+    <div class="gis-map-container">
+      <!-- Floating AOI Polygon Drawing Banner on Map -->
+      <div id="aoiDrawBanner" class="aoi-draw-banner" style="display:none;">
+        <span class="aoi-draw-pulse"></span>
+        <span id="aoiDrawBannerText" style="flex:1;">✏️ <strong>POLYGON AOI DRAWING:</strong> Click on the map to add vertices. Double-click or click initial vertex to close polygon.</span>
+        <div style="display:flex; gap:6px;">
+          <button type="button" id="aoiDrawDoneBtn" class="aoi-banner-btn primary">✓ Complete Polygon</button>
+          <button type="button" id="aoiDrawCancelBtn" class="aoi-banner-btn danger">✕ Cancel</button>
+        </div>
+      </div>
+
+      <div id="worldMap" class="world-map" role="application" aria-label="Interactive India border and Indian Ocean map with satellite imagery, NOAA-21 night-light cells, and India boundary"></div>
+
+      <!-- Floating Map Overlays (Top-left status banners hidden per user request) -->
+      <div class="map-overlay-top-left" style="display: none;" hidden aria-hidden="true">
+        <span id="worldMapStatus" class="status">STARTING MAP</span>
+        <p id="candidateMapStatus" class="map-date-meta" aria-live="polite">Loading unverified light candidates…</p>
+      </div>
+
+      <div id="mapCtrlStash" hidden>
+<div id="mapSearchWrap" class="map-search-wrap">
+          <button id="mapSearchBtn" class="map-tool-button map-icon-btn" title="Search places" aria-label="Search places" aria-expanded="false"><svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+          <div id="mapSearchPanel" class="map-search-panel" hidden>
+            <input id="mapSearchInput" type="search" placeholder="Search place (offline gazetteer)…" autocomplete="off" spellcheck="false" aria-label="Search places">
+            <ul id="mapSearchResults" role="listbox" aria-label="Search results"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Intensity Details HUD (Visible ONLY when Intensity layer is active) -->
+      <div id="intensityMapHud" class="intensity-map-hud" role="region" aria-label="Radiance Intensity Details">
+        <div class="intensity-hud-header">
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span class="intensity-hud-pulse"></span>
+            <span class="intensity-hud-title">RADIANCE TELEMETRY</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:5px;">
+            <span id="intensityHudDateBadge" class="status success" style="font-size:9px; padding:1px 6px;">2026-11-12</span>
+            <button id="intensityHudOpenPanelBtn" class="hud-tool-btn" type="button" title="Open Intensity Analytics in Sidebar">📊</button>
+            <button id="intensityHudCollapseBtn" class="hud-tool-btn" type="button" title="Minimize / Expand details">▾</button>
+          </div>
+        </div>
+
+        <div id="intensityHudBody" class="intensity-hud-body">
+          <div class="intensity-hud-grid">
+            <div class="intensity-hud-metric">
+              <span class="metric-lbl">ACTIVE CELLS</span>
+              <strong id="intensityHudCells" class="metric-val mono">—</strong>
+            </div>
+            <div class="intensity-hud-metric">
+              <span class="metric-lbl">TYPICAL (MED)</span>
+              <strong id="intensityHudMedian" class="metric-val mono" style="color:var(--amber);">—</strong>
+            </div>
+            <div class="intensity-hud-metric">
+              <span class="metric-lbl">PEAK RADIANCE</span>
+              <strong id="intensityHudPeak" class="metric-val mono" style="color:var(--red-alert);">—</strong>
+            </div>
+          </div>
+
+          <div class="intensity-hud-strip">
+            <div class="hud-tier-pill low" title="Low Intensity: 0.5 – <5.0 nW">
+              <span class="hud-pill-dot" style="background:var(--blue-electric);"></span>
+              <span class="hud-pill-name">Low:</span>
+              <span id="intensityHudCountLow" class="hud-pill-count mono">—</span>
+            </div>
+            <div class="hud-tier-pill avg" title="Average Intensity: 5.0 – <30.0 nW">
+              <span class="hud-pill-dot" style="background:var(--amber);"></span>
+              <span class="hud-pill-name">Avg:</span>
+              <span id="intensityHudCountAvg" class="hud-pill-count mono">—</span>
+            </div>
+            <div class="hud-tier-pill high" title="High Intensity: ≥30.0 nW">
+              <span class="hud-pill-dot" style="background:var(--red-alert);"></span>
+              <span class="hud-pill-name">High:</span>
+              <span id="intensityHudCountHigh" class="hud-pill-count mono">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom-Left Legend Button & Popover Drawer commented out per user request -->
+      <!--
+      <div id="mapLegendContainer" class="map-legend-container">
+        <div id="mapLegendDrawer" class="map-legend-drawer" style="display:none;">
+          <div class="map-legend-header">
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span style="font-size:12px;">📊</span>
+              <strong style="font-size:11px; color:var(--text-primary); letter-spacing:0.4px;">VIIRS RADIANCE SCALE</strong>
+            </div>
+            <button id="mapLegendCloseBtn" type="button" class="btn-micro" title="Close Legend">✕</button>
+          </div>
+          <div class="map-legend-items">
+            <div class="legend-scale-row" data-cat="low">
+              <span class="legend-swatch" style="background:var(--blue-electric); box-shadow:none;"></span>
+              <div class="legend-meta">
+                <div class="legend-lbl"><strong>Low:</strong> &lt;5.0 nW/cm²/sr</div>
+                <div class="legend-sub">Rural settlements, peripheral fringes</div>
+              </div>
+            </div>
+            <div class="legend-scale-row" data-cat="average">
+              <span class="legend-swatch" style="background:var(--amber); box-shadow:none;"></span>
+              <div class="legend-meta">
+                <div class="legend-lbl"><strong>Average:</strong> 5.0 – 30.0 nW/cm²/sr</div>
+                <div class="legend-sub">Towns, highways, suburban commerce</div>
+              </div>
+            </div>
+            <div class="legend-scale-row" data-cat="high">
+              <span class="legend-swatch" style="background:var(--red-alert); box-shadow:none;"></span>
+              <div class="legend-meta">
+                <div class="legend-lbl"><strong>High:</strong> ≥30.0 nW/cm²/sr</div>
+                <div class="legend-sub">Metropolitan cores, ports, industrial flares</div>
+              </div>
+            </div>
+            <div class="legend-scale-row" data-cat="merged">
+              <span class="legend-swatch dashed" style="border:2px dashed var(--amber); background:transparent;"></span>
+              <div class="legend-meta">
+                <div class="legend-lbl" style="color:var(--amber);"><strong>12-Day Synthesis</strong></div>
+                <div class="legend-sub">Multi-night cloud-cleared persistent baseline</div>
+              </div>
+            </div>
+          </div>
+          <div class="legend-dnb-block">
+            <div class="legend-lbl"><strong>DNB night lights · brightness density</strong></div>
+            <div class="legend-dnb-bar" style="background:var(--orange);"></div>
+            <div class="legend-dnb-ticks">
+              <span style="left:0%">2</span><span style="left:23%">5</span><span style="left:43%">10</span><span style="left:80%">30</span><span style="left:100%">100+</span>
+            </div>
+            <div class="legend-sub" style="margin-top:12px;">nW·cm⁻²·sr⁻¹, log scale · black = &lt;2 nW / no data</div>
+            <div class="legend-sub" style="margin-top:4px; display:flex; gap:8px; align-items:center;">
+              <span><i style="display:inline-block;width:8px;height:8px;background:var(--blue-electric);border-radius:2px;margin-right:3px;"></i>cloud-filtered</span>
+              <span><i style="display:inline-block;width:8px;height:8px;background:var(--red-alert);border-radius:2px;margin-right:3px;"></i>quality-filtered</span>
+            </div>
+          </div>
+          <div class="map-legend-footer">
+            <span class="muted" style="font-size:9px;">Units: nW·cm⁻²·sr⁻¹ · NOAA VIIRS DNB</span>
+          </div>
+        </div>
+
+        <button id="mapLegendToggleBtn" type="button" class="map-legend-toggle-btn tactical-l-btn" title="Radiance Scale & Classification (L)">
+          <span class="tactical-l-badge">L</span>
+          <span class="tactical-l-label">Scale</span>
+          <span id="mapLegendArrow" class="legend-arrow">▴</span>
+        </button>
+      </div>
+      -->
+
+      <!-- Bottom-left overlays hidden per user request: DNB layer moved inside Layer Toggle, drag-pan note removed -->
+      <div class="map-overlay-bottom-left" style="display:none;" hidden aria-hidden="true">
+        <div class="map-layer-buttons" role="group" aria-label="Map layer visibility">
+          <button id="gangaExpresswayLayerButton" class="map-layer-button" type="button" aria-pressed="false" disabled style="display:none" hidden aria-hidden="true"><span class="layer-button-swatch ganga" aria-hidden="true"></span><span>Ganga Expressway</span></button>
+          <button id="dnbLayerButton" class="map-layer-button" type="button" aria-pressed="false" disabled style="display:none" hidden aria-hidden="true"><span class="layer-button-swatch dnb" aria-hidden="true"></span><span>DNB layer: Loading…</span></button>
+        </div>
+        <span class="map-stage-note" style="display:none;">Drag to pan · scroll to zoom · click a cell for detail</span>
+      </div>
+
+      <!-- Temporal Intelligence Deck (GeoInt-style compact 54px dock) -->
+      <div id="datasetTimelineBar" class="gis-timeline-bar temporal-intelligence-deck compact-deck geoint-timeline-dock is-open" role="region" aria-label="Dataset Nightly Timeline">
+        <!-- 1. Row 1: Unified Command & Analytics Strip -->
+        <div class="temporal-deck-header compact-header">
+          <div class="temporal-deck-left">
+            <span class="temporal-brand-icon">✦</span>
+            <span class="temporal-deck-title">TIMELINE</span>
+            <div class="temporal-mode-pills" role="radiogroup" aria-label="Mode">
+              <button id="timelineDailyBtn" class="temporal-mode-pill active" type="button" title="Daily Overpass">Daily</button>
+              <button id="timelineMergedBtn" class="temporal-mode-pill" type="button" title="12-Day Synthesis Composite">12-Day</button>
+            </div>
+            <div class="temporal-stepper-group">
+              <button id="datasetTimelinePrev" class="temporal-step-btn" type="button" title="Previous (-1D)" aria-label="Previous night">⏮</button>
+              <button id="datasetTimelinePlay" class="temporal-play-btn" type="button" title="Play timelapse" aria-label="Play timelapse">
+                <svg class="ge-play-icon" viewBox="0 0 24 24" width="10" height="10" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <span id="datasetTimelinePlayText" class="play-label">Play</span>
+              </button>
+              <button id="datasetTimelineNext" class="temporal-step-btn" type="button" title="Next (+1D)" aria-label="Next night">⏭</button>
+            </div>
+
+            <!-- Timeline Playback Speed Controls: GeoInt ms box + 0.5x/1x/2x -->
+            <div class="geoint-ms-box" title="Playback step interval (ms)">
+              <input type="number" id="timelineSpeedMsInput" min="250" max="10000" step="250" value="2500" aria-label="Playback interval in milliseconds">
+              <span>ms</span>
+            </div>
+            <div class="temporal-speed-group" role="radiogroup" aria-label="Playback Speed">
+              <button type="button" class="speed-pill-btn" data-speed="0.5" title="0.5x Speed (Slow)">.5x</button>
+              <button type="button" class="speed-pill-btn active" data-speed="1" title="1x Normal Speed (Default)">1x</button>
+              <button type="button" class="speed-pill-btn" data-speed="2" title="2x Speed (Fast)">2x</button>
+            </div>
+          </div>
+
+          <div class="temporal-meta-chips compact-meta">
+            <div class="temporal-meta-chip date-chip-active" title="Selected Observation Date">
+              <span id="datasetTimelineDate" class="meta-val mono">2026-11-16</span>
+            </div>
+            <div class="temporal-meta-chip moon-chip" id="temporalMoonBadge" title="Lunar Illumination">
+              <span class="meta-icon" id="temporalMoonIcon">🌔</span>
+              <span class="meta-val mono" id="temporalMoonText">78%</span>
+            </div>
+            <div class="temporal-meta-chip cloud-chip" id="temporalCloudBadge" title="Cloud Occlusion">
+              <span class="meta-dot qa-green" id="temporalCloudDot"></span>
+              <span class="meta-val mono" id="temporalCloudText">8%</span>
+            </div>
+            <div class="temporal-meta-chip sat-chip" title="Satellite Platform">
+              <span class="meta-val mono" id="temporalPlatformText">🛰 N21</span>
+            </div>
+          </div>
+
+          <div class="temporal-header-actions compact-actions">
+            <div class="ge-timeline-layer-toggles" role="group" aria-label="Layers">
+              <label class="timeline-layer-pill intensity-pill" title="Toggle Intensity">
+                <input type="checkbox" id="timelineToggleIntensity" checked>
+                <span class="pill-dot intensity-dot"></span>
+                <span class="pill-text">Intensity</span>
+              </label>
+              <label class="timeline-layer-pill dnb-pill" title="Toggle DNB">
+                <input type="checkbox" id="timelineToggleDnb" checked>
+                <span class="pill-dot dnb-dot"></span>
+                <span class="pill-text">DNB</span>
+              </label>
+            </div>
+            <button id="timelineResetBtn" class="temporal-step-btn" type="button" title="Reset timeline: all nights, newest night" aria-label="Reset timeline">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+            </button>
+            <button id="timelineSpanBtn" class="temporal-step-btn" type="button" title="Showing all nights - click to show only the last 6 days" aria-label="Timeline range: last 6 days or all nights" style="width:auto; padding:0 8px; font-size:10px;">All</button>
+            <span id="datasetTimelineCounter" class="ge-timeline-counter mono">20/20</span>
+            <button id="timelineCloseBtn" class="ge-timeline-close-btn" type="button" title="Minimize timeline" aria-label="Minimize">✕</button>
+          </div>
+        </div>
+
+        <!-- 2. Row 2: Integrated Sparkline & Date Track Strip -->
+        <div class="temporal-integrated-strip">
+          <div class="sparkline-mini-bar">
+            <span class="sparkline-title">RADIANCE TREND (nW)</span>
+            <span id="sparklinePeakNote" class="sparkline-peak mono">Peak: 55.0 nW</span>
+          </div>
+          <div class="temporal-sparkline-wrap compact-wrap" id="temporalSparklineWrap">
+            <svg id="temporalSparklineSvg" class="temporal-sparkline-svg" viewBox="0 0 800 24" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="sparklineGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.4"/>
+                  <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.0"/>
+                </linearGradient>
+              </defs>
+              <path id="temporalSparklineArea" fill="url(#sparklineGrad)" d="M0,24 L800,24 Z"/>
+              <path id="temporalSparklinePath" fill="none" stroke="#65a2f5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M0,20 L800,20"/>
+              <g id="temporalSparklinePoints"></g>
+            </svg>
+          </div>
+          <div id="temporalDateChipsTrack" class="temporal-date-chips-track compact-track"></div>
+        </div>
+
+        <!-- Hidden continuous fallback range input & badges for sync -->
+        <div class="ge-scrubber-container" style="display: none;" hidden aria-hidden="true">
+          <div class="ge-slider-track-wrap">
+            <div id="timelineProgressFill" class="ge-scrubber-fill" style="width: 100%;"></div>
+            <input id="datasetTimelineSlider" type="range" min="0" max="11" value="11" step="1" aria-label="Dataset timeline date slider">
+          </div>
+          <div id="datasetTimelineTicks" class="timeline-ticks ge-ticks"></div>
+          <span id="datasetTimelineBadge"></span>
+        </div>
+      </div>
+
+      <!-- Bottom-right caption overlay removed per user request -->
+      <div class="map-overlay-bottom-right" style="display: none;" hidden aria-hidden="true">
+        <div class="world-map-caption">
+          <span><i class="map-key dnb"></i>DNB radiance</span>
+          <span><i class="map-key satellite"></i>Satellite</span>
+          <span><i class="map-key night"></i>Intensity clusters</span>
+          <span><i class="map-key india"></i>India boundary</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- E. Bottom status bar (about 24px, monospace) -->
+  <footer class="gis-statusbar">
+    <div class="statusbar-left">
+      <button id="statusbarDiagBtn" class="statusbar-diag-btn" type="button" title="Open System &amp; Map Diagnostics">
+        <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 8h3l2-4.5 3 9 2-4.5h3"/></svg>
+        <span>Diagnostics</span>
+        <span id="statusbarDiagCount" class="statusbar-diag-count">0</span>
+      </button>
+      <span id="statusDataMeta" hidden aria-hidden="true"></span>
+    </div>
+    <div class="statusbar-center">
+      <button id="statusbarTimelinePill" class="statusbar-timeline-pill" type="button" title="Toggle Temporal Intelligence Deck" aria-expanded="true">
+        <span class="pill-clock-icon">⏱</span>
+        <span id="statusbarTimelineLabel" class="pill-label">—</span>
+        <span id="statusbarTimelineArrow" class="pill-arrow-icon">▾</span>
+      </button>
+    </div>
+    <div class="statusbar-right">
+      <span id="statusCoords">Lat: —, Lon: —</span>
+      <span class="status-sep">·</span>
+      <span id="statusZoom">Zoom: —</span>
+    </div>
+  </footer>
+
+  <!-- NAS Retention Decision Confirmation Modal -->
+  <div id="retentionConfirmModal" class="modal-backdrop" style="display: none;">
+    <div class="modal-card" style="max-width: 440px;">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+        <span style="font-size: 26px;">⚠️</span>
+        <div>
+          <h3 style="margin: 0; font-size: 14px; color: var(--text-primary);">NAS 90-Day Retention Notice</h3>
+          <span id="retModalDateBadge" class="mono" style="font-size: 11px; color: var(--amber);">Date: 2026-06-15</span>
+        </div>
+      </div>
+      <p id="retModalText" style="font-size: 12px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 14px;">
+        Data for <strong id="retModalDate" style="color: var(--text-primary);">2026-06-15</strong> is <strong id="retModalAge" style="color: var(--amber);">155 days old</strong> (exceeds the 90-day NAS retention window).
+        <br><br>
+        <span id="retModalStorageInfo" style="color: var(--blue-electric); font-weight: 600;">Raw Data: 34.7 GB · Processed Data: 0 MB</span>
+        <br><br>
+        Do you want to permanently delete it from NAS to reclaim storage space, or keep it stored safely in NAS?
+      </p>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button type="button" id="retModalBtnKeep" class="btn-retention-no" style="padding: 7px 14px; font-size: 11px; border-radius: 6px; cursor: pointer;">
+          ✕ No, Keep in NAS
+        </button>
+        <button type="button" id="retModalBtnDelete" class="btn-retention-yes" style="padding: 7px 14px; font-size: 11px; border-radius: 6px; cursor: pointer;">
+          ✓ Yes, Delete from NAS
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fotress_SICD-style Basemap Picker Modal Dialog -->
+  <div id="basemapPickerModal" class="basemap-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="basemapPickerTitle" aria-describedby="basemapPickerDesc" hidden>
+    <div class="basemap-modal-card">
+      <div class="basemap-modal-header">
+        <div>
+          <h2 id="basemapPickerTitle" class="basemap-modal-title">Change basemap</h2>
+          <p id="basemapPickerDesc" class="basemap-modal-desc">Choose an OpenStreetMap or Esri basemap, a blank background, or a custom tile/style URL.</p>
+        </div>
+        <button type="button" id="basemapPickerCloseBtn" class="basemap-modal-close" title="Close" aria-label="Close">✕</button>
+      </div>
+
+      <form id="basemapCustomForm" class="basemap-modal-body">
+        <div class="basemap-section">
+          <p class="basemap-section-title">OpenStreetMap &amp; Esri</p>
+          <div class="basemap-preset-grid" role="radiogroup" aria-label="OpenStreetMap & Esri Basemaps">
+            <button type="button" class="basemap-preset-btn base-seg-btn active" id="btnBaseDark" data-base="dark" aria-pressed="true" title="OpenStreetMap Dark (default)">
+              <span>OpenStreetMap Dark</span>
+            </button>
+            <button type="button" class="basemap-preset-btn base-seg-btn" id="btnBaseLight" data-base="light" aria-pressed="false" title="OpenStreetMap Light">
+              <span>OpenStreetMap Light</span>
+            </button>
+            <button type="button" class="basemap-preset-btn base-seg-btn" id="btnBaseImagery" data-base="imagery" aria-pressed="false" title="ESRI Satellite Imagery">
+              <span>ESRI Satellite</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="basemap-section">
+          <p class="basemap-section-title">Other</p>
+          <div class="basemap-preset-grid">
+            <button type="button" class="basemap-preset-btn base-seg-btn" id="btnBaseBlank" data-base="blank" aria-pressed="false" title="Blank dark canvas (hide map tiles)">
+              <span>Blank</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="basemap-section">
+          <label class="basemap-section-label" for="basemapCustomUrlInput">Custom URL</label>
+          <div class="basemap-custom-row">
+            <input type="text" id="basemapCustomUrlInput" inputmode="url" placeholder="https://tile.openstreetmap.org/{z}/{x}/{y}.png" autocomplete="off" spellcheck="false">
+            <button type="submit" id="basemapCustomApplyBtn" class="basemap-apply-btn" disabled>Apply</button>
+          </div>
+          <p id="basemapCustomError" class="basemap-custom-error" hidden>Enter a valid HTTP or HTTPS tile URL.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Layer Metadata / Properties Modal -->
+  <div id="layerInfoModal" class="basemap-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="layerInfoModalTitle" hidden>
+    <div class="basemap-modal-card" style="width:min(460px, calc(100vw - 24px));">
+      <div class="basemap-modal-header">
+        <div>
+          <h2 id="layerInfoModalTitle" class="basemap-modal-title">Layer Metadata</h2>
+          <p id="layerInfoModalDesc" class="basemap-modal-desc"></p>
+        </div>
+        <button type="button" id="layerInfoModalCloseBtn" class="basemap-modal-close" title="Close" aria-label="Close">✕</button>
+      </div>
+      <div id="layerInfoModalBody" class="basemap-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="tile_config.js"></script>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vendor/maplibre5/maplibre-gl.js?v=5.6.0"></script>
+  <script src="vendor/terra-draw/terra-draw.umd.js"></script>
+  <script src="vendor/terra-draw/terra-draw-maplibre-gl-adapter.umd.js"></script>
+  <script src="map/engine.js?v=3"></script>
+  <script src="date_format.js?v=2"></script>
+  <script src="app.js?v=restyle-11"></script>
+  <script src="map/search.js?v=8"></script>
+  <script src="map/controls.js?v=1"></script>
+  <script src="map/globe_atmosphere.js?v=2"></script>
+  <script src="map/context_menu.js?v=1"></script>
+  <!-- Commented out per user request
+  <script src="rgb_composite.js?v=3"></script>
+  -->
+  <script src="change_dashboard.js?v=restyle-6"></script>
+  <script src="economic_boom.js?v=restyle-6"></script>
+  <script src="pixel_change.js?v=restyle-6"></script>
+
+
+  <!-- After the heat map of a drawn area is built: add it as a daily monitor? (app.js: cdAskMonitor) -->
+  <div id="aoiMonitorModal" class="aoi-modal" hidden role="dialog" aria-modal="true" aria-labelledby="aoiMonitorTitle">
+    <div class="aoi-modal-card">
+      <h3 id="aoiMonitorTitle">Add this AOI as a Daily Monitor?</h3>
+      <p id="aoiMonitorInfo" class="aoi-modal-info"></p>
+      <label class="aoi-modal-label" for="aoiMonitorName">AOI name (required, unique)</label>
+      <input id="aoiMonitorName" class="aoi-modal-input" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Harbour north">
+      <p class="aoi-modal-note">It is added to your Regions and kept up to date with every new night. Alerts are generated only after saving, clipped to the AOI polygon you drew.</p>
+      <div id="aoiMonitorMsg" class="aoi-modal-msg" hidden></div>
+      <div class="aoi-modal-actions">
+        <button type="button" id="aoiMonitorSkip" class="ph-btn">Skip</button>
+        <button type="button" id="aoiMonitorAdd" class="dh-btn-download">Add to Daily Monitor</button>
+      </div>
+    </div>
+  </div>
+  <!-- PIPELINE HEALTH DASHBOARD (full page overlay, opened from Data Hub > Pipeline) -->
+  <div id="phOverlay" class="ph-overlay" hidden role="dialog" aria-label="Pipeline health dashboard">
+    <div class="ph-ov-head">
+      <div><div class="ph-eyebrow">Data Hub · Pipeline</div><h2>Pipeline Health Dashboard</h2></div>
+      <span id="pipelineHealthUpdated" class="ph-note" style="margin:0 0 0 auto;"></span>
+      <button type="button" id="pipelineHealthRefresh" class="ph-btn">Re-check</button>
+      <button type="button" id="phClose" class="ph-btn">Close</button>
+    </div>
+    <div class="ph-ov-body" id="pipelineHealthBody"><div class="ph-note">Loading…</div></div>
+  </div>
+  <script src="pipeline_health.js?v=restyle-6"></script>
+
+  <!-- Fotress-style System & Map Diagnostics Modal -->
+  <div id="diagnosticsModal" class="aoi-modal" hidden role="dialog" aria-modal="true" aria-labelledby="diagModalTitle">
+    <div class="aoi-modal-card diag-modal-card">
+      <div class="diag-modal-head">
+        <h3 id="diagModalTitle">System &amp; Map Diagnostics</h3>
+        <button type="button" id="diagModalClose" class="ph-btn">Close</button>
+      </div>
+      <div id="diagSummaryGrid" class="diag-summary-grid"></div>
+      <div class="diag-log-head">
+        <span>Runtime Events &amp; Errors</span>
+        <div class="diag-log-actions">
+          <button type="button" id="diagCopyBtn" class="btn-micro">Copy</button>
+          <button type="button" id="diagClearBtn" class="btn-micro">Clear</button>
+        </div>
+      </div>
+      <pre id="diagLogList" class="diag-log-list">No runtime errors recorded.</pre>
+    </div>
+  </div>
+</body>
+</html>

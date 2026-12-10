@@ -1,0 +1,74 @@
+/* The caller's className (border, padding, width, background) lands on .root, so the field looks
+   like the input it replaced; the inner text input is reset to inherit everything. */
+.root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  cursor: text;
+}
+
+.root:focus-within {
+  border-color: var(--border-accent, #3b82f6);
+}
+
+.text {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.text::placeholder {
+  color: currentColor;
+  opacity: 0.45;
+}
+
+.calendar {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+.calendar:hover {
+  opacity: 1;
+}
+
+.calendar svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Only there to host the browser's calendar popup; never seen or focused. */
+.native {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

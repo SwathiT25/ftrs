@@ -1,0 +1,81 @@
+{
+    "channels": [
+        {
+            "id": 7,
+            "name": "Malaysia Institute of Maritime Affairs",
+            "url": "https://www.youtube.com/@mima_malaysia",
+            "channel_id": "UCCTnE9dBQ8EppkAnidNA7ig",
+            "enabled": true
+        },
+        {
+            "id": 8,
+            "name": "Malaysia National Defence",
+            "url": "https://www.youtube.com/@mndf_official",
+            "channel_id": "UCSaxi9RmhrNwPW6trIz4fqg",
+            "enabled": true
+        },
+        {
+            "id": 1,
+            "name": "Official CLAWS",
+            "url": "https://www.youtube.com/channel/UCi8jLGp-l1_SIS7Oc1z4yRA",
+            "channel_id": "UCi8jLGp-l1_SIS7Oc1z4yRA",
+            "enabled": true
+        },
+        {
+            "id": 5,
+            "name": "Pakistan Navy",
+            "url": "https://www.youtube.com/@PakistanNavy",
+            "channel_id": "UCz1uezW4jCpyluk8qYVVfgA",
+            "enabled": true
+        },
+        {
+            "id": 3,
+            "name": "RAND Corporation",
+            "url": "https://www.youtube.com/user/TheRANDCorporation",
+            "channel_id": "UCTnsIW_melVWGQC_dxQh45g",
+            "enabled": true
+        },
+        {
+            "id": 10,
+            "name": "Royal Thai Naval Academy",
+            "url": "https://www.youtube.com/@royalthainavalacademy4359",
+            "channel_id": "UCDZgwZFOzV_anHqWzcuWsXw",
+            "enabled": true
+        },
+        {
+            "id": 11,
+            "name": "Scientia Militaria",
+            "url": "https://www.youtube.com/channel/UC2DsurtK9ylGZw7Dk4Ze2FQ",
+            "channel_id": "UC2DsurtK9ylGZw7Dk4Ze2FQ",
+            "enabled": true
+        },
+        {
+            "id": 2,
+            "name": "Some PLA OSINT",
+            "url": "https://www.youtube.com/@SomePLAOSINT",
+            "channel_id": "UCdVYcZMPpCuYl4Dc99jMGlA",
+            "enabled": true
+        },
+        {
+            "id": 6,
+            "name": "Sri Lanka Navy",
+            "url": "https://www.youtube.com/channel/UCrOKCHkvmNbnZNlJds5XjlQ",
+            "channel_id": "UCrOKCHkvmNbnZNlJds5XjlQ",
+            "enabled": true
+        },
+        {
+            "id": 9,
+            "name": "US Naval Institute",
+            "url": "https://www.youtube.com/USNavalInstitute",
+            "channel_id": "UCfC-k7f1Cd-Av-NVpuVPzmQ",
+            "enabled": true
+        },
+        {
+            "id": 4,
+            "name": "Zaobao SG",
+            "url": "https://www.youtube.com/@zaobaodotsg",
+            "channel_id": "UCrbQxu0YkoVWu2dw5b1MzNg",
+            "enabled": true
+        }
+    ]
+}

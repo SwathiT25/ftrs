@@ -1,0 +1,6 @@
+[
+  {"targets": ["CRAWLER_HOST:8781"], "labels": {"lane": "social"}},
+  {"targets": ["CRAWLER_HOST:8782"], "labels": {"lane": "news"}},
+  {"targets": ["CRAWLER_HOST:8783"], "labels": {"lane": "adsb"}},
+  {"targets": ["CRAWLER_HOST:8784"], "labels": {"lane": "imagery"}}
+]

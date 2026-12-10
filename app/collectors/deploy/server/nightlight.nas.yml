@@ -1,0 +1,63 @@
+# Night Light reading the REAL NAS, read-only (overlay on nightlight.yml; stack.sh adds it when NL_NAS_VOLUME is set in nl.env).
+# The code expects the share \10.10.180.51\nets_2 at /mnt/satellite_nets_2/Medium_Satellite_Image (download/config.py).
+# Production's Night Light writes its data under Common_Team/Night_Light_data (the ONLY folder V.2 reads, Thrisha 09/12);
+# V.2 only READS them, so keep JPSS_NO_SCHEDULER=1 (no second download) and the mount read-only (its retention job deletes
+# old data: read-only means it can never touch production's files). data/ and outputs/ stay local (nightlight.yml).
+#   python3 collectors/deploy/server/make_nas_volume.py <nas.env> fc-nas2-medsat-ro nets_2 Medium_Satellite_Image   (once)
+#   nl.env: NL_NAS_VOLUME=fc-nas2-medsat-ro
+name: fc-nightlight
+services:
+  backend:
+    volumes:   # same target as nightlight.yml's local "nas" folder, so this mount replaces it
+      - type: volume
+        source: nl-nas
+        target: /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team
+        read_only: true
+        volume: {subpath: Common_Team}
+  # A fresh, safe copy of production's nightlight.duckdb every 6 h (nightlight_db_refresh.py). Never opens production's
+  # file with DuckDB (that would lock it); copies, checks the copy opens, then swaps it in. No network at all.
+  dbsync:
+    image: fortress/nightlight-backend:dev
+    restart: unless-stopped
+    user: "${NL_UID:-1001}:${NL_GID:-1001}"
+    network_mode: none
+    healthcheck: {disable: true}   # the image's check probes the API port, which this service does not serve
+    entrypoint: ["python3", "-u", "/sync/nightlight_db_refresh.py"]
+    environment:
+      SRC: /nas/Night_Light_data/data/nightlight.duckdb
+      DST: /store/nightlight.duckdb
+      EVERY_S: "${NL_DB_REFRESH_S:-21600}"
+    volumes:
+      - type: volume
+        source: nl-nas
+        target: /nas
+        read_only: true
+        volume: {subpath: Common_Team}
+      - ${NL_STORE:?set NL_STORE}/data:/store
+      - ./nightlight_db_refresh.py:/sync/nightlight_db_refresh.py:ro
+    mem_limit: 512m
+    cpus: 1
+  # Keeps the page pointed at production's nights + overpass manifest on the NAS (nightlight_nas_links.sh): links only,
+  # local folders, NAS read-only, reads only Common_Team/Night_Light_data.
+  nightlink:
+    image: fortress/nightlight-backend:dev
+    restart: unless-stopped
+    user: "${NL_UID:-1001}:${NL_GID:-1001}"
+    network_mode: none
+    healthcheck: {disable: true}
+    entrypoint: ["sh", "/sync/nightlight_nas_links.sh"]
+    environment:
+      NL_LINK_EVERY_S: "${NL_LINK_EVERY_S:-600}"
+    volumes:
+      - type: volume
+        source: nl-nas
+        target: /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team
+        read_only: true
+        volume: {subpath: Common_Team}
+      - ${NL_STORE:?set NL_STORE}/data:/home/keerthana/thrisha/NightLight_JPSS_Live/data
+      - ${NL_STORE:?set NL_STORE}/outputs:/home/keerthana/thrisha/NightLight_JPSS_Live/outputs
+      - ./nightlight_nas_links.sh:/sync/nightlight_nas_links.sh:ro
+    mem_limit: 128m
+    cpus: 0.5
+volumes:
+  nl-nas: {external: true, name: "${NL_NAS_VOLUME:?set NL_NAS_VOLUME in nl.env}"}

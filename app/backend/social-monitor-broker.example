@@ -1,0 +1,5 @@
+# Copy these keys into the deployment's backend environment after review.
+# Keep values server-side; never prefix credentials with VITE_.
+SOCIAL_APP_BROKER_UPSTREAM=https://social-monitor.example.invalid
+SOCIAL_APP_BROKER_EMAIL=replace-with-dedicated-read-only-admin
+SOCIAL_APP_BROKER_PASSWORD=replace-with-secret-manager-value

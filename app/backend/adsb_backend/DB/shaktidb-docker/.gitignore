@@ -1,0 +1,5 @@
+# Real credentials
+.env
+
+# The .deb is intentionally NOT ignored: it is what makes this folder
+# self-contained and shareable. It is ~12 MB.

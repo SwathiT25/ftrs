@@ -1,0 +1,5 @@
+secrets/
+*.env
+!*.env.example
+monitoring/targets/
+__pycache__/

@@ -1,0 +1,36 @@
+# Management VLAN monitoring stack. Values in ${...} come from monitoring/.env (gitignored; see .env.example).
+# Per site: targets/*.json (from targets.example/), secrets/sql_exporter.yml (from sql_exporter.example.yml).
+# Loki runs in the DMZ; promtail runs next to the gateway and pushes to it (loki/promtail.yml).
+# Local demo: docker compose -f docker-compose.yml -f local.yml up -d   (see local.yml)
+name: fortress-monitoring
+services:
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=30d"]
+    volumes: [./prometheus.yml:/etc/prometheus/prometheus.yml:ro, ./alerts.yml:/etc/prometheus/alerts.yml:ro,
+              "${TARGETS_DIR:-./targets}:/etc/prometheus/targets:ro", prom:/prometheus]
+    restart: unless-stopped
+  alertmanager:
+    image: prom/alertmanager:v0.27.0
+    # Alertmanager does not expand env vars: alertmanager.yml is a template rendered by render_am.sh at start.
+    entrypoint: ["/bin/sh", "/etc/alertmanager/render_am.sh"]
+    env_file: [.env]
+    volumes: [./alertmanager.yml:/etc/alertmanager/alertmanager.tmpl.yml:ro, ./render_am.sh:/etc/alertmanager/render_am.sh:ro]
+    restart: unless-stopped
+  grafana:
+    image: grafana/grafana:11.3.0
+    env_file: [.env]
+    volumes: [./grafana/provisioning:/etc/grafana/provisioning:ro, ./grafana/dashboards:/var/lib/grafana/dashboards:ro, grafana:/var/lib/grafana]
+    ports: ["${GRAFANA_BIND:-127.0.0.1}:3000:3000"]
+    restart: unless-stopped
+  sql-exporter:
+    image: burningalchemist/sql_exporter:0.16.0
+    command: ["-config.file=/etc/sql_exporter/sql_exporter.yml"]
+    volumes: [./sql:/etc/sql_exporter/collectors:ro, ./secrets/sql_exporter.yml:/etc/sql_exporter/sql_exporter.yml:ro]
+    restart: unless-stopped
+  loki:
+    image: grafana/loki:3.3.2
+    command: ["-config.file=/etc/loki/loki.yml"]
+    volumes: [./loki/loki.yml:/etc/loki/loki.yml:ro, ./loki/rules:/etc/loki/rules:ro, loki:/loki]
+    restart: unless-stopped
+volumes: {prom: {}, grafana: {}, loki: {}}

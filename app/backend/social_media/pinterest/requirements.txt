@@ -1,0 +1,6 @@
+playwright 
+pandas
+#playwright install chromium
+psycopg2-binary
+python-dotenv
+apscheduler

@@ -1,0 +1,22 @@
+# v2 only, run against the APP side copy: how far the pull across the air gap is behind the landing DB.
+collector_name: replication
+metrics:
+  - metric_name: fortress_replication_lag_seconds
+    type: gauge
+    help: "Seconds since the subscription last heard from the landing DB (NULL worker = not running -> 1e9)"
+    key_labels: [subscription]
+    values: [lag]
+    query: |
+      SELECT s.subname AS subscription,
+             coalesce(EXTRACT(EPOCH FROM now() - st.last_msg_receipt_time), 1e9)::float8 AS lag
+      FROM pg_subscription s LEFT JOIN pg_stat_subscription st ON st.subid = s.oid AND st.relid IS NULL
+      WHERE s.subdbid = (SELECT oid FROM pg_database WHERE datname = current_database())
+  - metric_name: fortress_replication_worker_up
+    type: gauge
+    help: "1 when the subscription's apply worker is running"
+    key_labels: [subscription]
+    values: [up]
+    query: |
+      SELECT s.subname AS subscription, (st.pid IS NOT NULL)::int::float8 AS up
+      FROM pg_subscription s LEFT JOIN pg_stat_subscription st ON st.subid = s.oid AND st.relid IS NULL
+      WHERE s.subdbid = (SELECT oid FROM pg_database WHERE datname = current_database())

@@ -1,0 +1,15 @@
+.env
+
+output/*.jsonl
+output/_dry_run/
+!output/.gitkeep
+
+logs/*.log*
+logs/*.lock
+logs/_dry_run/
+!logs/.gitkeep
+
+__pycache__/
+*.pyc
+.venv/
+venv/

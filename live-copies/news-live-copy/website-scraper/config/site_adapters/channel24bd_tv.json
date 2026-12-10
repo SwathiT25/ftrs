@@ -1,0 +1,16 @@
+[
+  {
+    "domain": "channel24bd.tv",
+    "adapter": "declarative",
+    "discovery": "sitemap",
+    "sitemap_url": "https://www.channel24bd.tv/news-sitemap.xml",
+    "article_url_pattern": "/countries/article/|/bangladesh/article/|/sports/article/|/entertainment/article/",
+    "title_selector": "meta[property='og:title']",
+    "description_selector": "meta[property='og:description']",
+    "content_strategy": "meta_fallback",
+    "note": "React SPA — body text not server-rendered. Use sitemap for discovery + og:meta for title/description. Article URLs follow /category/article/NNNNN/slug pattern.",
+    "language": "bn",
+    "request_delay_seconds": 1.5,
+    "max_articles_per_run": 50
+  }
+]

@@ -1,0 +1,94 @@
+# NightLight - the two services that serve the UI: backend (API + database) and frontend (nginx). Neither needs the internet.
+#   docker compose -f docker-compose.backend-frontend.yml --env-file env/serve.env up -d --build
+#   docker compose -f docker-compose.backend-frontend.yml logs -f backend
+#   docker compose -f docker-compose.backend-frontend.yml down
+# frontend  nginx: the static UI on the only published port (API_PORT, default 8099); every other request is forwarded to backend.
+# backend   the application (jpss_live.api) + the hand-off bridge (backend_service). No scheduler, no NASA calls: new nights arrive through <DATA_DIR>/_handoff on the NAS.
+# The NAS, data/ (database, state) and outputs/ paths are the ones the application already uses, unchanged.
+name: nightlight-serve
+
+services:
+  backend:
+    image: nightlight-backend:latest
+    container_name: nightlight-backend
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+      args:
+        APP_UID: ${APP_UID:-1002}
+        APP_GID: ${APP_GID:-1003}
+    user: "${APP_UID:-1002}:${APP_GID:-1003}"
+    restart: unless-stopped
+    expose:
+      - "8099"
+    environment:
+      DATA_DIR: /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data
+      JPSS_STORE: fotress
+      JPSS_NIGHTLIGHT_ROOT: /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Geoint_Night_Light
+      JPSS_NO_SCHEDULER: "1"                                # the backend never downloads or processes
+      JPSS_TILE_SERVER: ${JPSS_TILE_SERVER:-http://host.docker.internal:8091}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"                 # reach the TileServer GL on the host (port 8091)
+    volumes:
+      - type: bind
+        source: ${NL_DATA_DIR:-/mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/data}
+        target: /home/keerthana/thrisha/NightLight_Live/data
+        bind: { create_host_path: false }
+      - type: bind
+        source: ${NL_OUTPUTS_DIR:-/mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/outputs}
+        target: /home/keerthana/thrisha/NightLight_Live/outputs
+        bind: { create_host_path: false }
+      - type: bind
+        source: /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/raw/nightly
+        target: /home/keerthana/thrisha/NightLight_Live/outputs/nightly
+        bind: { create_host_path: false }
+      - type: bind
+        source: /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/raw/composites
+        target: /home/keerthana/thrisha/NightLight_Live/outputs/composites
+        bind: { create_host_path: false }
+      - type: bind
+        source: /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/raw/pngs_raw
+        target: /home/keerthana/thrisha/NightLight_Live/outputs/pngs_raw
+        bind: { create_host_path: false }
+      - type: bind
+        source: /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/raw/pngs_raw_full
+        target: /home/keerthana/thrisha/NightLight_Live/outputs/pngs_raw_full
+        bind: { create_host_path: false }
+      - ../backend/docs:/home/keerthana/thrisha/NightLight_Live/docs
+      - /mnt/satellite_nets_2:/mnt/satellite_nets_2          # the NAS: raw granules, processed results, the convention folder, the _handoff folder
+    mem_limit: 14g
+    memswap_limit: 14g
+    cpus: 8
+    stop_grace_period: 90s
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8099/health"]
+      interval: 30s
+      timeout: 10s
+      start_period: 90s
+      retries: 3
+    logging:
+      driver: json-file
+      options: { max-size: "20m", max-file: "5" }
+
+  frontend:
+    build:
+      context: ../frontend
+    image: nightlight-frontend:latest
+    container_name: nightlight-frontend
+    restart: unless-stopped
+    ports:
+      - "${API_PORT:-8099}:8099"
+    depends_on:
+      backend:
+        condition: service_healthy
+    mem_limit: 256m
+    cpus: 1
+    logging:
+      driver: json-file
+      options: { max-size: "20m", max-file: "5" }
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${NL_SUBNET:-10.202.0.0/24}

@@ -1,0 +1,312 @@
+.layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+.filters {
+  background: var(--bg-card);
+  border: 1px solid var(--border-dim);
+  border-radius: 8px;
+  box-shadow: var(--card-shadow);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modeToggle {
+  display: flex;
+  gap: 6px;
+  background: var(--bg-void);
+  border: 1px solid var(--border-dim);
+  border-radius: 6px;
+  padding: 3px;
+}
+
+.modeTab {
+  flex: 1;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 5px;
+  padding: 6px 8px;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.modeTabActive {
+  background: var(--blue-electric);
+  color: #fff;
+}
+
+.section { display: flex; flex-direction: column; gap: 5px; }
+
+.sectionLabel {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.control {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--border-dim);
+  border-radius: 6px;
+  background: var(--bg-void);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 8px;
+}
+
+.control:focus {
+  outline: none;
+  border-color: var(--border-accent);
+  box-shadow: 0 0 0 3px var(--blue-glow);
+}
+
+/* Stacked, not side-by-side: the 260px filter column leaves each field only
+   ~114px when split two-up, too narrow for a native date input -- Chromium
+   clips/overflows its calendar-icon button past the field's own border at
+   that width. Full column width (~236px) is enough to render cleanly. */
+.dateRow { display: flex; flex-direction: column; gap: 8px; }
+.dateField { display: flex; flex-direction: column; gap: 4px; }
+.dateField span { font-size: 10px; color: var(--text-muted); }
+
+.btnRow { display: flex; gap: 8px; }
+
+.btnPrimary {
+  flex: 1;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 7px 12px;
+  cursor: pointer;
+  border: 1px solid var(--blue-electric);
+  background: var(--blue-electric);
+  color: #fff;
+}
+
+.btnGhost {
+  font: inherit;
+  font-size: 13px;
+  border-radius: 6px;
+  padding: 7px 12px;
+  cursor: pointer;
+  border: 1px solid var(--border-dim);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+}
+
+/* Combo input */
+.comboWrap { position: relative; }
+
+.comboDropdown {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 2px);
+  left: 0;
+  right: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border-mid);
+  border-radius: 6px;
+  box-shadow: var(--panel-shadow);
+}
+
+.comboOption {
+  padding: 6px 8px;
+  font-size: 12px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.comboOption:hover { background: var(--bg-hover); }
+
+.comboOptionAdd { color: var(--blue-electric); }
+
+.chipsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--blue-glow);
+  color: var(--blue-electric);
+  border-radius: 10px;
+  padding: 2px 6px 2px 8px;
+  font-size: 11px;
+}
+
+.chipRemove {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+  padding: 0;
+}
+
+/* Results header + pager */
+.resultsHead {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.resultsHead strong { color: var(--text-primary); }
+
+.posts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.pagerBtn {
+  font: inherit;
+  font-size: 12px;
+  border-radius: 6px;
+  padding: 5px 10px;
+  cursor: pointer;
+  border: 1px solid var(--border-dim);
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+.pagerBtn:disabled { opacity: 0.5; cursor: default; }
+
+.emptyState, .skeletonCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border-dim);
+  border-radius: 8px;
+  padding: 24px;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.skeletonCard { text-align: left; }
+
+.skeleton {
+  background: var(--bg-hover);
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+/* Post card */
+.postCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border-dim);
+  border-radius: 8px;
+  box-shadow: var(--card-shadow);
+  padding: 12px;
+}
+
+.postMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.tag {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-dim);
+  color: var(--text-secondary);
+  border-radius: 10px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.tagLang { background: var(--amber-glow); color: var(--amber); border-color: transparent; }
+.tagLang.english { background: var(--green-glow); color: var(--green-ok); }
+
+.handleLabel { font-weight: 700; color: var(--text-primary); }
+.handleSub { color: var(--text-muted); margin-left: 4px; }
+
+.sourceLink { color: var(--blue-electric); font-size: 12px; }
+
+.postDate { color: var(--text-dim); font-size: 11px; margin-left: auto; }
+
+.translateBtn {
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  border: 1px solid var(--blue-electric);
+  background: transparent;
+  color: var(--blue-electric);
+}
+
+.pairLabel {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+}
+
+.textColumns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .textColumns { grid-template-columns: 1fr; }
+}
+
+.textBlock {
+  background: var(--bg-void);
+  border: 1px solid var(--border-dim);
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.textBlock.empty { color: var(--text-dim); font-style: italic; }
+
+.textBlockLabel {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}

@@ -1,0 +1,159 @@
+services:
+  phoenix:
+    image: arizephoenix/phoenix:latest
+    container_name: adsb-test-phoenix
+
+    environment:
+      - PHOENIX_WORKING_DIR=/mnt/data
+      - PHOENIX_ALLOW_EXTERNAL_RESOURCES=false
+
+    ports:
+      - "6028:6006"
+      - "4328:4317"
+
+    volumes:
+      - phoenix-data:/mnt/data
+
+    restart: unless-stopped
+
+    networks:
+      - adsb-test-net
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:6006/', timeout=3)"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  backend:
+    build:
+      context: ./backend
+      args:
+        GITHUB_USER: ${GITHUB_USER}
+        GITHUB_TOKEN: ${GITHUB_TOKEN}
+
+    container_name: adsb-test-backend
+
+    env_file:
+      - ./backend/.env
+
+    environment:
+      PHOENIX_ENABLED: "true"
+      PHOENIX_ENDPOINT: http://phoenix:6006/v1/traces
+      PHOENIX_PROJECT_NAME: fortress-adsb-rag
+      OTEL_SERVICE_NAME: fortress-adsb-backend
+      RAG_TRACE: "true"
+      RAG_TRACE_ENDPOINT: http://phoenix:6006/v1/traces
+      PYTHONPATH: /app/vendor/yukta:/app
+      # Alerts are delivered by the ingestor (alert_delivery.py) once ADSB_ALERT_DELIVERY_V2 is true; the API's legacy notifier stays off.
+      ADSB_LEGACY_NOTIFIER_ENABLED: "false"
+      ADSB_ALERT_DELIVERY_V2: ${ADSB_ALERT_DELIVERY_V2:-true}
+      ADSB_ALERT_EMAIL_DEFAULT: ${ADSB_ALERT_EMAIL_DEFAULT:-false}
+      ADSB_PUBLIC_BASE_URL: ${ADSB_PUBLIC_BASE_URL:-http://10.10.180.241:3003}      # base of links in alert and confirmation e-mails
+      ADSB_DATABASE_URL: ${ADSB_TEST_DSN:?set ADSB_TEST_DSN (no credentials in the repo, G-54)}
+      SHAKTI_DB_URL: ${ADSB_TEST_DSN:?set ADSB_TEST_DSN (no credentials in the repo, G-54)}
+
+    ports:
+      - "8320:8300"
+
+    volumes:
+      - ./backend/data:/app/data
+      - ./backend/adsb_backend:/app/adsb_backend
+      - ./backend/unified_api.py:/app/unified_api.py
+      - ./backend/env_aliases.py:/app/env_aliases.py
+      - ./backend/social_summarizer_backend:/app/social_summarizer_backend      # unified_api imports it at start-up; the image predates it
+
+    restart: unless-stopped
+
+    networks:
+      - adsb-test-net
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8300/health')\" || exit 1"
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+    depends_on:
+      phoenix:
+        condition: service_started
+
+  ingestor:
+    build:
+      context: ./backend
+      args:
+        GITHUB_USER: ${GITHUB_USER}
+        GITHUB_TOKEN: ${GITHUB_TOKEN}
+
+    container_name: adsb-test-ingestor
+
+    command: ["python", "-u", "adsb_backend/ingestor/ingest_shakti.py"]
+
+    env_file:
+      - ./backend/.env
+
+    environment:
+      PYTHONPATH: /app/adsb_backend:/app/adsb_backend/ingestor:/app
+      ADSB_ALERT_DELIVERY_V2: ${ADSB_ALERT_DELIVERY_V2:-true}
+      ADSB_ALERT_EMAIL_DEFAULT: ${ADSB_ALERT_EMAIL_DEFAULT:-false}
+      ADSB_PUBLIC_BASE_URL: ${ADSB_PUBLIC_BASE_URL:-http://10.10.180.241:3003}
+      SHAKTI_DB_URL: ${ADSB_TEST_DSN:?set ADSB_TEST_DSN (no credentials in the repo, G-54)}
+      DATABASE_URL: ${ADSB_TEST_DSN:?set ADSB_TEST_DSN (no credentials in the repo, G-54)}
+      ADSB_DATABASE_URL: ${ADSB_TEST_DSN:?set ADSB_TEST_DSN (no credentials in the repo, G-54)}
+
+    volumes:
+      - ./backend/data:/app/data
+      - ./backend/adsb_backend:/app/adsb_backend
+
+
+    restart: unless-stopped
+
+    networks:
+      - adsb-test-net
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    depends_on:
+      - backend
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+
+    container_name: adsb-test-frontend
+
+    ports:
+      - "3003:80"
+
+    environment:
+      TZ: Asia/Kolkata
+
+    volumes:
+      - ./logs/nginx:/var/log/nginx
+
+    restart: unless-stopped
+
+    depends_on:
+      - backend
+
+    networks:
+      - adsb-test-net
+
+networks:
+  adsb-test-net:
+    driver: bridge
+
+volumes:
+  phoenix-data:

@@ -1,0 +1,12 @@
+{
+  "version": "1.0",
+  "description": "KeywordScout keyword config — add keywords via the Config Manager page",
+  "keywords": [],
+  "groups": {
+    "china": "China-related keywords",
+    "myanmar": "Myanmar-related keywords",
+    "northeast_india": "Northeast India keywords",
+    "pakistan_central_asia": "Pakistan and Central Asia keywords",
+    "general": "General monitoring keywords"
+  }
+}

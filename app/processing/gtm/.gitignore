@@ -1,0 +1,19 @@
+.venv/
+.env
+.env.bak*
+logs/
+state/
+data/
+populations/
+validation/
+__pycache__/
+.pytest_cache/
+# the 125 MB GDELT master list is re-fetched; shipped model weights (2.2 GB) travel in the share package, never in git
+source_reff/masterfilelist.txt*
+assets/hf_cache/
+# per-run reports are regenerated; the build evidence in reports/build/ is kept
+reports/*
+!reports/build/
+reports/build/*.log
+# personal Claude Code permission overrides
+.claude/settings.local.json

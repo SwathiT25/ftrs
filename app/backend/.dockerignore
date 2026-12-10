@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.example
+data/
+vendor/yukta/.git/
+vendor/yukta/.pytest_cache/
+vendor/yukta/tests/
+*.egg-info/
+.pytest_cache/
+.coverage
+**/__pycache__

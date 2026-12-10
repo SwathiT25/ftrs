@@ -1,0 +1,15 @@
+[
+  {
+    "domain": "myanmar-now.org",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://myanmar-now.org/feed",
+      "https://myanmar-now.org/mm/feed/"
+    ],
+    "content_strategy": "trafilatura",
+    "note": "WordPress site English and Burmese editions combined into feed_urls.",
+    "language": "en",
+    "request_delay_seconds": 1.5,
+    "max_articles_per_run": 50
+  }
+]

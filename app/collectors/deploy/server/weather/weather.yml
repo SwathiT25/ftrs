@@ -1,0 +1,62 @@
+# Weather (Ravi, Ravivarma-GIS/weather 7159621) on the TEST server, WEATHER_PLAN.md option 1 ("quick, as is").
+#   weather-pg        : PostGIS + the shaktigis stand-in (Dockerfile.pg); networks crawler (scheduler) + weather (API)
+#   weather-scheduler : NOAA GFS download + COGs + DB load, crawler zone at 172.30.0.28, internet ONLY via the gateway
+#                       (squid lane_weather, allowlists/weather.txt = one S3 host). Stops by itself after WEATHER_RUN_SEC
+#                       (default 4 days: the user's test budget, ~4 GB/day in).
+#   weather-api       : FastAPI :8082, internal network only (no route out); GeoInt reads it on production.
+# Run (from teamrepo root): WEATHER_SRC=~/fortress-v2/weather docker compose -p fc-weather -f collectors/deploy/server/weather/weather.yml up -d --build
+# Secrets: collectors/deploy/server/weather/weather.env (600, not in git): WEATHER_DB_PASSWORD, POSTGRES_PASSWORD (same value),
+#          WEATHER_ADMIN_TOKEN. Made by make_weather_env.sh.
+name: fc-weather
+networks:
+  crawler: {external: true, name: crawler}
+  weather: {internal: true}
+volumes: {weather-pg: {}, weather-data: {}}
+x-db-env: &db-env
+  WEATHER_DB_HOST: weather-pg
+  WEATHER_DB_PORT: "5432"
+  WEATHER_DB_NAME: shaktidb_weather
+  WEATHER_DB_USER: shakti
+services:
+  weather-pg:
+    build: {context: ., dockerfile: Dockerfile.pg}
+    image: fortress/weather-pg:dev
+    restart: unless-stopped
+    env_file: [weather.env]
+    environment: {POSTGRES_USER: shakti, POSTGRES_DB: postgres}
+    volumes: ["weather-pg:/var/lib/postgresql/data"]
+    networks:
+      crawler: {ipv4_address: 172.30.0.29}
+      weather: {aliases: [weather-pg]}
+    mem_limit: 4g
+  weather-scheduler:
+    build: {context: "${WEATHER_SRC:-../../../../../weather}"}
+    image: fortress/weather:dev
+    restart: "no"
+    command: ["sh", "-c", "exec timeout ${WEATHER_RUN_SEC:-345600} python -u -m crawler.scheduler"]
+    env_file: [weather.env]
+    environment:
+      <<: *db-env
+      WEATHER_MODE: online
+      HTTPS_PROXY: http://egress:3128
+      HTTP_PROXY: http://egress:3128
+      NO_PROXY: weather-pg,localhost
+    volumes: ["weather-data:/app/data"]
+    networks: {crawler: {ipv4_address: 172.30.0.28}}
+    dns: [172.30.0.3]
+    depends_on: [weather-pg]
+    mem_limit: 8g
+    cpus: 4
+    healthcheck: {disable: true}
+  weather-api:
+    image: fortress/weather:dev
+    restart: unless-stopped
+    env_file: [weather.env]
+    environment:
+      <<: *db-env
+      WEATHER_AUTO_SYNC: "false"
+      UVICORN_WORKERS: "2"
+    volumes: ["weather-data:/app/data"]   # rw: it keeps its tile cache under data/cache
+    networks: [weather]
+    depends_on: [weather-pg]
+    mem_limit: 2g

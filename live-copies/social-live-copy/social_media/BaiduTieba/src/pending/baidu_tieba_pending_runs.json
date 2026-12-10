@@ -1,0 +1,21 @@
+[
+  {
+    "run_uuid": "21e63ebd-07e1-4185-8aec-dcfb670525b0",
+    "run_id_short": "21e63ebd",
+    "started_at": "2026-10-23T13:16:49.900912+00:00",
+    "finished_at": "2026-10-23T13:16:49.906579+00:00",
+    "status": "FAILED",
+    "message": "FileNotFoundError: Configuration file not found: C:\\Users\\kabir\\Social_Monitoring_upstream\\social_media\\BaiduTieba\\src\\config\\config.json",
+    "targets_loaded": 0,
+    "targets_processed": 0,
+    "items_processed": 0,
+    "items_saved": 0,
+    "duplicates": 0,
+    "errors": 1,
+    "items_saved_deferred": false,
+    "error_summary": {
+      "message": "FileNotFoundError: Configuration file not found: C:\\Users\\kabir\\Social_Monitoring_upstream\\social_media\\BaiduTieba\\src\\config\\config.json",
+      "exception_type": "FileNotFoundError"
+    }
+  }
+]

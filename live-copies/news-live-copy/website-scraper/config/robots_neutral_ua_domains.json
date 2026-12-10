@@ -1,0 +1,5 @@
+{
+  "_note": "Domains whose robots.txt blocks the generic 'Mozilla' product token (a legacy bad-bot rule) while allowing 'User-agent: *'. For these domains ONLY, robots.txt is evaluated with a neutral crawler name instead of the browser-style User-Agent, so the site's own '*' rules apply. All other domains are unchanged. Added 2026-12-01: thepeninsulaqatar.com (robots.txt: 'User-agent: Mozilla' -> 'Disallow: /'; '*' only blocks admin folders). Do NOT add domains that disallow '*' (newslivetv.com, northeastlivetv.com, mnd.gov.tw stay blocked).",
+  "neutral_token": "KeywordScoutBot",
+  "domains": ["thepeninsulaqatar.com"]
+}

@@ -1,0 +1,143 @@
+[
+  {
+    "domain": "cgtn.com",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://www.cgtn.com/subscribe/rss/section/world.xml"
+    ]
+  },
+  {
+    "domain": "chinadaily.com.cn",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://www.chinadaily.com.cn/rss/china_rss.xml",
+      "https://www.chinadaily.com.cn/rss/world_rss.xml"
+    ]
+  },
+  {
+    "domain": "aspi.org.au",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "iids.org.np",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "niice.org.np",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "globaltimes.cn",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://www.globaltimes.cn/china/index.html",
+      "page_start": 1,
+      "max_pages": 1,
+      "article_link_selector": "a[href*='/page/']"
+    }
+  },
+  {
+    "domain": "fmprc.gov.cn",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://www.fmprc.gov.cn/eng/xw/fyrbt/lxjzh/index_{page}.html",
+      "page_start": 1,
+      "max_pages": 15,
+      "article_link_selector": "div.news_list a",
+      "content_selector": "div.content_text",
+      "date_selector": "meta[name='PubDate']",
+      "date_attr": "content"
+    }
+  },
+  {
+    "domain": "stats.gov.cn",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": [
+        "https://www.stats.gov.cn/english/PressRelease/",
+        "https://www.stats.gov.cn/english/PressRelease/index_{page}.html"
+      ],
+      "page_start": 1,
+      "max_pages": 6,
+      "article_link_selector": "a[href^='./'][href$='.html']",
+      "title_selector": "h1",
+      "content_selector": "div.trs_editor_view",
+      "date_selector": "meta[name='PubDate']",
+      "date_attr": "content"
+    },
+    "_note": "Verified live 2026-08-20 through the Singapore VPN (unreachable without it from an Indian ISP -- DNS sinkhole). /english/PressRelease/ is the newest page; index_1.html, index_2.html, ... are progressively older (confirmed: base=2026-08, index_1=2026-07, index_2=2026-06), 15 releases per page, newest-first. Article hrefs on the listing are the only relative ('./202608/tNNNNNNNN_NNNNNNN.html') links on the page -- nav/footer links are all absolute -- hence the href^='./' selector; the href$='.html' half excludes './' and './ReleaseCalendar/'. Date comes from <meta name=PubDate content='2026/08/17 15:00'>, whose slash format needed the Crawler._parse_iso_date fallback added alongside this entry."
+  },
+  {
+    "domain": "presidentsoffice.gov.lk",
+    "adapter": "bespoke",
+    "module": "backend.adapters.sites.presidentsoffice_gov_lk_json",
+    "class": "PresidentsOfficeGovLkJsonAdapter",
+    "_note": "Switched from the old sitemap-based adapter (presidentsoffice_gov_lk.py): that adapter's sitemap.xml source was genuinely stale (real newest entry ~106 days old), but the site itself publishes daily -- its /news/ page is a pure client-rendered Next.js app with no href/slug anywhere in the static HTML (View More is an onClick-only button). Found the real source, a plain static JSON API (https://static.presidentsoffice.gov.lk/json/news/page-N.json), by capturing network responses during a CloakBrowser load. Confirmed live: today's articles present, full English body text included in the JSON itself (no per-article page fetch needed)."
+  },
+  {
+    "domain": "airforce.lk",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://www.airforce.lk/news-main.php?page={page}",
+      "page_start": 1,
+      "max_pages": 12,
+      "article_link_selector": "div.headline a",
+      "title_selector": "h3.te-post-title",
+      "content_selector": "div.te-post-content",
+      "date_selector": "div.te-post-meta span",
+      "native_search": true,
+      "sitemap_fallback": true
+    }
+  },
+  {
+    "domain": "mod.go.jp",
+    "adapter": "bespoke",
+    "module": "backend.adapters.sites.mod_go_jp",
+    "class": "ModGoJpAdapter"
+  },
+  {
+    "domain": "sipri.org",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://www.sipri.org/news/past?page={page}",
+      "page_start": 0,
+      "max_pages": 12,
+      "article_link_selector": "h3 a",
+      "title_selector": "h1",
+      "content_selector": "article .content",
+      "date_selector": "time[datetime]",
+      "native_search": true,
+      "sitemap_fallback": true,
+      "always_walk_listing": true
+    }
+  },
+  {
+    "domain": "biiss.org",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": [
+        "https://www.biiss.org/",
+        "https://www.biiss.org/event-list?type=dialogue"
+      ],
+      "page_start": 1,
+      "max_pages": 1,
+      "article_link_selector": "a[href*='/event/'], a[href*='/research/'], a.card",
+      "title_selector": "h1, h2, h3",
+      "content_selector": "article, .content, .event-details, p",
+      "native_search": true,
+      "sitemap_fallback": true
+    }
+  },
+  {
+    "domain": "nepjol.info",
+    "adapter": "bespoke",
+    "module": "backend.adapters.sites.nepjol_info",
+    "class": "NepjolInfoAdapter"
+  },
+  {
+    "domain": "ndri.org.np",
+    "adapter": "bespoke",
+    "module": "backend.adapters.sites.ndri_org_np",
+    "class": "NdriOrgNpAdapter"
+  }
+]

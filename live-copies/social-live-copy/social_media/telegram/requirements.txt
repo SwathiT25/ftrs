@@ -1,0 +1,4 @@
+telethon
+langdetect
+APScheduler
+psycopg2-binary

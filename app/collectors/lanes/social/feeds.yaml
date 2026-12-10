@@ -1,0 +1,70 @@
+# Social lane. v1.0: the existing hourly orchestrator (main12.py) runs unchanged as one supervised service.
+# It launches all platform scrapers itself (each in its own subprocess) and runs stages 2-5 (clean, ingest,
+# translate, embed) -- exception E2 until v1.2, when stages 2-5 move to app-side workers.
+lane: social
+write_mode: direct
+feeds:
+  - name: pipeline
+    kind: service
+    class: browser            # Playwright/Chromium, Selenium (WhatsApp Web), xvfb
+    cmd: ["python", "main12.py", "--interval-minutes", "50"]
+    cwd: /app/social_media
+    secrets: [social-db.env, social-providers.env]   # DB_* / per-platform *_DB_*; APIFY, ENSEMBLEDATA, X, CHIRPWIRE, ...
+    egress_profile: direct
+    env:
+      SKIP_DEPENDENCY_INSTALL: "1"
+      SKIP_POST_INGEST_ENRICHMENT: "1"   # translation, NER, embeddings & analytics run in the processing zone
+      HEADLESS: "true"
+      # Baidu goes through the gateway's WARP SOCKS port, not a proxy on the host (plan 15 §5)
+      BAIDU_TIEBA_SOCKS_PROXY: "socks5h://egress:1081"
+      BAIDU_VIDEO_CHROMIUM_PROXY: "socks5://egress:1081"
+      BAIDU_PROXY: "socks5h://egress:1081"
+    mode_env:
+      shadow: {DB_HOST: shadow-pg, DB_PORT: "5432", DB_NAME: shadow_social}
+    # The scrapers read the same database under many names, several with a PRODUCTION default in the code
+    # (ingest.py and translation/language_detector.py: PGHOST/PGPORT -> 10.10.180.241:13366). Found in the shadow run
+    # (01/12): ingest ignored DB_* and dialled production. Every name now follows DB_* (the lane role) (G-67).
+    env_alias:
+      PGHOST: DB_HOST
+      PGPORT: DB_PORT
+      PGDATABASE: DB_NAME
+      PGUSER: DB_USER
+      PGPASSWORD: DB_PASSWORD
+      PG_HOST: DB_HOST
+      PG_PORT: DB_PORT
+      PG_NAME: DB_NAME
+      PG_USER: DB_USER
+      PG_PASSWORD: DB_PASSWORD
+      TARGETS_DB_HOST: DB_HOST
+      TARGETS_DB_PORT: DB_PORT
+      TARGETS_DB_NAME: DB_NAME
+      TARGETS_DB_USER: DB_USER
+      TARGETS_DB_PASSWORD: DB_PASSWORD
+      INSTAGRAM_DB_HOST: DB_HOST
+      INSTAGRAM_DB_PORT: DB_PORT
+      INSTAGRAM_DB_NAME: DB_NAME
+      INSTAGRAM_DB_USER: DB_USER
+      INSTAGRAM_DB_PASSWORD: DB_PASSWORD
+      LINKEDIN_DB_HOST: DB_HOST
+      LINKEDIN_DB_PORT: DB_PORT
+      LINKEDIN_DB_NAME: DB_NAME
+      LINKEDIN_DB_USER: DB_USER
+      LINKEDIN_DB_PASSWORD: DB_PASSWORD
+      PINTEREST_DB_HOST: DB_HOST
+      PINTEREST_DB_PORT: DB_PORT
+      PINTEREST_DB_NAME: DB_NAME
+      PINTEREST_DB_USER: DB_USER
+      PINTEREST_DB_PASSWORD: DB_PASSWORD
+      SNAPCHAT_DB_HOST: DB_HOST
+      SNAPCHAT_DB_PORT: DB_PORT
+      SNAPCHAT_DB_NAME: DB_NAME
+      SNAPCHAT_DB_USER: DB_USER
+      SNAPCHAT_DB_PASSWORD: DB_PASSWORD
+      YOUTUBE_DB_HOST: DB_HOST
+      YOUTUBE_DB_PORT: DB_PORT
+      YOUTUBE_DB_NAME: DB_NAME
+      YOUTUBE_DB_USER: DB_USER
+      YOUTUBE_DB_PASSWORD: DB_PASSWORD
+      PG_DBNAME: DB_NAME
+    max_restarts_per_hour: 4
+    owner: pazil

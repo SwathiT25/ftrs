@@ -1,0 +1,144 @@
+{
+  "platform": "reddit",
+  "source_format": "nested",
+  "id_strategy": {
+    "type": "field",
+    "field": "id"
+  },
+  "field_map": {
+    "platform": {
+      "source": null,
+      "default": "reddit"
+    },
+    "post_id": {
+      "source": "id",
+      "type": "string",
+      "default": ""
+    },
+    "post_url": {
+      "source": "content.post_url",
+      "type": "string",
+      "default": ""
+    },
+    "author_username": {
+      "source": "author.username",
+      "type": "string",
+      "default": ""
+    },
+    "author_display_name": {
+      "source": "author.username",
+      "type": "string",
+      "default": ""
+    },
+    "author_profile_url": {
+      "source": null,
+      "type": "string",
+      "default": ""
+    },
+    "author_is_verified": {
+      "source": "author.is_verified",
+      "type": "bool",
+      "default": false
+    },
+    "page_name": {
+      "source": null,
+      "type": "string",
+      "default": ""
+    },
+    "page_url": {
+      "source": null,
+      "type": "string",
+      "default": ""
+    },
+    "title": {
+      "source": "content.title",
+      "type": "string",
+      "default": ""
+    },
+    "text": {
+      "source": "content.text",
+      "type": "html_strip",
+      "default": ""
+    },
+    "language": {
+      "source": "content.language",
+      "type": "string",
+      "default": ""
+    },
+    "hashtags": {
+      "source": "content.hashtags",
+      "type": "list",
+      "default": []
+    },
+    "external_links": {
+      "source": null,
+      "type": "list",
+      "default": []
+    },
+    "keyword_used": {
+      "source": null,
+      "type": "string",
+      "default": ""
+    },
+    "image_urls": {
+      "source": null,
+      "type": "list",
+      "default": []
+    },
+    "video_urls": {
+      "source": null,
+      "type": "list",
+      "default": []
+    },
+    "likes": {
+      "source": null,
+      "type": "int",
+      "default": 0
+    },
+    "comments": {
+      "source": "engagement.comments",
+      "type": "int",
+      "default": 0
+    },
+    "shares": {
+      "source": null,
+      "type": "int",
+      "default": 0
+    },
+    "views": {
+      "source": null,
+      "type": "int",
+      "default": 0
+    },
+    "reactions": {
+      "source": "engagement.upvotes",
+      "type": "int",
+      "default": 0
+    },
+    "published_at": {
+      "source": "platform_metadata.published",
+      "type": "datetime",
+      "default": null,
+      "format": "iso8601"
+    },
+    "collected_at": {
+      "source": "collected_at",
+      "type": "datetime",
+      "default": null,
+      "format": "iso8601"
+    },
+    "category": {
+      "source": null,
+      "type": "string",
+      "default": ""
+    },
+    "relevance_score": {
+      "source": null,
+      "type": "float",
+      "default": null
+    },
+    "raw": {
+      "source": "__whole_record"
+    }
+  }
+}

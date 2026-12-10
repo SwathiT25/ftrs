@@ -1,0 +1,2908 @@
+{
+ "meta": {
+  "title": "GeoInt User Guide",
+  "subtitle": "Satellite Imagery Change Detection",
+  "version": "1.0",
+  "docxFile": "GeoInt_User_Guide.docx",
+  "docxSize": "39.7 MB"
+ },
+ "sections": [
+  {
+   "id": "s1",
+   "num": "1",
+   "title": "Introduction & Module Overview",
+   "subsections": [
+    {
+     "id": "s1-1",
+     "num": "1.1",
+     "title": "Purpose of this User Guide"
+    },
+    {
+     "id": "s1-2",
+     "num": "1.2",
+     "title": "Why this module"
+    },
+    {
+     "id": "s1-3",
+     "num": "1.3",
+     "title": "Key operational capabilities"
+    },
+    {
+     "id": "s1-4",
+     "num": "1.4",
+     "title": "Navigating the platform sidebar"
+    },
+    {
+     "id": "s1-5",
+     "num": "1.5",
+     "title": "Understanding the screen layout"
+    }
+   ],
+   "blocks": [
+    {
+     "t": "h2",
+     "id": "s1-1",
+     "num": "1.1",
+     "title": "Purpose of this User Guide"
+    },
+    {
+     "t": "p",
+     "text": "This guide is a complete, easy-to-read operational manual for the **medium-resolution Imagery Change Detection & Tracking Module** of the GeoInt platform. It explains what every feature does, why it is included, and how operators and duty officers can perform their daily tasks quickly, without any technical or programming knowledge."
+    },
+    {
+     "t": "h2",
+     "id": "s1-2",
+     "num": "1.2",
+     "title": "Why this module"
+    },
+    {
+     "t": "p",
+     "text": "The module identifies changes happening over your areas of interest (AOIs) and along border regions using medium-resolution satellite imagery. It regularly scans the regions and compares the current image with the most recent previous image. The man-made changes it currently monitors include:"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Category",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "**Roads**",
+       "New road construction, road extension"
+      ],
+      [
+       "**Infrastructure**",
+       "Buildings, bridges, dugouts / trenches, sheds, parking areas and similar structures"
+      ],
+      [
+       "**Military deployments**",
+       "Ammunition / FOL depots, vehicular columns, helipads, communication towers, deployments, radomes and surveillance facilities"
+      ]
+     ],
+     "widths": [
+      2800,
+      6802
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Whenever the application identifies a change, it raises an **alert** (on the web and by email) so that nothing needs to be checked manually."
+    },
+    {
+     "t": "h2",
+     "id": "s1-3",
+     "num": "1.3",
+     "title": "Key operational capabilities"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Capability",
+      "What it gives you",
+      "See"
+     ],
+     "rows": [
+      [
+       "**Basemaps**",
+       "OpenStreetMap (light and dark), ESRI satellite, Sentinel-2 satellite, Sentinel-2 + OSM labels, and weather layers",
+       "Section 2"
+      ],
+      [
+       "**Mosaic Timeline**",
+       "Monitored locations listed in one place, with images browsable from 2020 to the present",
+       "Section 3"
+      ],
+      [
+       "**Automated alerts & 1-click review**",
+       "Web and email alerts for detected change, with one click to the before / after review",
+       "Section 4"
+      ],
+      [
+       "**AI Assistant**",
+       "Conversational change detection: ask in plain English and get a result card",
+       "Section 5"
+      ],
+      [
+       "**Trend Analysis**",
+       "How much changed at a place over a period, and when the pattern shifted",
+       "Section 6"
+      ],
+      [
+       "**Border Scan**",
+       "Choose a border, a state, or coordinates, build a corridor, and schedule scans",
+       "Section 7"
+      ],
+      [
+       "**OSM Monitoring**",
+       "Tracks OpenStreetMap edits inside watched areas",
+       "Section 8"
+      ],
+      [
+       "**Administration**",
+       "Overview, places and regions, scan details, activity logs and your account",
+       "Section 9"
+      ],
+      [
+       "**GIS & map tools**",
+       "Search, coordinate grids, globe view, terrain, export of results",
+       "Sections 2 and 10"
+      ]
+     ],
+     "widths": [
+      2600,
+      5602,
+      1400
+     ]
+    },
+    {
+     "t": "h2",
+     "id": "s1-4",
+     "num": "1.4",
+     "title": "Navigating the platform sidebar"
+    },
+    {
+     "t": "p",
+     "text": "The vertical tabs on the left of the screen open the main tools. The Alerts bell is at the top right, and the AI Assistant launcher is at the bottom right of the map."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Sidebar item",
+      "What it opens"
+     ],
+     "rows": [
+      [
+       "**Mosaic Timeline**",
+       "Searchable list of monitored locations and the timeline of satellite images"
+      ],
+      [
+       "**Layers**",
+       "The active map layers (change area, before, after, cloud, snow, background) with visibility and opacity controls"
+      ],
+      [
+       "**Trend Analysis**",
+       "Change-over-time timeline, summary figures and graph for one place"
+      ],
+      [
+       "**Border Scan**",
+       "Border corridors, tile coverage and scan scheduling"
+      ],
+      [
+       "**OSM Monitoring**",
+       "OpenStreetMap change monitoring for watched areas"
+      ],
+      [
+       "**AI Assistant**",
+       "Conversational change detection (round button at the bottom right of the map)"
+      ],
+      [
+       "**Alerts**",
+       "Bell at the top right: latest alerts and the full alerts list"
+      ],
+      [
+       "**Administration**",
+       "Overview, places and regions, scans and data, activity logs, account"
+      ]
+     ],
+     "widths": [
+      2600,
+      7002
+     ]
+    },
+    {
+     "t": "fig",
+     "n": 1,
+     "file": "fig-01.png",
+     "caption": "The GeoInt workspace: sidebar tabs on the left, the Mosaic Timeline panel with its dataset list, and the map with its right-edge toolbar.",
+     "w": 1918,
+     "h": 1011
+    },
+    {
+     "t": "h2",
+     "id": "s1-5",
+     "num": "1.5",
+     "title": "Understanding the screen layout"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Screen region",
+      "What it does"
+     ],
+     "rows": [
+      [
+       "**Top bar**",
+       "Shows the GeoInt brand, the **Tools** menu, the processing indicator (active while a scheduled scan is running), the **Alerts bell** with its unread count, and your user badge. What you can see and manage depends on your assigned role and regions."
+      ],
+      [
+       "**Left rail and panel**",
+       "Tabs for Mosaic Timeline, Layers, Trend Analysis, Border Scan and OSM Monitoring. The selected tab opens its panel beside the map."
+      ],
+      [
+       "**Central map**",
+       "The map canvas: basemap, satellite imagery, location markers, change outlines and the right-edge toolbar."
+      ],
+      [
+       "**Right panel**",
+       "The AI Assistant: your spatial analyst. Ask questions in plain English and receive result cards. Open or close it with the round launcher at the bottom right."
+      ],
+      [
+       "**Bottom bar**",
+       "Status bar with diagnostics, bounding box (BBox), pitch, bearing, zoom level and cursor coordinates. The timeline bar appears above it once a location is selected."
+      ]
+     ],
+     "widths": [
+      2600,
+      7002
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Moving around the map:** drag with the left mouse button to **pan**; use the scroll wheel or double-click to **zoom**; hold the right mouse button (or Ctrl + left click) and drag vertically to **tilt** the view in 3D."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "num": "2",
+   "title": "Basemaps, Weather Layers & Map Tools",
+   "subsections": [
+    {
+     "id": "s2-1",
+     "num": "2.1",
+     "title": "Map controls (right-edge toolbar)"
+    },
+    {
+     "id": "s2-2",
+     "num": "2.2",
+     "title": "Changing the basemap"
+    },
+    {
+     "id": "s2-3",
+     "num": "2.3",
+     "title": "Sentinel-2 satellite basemap"
+    },
+    {
+     "id": "s2-4",
+     "num": "2.4",
+     "title": "Weather layers"
+    },
+    {
+     "id": "s2-5",
+     "num": "2.5",
+     "title": "Grid overlay"
+    },
+    {
+     "id": "s2-6",
+     "num": "2.6",
+     "title": "Enable / disable the globe"
+    }
+   ],
+   "blocks": [
+    {
+     "t": "p",
+     "text": "By default the map opens with a satellite basemap. The toolbar on the right edge of the map holds the map tools, and the AI Assistant launcher sits at the bottom right."
+    },
+    {
+     "t": "h2",
+     "id": "s2-1",
+     "num": "2.1",
+     "title": "Map controls (right-edge toolbar)"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Control",
+      "What it does"
+     ],
+     "rows": [
+      [
+       "**Zoom in (+) / Zoom out (−)**",
+       "Zooms the map one step in or out."
+      ],
+      [
+       "**Compass / reset north**",
+       "Shows the map bearing. Click it to rotate the map back to north-up."
+      ],
+      [
+       "**Globe**",
+       "Enables or disables the 3D globe view (see 2.6)."
+      ],
+      [
+       "**Terrain**",
+       "Toggles 3D terrain."
+      ],
+      [
+       "**Search**",
+       "Opens a search box to find a place and jump to it on the map."
+      ],
+      [
+       "**Grid**",
+       "Opens the grid options to overlay a coordinate or cell grid (see 2.5)."
+      ],
+      [
+       "**Change basemap**",
+       "Opens the basemap dialog to choose the base map, satellite overlays and weather layers (see 2.2)."
+      ]
+     ],
+     "widths": [
+      3000,
+      6602
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Other on-map buttons: the round **AI Assistant** launcher (bottom right), the **Timeline** clock button (bottom left), which brings the timeline bar back when the AI Assistant panel is open, and the **Info** button beside the scale bar, which shows map and imagery information."
+    },
+    {
+     "t": "h2",
+     "id": "s2-2",
+     "num": "2.2",
+     "title": "Changing the basemap"
+    },
+    {
+     "t": "p",
+     "text": "Use the **Change basemap** button on the right-edge toolbar (highlighted in green in Figure 2) to choose what is drawn on the map."
+    },
+    {
+     "t": "ol",
+     "items": [
+      "Click **Change basemap** at the right of the map.",
+      "In the **Change basemap** dialog, choose one **Base map (OSM static)**: *OpenStreetMap Light* or *OpenStreetMap Dark*.",
+      "Optionally switch on one or more **Overlays (multi-select)**: *ESRI Satellite*, *Sentinel-2 satellite* or *Sentinel-2 + OSM labels*. Active buttons turn blue.",
+      "Optionally choose a **Weather layer** (see 2.4).",
+      "Close the dialog. The map updates immediately; your imagery and change layers stay on top."
+     ]
+    },
+    {
+     "t": "fig",
+     "n": 2,
+     "file": "fig-02.png",
+     "caption": "The Change basemap button (highlighted in green) on the right-edge toolbar.",
+     "w": 1918,
+     "h": 1018
+    },
+    {
+     "t": "fig",
+     "n": 3,
+     "file": "fig-03.png",
+     "caption": "The Change basemap dialog with OpenStreetMap Light as the base map and ESRI Satellite as the active overlay.",
+     "w": 1915,
+     "h": 1008
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Option",
+      "Description"
+     ],
+     "rows": [
+      [
+       "**OpenStreetMap Light / Dark**",
+       "Road networks, borders and place names. The default base map is OpenStreetMap Light; Dark suits low-light working."
+      ],
+      [
+       "**ESRI Satellite**",
+       "Global high-resolution photographic basemap that gives worldwide terrain context. By default it is drawn above OpenStreetMap Light."
+      ],
+      [
+       "**Sentinel-2 satellite**",
+       "10 m true-colour Sentinel-2 imagery over the covered countries (see 2.3). Drawn above OpenStreetMap Light."
+      ],
+      [
+       "**Sentinel-2 + OSM labels**",
+       "Sentinel-2 imagery with OpenStreetMap place labels on top."
+      ],
+      [
+       "**Weather layers**",
+       "Global 0.25° GFS weather overlays (see 2.4)."
+      ]
+     ],
+     "widths": [
+      3000,
+      6602
+     ]
+    },
+    {
+     "t": "p",
+     "text": "You can switch on more than one overlay. The overlay turned on most recently appears on top."
+    },
+    {
+     "t": "h2",
+     "id": "s2-3",
+     "num": "2.3",
+     "title": "Sentinel-2 satellite basemap"
+    },
+    {
+     "t": "p",
+     "text": "The **Sentinel-2 satellite** overlay is an offline, on-premise 10 m true-colour image layer. It lets operators view clear imagery over the covered countries without relying on external internet basemaps. It sits above the OpenStreetMap base map and works beneath the Weather, India boundary, Border scan and OSM monitoring overlays."
+    },
+    {
+     "t": "h3",
+     "text": "How to switch it on"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "Click **Change basemap**.",
+      "Under **Overlays (multi-select)**, click **Sentinel-2 satellite**. The button turns blue (Figure 4).",
+      "Close the dialog. The map now shows Sentinel-2 imagery over the covered countries (Figure 5)."
+     ]
+    },
+    {
+     "t": "fig",
+     "n": 4,
+     "file": "fig-04.png",
+     "caption": "Change basemap dialog with Sentinel-2 satellite selected.",
+     "w": 1918,
+     "h": 1008
+    },
+    {
+     "t": "fig",
+     "n": 5,
+     "file": "fig-05.png",
+     "caption": "Sentinel-2 imagery over the covered countries, with the OpenStreetMap base map visible elsewhere.",
+     "w": 1918,
+     "h": 1012
+    },
+    {
+     "t": "h3",
+     "text": "Using Sentinel-2 with other layers"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "**Base map:** keep **OpenStreetMap Light** as the base map. Sentinel-2 is drawn above the selected base map.",
+      "**Multiple overlays:** you can select more than one satellite overlay (for example *ESRI Satellite* and *Sentinel-2 satellite*). The most recently turned-on overlay appears on top.",
+      "**Other overlays:** weather layers, the India boundary, Border scan and OSM monitoring are drawn on top of Sentinel-2."
+     ]
+    },
+    {
+     "t": "callout",
+     "title": "Tip",
+     "lines": [
+      "To see satellite imagery outside the 7 covered countries, turn on **ESRI Satellite** in the same **Overlays** section."
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "Coverage"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Country",
+      "Zoom range",
+      "Resolution"
+     ],
+     "rows": [
+      [
+       "1",
+       "**Afghanistan**",
+       "0 – 14",
+       "10 m"
+      ],
+      [
+       "2",
+       "**Bangladesh**",
+       "0 – 14",
+       "10 m"
+      ],
+      [
+       "3",
+       "**Bhutan**",
+       "0 – 14",
+       "10 m"
+      ],
+      [
+       "4",
+       "**Myanmar**",
+       "0 – 14",
+       "10 m"
+      ],
+      [
+       "5",
+       "**Nepal**",
+       "0 – 14",
+       "10 m"
+      ],
+      [
+       "6",
+       "**Pakistan**",
+       "0 – 14",
+       "10 m"
+      ],
+      [
+       "7",
+       "**Sri Lanka**",
+       "0 – 14",
+       "10 m"
+      ]
+     ],
+     "widths": [
+      700,
+      4302,
+      2300,
+      2300
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Sentinel-2 imagery is clipped to the outlines of the covered countries. Everywhere else you see the selected OpenStreetMap base map, so labels and overlays stay readable. Coverage of further regions is in progress."
+    },
+    {
+     "t": "h3",
+     "text": "Imagery details"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Property",
+      "Value"
+     ],
+     "rows": [
+      [
+       "**Imagery source**",
+       "Sentinel-2 L2A true-colour imagery, cloud-masked"
+      ],
+      [
+       "**Resolution**",
+       "10 m"
+      ],
+      [
+       "**Zoom levels**",
+       "0 – 14"
+      ]
+     ],
+     "widths": [
+      3000,
+      6602
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "Known issues"
+    },
+    {
+     "t": "p",
+     "text": "Imagery in the areas below is being corrected. Until the update is complete you may see the following. Other areas are not affected."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Country",
+      "Where",
+      "What you may see",
+      "Workaround"
+     ],
+     "rows": [
+      [
+       "**Pakistan**",
+       "Makran Coast, Balochistan (#7.13/25.356/65.67)",
+       "Gaps in coastal imagery: transparent or black cut-outs where satellite coverage is missing",
+       "Turn on **ESRI Satellite** to fill the gap"
+      ],
+      [
+       "**Afghanistan**",
+       "Central Afghanistan (#6.54/33.024/66.588)",
+       "A triangular gap in the imagery, and bright or overexposed rectangular patches",
+       "Turn on **ESRI Satellite** to compare or fill the area"
+      ]
+     ],
+     "widths": [
+      1500,
+      2500,
+      3302,
+      2300
+     ]
+    },
+    {
+     "t": "fig",
+     "n": 6,
+     "file": "fig-06.png",
+     "caption": "Example of block seams, tone differences and light squares in Afghanistan and Pakistan imagery.",
+     "w": 720,
+     "h": 760
+    },
+    {
+     "t": "callout",
+     "title": "Reporting an imagery issue",
+     "lines": [
+      "These are imagery-content issues, not permission or connection problems. Note the location (the end of the browser address shows **#zoom/lat/lon**) and take a screenshot, then send both to your administrator so the area can be re-checked after the imagery update."
+     ]
+    },
+    {
+     "t": "h2",
+     "id": "s2-4",
+     "num": "2.4",
+     "title": "Weather layers"
+    },
+    {
+     "t": "p",
+     "text": "The **Weather layers** feature overlays **Global 0.25° GFS** meteorological data on top of any active basemap (OpenStreetMap Light, OpenStreetMap Dark, ESRI Satellite or Sentinel-2 satellite), directly in the main map workspace."
+    },
+    {
+     "t": "h3",
+     "text": "Turning on a weather layer"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "Click **Change basemap** on the right side of the map.",
+      "In the dialog, scroll to **Weather layers (Global 0.25° GFS)**, below the base map and overlay options.",
+      "Click one of the six weather layer buttons (table below).",
+      "The dialog closes and the layer is drawn on top of your active basemap."
+     ]
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Layer",
+      "Scale",
+      "Notes"
+     ],
+     "rows": [
+      [
+       "**Temperature**",
+       "−20 °C to 45 °C",
+       "Air temperature at 2 m"
+      ],
+      [
+       "**Precipitation**",
+       "0 to 30 mm/h",
+       ""
+      ],
+      [
+       "**Wind Speed**",
+       "0 to 35 km/h",
+       "Also shows animated wind-streamline particles"
+      ],
+      [
+       "**Cloud Cover**",
+       "0% to 100%",
+       ""
+      ],
+      [
+       "**Humidity**",
+       "0% to 100%",
+       ""
+      ],
+      [
+       "**Snow Depth**",
+       "0 to 500 cm",
+       ""
+      ]
+     ],
+     "widths": [
+      2600,
+      2600,
+      4402
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "Opacity, isobars and turning weather off"
+    },
+    {
+     "t": "p",
+     "text": "While a weather layer is active, opening **Change basemap** shows a controls card below the six layer buttons:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "**Overlay opacity (20% – 100%):** slider that sets how transparent the weather layer is over the basemap.",
+      "**Show MSL Pressure Isobars (hPa):** tick the box to draw Mean Sea-Level Pressure contour lines."
+     ]
+    },
+    {
+     "t": "fig",
+     "n": 7,
+     "file": "fig-07.png",
+     "caption": "Overlay opacity slider and the Show MSL Pressure Isobars checkbox (Temperature layer active).",
+     "w": 1500,
+     "h": 818
+    },
+    {
+     "t": "p",
+     "text": "To turn the weather overlay off, do any one of the following:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Click **Clear** at the top right of the **Weather layers** heading in the dialog.",
+      "Click the active weather layer button again.",
+      "Click **×** on the floating legend card at the bottom right of the map."
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "Floating legend and forecast timeline"
+    },
+    {
+     "t": "p",
+     "text": "While a weather layer is active, a floating card appears at the **bottom right** of the map. It shows the layer name and unit, a colour gradient bar with the minimum and maximum values, and the forecast time rounded to the whole hour."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Control",
+      "What it does"
+     ],
+     "rows": [
+      [
+       "**Previous forecast hour**",
+       "Steps to the previous forecast hour."
+      ],
+      [
+       "**Play / Pause**",
+       "Starts or pauses forecast playback."
+      ],
+      [
+       "**Next forecast hour**",
+       "Steps to the next forecast hour."
+      ],
+      [
+       "**Reset to current hour**",
+       "Jumps back to the current hour. Shown only when you are viewing a different hour."
+      ],
+      [
+       "**Forecast hour scrubber**",
+       "Drag the slider to jump to any available hour."
+      ]
+     ],
+     "widths": [
+      3400,
+      6202
+     ]
+    },
+    {
+     "t": "fig",
+     "n": 8,
+     "file": "fig-08.png",
+     "caption": "Temperature layer with the floating legend and forecast timeline at the bottom right.",
+     "w": 1500,
+     "h": 818
+    },
+    {
+     "t": "h3",
+     "text": "Point weather popup and 5-day forecast"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "With any weather layer active, **click anywhere on the map**.",
+      "A **Point Weather** popup opens with the nearest place name and coordinates, then **Temperature** (°C), **Precipitation** (mm/h), **Wind Speed** (km/h), **Relative Humidity** (%), **Cloud Cover** (%), **Snow Depth** (cm, when present) and **Pressure (MSL)** (hPa).",
+      "Click **5-day forecast** in the popup to open the forecast table with **Time**, **Temp (°C)**, **Rain (mm/h)** and **Wind (km/h)**."
+     ]
+    },
+    {
+     "t": "fig",
+     "n": 9,
+     "file": "fig-09.png",
+     "caption": "Point Weather popup with the 5-day forecast button.",
+     "w": 1500,
+     "h": 816
+    },
+    {
+     "t": "fig",
+     "n": 10,
+     "file": "fig-10.png",
+     "caption": "The 5-day forecast table for the selected point.",
+     "w": 1915,
+     "h": 1032
+    },
+    {
+     "t": "h2",
+     "id": "s2-5",
+     "num": "2.5",
+     "title": "Grid overlay"
+    },
+    {
+     "t": "p",
+     "text": "The **Grid** button on the toolbar overlays a coordinate or cell grid on the map. It helps you read coordinates, judge distances and cross-reference results against a standard spatial index."
+    },
+    {
+     "t": "fig",
+     "n": 11,
+     "file": "fig-11.png",
+     "caption": "Grid type drop-down: None, Geographic (lat/long), UTM (easting/northing), H3 (hexagonal) and S2 (quadtree).",
+     "w": 1918,
+     "h": 1017
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Grid type",
+      "Description"
+     ],
+     "rows": [
+      [
+       "**None**",
+       "No grid is drawn."
+      ],
+      [
+       "**Geographic (lat/long)**",
+       "Standard latitude / longitude graticule."
+      ],
+      [
+       "**UTM (easting/northing)**",
+       "Universal Transverse Mercator grid."
+      ],
+      [
+       "**H3 (hexagonal)**",
+       "Hexagonal hierarchical grid."
+      ],
+      [
+       "**S2 (quadtree)**",
+       "Google S2 cell hierarchy, a hierarchical quadtree grid."
+      ]
+     ],
+     "widths": [
+      3400,
+      6202
+     ]
+    },
+    {
+     "t": "p",
+     "text": "After you pick a grid type, its settings appear in the same panel, for example for the S2 grid: **Spacing** (Auto by zoom), **Level (0–24)**, **Line color**, **Line width**, **Line opacity**, **Dashed lines**, **Show labels**, **Label color** and **Label size**. Choose **None** to hide the grid."
+    },
+    {
+     "t": "fig",
+     "n": 12,
+     "file": "fig-12.png",
+     "caption": "S2 (quadtree) grid drawn over the map, with its display settings.",
+     "w": 1918,
+     "h": 1011
+    },
+    {
+     "t": "h2",
+     "id": "s2-6",
+     "num": "2.6",
+     "title": "Enable / disable the globe"
+    },
+    {
+     "t": "p",
+     "text": "Click the **Globe** button (highlighted in green) to switch between the flat map and the 3D globe view. Click it again to return to the flat map."
+    },
+    {
+     "t": "fig",
+     "n": 13,
+     "file": "fig-13.png",
+     "caption": "3D globe view, with the Globe button highlighted in green.",
+     "w": 1918,
+     "h": 1012
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "num": "3",
+   "title": "Mosaic Timeline",
+   "subsections": [
+    {
+     "id": "s3-1",
+     "num": "3.1",
+     "title": "Selecting a monitored location"
+    },
+    {
+     "id": "s3-2",
+     "num": "3.2",
+     "title": "Stepping through historical images"
+    }
+   ],
+   "blocks": [
+    {
+     "t": "p",
+     "text": "The **Mosaic Timeline** is your index to the multi-year satellite archive. Every monitored location has a continuous history of images, which you can browse from 2020 up to the most recent pass."
+    },
+    {
+     "t": "h2",
+     "id": "s3-1",
+     "num": "3.1",
+     "title": "Selecting a monitored location"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "Open **Mosaic Timeline**, the first tab on the left rail.",
+      "In the **Dataset** box (*Search locations…*), type the location name, or scroll the list.",
+      "Click a location. Its row is highlighted and the map flies to it, loading the most recent clear satellite pass.",
+      "The panel header confirms what is shown, for example *Showing Asaphila — 12-10-2021*."
+     ]
+    },
+    {
+     "t": "fig",
+     "n": 14,
+     "file": "fig-14.png",
+     "caption": "Mosaic Timeline with Asaphila selected: dataset list (left), the location on the map, and the timeline bar with playback controls (bottom).",
+     "w": 1918,
+     "h": 1012
+    },
+    {
+     "t": "callout",
+     "title": "Tip: image-count badges",
+     "lines": [
+      "The number beside each location name is the total number of satellite passes available for it. A higher number means a denser timeline to inspect."
+     ]
+    },
+    {
+     "t": "fig",
+     "n": 15,
+     "file": "fig-15.png",
+     "caption": "Searching the dataset list (here “korla”) and viewing the selected location, Korla Air Base.",
+     "w": 1918,
+     "h": 1014
+    },
+    {
+     "t": "h2",
+     "id": "s3-2",
+     "num": "3.2",
+     "title": "Stepping through historical images"
+    },
+    {
+     "t": "p",
+     "text": "Once a location is selected, a **timeline bar** appears along the bottom of the map. It shows date ticks across the location's archive and a highlighted marker on the active date."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Control",
+      "What it does"
+     ],
+     "rows": [
+      [
+       "**Previous acquisition**",
+       "Steps back to the preceding satellite pass for this location."
+      ],
+      [
+       "**Play / Pause**",
+       "Plays the images in date order as a timelapse. Pause whenever something catches your attention."
+      ],
+      [
+       "**Next acquisition**",
+       "Steps forward to the next satellite pass."
+      ],
+      [
+       "**Playback interval** (ms)",
+       "Time between frames during playback. A smaller value plays faster."
+      ],
+      [
+       "**Timeline slider**",
+       "Click or drag along the bar to jump across years and dates. The active date shows on the marker and in the panel header."
+      ],
+      [
+       "**Show latest**",
+       "Jumps back to the newest image in the catalogue."
+      ]
+     ],
+     "widths": [
+      3400,
+      6202
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Use the timelapse to watch gradual infrastructure development, road grading or camp expansion over several seasons."
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "num": "4",
+   "title": "Alerts",
+   "subsections": [
+    {
+     "id": "s4-1",
+     "num": "4.1",
+     "title": "Types of alert"
+    },
+    {
+     "id": "s4-2",
+     "num": "4.2",
+     "title": "The Alerts bell"
+    },
+    {
+     "id": "s4-3",
+     "num": "4.3",
+     "title": "The All Alerts list"
+    },
+    {
+     "id": "s4-4",
+     "num": "4.4",
+     "title": "OSM alert details"
+    },
+    {
+     "id": "s4-5",
+     "num": "4.5",
+     "title": "Change alert details"
+    },
+    {
+     "id": "s4-6",
+     "num": "4.6",
+     "title": "How to triage an incoming alert"
+    }
+   ],
+   "blocks": [
+    {
+     "t": "p",
+     "text": "GeoInt runs an automated background engine on a regular schedule. It checks newly received satellite passes, compares them with earlier baselines, monitors OpenStreetMap edits, and raises an alert when something significant is found. You do not need to start anything yourself."
+    },
+    {
+     "t": "h2",
+     "id": "s4-1",
+     "num": "4.1",
+     "title": "Types of alert"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Alert type",
+      "Raised when"
+     ],
+     "rows": [
+      [
+       "**OSM alert**",
+       "OpenStreetMap contributors edit a watched area, according to the configured rules (for example sensitive tag changes or bulk edits)."
+      ],
+      [
+       "**Change alert**",
+       "Satellite change detection finds changed area between two imagery dates for a monitored place."
+      ]
+     ],
+     "widths": [
+      2600,
+      7002
+     ]
+    },
+    {
+     "t": "h2",
+     "id": "s4-2",
+     "num": "4.2",
+     "title": "The Alerts bell"
+    },
+    {
+     "t": "p",
+     "text": "Click the **bell** at the top right of the screen. The dropdown lists the latest alerts. Each entry shows its title, a badge (for example *17 OSM edits* or the percentage change), the date and time, and a blue dot while it is unread. Use **Mark all read** to clear the unread dots, or **View all alerts** at the bottom to open the full list."
+    },
+    {
+     "t": "fig",
+     "n": 16,
+     "file": "fig-16.png",
+     "caption": "The Alerts dropdown listing the latest OSM alerts.",
+     "w": 1918,
+     "h": 1011
+    },
+    {
+     "t": "h2",
+     "id": "s4-3",
+     "num": "4.3",
+     "title": "The All Alerts list"
+    },
+    {
+     "t": "p",
+     "text": "**View all alerts** opens a table where you can review, filter and export every alert (25 per page)."
+    },
+    {
+     "t": "fig",
+     "n": 17,
+     "file": "fig-17.png",
+     "caption": "All Alerts: filter bar, alerts table, per-row Export for change alerts, and pagination.",
+     "w": 1918,
+     "h": 1003
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Control",
+      "What it does"
+     ],
+     "rows": [
+      [
+       "**Scan type**",
+       "Filters by the kind of alert. The default is **All alerts**."
+      ],
+      [
+       "**Region**",
+       "Shows alerts for one monitored place or area, or **All regions**."
+      ],
+      [
+       "**From date / To date**",
+       "Limits the list to a date range (dd-mm-yyyy)."
+      ],
+      [
+       "**Min % change**",
+       "Hides small changes by setting a minimum change percentage."
+      ],
+      [
+       "**Unread only**",
+       "Shows only alerts you have not yet opened."
+      ],
+      [
+       "**Email**",
+       "Sends an email briefing for the alerts you tick in the list."
+      ],
+      [
+       "**Reset**",
+       "Clears all filters."
+      ],
+      [
+       "**Export** (per row)",
+       "Downloads the archival package for that change alert."
+      ],
+      [
+       "**Previous / Next**",
+       "Pages through the list."
+      ]
+     ],
+     "widths": [
+      3000,
+      6602
+     ]
+    },
+    {
+     "t": "p",
+     "text": "The table columns are **Region**, **Period** (before → after dates), **Area** (total / changed, km²), **Change** (%), **Detected at**, **Status** (Read / Unread) and **Export**. Click any row to open its detail dialog."
+    },
+    {
+     "t": "h2",
+     "id": "s4-4",
+     "num": "4.4",
+     "title": "OSM alert details"
+    },
+    {
+     "t": "p",
+     "text": "Click an OSM alert to see what triggered it: the rule name, the date range, the number of matching OpenStreetMap edits, and the email status. **Open the OSM page** opens the matching changes on openstreetmap.org."
+    },
+    {
+     "t": "fig",
+     "n": 18,
+     "file": "fig-18.png",
+     "caption": "OSM alert detail dialog, here a bulk-editing alert for one area.",
+     "w": 1918,
+     "h": 1014
+    },
+    {
+     "t": "h2",
+     "id": "s4-5",
+     "num": "4.5",
+     "title": "Change alert details"
+    },
+    {
+     "t": "fig",
+     "n": 19,
+     "file": "fig-19.png",
+     "caption": "Change alert detail dialog with the Open before/after review and Export buttons.",
+     "w": 1915,
+     "h": 1009
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Field",
+      "What it shows"
+     ],
+     "rows": [
+      [
+       "**Region**",
+       "The monitored place where change was found."
+      ],
+      [
+       "**Detected at**",
+       "Date and time the surveillance engine flagged the change."
+      ],
+      [
+       "**Before date / After date**",
+       "The two satellite passes that were compared."
+      ],
+      [
+       "**Total area / Changed area**",
+       "Total area of the place and the changed area, in km²."
+      ],
+      [
+       "**Change**",
+       "Changed area as a percentage of the total area."
+      ],
+      [
+       "**Email status**",
+       "Whether the automated email briefing was sent. A failed or not-sent status is shown here with the reason."
+      ],
+      [
+       "**Open before/after review**",
+       "Opens the imagery review view with all layers loaded (see 5.3)."
+      ],
+      [
+       "**Export**",
+       "Downloads the complete archival package (see Section 10)."
+      ]
+     ],
+     "widths": [
+      3400,
+      6202
+     ]
+    },
+    {
+     "t": "h2",
+     "id": "s4-6",
+     "num": "4.6",
+     "title": "How to triage an incoming alert"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "**Check the bell** at the top right for new alerts.",
+      "**Scan the list.** Open the dropdown, or click **View all alerts** and filter by region, dates or **Min % change** to bring the largest changes to the top.",
+      "**Open the alert** and confirm the dates, changed area and change percentage.",
+      "**Choose an action:** click **Open before/after review** to inspect the imagery, or **Export** to download the archive."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "num": "5",
+   "title": "AI Assistant & Reviewing Changes",
+   "subsections": [
+    {
+     "id": "s5-1",
+     "num": "5.1",
+     "title": "Asking the AI Assistant"
+    },
+    {
+     "id": "s5-2",
+     "num": "5.2",
+     "title": "Reading the Change Detection card"
+    },
+    {
+     "id": "s5-3",
+     "num": "5.3",
+     "title": "Visually verifying changes"
+    },
+    {
+     "id": "s5-4",
+     "num": "5.4",
+     "title": "Fix this result and give feedback"
+    }
+   ],
+   "blocks": [
+    {
+     "t": "h2",
+     "id": "s5-1",
+     "num": "5.1",
+     "title": "Asking the AI Assistant"
+    },
+    {
+     "t": "p",
+     "text": "The **AI Assistant** on the right of the screen runs change detection from plain English. You do not need to sift through images or calculate coordinates. Open it with the round launcher at the bottom right of the map, type your question in the message box, and press **Enter** or click **Send**."
+    },
+    {
+     "t": "fig",
+     "n": 20,
+     "file": "fig-20.png",
+     "caption": "AI Assistant: the streamed summary and the Change Detection card, with the Layers panel and before / after layers loaded on the map.",
+     "w": 1918,
+     "h": 1009
+    },
+    {
+     "t": "h3",
+     "text": "What you can ask"
+    },
+    {
+     "t": "p",
+     "text": "**Live change detection on satellite passes.** Name a location and a time period:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "*How much area changed in Khurnak_1 in the last 6 months?*",
+      "*What land changes occurred in Shakatoe Western Bhutan between 12-12-2020 and 08-06-2025?*",
+      "*Compare Rudok Camp_1 between 02-10-2020 and 26-09-2025 and report the detected changes.*",
+      "*Highlight changes in the Asaphila area between May 26 and June 26.*"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Historical trend questions** across the whole archive:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "*Which top 5 regions had the highest detected change in 2024?*",
+      "*Compare total activity between Pangong and Galwan over the last 3 years.*",
+      "*What was the average changed area across all locations in 2023?*",
+      "*List all locations with zero detected change in 2022.*"
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "Built-in intelligence"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "**Flexible dates.** It understands calendar dates (DD-MM-YYYY), dates without a year (*between May 26 and June 26*), relative periods (*last 6 months*, *past year*) and seasonal phrases (*monsoon 2024*).",
+      "**Cloud-gap handling.** If your dates fall in heavy cloud, the Assistant picks the nearest clear passes before and after, and explains the choice in the reply and under **Why these dates?** on the card.",
+      "**Cloud-aware measurement.** Cloudy pixels are excluded, so the change percentage is calculated on the valid, cloud-free area only.",
+      "**Streaming answers.** Explanations appear as they are written.",
+      "**Conversation memory.** Ask follow-ups naturally (*Now compare that to 2023*). Use the **clear** button to start a new conversation."
+     ]
+    },
+    {
+     "t": "h2",
+     "id": "s5-2",
+     "num": "5.2",
+     "title": "Reading the Change Detection card"
+    },
+    {
+     "t": "p",
+     "text": "When an analysis finishes, the Assistant shows a **Change Detection** card under its written summary. Figure 20 shows an example."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Card field",
+      "Example",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "**Severity tag** (card header)",
+       "Minor",
+       "Colour-coded triage rating for the size of the change."
+      ],
+      [
+       "**Location**",
+       "Shakatoe Western Bhutan",
+       "The monitored place that was analysed."
+      ],
+      [
+       "**Center**",
+       "27.5813°, 89.0717°",
+       "Centre coordinates of the area of interest."
+      ],
+      [
+       "**Comparison period**",
+       "02-01-2020 → 30-12-2025",
+       "The Before (T1) and After (T2) passes that were compared."
+      ],
+      [
+       "**Total area analyzed**",
+       "14.052 km²",
+       "Total area inside the place boundary (km² and pixels)."
+      ],
+      [
+       "**Cloud-excluded area**",
+       "2.219 km²",
+       "Area left out of the analysis because of cloud."
+      ],
+      [
+       "**Cloud-free area**",
+       "7.916 km²",
+       "The valid area on which change was measured."
+      ],
+      [
+       "**Changed area**",
+       "0.221 km²",
+       "Area of newly detected construction, roads or earthworks."
+      ],
+      [
+       "**Total features detected**",
+       "30",
+       "Number of separate change polygons found."
+      ],
+      [
+       "**Features > 100 m² changed**",
+       "23",
+       "How many polygons exceed 100 m² (less likely to be noise)."
+      ],
+      [
+       "**Change**",
+       "2.79%",
+       "Changed area as a share of the cloud-free analysed area."
+      ]
+     ],
+     "widths": [
+      2900,
+      2500,
+      4202
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Card buttons**"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Button",
+      "What it does"
+     ],
+     "rows": [
+      [
+       "**View before/after imagery**",
+       "Opens the Layers panel and loads the Before and After images, cloud masks and the red change overlay on the map."
+      ],
+      [
+       "**Download**",
+       "Exports the detected change (see Section 10)."
+      ],
+      [
+       "**Why these dates?**",
+       "Expands to explain how the comparison dates and cloud tolerance were chosen."
+      ],
+      [
+       "**Copy**",
+       "Copies the written summary so you can paste it into a report."
+      ]
+     ],
+     "widths": [
+      3400,
+      6202
+     ]
+    },
+    {
+     "t": "h2",
+     "id": "s5-3",
+     "num": "5.3",
+     "title": "Visually verifying changes"
+    },
+    {
+     "t": "p",
+     "text": "**View before/after imagery** on the card (or **Open before/after review** in an alert) takes you to the imagery review view, where GeoInt provides tools to inspect the change on the map."
+    },
+    {
+     "t": "h3",
+     "text": "Curtain / swipe divider"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "A vertical divider appears across the map.",
+      "Drag its handle left and right. The **left side shows the Before** image and the **right side shows the After** image.",
+      "As you swipe, new buildings, cleared roads, trenches or encampments appear and disappear, confirming the physical change."
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "Before / after crossfade scrubber"
+    },
+    {
+     "t": "p",
+     "text": "A bar at the bottom centre of the map shows the Before date on the left and the After date on the right. Drag the handle between them (0% to 100%): the display fades between the two dates, which makes subtle grading, tracks or cleared vegetation easier to spot. Click **×** at the right end of the bar to close it."
+    },
+    {
+     "t": "h3",
+     "text": "Layers panel and quality masks"
+    },
+    {
+     "t": "p",
+     "text": "The **Layers** tab shows the active layers. The layer at the top is drawn on top."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Layer",
+      "What it shows"
+     ],
+     "rows": [
+      [
+       "**Change – date**",
+       "Semi-transparent red polygons outlining the detected changes. Categories are colour-coded: Road, Infrastructure, Military Deployment, Others and Deleted."
+      ],
+      [
+       "**After – date**",
+       "The recent satellite pass."
+      ],
+      [
+       "**Before – date**",
+       "The baseline satellite pass."
+      ],
+      [
+       "**Cloud (before / after)**",
+       "Light-blue overlay that marks clouds in either pass."
+      ],
+      [
+       "**Snow (before / after)**",
+       "Marks seasonal snow and ice."
+      ],
+      [
+       "**Preprocess**",
+       "Group of intermediate layers (for example cloud and snow masks)."
+      ],
+      [
+       "**Background**",
+       "The basemap (OpenStreetMap or ESRI Satellite)."
+      ]
+     ],
+     "widths": [
+      3000,
+      6602
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Each layer row has the same controls: **drag handle** (reorder), **eye** (show or hide), **up / down arrows** (move one step), **zoom to layer**, **layer tools**, **information** and **remove** (you can reload it from the card or alert). The **opacity slider** (0.00 to 1.00) blends a layer with those beneath it."
+    },
+    {
+     "t": "h3",
+     "text": "Ground-truthing guidelines"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Observation",
+      "How to interpret it"
+     ],
+     "rows": [
+      [
+       "**Real construction**",
+       "Distinct geometric borders, straight linear features (roads, tracks), rectangular footprints (structures, tents) or altered ground reflectance that persists on later dates."
+      ],
+      [
+       "**Seasonal snowmelt or mountain shadow**",
+       "Ragged edges along steep ridgelines, or shadows that move across gorges. Cross-check the **Snow** layers, or step to the next pass on the timeline and see whether the patch melts or moves."
+      ]
+     ],
+     "widths": [
+      3200,
+      6402
+     ]
+    },
+    {
+     "t": "h2",
+     "id": "s5-4",
+     "num": "5.4",
+     "title": "Fix this result and give feedback"
+    },
+    {
+     "t": "p",
+     "text": "Analysts and domain experts can correct a detection and tell the model what it got right or wrong. These corrections are used to retrain the model. In the Layers panel, use:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "**Fix this result** to open the correction tools (Figure 21).",
+      "**This is correct** to confirm the detection as it is.",
+      "**Download this result** to export it."
+     ]
+    },
+    {
+     "t": "fig",
+     "n": 21,
+     "file": "fig-21.png",
+     "caption": "Fix this result: correction toolbar, feature label, and the Save as correct button.",
+     "w": 1918,
+     "h": 1015
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Control",
+      "What it does"
+     ],
+     "rows": [
+      [
+       "**Change / Correction opacity**",
+       "Adjusts the transparency of the correction overlay so you can compare it with the imagery."
+      ],
+      [
+       "**Category legend**",
+       "Shows the categories: Road, Infrastructure, Military Deployment, Others, Deleted."
+      ],
+      [
+       "**Correcting** (mode)",
+       "Chooses the correction operation, for example *Change outlines*."
+      ],
+      [
+       "**Select**",
+       "Selects detected shapes for editing or labelling."
+      ],
+      [
+       "**Draw polygon / Draw rectangle**",
+       "Draws a new shape around an area of interest."
+      ],
+      [
+       "**Edit outline**",
+       "Reshapes the outline of an existing shape."
+      ],
+      [
+       "**Delete selected shape**",
+       "Removes the selected shape or shapes."
+      ],
+      [
+       "**Undo / Redo**",
+       "Reverses or restores the last editing action."
+      ],
+      [
+       "**More options (…)**",
+       "Join selected shapes, restore the original model outlines, or remove all shapes from this result."
+      ],
+      [
+       "**Feature label**",
+       "Assigns a category to the shapes. Shapes without a label are saved as unlabelled."
+      ],
+      [
+       "**Add a note (optional)**",
+       "Adds a comment for reviewers."
+      ],
+      [
+       "**Save as correct**",
+       "Saves the reviewed result and submits your corrections."
+      ]
+     ],
+     "widths": [
+      3400,
+      6202
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "num": "6",
+   "title": "Trend Analysis",
+   "subsections": [
+    {
+     "id": "s6-1",
+     "num": "6.1",
+     "title": "Step 1 — Set the date range"
+    },
+    {
+     "id": "s6-2",
+     "num": "6.2",
+     "title": "Step 2 — Choose a monitored place"
+    },
+    {
+     "id": "s6-3",
+     "num": "6.3",
+     "title": "Reading the loaded timeline"
+    },
+    {
+     "id": "s6-4",
+     "num": "6.4",
+     "title": "The period summary"
+    },
+    {
+     "id": "s6-5",
+     "num": "6.5",
+     "title": "The change trend graph"
+    },
+    {
+     "id": "s6-6",
+     "num": "6.6",
+     "title": "How to run a trend analysis"
+    }
+   ],
+   "blocks": [
+    {
+     "t": "p",
+     "text": "The Mosaic Timeline shows what a place looks like on a given date. **Trend Analysis** answers the follow-up questions: how much has changed at this place over a period, when did it happen, and when did the pattern shift? It turns the automated detections for one monitored place into a timeline, summary figures and a graph. Open it from the **Trend Analysis** tab on the left rail. The panel is titled **Change trend**."
+    },
+    {
+     "t": "fig",
+     "n": 22,
+     "file": "fig-22.png",
+     "caption": "Trend Analysis on first open: date range and place selectors, with Load timeline disabled until a place is chosen.",
+     "w": 1915,
+     "h": 1006
+    },
+    {
+     "t": "h2",
+     "id": "s6-1",
+     "num": "6.1",
+     "title": "Step 1 — Set the date range"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Control",
+      "What it does"
+     ],
+     "rows": [
+      [
+       "**3M / 6M / 1Y**",
+       "Quick presets for the last 3 months, 6 months or 1 year, ending today. **1Y** is selected by default and fills the From and To boxes."
+      ],
+      [
+       "**Custom**",
+       "Lets you type or pick any start and end date."
+      ],
+      [
+       "**From / To**",
+       "Date boxes in DD-MM-YYYY format. Use the calendar icon to pick a date."
+      ]
+     ],
+     "widths": [
+      3000,
+      6602
+     ]
+    },
+    {
+     "t": "h2",
+     "id": "s6-2",
+     "num": "6.2",
+     "title": "Step 2 — Choose a monitored place"
+    },
+    {
+     "t": "p",
+     "text": "Under **Region**, choose **one** monitored place: type its name in the search box, or click its red marker on the map. A confirmation card then shows the place name and its latitude / longitude; click **Change** to pick another place. Two buttons sit below:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "**Load timeline** builds the timeline for the chosen place and dates. It stays greyed out, with the hint *Choose a place to get started*, until a place is selected. After the first load it is relabelled **Update timeline**.",
+      "**Clear** resets your selections and removes the loaded timeline."
+     ]
+    },
+    {
+     "t": "h2",
+     "id": "s6-3",
+     "num": "6.3",
+     "title": "Reading the loaded timeline"
+    },
+    {
+     "t": "p",
+     "text": "When loading finishes, an **observations** badge appears in the panel header (for example *60 observations*) and a message such as *60 observations loaded*. Each observation is one satellite comparison date in your period. The map flies to the place and draws the detected change."
+    },
+    {
+     "t": "fig",
+     "n": 23,
+     "file": "fig-23.png",
+     "caption": "Timeline loaded for Asaphila: observation slider with playback controls (left) and the change overlay on the map.",
+     "w": 1918,
+     "h": 1009
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Element",
+      "What it does"
+     ],
+     "rows": [
+      [
+       "**Selected date and counter**",
+       "The observation shown (for example 01-12-2025) and its position in the series (for example 1 / 60)."
+      ],
+      [
+       "**Timeline slider**",
+       "Drag to any observation in the period. An amber diamond marks a changepoint."
+      ],
+      [
+       "**Back / Forward arrows**",
+       "Step one observation earlier or later. The ← and → keyboard keys do the same."
+      ],
+      [
+       "**Play**",
+       "Plays the timeline from the selected date so you can watch change develop."
+      ],
+      [
+       "**1×**",
+       "Playback speed. Click to cycle through the available speeds."
+      ],
+      [
+       "**Cumulative / Progressive**",
+       "How change is drawn on the map. **Cumulative** shows all change found from the start of the period to the selected date; **Progressive** shows it developing step by step."
+      ],
+      [
+       "**Layer properties**",
+       "Opacity sliders for **Satellite imagery** and **Change overlay**."
+      ]
+     ],
+     "widths": [
+      3000,
+      6602
+     ]
+    },
+    {
+     "t": "h2",
+     "id": "s6-4",
+     "num": "6.4",
+     "title": "The period summary"
+    },
+    {
+     "t": "p",
+     "text": "Below the timeline, the **Period summary** totals the change for the whole range. Daily detections are summed, while the footprint is de-duplicated across the period."
+    },
+    {
+     "t": "fig",
+     "n": 24,
+     "file": "fig-24.png",
+     "caption": "Period summary cards and the Change trend graph.",
+     "w": 1918,
+     "h": 1008
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Card",
+      "What it tells you"
+     ],
+     "rows": [
+      [
+       "**Monitored area**",
+       "Total area analysed for this place (for example 78.540 km²)."
+      ],
+      [
+       "**Unique footprint**",
+       "Ground area that changed at any time in the period, with each patch counted once, shown with its share of the monitored area (for example 3.188 km², 4.06%)."
+      ],
+      [
+       "**Daily detections**",
+       "The sum of the change found in every date-to-date comparison (for example 3.755 km², 4.78%). The same ground can be detected on more than one date, so this is normally equal to or larger than the unique footprint."
+      ],
+      [
+       "**Changepoints**",
+       "Number of dates where the pattern of change shifted. The card also says whether one falls on the selected date."
+      ]
+     ],
+     "widths": [
+      3000,
+      6602
+     ]
+    },
+    {
+     "t": "h2",
+     "id": "s6-5",
+     "num": "6.5",
+     "title": "The change trend graph"
+    },
+    {
+     "t": "p",
+     "text": "The **Change trend** graph plots changed area (km²) against observation date. Click anywhere on the graph to jump to that date, or use ← and →."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Graph element",
+      "How to read it"
+     ],
+     "rows": [
+      [
+       "**Cumulative** (solid red line)",
+       "The running total of changed area over the period. A steep climb means rapid change; a flat line means no new change."
+      ],
+      [
+       "**Relative** (dashed red line)",
+       "Change shown relative to each observation date."
+      ],
+      [
+       "**Changepoint** (amber diamond)",
+       "A date where the pattern of change shifted, with a dotted vertical guide."
+      ],
+      [
+       "**Download / Expand** icons",
+       "At the top right of the graph: save the graph, or open it larger."
+      ]
+     ],
+     "widths": [
+      3400,
+      6202
+     ]
+    },
+    {
+     "t": "h2",
+     "id": "s6-6",
+     "num": "6.6",
+     "title": "How to run a trend analysis"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "Open the **Trend Analysis** tab.",
+      "Set the period with **3M**, **6M**, **1Y** or **Custom**.",
+      "Pick **one place** by searching or clicking its marker.",
+      "Click **Load timeline** and wait for *observations loaded*.",
+      "Read the **Period summary**, comparing **Unique footprint** with **Daily detections**.",
+      "Explore the **graph**: click a rise or step to jump to that date, or press **Play**.",
+      "Check each **changepoint**.",
+      "For any date that matters, **verify on imagery** with the curtain / swipe divider and crossfade scrubber (see 5.3)."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "num": "7",
+   "title": "Border Scan",
+   "subsections": [
+    {
+     "id": "s7-1",
+     "num": "7.1",
+     "title": "The Corridor tab"
+    },
+    {
+     "id": "s7-2",
+     "num": "7.2",
+     "title": "The Scans tab"
+    }
+   ],
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Where Trend Analysis looks at one place over time, **Border Scan** works along a border. You choose which part of a border to cover, build a **corridor** of satellite tiles along it, check how much ground it covers, and then set up scans. Open it from the **Border Scan** tab on the left rail. The panel has two tabs: **Corridor** and **Scans**."
+    },
+    {
+     "t": "h2",
+     "id": "s7-1",
+     "num": "7.1",
+     "title": "The Corridor tab"
+    },
+    {
+     "t": "fig",
+     "n": 25,
+     "file": "fig-25.png",
+     "caption": "Border scan, Corridor tab: part of the border, border list and tile coverage.",
+     "w": 1918,
+     "h": 1008
+    },
+    {
+     "t": "h3",
+     "text": "Step 1 — Choose the part of the border"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Option",
+      "Use it to"
+     ],
+     "rows": [
+      [
+       "**Whole border**",
+       "Cover the full length of each selected border."
+      ],
+      [
+       "**By state**",
+       "Limit the corridor to a state."
+      ],
+      [
+       "**Two points**",
+       "Limit the corridor to the stretch of border between two points."
+      ]
+     ],
+     "widths": [
+      3000,
+      6602
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "Step 2 — Select borders"
+    },
+    {
+     "t": "p",
+     "text": "Under **BORDERS**, the heading shows how many are selected (for example *0 of 7 selected*). Tick the box beside each border to include: **Pakistan**, **Afghanistan**, **China**, **Nepal**, **Bhutan**, **Bangladesh** and **Myanmar**, each with a colour dot, a country code and a number. Use **Select all** or **Clear**, and the target icon to centre the map on the selection."
+    },
+    {
+     "t": "h3",
+     "text": "Step 3 — Set the corridor width"
+    },
+    {
+     "t": "p",
+     "text": "Under **256 × 256 TILE COVERAGE** (zoom level Z15), set how wide a strip of imagery to cover on each side of the border, using the **−** and **+** buttons:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "**India-side tiles:** tile rows on the Indian side of the border.",
+      "**Other-country tiles:** tile rows on the neighbouring country's side."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "A summary such as **1 + border + 1** shows the resulting layout. The legend (**Border**, **India**, **Neighbour's side**) matches the colours on the map."
+    },
+    {
+     "t": "h3",
+     "text": "Step 4 — Check the coverage"
+    },
+    {
+     "t": "fig",
+     "n": 26,
+     "file": "fig-26.png",
+     "caption": "Corridor tab scrolled down: coverage cards, map display options and the scan button.",
+     "w": 1918,
+     "h": 1008
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Card",
+      "What it shows"
+     ],
+     "rows": [
+      [
+       "**border tiles**",
+       "Tiles along the border line itself."
+      ],
+      [
+       "**India-side tiles**",
+       "Tiles in the India-side rows."
+      ],
+      [
+       "**other-side tiles**",
+       "Tiles in the neighbouring country's rows."
+      ],
+      [
+       "**combined tiles**",
+       "Total tiles in the corridor."
+      ],
+      [
+       "**km² ground area covered**",
+       "Total ground area the corridor covers."
+      ]
+     ],
+     "widths": [
+      3400,
+      6202
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Until a border is selected the cards show “—”. Three **Map display** check boxes control how the corridor is drawn: **Dual-side chevrons** (arrows showing the India and neighbour sides), **Boundary glow** (a soft glow along the border) and **Tile boxes** (zoom in to see every tile)."
+    },
+    {
+     "t": "h3",
+     "text": "Starting a scan"
+    },
+    {
+     "t": "p",
+     "text": "When the corridor is right, click **Set up a scan for this corridor**. The button stays greyed out, with the hint *Tick a state (or one of its countries) first*, until a selection is made."
+    },
+    {
+     "t": "h2",
+     "id": "s7-2",
+     "num": "7.2",
+     "title": "The Scans tab"
+    },
+    {
+     "t": "p",
+     "text": "The **Scans** tab manages scan operations and the automatic schedule."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Element",
+      "What it does"
+     ],
+     "rows": [
+      [
+       "**Automatic daily scan**",
+       "Shows **ON** or **OFF**. When OFF, nothing runs on a schedule, although scans you start by hand still work. Click **Turn on** to enable it; GeoInt asks for your password first."
+      ],
+      [
+       "**Operations list**",
+       "Lists the scans you have created. It reads *No operations yet* until the first one exists."
+      ],
+      [
+       "**New scan**",
+       "Creates a scan operation for a border, a list of places, or new coordinates."
+      ]
+     ],
+     "widths": [
+      3000,
+      6602
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "num": "8",
+   "title": "OSM Monitoring",
+   "subsections": [
+    {
+     "id": "s8-1",
+     "num": "8.1",
+     "title": "The monitoring panel"
+    },
+    {
+     "id": "s8-2",
+     "num": "8.2",
+     "title": "The map and results table"
+    }
+   ],
+   "blocks": [
+    {
+     "t": "p",
+     "text": "**OSM Monitoring** tracks edits made on OpenStreetMap inside your watched areas, so you can spot sensitive or unusual map changes early. Open it from the **OSM Monitoring** tab on the left rail."
+    },
+    {
+     "t": "fig",
+     "n": 27,
+     "file": "fig-27.png",
+     "caption": "OSM Monitoring: watched areas and filters (left), clustered edits on the map, and the results table (bottom).",
+     "w": 1918,
+     "h": 1002
+    },
+    {
+     "t": "h2",
+     "id": "s8-1",
+     "num": "8.1",
+     "title": "The monitoring panel"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Element",
+      "What it does"
+     ],
+     "rows": [
+      [
+       "**Header icons**",
+       "The header shows how many edits are plotted. Icons let you fit the map to the edits, refresh, open the alerts (with their count), expand the panel and close it."
+      ],
+      [
+       "**High alert banner**",
+       "Shows how many critical threats were found (for example *56 critical threats*). **Review →** opens them."
+      ],
+      [
+       "**1 · Watched area**",
+       "Choose a watched area from the drop-down or the chips beneath it (for example *All areas* or a named area). **+ Add area** creates a new watched area."
+      ],
+      [
+       "**2 · Time range & search**",
+       "Choose **24h**, **7d**, **30d**, **90d**, **All** or **Custom**. Search by name, editor or tag, and sort (for example **Newest first**)."
+      ],
+      [
+       "**What changed**",
+       "Totals for the chosen area and period: number of changes, changesets and editors, split into **Sensitive**, **Added**, **Modified** and **Removed**."
+      ],
+      [
+       "**Links**",
+       "**Changes**, **Past vs now** and **Analytics & Health** open the matching views."
+      ],
+      [
+       "**Areas / Changes / Region pins**",
+       "Tick boxes that show or hide those layers on the map. **Fit** zooms to the results; **Export** downloads them."
+      ]
+     ],
+     "widths": [
+      3000,
+      6602
+     ]
+    },
+    {
+     "t": "h2",
+     "id": "s8-2",
+     "num": "8.2",
+     "title": "The map and results table"
+    },
+    {
+     "t": "p",
+     "text": "Edits appear on the map as markers; numbered circles group many edits in one place, and clicking one zooms in. The table at the bottom has these tabs: **Changes**, **Changesets**, **Editors**, **Past vs now**, **Analytics & Health** and **Watched areas**."
+    },
+    {
+     "t": "p",
+     "text": "In the **Changes** tab each row shows the **Time**, the **Object** edited, the **Editor** and their comment, **What changed (most moved)**, the **Region** and the **Position**. A red **Sensitive** tag marks sensitive edits, and **History** opens the object's edit history. The table loads 500 rows at a time: click **Load 500 more** for the next set. **Export** downloads all matching changes, not only the rows loaded."
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "num": "9",
+   "title": "Administration",
+   "subsections": [
+    {
+     "id": "s9-1",
+     "num": "9.1",
+     "title": "Overview"
+    },
+    {
+     "id": "s9-2",
+     "num": "9.2",
+     "title": "Places & regions"
+    },
+    {
+     "id": "s9-3",
+     "num": "9.3",
+     "title": "Scans & data, OSM monitoring, and Activity & review"
+    },
+    {
+     "id": "s9-4",
+     "num": "9.4",
+     "title": "Account"
+    }
+   ],
+   "blocks": [
+    {
+     "t": "p",
+     "text": "The Administration area gives administrators and authorised users an overview of the system, places and regions, scans and data, OSM monitoring, activity logs and account settings. Use **Back to map** at the top right to return to the map. The menu on the left lists: **Overview**, **Administration**, **Places & regions**, **Scans & data**, **OSM monitoring**, **Activity & review** and **Account**."
+    },
+    {
+     "t": "h2",
+     "id": "s9-1",
+     "num": "9.1",
+     "title": "Overview"
+    },
+    {
+     "t": "p",
+     "text": "**Overview** is a clear view of system health, access and recent activity. It refreshes automatically (for example every 30 seconds); use **Refresh** to update it at once."
+    },
+    {
+     "t": "fig",
+     "n": 28,
+     "file": "fig-28.png",
+     "caption": "Administration overview: attention banner, access and security tiles, system checks and activity log.",
+     "w": 1918,
+     "h": 1011
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "What it shows"
+     ],
+     "rows": [
+      [
+       "**Attention banner**",
+       "How many things need attention (for example *OSM monitor needs attention*). Details are listed under System checks."
+      ],
+      [
+       "**Users with access**",
+       "Active accounts that can sign in, with counts of accounts switched off and invited but not yet signed in. **Manage users** opens the list."
+      ],
+      [
+       "**Active sessions**",
+       "Devices signed in right now. **Review sessions** opens them."
+      ],
+      [
+       "**Sign-in protection**",
+       "Whether sign-in rules are enforced. **View sign-in rules** opens them."
+      ],
+      [
+       "**Database backup**",
+       "Status and age of the latest backup. **View system checks** opens the details."
+      ],
+      [
+       "**System checks**",
+       "Items needing attention appear first, for example the OSM monitor and the data stores, each with a status such as *Working*."
+      ],
+      [
+       "**Activity log**",
+       "A tamper-evident record of sign-ins and administrator changes. **Verify integrity** checks that the record has not been altered; **Open log** shows the entries."
+      ]
+     ],
+     "widths": [
+      3000,
+      6602
+     ]
+    },
+    {
+     "t": "h2",
+     "id": "s9-2",
+     "num": "9.2",
+     "title": "Places & regions"
+    },
+    {
+     "t": "p",
+     "text": "This page manages the monitored places. Buttons at the top let you export the list (**Excel**), **Import from Excel**, **Add an area**, **Upload picture**, **Compare without position** and **Add place**. The tabs **Administration**, **Border map**, **Region groups** and **Aircraft** open the related lists."
+    },
+    {
+     "t": "fig",
+     "n": 29,
+     "file": "fig-29.png",
+     "caption": "Places & regions: toolbar, summary cards, search and the monitored places table.",
+     "w": 1915,
+     "h": 1009
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "What it shows"
+     ],
+     "rows": [
+      [
+       "**Total places**",
+       "Places available in the admin catalogue."
+      ],
+      [
+       "**Scan coverage**",
+       "Places included in scheduled scans."
+      ],
+      [
+       "**With imagery**",
+       "Places that have at least one picture."
+      ],
+      [
+       "**Search places**",
+       "Find a place by name or number."
+      ],
+      [
+       "**Table columns**",
+       "**Name**, **Where** (coordinates and radius), **Images**, **Latest image**, **Last good scan**, **Added by**, **Last changed by** and **Status**."
+      ]
+     ],
+     "widths": [
+      3000,
+      6602
+     ]
+    },
+    {
+     "t": "h2",
+     "id": "s9-3",
+     "num": "9.3",
+     "title": "Scans & data, OSM monitoring, and Activity & review"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "**Scans & data:** scan details and the data held for the monitored places.",
+      "**OSM monitoring:** administration of OSM monitoring.",
+      "**Activity & review:** the activity logs of sign-ins and administrator changes."
+     ]
+    },
+    {
+     "t": "h2",
+     "id": "s9-4",
+     "num": "9.4",
+     "title": "Account"
+    },
+    {
+     "t": "p",
+     "text": "**Account** (*My account*) is where you manage your own access, security and sessions."
+    },
+    {
+     "t": "fig",
+     "n": 30,
+     "file": "fig-30.png",
+     "caption": "My account: profile and role, map access, password protection and download quota.",
+     "w": 1915,
+     "h": 1005
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Section",
+      "What it shows"
+     ],
+     "rows": [
+      [
+       "**Profile**",
+       "Your name, username and role (for example *Super admin*). Your password is managed by the central sign-in service (SNSF)."
+      ],
+      [
+       "**Map access**",
+       "How many places are available to your account, and whether you have access to the map and to alerts."
+      ],
+      [
+       "**Password**",
+       "Password protection rules: minimum length is enforced and common passwords are blocked."
+      ],
+      [
+       "**Download quota**",
+       "Your daily allowance of downloads for change results and exports, for you and for everyone together. It resets daily (UTC)."
+      ]
+     ],
+     "widths": [
+      3000,
+      6602
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "num": "10",
+   "title": "Exporting & Sharing Results",
+   "subsections": [
+    {
+     "id": "s10-1",
+     "num": "10.1",
+     "title": "Where to export"
+    },
+    {
+     "id": "s10-2",
+     "num": "10.2",
+     "title": "Export formats"
+    }
+   ],
+   "blocks": [
+    {
+     "t": "p",
+     "text": "After you have verified a change, you can export it for commanders, field units or third-party GIS software. Exports count against your daily download quota (see 9.4)."
+    },
+    {
+     "t": "h2",
+     "id": "s10-1",
+     "num": "10.1",
+     "title": "Where to export"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "**Download** on the AI Assistant result card, or **Download this result** in the Layers panel.",
+      "**Export** in the change alert dialog.",
+      "**Export** at the end of a row in the All Alerts list.",
+      "**Export** in OSM Monitoring, for OSM edits."
+     ]
+    },
+    {
+     "t": "h2",
+     "id": "s10-2",
+     "num": "10.2",
+     "title": "Export formats"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Format",
+      "Description and use"
+     ],
+     "rows": [
+      [
+       "**Vector GeoJSON** (.geojson)",
+       "Open vector standard with the exact outlines of all detected change areas, their areas and acquisition dates. Works with web GIS platforms and spatial databases."
+      ],
+      [
+       "**ESRI Shapefile** (.zip)",
+       "Standard GIS vector package (.shp, .shx, .dbf, .prj) ready for ArcGIS or QGIS."
+      ],
+      [
+       "**PNG snapshot**",
+       "A picture of the map showing the imagery and the highlighted change outlines, suitable for briefings and reports."
+      ],
+      [
+       "**Full archival ZIP**",
+       "From **Export** in an alert dialog or alerts list row: change outlines, Before and After GeoTIFF images, and a metadata report in one compressed file."
+      ],
+      [
+       "**Shareable review link**",
+       "Every alert has a link that opens GeoInt and loads all review layers (before, after, change, cloud, snow) and the curtain / swipe divider with no setup."
+      ]
+     ],
+     "widths": [
+      3000,
+      6602
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "num": "11",
+   "title": "Operator Quick Reference",
+   "subsections": [],
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Keep this table handy during daily monitoring."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "I want to…",
+      "Do this"
+     ],
+     "rows": [
+      [
+       "Change the basemap",
+       "Toolbar → **Change basemap** → choose OpenStreetMap Light / Dark, or an overlay."
+      ],
+      [
+       "Show weather",
+       "**Change basemap** → pick a layer under **Weather layers**; click the map for a point forecast."
+      ],
+      [
+       "Search for a place",
+       "Toolbar → **Search**."
+      ],
+      [
+       "Show or hide a grid",
+       "Toolbar → **Grid** → choose a grid type, or **None**."
+      ],
+      [
+       "Switch globe / flat map",
+       "Toolbar → **Globe**."
+      ],
+      [
+       "Reset the map to north",
+       "Click the **compass**."
+      ],
+      [
+       "Open a monitored location",
+       "**Mosaic Timeline** → search or select a location."
+      ],
+      [
+       "Browse older images",
+       "Drag the **timeline bar**, or use the previous / next buttons."
+      ],
+      [
+       "Play a timelapse",
+       "Click **Play** on the timeline bar."
+      ],
+      [
+       "Run an on-demand query",
+       "Open the **AI Assistant**, type *How much area changed in [Location] in the last 6 months?* and press Enter."
+      ],
+      [
+       "Ask a trend question",
+       "In the Assistant: *Which top 5 regions had the highest detected change in 2024?*"
+      ],
+      [
+       "Load a change onto the map",
+       "Click **View before/after imagery** on the result card."
+      ],
+      [
+       "Compare before and after",
+       "Drag the **curtain / swipe** divider, or slide the **crossfade scrubber**."
+      ],
+      [
+       "Hide the red outlines",
+       "**Layers** → click the **eye** next to the Change layer."
+      ],
+      [
+       "Adjust layer transparency",
+       "**Layers** → drag the layer's **opacity slider**."
+      ],
+      [
+       "Correct a detection",
+       "**Layers** → **Fix this result** → edit → **Save as correct**."
+      ],
+      [
+       "Check new alerts",
+       "Click the **bell**, then click an alert."
+      ],
+      [
+       "Filter all alerts",
+       "Bell → **View all alerts** → filter by type, region, dates, min % change or unread."
+      ],
+      [
+       "Chart change at one place",
+       "**Trend Analysis** → date range → place → **Load timeline**."
+      ],
+      [
+       "Scan a border",
+       "**Border Scan** → choose border and corridor width → **Set up a scan for this corridor**."
+      ],
+      [
+       "Watch OSM edits",
+       "**OSM Monitoring** → choose a watched area and time range."
+      ],
+      [
+       "Download an alert archive",
+       "Alert dialog → **Export** (or **Export** on a row in All Alerts)."
+      ],
+      [
+       "Export outlines or a PNG",
+       "Result card → **Download** → GeoJSON, Shapefile (.zip) or PNG."
+      ]
+     ],
+     "widths": [
+      3600,
+      6002
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "num": "12",
+   "title": "Troubleshooting",
+   "subsections": [
+    {
+     "id": "s12-1",
+     "num": "12.1",
+     "title": "Sentinel-2 satellite"
+    },
+    {
+     "id": "s12-2",
+     "num": "12.2",
+     "title": "Weather layers"
+    }
+   ],
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Try the checks below first. If a problem continues, contact your administrator with the location (the end of the browser address shows **#zoom/lat/lon**) and a screenshot."
+    },
+    {
+     "t": "h2",
+     "id": "s12-1",
+     "num": "12.1",
+     "title": "Sentinel-2 satellite"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "What you see",
+      "What to check"
+     ],
+     "rows": [
+      [
+       "**An OpenStreetMap map (not satellite) shows over some areas**",
+       "This is expected. Sentinel-2 covers only the 7 countries listed in 2.3. Move to one of those countries, or turn on **ESRI Satellite** for global imagery."
+      ],
+      [
+       "**Sentinel-2 is selected but ESRI imagery is visible**",
+       "The most recently turned-on overlay is drawn on top. Turn **ESRI Satellite** off, or turn **Sentinel-2 satellite** off and on again."
+      ],
+      [
+       "**No Sentinel-2 imagery inside the 7 countries**",
+       "Check that you are at zoom 0–14. If it persists, ask your administrator to confirm the satellite imagery service is online."
+      ],
+      [
+       "**The Sentinel-2 button fails or tiles do not load**",
+       "Ask your administrator to confirm your role includes permission to view imagery."
+      ],
+      [
+       "**Old or blank tiles remain after an update**",
+       "Do a hard refresh in the browser (**Ctrl + Shift + R**) to clear cached tiles."
+      ]
+     ],
+     "widths": [
+      3600,
+      6002
+     ]
+    },
+    {
+     "t": "h2",
+     "id": "s12-2",
+     "num": "12.2",
+     "title": "Weather layers"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "What you see",
+      "What to check"
+     ],
+     "rows": [
+      [
+       "**The Weather layers section is missing in Change basemap**",
+       "Ask your administrator to confirm your role has permission to view weather."
+      ],
+      [
+       "**A layer is active but no colours appear**",
+       "Check the **Overlay opacity** slider, zoom out to a regional or continental view (the GFS grid is 0.25°), and ask your administrator to confirm the weather data source is configured."
+      ],
+      [
+       "**Wind particles do not move**",
+       "Confirm **Wind Speed** is selected, and that your operating system or browser **Reduce motion** setting is off. With Reduce motion on, static direction arrows are shown instead."
+      ],
+      [
+       "**Clicking the map opens an OSM feature instead of weather**",
+       "Active OSM and border markers take click priority. Click an open area of the map nearby."
+      ]
+     ],
+     "widths": [
+      3600,
+      6002
+     ]
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "n": 1,
+   "file": "fig-01.png",
+   "caption": "The GeoInt workspace: sidebar tabs on the left, the Mosaic Timeline panel with its dataset list, and the map with its right-edge toolbar.",
+   "w": 1918,
+   "h": 1011
+  },
+  {
+   "n": 2,
+   "file": "fig-02.png",
+   "caption": "The Change basemap button (highlighted in green) on the right-edge toolbar.",
+   "w": 1918,
+   "h": 1018
+  },
+  {
+   "n": 3,
+   "file": "fig-03.png",
+   "caption": "The Change basemap dialog with OpenStreetMap Light as the base map and ESRI Satellite as the active overlay.",
+   "w": 1915,
+   "h": 1008
+  },
+  {
+   "n": 4,
+   "file": "fig-04.png",
+   "caption": "Change basemap dialog with Sentinel-2 satellite selected.",
+   "w": 1918,
+   "h": 1008
+  },
+  {
+   "n": 5,
+   "file": "fig-05.png",
+   "caption": "Sentinel-2 imagery over the covered countries, with the OpenStreetMap base map visible elsewhere.",
+   "w": 1918,
+   "h": 1012
+  },
+  {
+   "n": 6,
+   "file": "fig-06.png",
+   "caption": "Example of block seams, tone differences and light squares in Afghanistan and Pakistan imagery.",
+   "w": 720,
+   "h": 760
+  },
+  {
+   "n": 7,
+   "file": "fig-07.png",
+   "caption": "Overlay opacity slider and the Show MSL Pressure Isobars checkbox (Temperature layer active).",
+   "w": 1500,
+   "h": 818
+  },
+  {
+   "n": 8,
+   "file": "fig-08.png",
+   "caption": "Temperature layer with the floating legend and forecast timeline at the bottom right.",
+   "w": 1500,
+   "h": 818
+  },
+  {
+   "n": 9,
+   "file": "fig-09.png",
+   "caption": "Point Weather popup with the 5-day forecast button.",
+   "w": 1500,
+   "h": 816
+  },
+  {
+   "n": 10,
+   "file": "fig-10.png",
+   "caption": "The 5-day forecast table for the selected point.",
+   "w": 1915,
+   "h": 1032
+  },
+  {
+   "n": 11,
+   "file": "fig-11.png",
+   "caption": "Grid type drop-down: None, Geographic (lat/long), UTM (easting/northing), H3 (hexagonal) and S2 (quadtree).",
+   "w": 1918,
+   "h": 1017
+  },
+  {
+   "n": 12,
+   "file": "fig-12.png",
+   "caption": "S2 (quadtree) grid drawn over the map, with its display settings.",
+   "w": 1918,
+   "h": 1011
+  },
+  {
+   "n": 13,
+   "file": "fig-13.png",
+   "caption": "3D globe view, with the Globe button highlighted in green.",
+   "w": 1918,
+   "h": 1012
+  },
+  {
+   "n": 14,
+   "file": "fig-14.png",
+   "caption": "Mosaic Timeline with Asaphila selected: dataset list (left), the location on the map, and the timeline bar with playback controls (bottom).",
+   "w": 1918,
+   "h": 1012
+  },
+  {
+   "n": 15,
+   "file": "fig-15.png",
+   "caption": "Searching the dataset list (here “korla”) and viewing the selected location, Korla Air Base.",
+   "w": 1918,
+   "h": 1014
+  },
+  {
+   "n": 16,
+   "file": "fig-16.png",
+   "caption": "The Alerts dropdown listing the latest OSM alerts.",
+   "w": 1918,
+   "h": 1011
+  },
+  {
+   "n": 17,
+   "file": "fig-17.png",
+   "caption": "All Alerts: filter bar, alerts table, per-row Export for change alerts, and pagination.",
+   "w": 1918,
+   "h": 1003
+  },
+  {
+   "n": 18,
+   "file": "fig-18.png",
+   "caption": "OSM alert detail dialog, here a bulk-editing alert for one area.",
+   "w": 1918,
+   "h": 1014
+  },
+  {
+   "n": 19,
+   "file": "fig-19.png",
+   "caption": "Change alert detail dialog with the Open before/after review and Export buttons.",
+   "w": 1915,
+   "h": 1009
+  },
+  {
+   "n": 20,
+   "file": "fig-20.png",
+   "caption": "AI Assistant: the streamed summary and the Change Detection card, with the Layers panel and before / after layers loaded on the map.",
+   "w": 1918,
+   "h": 1009
+  },
+  {
+   "n": 21,
+   "file": "fig-21.png",
+   "caption": "Fix this result: correction toolbar, feature label, and the Save as correct button.",
+   "w": 1918,
+   "h": 1015
+  },
+  {
+   "n": 22,
+   "file": "fig-22.png",
+   "caption": "Trend Analysis on first open: date range and place selectors, with Load timeline disabled until a place is chosen.",
+   "w": 1915,
+   "h": 1006
+  },
+  {
+   "n": 23,
+   "file": "fig-23.png",
+   "caption": "Timeline loaded for Asaphila: observation slider with playback controls (left) and the change overlay on the map.",
+   "w": 1918,
+   "h": 1009
+  },
+  {
+   "n": 24,
+   "file": "fig-24.png",
+   "caption": "Period summary cards and the Change trend graph.",
+   "w": 1918,
+   "h": 1008
+  },
+  {
+   "n": 25,
+   "file": "fig-25.png",
+   "caption": "Border scan, Corridor tab: part of the border, border list and tile coverage.",
+   "w": 1918,
+   "h": 1008
+  },
+  {
+   "n": 26,
+   "file": "fig-26.png",
+   "caption": "Corridor tab scrolled down: coverage cards, map display options and the scan button.",
+   "w": 1918,
+   "h": 1008
+  },
+  {
+   "n": 27,
+   "file": "fig-27.png",
+   "caption": "OSM Monitoring: watched areas and filters (left), clustered edits on the map, and the results table (bottom).",
+   "w": 1918,
+   "h": 1002
+  },
+  {
+   "n": 28,
+   "file": "fig-28.png",
+   "caption": "Administration overview: attention banner, access and security tiles, system checks and activity log.",
+   "w": 1918,
+   "h": 1011
+  },
+  {
+   "n": 29,
+   "file": "fig-29.png",
+   "caption": "Places & regions: toolbar, summary cards, search and the monitored places table.",
+   "w": 1915,
+   "h": 1009
+  },
+  {
+   "n": 30,
+   "file": "fig-30.png",
+   "caption": "My account: profile and role, map access, password protection and download quota.",
+   "w": 1915,
+   "h": 1005
+  }
+ ]
+}

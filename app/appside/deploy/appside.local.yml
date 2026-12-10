@@ -1,0 +1,86 @@
+# App-side workers on the local v2 stack (joins the fc-shadow project's internal `secure` network, where app-pg lives).
+# LOCAL TEST: app-os is a single-node OpenSearch with demo TLS, embed is fake_embed.py. On a real app host the same
+# workers point at the app's OpenSearch and the real BGE-M3 server through env files, nothing else changes.
+#   docker compose -p fc-appside -f deploy/appside.local.yml up -d app-os embed
+#   docker compose -p fc-appside -f deploy/appside.local.yml run --rm importer
+#   docker compose -p fc-appside -f deploy/appside.local.yml run --rm index-init
+#   docker compose -p fc-appside -f deploy/appside.local.yml run --rm indexer --source-table scraped_articles ...
+name: fc-appside
+networks:
+  secure: {external: true, name: fc-shadow_secure}
+volumes: {app-os: {}, appside-state: {}}
+x-worker: &worker
+  image: fortress/appside:dev
+  networks: [secure]
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+services:
+  app-os:
+    image: opensearchproject/opensearch:2.19.1
+    networks: [secure]
+    mem_limit: 1200m
+    environment:
+      discovery.type: single-node
+      OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m   # laptop: the Docker VM has 4 GB in all
+      DISABLE_INSTALL_DEMO_CONFIG: "false"
+    env_file: ../../fortress-collectors/deploy/secrets-landing/app-os.env   # OPENSEARCH_INITIAL_ADMIN_PASSWORD
+    volumes: [app-os:/usr/share/opensearch/data]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -ks -o /dev/null -w '%{http_code}' -u admin:$$OPENSEARCH_INITIAL_ADMIN_PASSWORD https://localhost:9200/_cluster/health | grep -q 200"]
+      interval: 10s
+      retries: 30
+  embed:
+    image: python:3.12-slim
+    networks: [secure]
+    command: ["python", "/fake_embed.py"]
+    volumes: [./fake_embed.py:/fake_embed.py:ro]
+  importer:
+    <<: *worker
+    env_file: ../../fortress-collectors/deploy/secrets-landing/appside.env
+    command: ["importer.news", "--once"]
+  index-init:
+    image: opensearchproject/opensearch:2.19.1      # has curl + bash; runs the team's own index script unchanged
+    networks: [secure]
+    entrypoint: ["bash", "/opt/index/10-create-full-article-index.sh"]
+    environment: {OS_URL: "https://app-os:9200", OS_INDEX: full-articles-v1, OS_ALIAS: full-articles, VECTOR_DIMENSION: "1024"}
+    env_file: ../../fortress-collectors/deploy/secrets-landing/indexer.env
+    volumes: [../vendor/10-create-full-article-index.sh:/opt/index/10-create-full-article-index.sh:ro]
+  indexer:
+    <<: *worker
+    env_file: ../../fortress-collectors/deploy/secrets-landing/indexer.env
+    environment:
+      APPSIDE_ALLOWED_HOSTS: app-pg,app-os,embed
+      PGHOST: app-pg
+      PGPORT: "5432"
+      PGDATABASE: app_news
+      PGUSER: appside_indexer
+      OPENSEARCH_URL: https://app-os:9200
+      OPENSEARCH_INDEX: full-articles
+      EMBEDDING_URL: http://embed:8080/v1/embeddings
+    volumes: [appside-state:/state]
+    entrypoint: ["python", "-m", "indexer.gdelt"]
+  index-init-social-satp:      # LOCAL TEST ONLY: production OpenSearch already has these two indexes with their real mappings
+    image: opensearchproject/opensearch:2.19.1
+    networks: [secure]
+    env_file: ../../fortress-collectors/deploy/secrets-landing/indexer.env
+    entrypoint: ["bash", "-c"]
+    command:
+      - |
+        for i in social-posts satp-v1; do
+          curl -ks -u "admin:$$OS_ADMIN_PASSWORD" -XPUT "https://app-os:9200/$$i" -H 'Content-Type: application/json'             -d '{"settings":{"index":{"knn":true}},"mappings":{"properties":{"embedding":{"type":"knn_vector","dimension":1024}}}}'; echo
+        done
+  indexer-social-satp:
+    <<: *worker
+    env_file: ../../fortress-collectors/deploy/secrets-landing/indexer-social-satp.env
+    environment:
+      APPSIDE_ALLOWED_HOSTS: app-pg,app-os,embed
+      SOCIAL_PGHOST: app-pg
+      SOCIAL_PGPORT: "5432"
+      SOCIAL_PGDATABASE: app_social
+      SOCIAL_PGUSER: appside_indexer
+      OPENSEARCH_URL: https://app-os:9200
+      EMBEDDING_URL: http://embed:8080/v1/embeddings
+    volumes: [appside-state:/state]
+    entrypoint: ["python", "-m", "indexer.social_satp"]

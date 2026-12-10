@@ -1,0 +1,15 @@
+# APP SERVER (air-gapped zone). Overlay for a real host: the app DB copy that PULLS from the crawler server's landing-pg.
+# Run from deploy/compose (see deploy/server/README.md):
+#   export FC_SECRETS_PATH=../secrets-landing LANDING_HOST_IP=<crawler server IP>
+#   docker compose -p fc-shadow -f docker-compose.yml -f shadow.yml -f landing.yml -f ../server/app.yml up -d app-pg
+#   docker compose -p fc-shadow -f docker-compose.yml -f shadow.yml -f landing.yml -f ../server/app.yml --profile link run --rm --no-deps landing-link
+# The secrets keep saying "landing-pg": on this host that name is mapped to the crawler server (extra_hosts), so no secret
+# file changes between the laptop and the servers. The transfer network may leave this host (to landing-pg:5432 only:
+# enforce it in the host firewall); the secure network stays internal (no internet).
+services:
+  app-pg:
+    extra_hosts: ["landing-pg:${LANDING_HOST_IP:?set LANDING_HOST_IP to the crawler server's address}"]
+    mem_limit: 4g
+    restart: unless-stopped
+networks:
+  transfer: {internal: false}

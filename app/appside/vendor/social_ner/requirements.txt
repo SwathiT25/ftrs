@@ -1,0 +1,6 @@
+# CPU is enough (the backfill ran on CPU). For GPU install the matching CUDA build of torch.
+transformers>=4.48
+torch>=2.2
+psycopg2-binary>=2.9
+# tests only
+pytest>=8

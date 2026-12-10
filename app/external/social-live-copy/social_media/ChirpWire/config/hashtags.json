@@ -1,0 +1,333 @@
+{
+    "defaults": {
+        "lookback_hours": 24,
+        "max_pages": 20
+    },
+    "hashtags": [
+        {
+            "id": 1,
+            "keyword": "وكالة_شهادة",
+            "enabled": true
+        },
+        {
+            "id": 2,
+            "keyword": "حركة_الشباب_المجاهدين",
+            "enabled": true
+        },
+        {
+            "id": 3,
+            "keyword": "Somalia",
+            "enabled": true
+        },
+        {
+            "id": 4,
+            "keyword": "إثيوبيا",
+            "enabled": true
+        },
+        {
+            "id": 5,
+            "keyword": "مؤسسة_نصرة_المجاهدين",
+            "enabled": true
+        },
+        {
+            "id": 6,
+            "keyword": "Mali",
+            "enabled": true
+        },
+        {
+            "id": 7,
+            "keyword": "BurkinaFaso",
+            "enabled": true
+        },
+        {
+            "id": 8,
+            "keyword": "پی ڈی ایف",
+            "enabled": true
+        },
+        {
+            "id": 9,
+            "keyword": "Bangladesh",
+            "enabled": true
+        },
+        {
+            "id": 10,
+            "keyword": "terrorattack",
+            "enabled": true
+        },
+        {
+            "id": 11,
+            "keyword": "تنظيم_قاعدة_الجهاد_في_شرق_افريقيا",
+            "enabled": true
+        },
+        {
+            "id": 12,
+            "keyword": "AUSSOM",
+            "enabled": true
+        },
+        {
+            "id": 13,
+            "keyword": "Mogadishu",
+            "enabled": true
+        },
+        {
+            "id": 14,
+            "keyword": "AlShabaab",
+            "enabled": true
+        },
+        {
+            "id": 15,
+            "keyword": "Breaking",
+            "enabled": true
+        },
+        {
+            "id": 16,
+            "keyword": "JNIM",
+            "enabled": true
+        },
+        {
+            "id": 17,
+            "keyword": "নিরাপত্তা বাহিনী",
+            "enabled": true
+        },
+        {
+            "id": 18,
+            "keyword": "Tenkodogo",
+            "enabled": true
+        },
+        {
+            "id": 19,
+            "keyword": "Ouahigouya",
+            "enabled": true
+        },
+        {
+            "id": 20,
+            "keyword": "কর্ণাটকে",
+            "enabled": true
+        },
+        {
+            "id": 21,
+            "keyword": "পাকিস্তান",
+            "enabled": true
+        },
+        {
+            "id": 22,
+            "keyword": "সামরিক",
+            "enabled": true
+        },
+        {
+            "id": 23,
+            "keyword": "সামরিক সংবাদ",
+            "enabled": true
+        },
+        {
+            "id": 24,
+            "keyword": "প্রতিরক্ষা",
+            "enabled": true
+        },
+        {
+            "id": 25,
+            "keyword": "সেনাবাহিনী",
+            "enabled": true
+        },
+        {
+            "id": 26,
+            "keyword": "নৌবাহিনী",
+            "enabled": true
+        },
+        {
+            "id": 27,
+            "keyword": "বিমান বাহিনী",
+            "enabled": true
+        },
+        {
+            "id": 28,
+            "keyword": "সামরিক অভিযান",
+            "enabled": true
+        },
+        {
+            "id": 29,
+            "keyword": "সামরিক মোতায়েন",
+            "enabled": true
+        },
+        {
+            "id": 30,
+            "keyword": "সামরিক মহড়া",
+            "enabled": true
+        },
+        {
+            "id": 31,
+            "keyword": "সৈন্যদল",
+            "enabled": true
+        },
+        {
+            "id": 32,
+            "keyword": "সামরিক ঘাঁটি",
+            "enabled": true
+        },
+        {
+            "id": 33,
+            "keyword": "যুদ্ধ",
+            "enabled": true
+        },
+        {
+            "id": 34,
+            "keyword": "সশস্ত্র সংঘাত",
+            "enabled": true
+        },
+        {
+            "id": 35,
+            "keyword": "সংঘাত",
+            "enabled": true
+        },
+        {
+            "id": 36,
+            "keyword": "যুদ্ধ সংবাদ",
+            "enabled": true
+        },
+        {
+            "id": 37,
+            "keyword": "যুদ্ধ হালনাগাদ",
+            "enabled": true
+        },
+        {
+            "id": 38,
+            "keyword": "লড়াই",
+            "enabled": true
+        },
+        {
+            "id": 39,
+            "keyword": "যুদ্ধবিরতি",
+            "enabled": true
+        },
+        {
+            "id": 40,
+            "keyword": "আক্রমণ",
+            "enabled": true
+        },
+        {
+            "id": 41,
+            "keyword": "রাজনীতি",
+            "enabled": true
+        },
+        {
+            "id": 42,
+            "keyword": "রাজনৈতিক সংবাদ",
+            "enabled": true
+        },
+        {
+            "id": 43,
+            "keyword": "নির্বাচন",
+            "enabled": true
+        },
+        {
+            "id": 44,
+            "keyword": "নির্বাচনসমূহ",
+            "enabled": true
+        },
+        {
+            "id": 45,
+            "keyword": "সরকার",
+            "enabled": true
+        },
+        {
+            "id": 46,
+            "keyword": "কূটনীতি",
+            "enabled": true
+        },
+        {
+            "id": 47,
+            "keyword": "পররাষ্ট্রনীতি",
+            "enabled": true
+        },
+        {
+            "id": 48,
+            "keyword": "ভূ-রাজনীতি",
+            "enabled": true
+        },
+        {
+            "id": 49,
+            "keyword": "ক্ষেপণাস্ত্র",
+            "enabled": true
+        },
+        {
+            "id": 50,
+            "keyword": "ড্রোন",
+            "enabled": true
+        },
+        {
+            "id": 51,
+            "keyword": "ইউএভি",
+            "enabled": true
+        },
+        {
+            "id": 52,
+            "keyword": "বিমান প্রতিরক্ষা",
+            "enabled": true
+        },
+        {
+            "id": 53,
+            "keyword": "ফাইটারজেট",
+            "enabled": true
+        },
+        {
+            "id": 54,
+            "keyword": "যুদ্ধজাহাজ",
+            "enabled": true
+        },
+        {
+            "id": 55,
+            "keyword": "সাবমেরিন",
+            "enabled": true
+        },
+        {
+            "id": 56,
+            "keyword": "বিমানবাহী রণতরী",
+            "enabled": true
+        },
+        {
+            "id": 57,
+            "keyword": "নৌ অভিযান",
+            "enabled": true
+        },
+        {
+            "id": 58,
+            "keyword": "নৌ মহড়া",
+            "enabled": true
+        },
+        {
+            "id": 59,
+            "keyword": "সামুদ্রিক নিরাপত্তা",
+            "enabled": true
+        },
+        {
+            "id": 60,
+            "keyword": "সামুদ্রিক সংঘাত",
+            "enabled": true
+        },
+        {
+            "id": 61,
+            "keyword": "নৌ মোতায়েন",
+            "enabled": true
+        },
+        {
+            "id": 62,
+            "keyword": "ভারত মহাসাগর",
+            "enabled": true
+        },
+        {
+            "id": 63,
+            "keyword": "লোহিত সাগর",
+            "enabled": true
+        },
+        {
+            "id": 64,
+            "keyword": "কৃষ্ণ সাগর",
+            "enabled": true
+        },
+        {
+            "id": 65,
+            "keyword": "দক্ষিণ চীন সাগর",
+            "enabled": true
+        }
+    ]
+}

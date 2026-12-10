@@ -1,0 +1,9 @@
+# DMZ mail relay: the app and the collectors send to relay:25 without credentials; only the relay authenticates
+# to the provider (smarthost). Allowed senders = the app VLAN and crawler subnets (RELAY_NETWORKS).
+name: fortress-relay
+services:
+  relay:
+    image: boky/postfix:v4.3.0
+    env_file: [.env]        # RELAYHOST, RELAYHOST_USERNAME, RELAYHOST_PASSWORD (secret), ALLOWED_SENDER_DOMAINS, POSTFIX_mynetworks
+    ports: ["25:587"]
+    restart: unless-stopped

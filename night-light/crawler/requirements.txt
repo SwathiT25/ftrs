@@ -1,0 +1,8 @@
+# Crawler service: the NASA download only (same pins as the original project).
+requests==2.34.2
+PyYAML==6.0.3
+numpy==2.5.1
+shapely==2.2.0
+netCDF4==1.7.4
+h5py==3.14.0
+earthaccess==0.19.0

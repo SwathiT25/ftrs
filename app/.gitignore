@@ -1,0 +1,373 @@
+# Logs (runtime output only -- anchored so this doesn't also match source
+# directories named "logs"/"Logs", e.g. SocialMonitor's ported Logs page and
+# its logs/ components directory, which need to be tracked)
+/logs/
+backend/data/logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Built from the sibling Social_Monitoring/frontend project, copied in by
+# `npm run build:social-app` -- see package.json. Not source, not committed.
+public/social-app
+
+# Secrets - real credentials live in these, never commit
+.env
+.env.*
+!backend/.env.template
+env_news
+
+# Local DB dumps (feedback daily backup script)
+/backups/
+
+# Triad protocol coordination state (pair.sh) - session/audit trail, not app code
+.pair/
+
+# Qwen CLI tool-local generated state
+.qwen/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+social_media_chunks/
+
+# Local doc exports, not source
+*.docx
+
+# Latency/reasoning planning doc - working reference, not source
+rag_latency_reasoning_implementation_plan_sglang.md
+
+# Machine-specific compose overrides (Compose loads this automatically; never commit one)
+docker-compose.override.yml
+
+# User-submitted feedback screenshots and feedback exports (real user data)
+backend/feedback_backend/uploads/
+backend/app_feedback*.xlsx
+backend/feedback_items*.xlsx
+
+# private deployment sheets (contain real credentials)
+docs/*.local.md
+
+# GeoInt (SICD) source, kept here for reference only
+Fotress_SICD-Dev_Dev.zip
+Fotress_SICD-Dev_Dev/
+
+# Browser-tool page snapshots and Social Summarizer runtime JSON (fallback data, may hold e-mail addresses)
+.playwright-mcp/
+backend/social_summarizer_backend/services/data/
+
+# Python runtime, scratch and artifacts
+__pycache__/
+*.pyc
+.coverage
+backend/.venv
+*.pid
+backend/scratch/
+scratch/
+fix_all_issues.py
+generate_help_data_with_all_images.py
+*.bak*
+*.orig*
+*.rej
+.python-version
+*.mp4
+backend/adsb_backend/other/
+docs/FORTRESS_ADSB_Training_Exercise_Manual.md
+
+
+
+# Natural Earth source downloads (~52 MB) are not read by any served code; prepare_basemap.py fetches them itself.
+backend/data/geo/natural_earth_*/
+
+
+# from the team's initial .gitignore
+# Byte-compiled / optimized / DLL files
+*.py[codz]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+# anchored: an unanchored lib/ also matched src/**/lib and backend/*/lib (122 tracked source files)
+/lib/
+/lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+#   Usually these files are written by a python script from a template
+#   before PyInstaller builds the exe, so as to inject date/other infos into it.
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py.cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+.pybuilder/
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+#   For a library or package, you might want to ignore these files since the code is
+#   intended to run in multiple environments; otherwise, check them in:
+# .python-version
+
+# pipenv
+#   According to pypa/pipenv#598, it is recommended to include Pipfile.lock in version control.
+#   However, in case of collaboration, if having platform-specific dependencies or dependencies
+#   having no cross-platform support, pipenv may install dependencies that don't work, or not
+#   install all needed dependencies.
+# Pipfile.lock
+
+# UV
+#   Similar to Pipfile.lock, it is generally recommended to include uv.lock in version control.
+#   This is especially recommended for binary packages to ensure reproducibility, and is more
+#   commonly ignored for libraries.
+# uv.lock
+
+# poetry
+#   Similar to Pipfile.lock, it is generally recommended to include poetry.lock in version control.
+#   https://python-poetry.org/docs/basic-usage/#commit-your-poetrylock-file-to-version-control
+# poetry.lock
+# poetry.toml
+
+# pdm
+#   Similar to Pipfile.lock, it is generally recommended to include pdm.lock in version control.
+#   pdm recommends including project-wide configuration in pdm.toml, but excluding .pdm-python.
+#   https://pdm-project.org/en/latest/usage/project/#working-with-version-control
+# pdm.lock
+# pdm.toml
+.pdm-python
+.pdm-build/
+
+# pixi
+#   Similar to Pipfile.lock, it is generally recommended to include pixi.lock in version control.
+# pixi.lock
+#   Pixi creates a virtual environment in the .pixi directory, just like venv module creates one
+#   in the .venv directory. It is recommended not to include this directory in version control.
+.pixi
+
+# PEP 582; used by e.g. github.com/David-OConnor/pyflow and github.com/pdm-project/pdm
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# Redis
+*.rdb
+*.aof
+
+# RabbitMQ
+mnesia/
+rabbitmq/
+rabbitmq-data/
+
+# ActiveMQ
+activemq-data/
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.envrc
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# pytype static type analyzer
+.pytype/
+
+# Cython debug symbols
+cython_debug/
+
+# PyCharm
+#   JetBrains specific template is maintained in a separate JetBrains.gitignore that can
+#   be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore
+#   and can be added to the global gitignore or merged into this file.  For a more nuclear
+#   option (not recommended) you can uncomment the following to ignore the entire idea folder.
+# .idea/
+
+# Abstra
+#   Abstra is an AI-powered process automation framework.
+#   Ignore directories containing user credentials, local state, and settings.
+#   Learn more at https://abstra.io/docs
+.abstra/
+
+# Visual Studio Code
+#   Visual Studio Code specific template is maintained in a separate VisualStudioCode.gitignore 
+#   that can be found at https://github.com/github/gitignore/blob/main/Global/VisualStudioCode.gitignore
+#   and can be added to the global gitignore or merged into this file. However, if you prefer, 
+#   you could uncomment the following to ignore the entire vscode folder
+# .vscode/
+# Temporary file for partial code execution
+tempCodeRunnerFile.py
+
+# Ruff stuff:
+.ruff_cache/
+
+# PyPI configuration file
+.pypirc
+
+# Marimo
+marimo/_static/
+marimo/_lsp/
+__marimo__/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# root compose settings template (tracked)
+!.env.example
+
+# output of collectors/deploy/server/internet_proof.sh
+internet-proof.html
+
+# deploy/: the ONE settings file and moved data are secret - never commit (deploy/README.md)
+fortress.env
+fortress-*.env
+_move/
+fv2-images/
+fv2-db/
+
+# EVG staged data (fetch_data.sh) - never committed
+processing/evg/data/
+
+# processing/trending: Natural Earth geography, fetched by fetch_data.sh
+processing/trending/data/geo/
+processing/secrets/
+processing/state/
+processing/evg/evg_worker/vendor_pg/
+deploy/app-fortress/backend.env
+deploy/app-fortress/.state.json
+
+processing/.venv-kit/
+processing/evg/evg_worker/state/
+tests/report.txt
+
+# processing/social_topics needs its own lib/ package (the repo-wide lib/ rule above dropped it from PR #8)
+!processing/social_topics/scripts/lib/
+
+# --- production hand-off (10/12/2026): never commit real user data, backups or model weights ---
+/feedback_export_*
+/feedback*.xlsx
+backend/*backup*
+backend/*ORIGINAL*
+backend/feedback_items_*
+backend/app_feedback_*
+*.json.gz
+/news.json
+/S2_Grid_Metrics_Analysis.pdf
+*.safetensors
+*.ftz
+hf_cache/
+/_export/
+/external/**/.env
+/external/**/.env.*
+!/external/**/.env.example
+/external/**/*.session
+# runtime folders of the two data-heavy crawler trees only (GeoInt / Night Light have source folders called data, models, ...)
+/external/social-live-copy/**/logs/
+/external/social-live-copy/**/data/
+/external/social-live-copy/**/output*/
+/external/social-live-copy/**/*profile*/
+/external/social-live-copy/**/sessions/
+/external/news-live-copy/**/logs/
+/external/news-live-copy/**/data/
+/external/news-live-copy/**/output*/
+/external/news-live-copy/**/.venv/
+# small model assets the pipeline needs at runtime (GTM heads ~9 MB, translate LID 0.9 MB) stay in git
+!processing/gtm/assets/heads/*.safetensors
+!processing/translate/worker/lid.176.ftz

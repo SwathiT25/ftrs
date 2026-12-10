@@ -1,0 +1,16 @@
+GeoInt SSO: the main SNSF may have a server address (GEOINT_SSO_SNSF_URL) that differs from its browser address
+(GEOINT_SSO_SNSF_PUBLIC_URL). sso_begin already treats the public origin as "main"; sso_client_for did not, so the
+callback built a second client at the PUBLIC address and redeemed the code there (unreachable from a GeoInt that has
+no route to the LAN, e.g. Fortress V.2's app zone). Now the public origin of the main SNSF also maps to the main client.
+To be offered upstream (Kavin-kavi/Fotress_SICD).
+--- a/services/satellite_imagery_service/geoint/src/geoint/access/sso.py
++++ b/services/satellite_imagery_service/geoint/src/geoint/access/sso.py
+@@ -398,7 +398,7 @@
+         o = clean_origin(origin) or clean_origin(_origin_of(origin))
+         if not o or o not in self.sso_settings.trust_list:
+             raise PermissionDenied("this SNSF is not trusted by this GeoInt", code="snsf_not_trusted")
+-        if o == _origin_of(self.sso_settings.snsf_url):
++        if o in (_origin_of(self.sso_settings.snsf_url), _origin_of(self.sso_settings.snsf_public_url)):
+             return self.sso_client
+         clients = self.__dict__.setdefault("_origin_clients", {})
+         if o not in clients:

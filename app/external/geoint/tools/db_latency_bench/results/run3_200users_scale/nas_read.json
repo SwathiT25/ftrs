@@ -1,0 +1,56 @@
+{
+ "big (25-59 MB)|1": {
+  "readers": 1,
+  "total_MB": 58.8,
+  "wall_s": 0.54,
+  "aggregate_MB_s": 109.1,
+  "per_file_median_s": 0.54,
+  "per_file_max_s": 0.54,
+  "mean_file_MB": 58.8
+ },
+ "big (25-59 MB)|4": {
+  "readers": 4,
+  "total_MB": 186.6,
+  "wall_s": 2.19,
+  "aggregate_MB_s": 85.2,
+  "per_file_median_s": 2.13,
+  "per_file_max_s": 2.19,
+  "mean_file_MB": 46.7
+ },
+ "typical (1.5-6 MB)|1": {
+  "readers": 1,
+  "total_MB": 4.7,
+  "wall_s": 0.06,
+  "aggregate_MB_s": 85.0,
+  "per_file_median_s": 0.05,
+  "per_file_max_s": 0.05,
+  "mean_file_MB": 4.7
+ },
+ "typical (1.5-6 MB)|8": {
+  "readers": 8,
+  "total_MB": 24.4,
+  "wall_s": 0.29,
+  "aggregate_MB_s": 84.0,
+  "per_file_median_s": 0.18,
+  "per_file_max_s": 0.28,
+  "mean_file_MB": 3.0
+ },
+ "typical (1.5-6 MB)|32": {
+  "readers": 32,
+  "total_MB": 107.4,
+  "wall_s": 1.03,
+  "aggregate_MB_s": 103.8,
+  "per_file_median_s": 0.54,
+  "per_file_max_s": 1.02,
+  "mean_file_MB": 3.4
+ },
+ "typical (1.5-6 MB)|64": {
+  "readers": 64,
+  "total_MB": 231.7,
+  "wall_s": 2.44,
+  "aggregate_MB_s": 94.9,
+  "per_file_median_s": 1.36,
+  "per_file_max_s": 2.41,
+  "mean_file_MB": 3.6
+ }
+}

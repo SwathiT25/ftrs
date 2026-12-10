@@ -1,0 +1,97 @@
+# LIVE-WRITE check stack: crawler and preprocessing use the REAL NAS read-write (the real pipeline); the backend only reads it.
+#   cd deploy/test
+#   docker compose -p nightlight-test --env-file live.env -f docker-compose.live-write.yml up -d --no-build
+# - crawler        real NAS (rw) + NASA credentials. Its daily schedule is OFF (CRAWLER_ENABLED=0), so it downloads only the night you request (UI "Run now" / the run-now endpoint).
+# - preprocessing  production mounts of data/ and outputs/ (rw): processes every night the crawler publishes. JPSS_STORE is NOT set: the copy into the shared Geoint_Night_Light folder is skipped.
+# - backend        a private copy of the database; live outputs and NAS read-only; only the map cache is private-writable. Registers the new night in ITS OWN database.
+# The hand-off folder is local (HANDOFF_DIR=/handoff), not on the NAS.
+name: nightlight-test
+
+x-user: &user
+  user: "${APP_UID:-1002}:${APP_GID:-1003}"
+x-env: &env
+  DATA_DIR: /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data
+  HANDOFF_DIR: /handoff
+x-handoff: &handoff ${LIVE}/handoff:/handoff
+
+services:
+  crawler:
+    <<: *user
+    image: nightlight-test-crawler:test
+    container_name: nightlight-test-crawler
+    env_file: [./live.crawler.env]
+    environment: { <<: *env, CRAWLER_ENABLED: "0", CRAWLER_POLL_S: "10" }
+    volumes:
+      - /mnt/satellite_nets_2:/mnt/satellite_nets_2
+      - *handoff
+    mem_limit: 2g
+    cpus: 2
+
+  preprocessing:
+    <<: *user
+    image: nightlight-test-preprocessing:test
+    container_name: nightlight-test-preprocessing
+    environment: { <<: *env, PREPROC_ENABLED: "1", PREPROC_POLL_S: "10" }
+    volumes:
+      - /mnt/satellite_nets_2:/mnt/satellite_nets_2
+      - *handoff
+      - { type: bind, source: "${NAS}/data",            target: /home/keerthana/thrisha/NightLight_Live/data,                 bind: { create_host_path: false } }
+      - { type: bind, source: "${NAS}/outputs",         target: /home/keerthana/thrisha/NightLight_Live/outputs,              bind: { create_host_path: false } }
+      - { type: bind, source: "${NAS}/raw/nightly",     target: /home/keerthana/thrisha/NightLight_Live/outputs/nightly,      bind: { create_host_path: false } }
+      - { type: bind, source: "${NAS}/raw/composites",  target: /home/keerthana/thrisha/NightLight_Live/outputs/composites,   bind: { create_host_path: false } }
+      - { type: bind, source: "${NAS}/raw/pngs_raw",    target: /home/keerthana/thrisha/NightLight_Live/outputs/pngs_raw,     bind: { create_host_path: false } }
+      - { type: bind, source: "${NAS}/raw/pngs_raw_full", target: /home/keerthana/thrisha/NightLight_Live/outputs/pngs_raw_full, bind: { create_host_path: false } }
+    mem_limit: 14g
+    cpus: 6
+    stop_grace_period: 90s
+
+  backend:
+    <<: *user
+    image: nightlight-test-backend:test
+    container_name: nightlight-test-backend
+    expose: ["8099"]
+    environment:
+      <<: *env
+      JPSS_STORE: fotress
+      JPSS_NIGHTLIGHT_ROOT: /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Geoint_Night_Light
+      JPSS_NO_SCHEDULER: "1"
+      JPSS_TILE_SERVER: http://host.docker.internal:8091
+      BACKEND_BRIDGE_POLL_S: "10"
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes:
+      - /mnt/satellite_nets_2:/mnt/satellite_nets_2:ro
+      - *handoff
+      - ${LIVE}/data:/home/keerthana/thrisha/NightLight_Live/data
+      - { type: bind, read_only: true, source: "${NAS}/outputs",           target: /home/keerthana/thrisha/NightLight_Live/outputs }
+      - { type: bind, read_only: true, source: "${NAS}/raw/nightly",       target: /home/keerthana/thrisha/NightLight_Live/outputs/nightly }
+      - { type: bind, read_only: true, source: "${NAS}/raw/composites",    target: /home/keerthana/thrisha/NightLight_Live/outputs/composites }
+      - { type: bind, read_only: true, source: "${NAS}/raw/pngs_raw",      target: /home/keerthana/thrisha/NightLight_Live/outputs/pngs_raw }
+      - { type: bind, read_only: true, source: "${NAS}/raw/pngs_raw_full", target: /home/keerthana/thrisha/NightLight_Live/outputs/pngs_raw_full }
+      - ${LIVE}/map_cache:/home/keerthana/thrisha/NightLight_Live/outputs/map_cache
+      - { type: bind, read_only: true, source: "${NAS}/data/economic_boom", target: /home/keerthana/thrisha/NightLight_Live/data/economic_boom }
+      - { type: bind, read_only: true, source: "${NAS}/data/change_pixel",  target: /home/keerthana/thrisha/NightLight_Live/data/change_pixel }
+      - { type: bind, read_only: true, source: "${NAS}/data/patterns",      target: /home/keerthana/thrisha/NightLight_Live/data/patterns }
+      - { type: bind, read_only: true, source: "${NAS}/data/reference",     target: /home/keerthana/thrisha/NightLight_Live/data/reference }
+      - ../../backend/docs:/home/keerthana/thrisha/NightLight_Live/docs:ro
+    mem_limit: 6g
+    cpus: 4
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8099/health"]
+      interval: 15s
+      timeout: 10s
+      start_period: 60s
+      retries: 3
+
+  frontend:
+    image: nightlight-test-frontend:test
+    container_name: nightlight-test-frontend
+    ports: ["${TEST_PORT:-8302}:8099"]
+    depends_on: { backend: { condition: service_healthy } }
+    mem_limit: 256m
+    cpus: 1
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${TEST_SUBNET:-10.231.0.0/24}

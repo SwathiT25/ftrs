@@ -1,0 +1,31 @@
+# Re-ranker (BAAI/bge-reranker-v2-m3) as a service. Runs on T2 (192.168.200.23), CPU only, port 8772.
+#
+#   cd evidence-desk/models-service
+#   docker compose -f docker-compose.reranker-t2.yml up -d --build
+#
+# Why T2: its Xeon has AMX / AVX-512 bf16, which the re-ranker runs on (bf16). On tower-05's CPU the same model was about 5x slower and a
+# live check (about 100 candidates, two calls) timed out. The model is read from the host's Hugging Face cache (offline, read-only):
+# revision 953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e (models.lock).
+services:
+  evidence-desk-reranker:
+    build: .
+    image: evidence-desk-models:1
+    container_name: evidence-desk-reranker
+    restart: unless-stopped
+    network_mode: bridge        # T2's automatic Docker address pools are used up, so a new project network cannot be created; the default bridge is used
+    ports:
+      - "8772:8772"
+    environment:
+      EDUI_MODELS_PORT: "8772"
+      EDUI_MODELS_THREADS: "8"
+      EDUI_RERANK: "1"
+      EDUI_RERANK_DTYPE: bf16
+      EDUI_RERANK_MODEL: BAAI/bge-reranker-v2-m3
+      EDUI_RERANK_MAX_DOCS: "64"
+      EDUI_PROP: "0"            # the propaganda encoder runs on tower-05
+      HF_HOME: /hf
+      HF_HUB_OFFLINE: "1"
+    volumes:
+      - ${HF_CACHE_DIR:-/home/hariramanan/.cache/huggingface}:/hf:ro
+    cpus: 8
+    mem_limit: 6g

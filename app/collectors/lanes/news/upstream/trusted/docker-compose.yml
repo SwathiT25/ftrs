@@ -1,0 +1,161 @@
+services:
+  warp:
+    image: caomingjun/warp
+    container_name: keywordscout-warp
+    restart: unless-stopped
+    # Cloudflare's own WARP client -- tunnels outbound traffic through
+    # Cloudflare's network via WireGuard and exposes a local SOCKS5 proxy.
+    # Confirmed live 2026-08-20: routing curl_cffi through it gets a clean
+    # 200 (real content) on dawn.com and brecorder.com, both of which serve
+    # a Cloudflare Managed Challenge to every other transport tried
+    # (plain requests, curl_cffi direct, Singapore ExpressVPN, CloakBrowser
+    # stealth mode) -- Cloudflare-protected origins evidently trust
+    # Cloudflare's own network more than an arbitrary residential/VPN exit.
+    # Does NOT by itself help mizzima.com or bdnews24.com via curl_cffi/
+    # CloakBrowser (confirmed still challenged, 3/3 attempts each) -- see
+    # config/warp_routed_domains.json. It DOES help when combined with the
+    # `botasaurus` service below, though: routing THAT tool's traffic
+    # through WARP still got past the challenge (3/4, confirmed 2026-08-25)
+    # -- kept here as a fallback lever for that service if its direct
+    # connection ever stops working, not currently wired to it by default.
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      - net.ipv6.conf.all.disable_ipv6=0
+    environment:
+      - WARP_SLEEP=5
+    ports:
+      - "127.0.0.1:1080:1080"
+    volumes:
+      - warp-data:/var/lib/cloudflare-warp
+    healthcheck:
+      test: ["CMD", "warp-cli", "--accept-tos", "status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  cloakbrowser:
+    build:
+      context: .
+      dockerfile: cloakbrowser_service/Dockerfile
+    container_name: keywordscout-cloakbrowser
+    restart: unless-stopped
+    # This host's Docker daemon has exhausted its default address-pool
+    # allocations (many unrelated projects' compose networks already carved
+    # out of it) -- attach to the pre-existing default bridge instead of
+    # asking Compose to allocate a new subnet for this single-service stack.
+    network_mode: bridge
+    shm_size: "2gb"
+    # Currently light (~60MB observed on shared office server, 2026-09-XX)
+    # but uncapped -- a generous cap here is just cheap insurance, not a
+    # response to an actual observed problem like botasaurus below.
+    mem_limit: "1.5g"
+    ports:
+      - "127.0.0.1:8801:8801"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8801/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+  botasaurus:
+    build:
+      context: .
+      dockerfile: botasaurus_service/Dockerfile
+    container_name: keywordscout-botasaurus
+    restart: unless-stopped
+    # Last-resort fetch transport for mizzima.com/bdnews24.com specifically
+    # (config/botasaurus_routed_domains.json) -- a real interactive
+    # Cloudflare Turnstile challenge that curl_cffi, ExpressVPN,
+    # CloakBrowser, and SeleniumBase UC Mode all failed to get past.
+    # botasaurus-driver run headful against a manually-managed Xvfb virtual
+    # display (no visible window, fully container-safe) got through
+    # cleanly 9/10 attempts in testing (2026-08-25). See
+    # botasaurus_service/server.py and CLAUDE.md for the full writeup,
+    # including what to do if this doesn't work once actually deployed
+    # (the only testing done so far was from a residential/office IP, not
+    # a real production datacenter IP).
+    network_mode: bridge
+    shm_size: "2gb"
+    # Real headful Chrome under Xvfb is the heaviest of the 3 services --
+    # confirmed spiking to ~4GB during real use (2026-09-XX, shared office
+    # server). Uncapped, a spike here could contribute to the same
+    # swap-exhaustion problem the main app's worker counts were just tuned
+    # down to fix. 3g gives real headroom above the observed ~4GB... if it
+    # still gets OOM-killed at 3g, raise this rather than removing the cap
+    # entirely -- restart: unless-stopped means Docker just restarts it
+    # cleanly on an OOM kill, so a temporary spike self-heals instead of
+    # taking the whole server down with it.
+    mem_limit: "3g"
+    ports:
+      # Host port 8812, not 8802: on this server 8802 is held by another project's service
+      # (~/Social Media/factcheck_scrape/bt_service.py). Set BOTASAURUS_SERVICE_URL=http://localhost:8812.
+      - "127.0.0.1:8812:8802"
+    environment:
+      # Leave unset for a direct connection. If this stops working in
+      # production (see CLAUDE.md), set to socks5://host.docker.internal:1080
+      # to route through the `warp` service above instead -- no code change
+      # needed, just set this and restart.
+      - BOTASAURUS_PROXY=
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8802/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  # --- Country VPN proxies (opt-in: `docker compose --profile vpn up -d vpn-taiwan vpn-srilanka`) ---
+  # Each container runs ONE ExpressVPN OpenVPN exit (from a .ovpn file you download from your
+  # ExpressVPN account -> manual setup) and exposes an HTTP proxy on localhost only. Only domains
+  # listed in config/vpn_proxy_routed_domains.json are sent through them; the host's own network
+  # (shared with other projects) is never changed. See vpn/README.md.
+  vpn-taiwan:
+    image: qmcgaw/gluetun:latest
+    container_name: keywordscout-vpn-taiwan
+    profiles: ["vpn"]
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    environment:
+      - VPN_SERVICE_PROVIDER=custom
+      - VPN_TYPE=openvpn
+      - OPENVPN_CUSTOM_CONFIG=/gluetun/custom.ovpn
+      - OPENVPN_USER=${EXPRESSVPN_OPENVPN_USER:-}
+      - OPENVPN_PASSWORD=${EXPRESSVPN_OPENVPN_PASSWORD:-}
+      - HTTPPROXY=on
+      - HTTPPROXY_LISTENING_ADDRESS=:8888
+    volumes:
+      - ./vpn/taiwan.ovpn:/gluetun/custom.ovpn:ro
+    ports:
+      - "127.0.0.1:8891:8888"
+    mem_limit: "512m"
+
+  vpn-srilanka:
+    image: qmcgaw/gluetun:latest
+    container_name: keywordscout-vpn-srilanka
+    profiles: ["vpn"]
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    environment:
+      - VPN_SERVICE_PROVIDER=custom
+      - VPN_TYPE=openvpn
+      - OPENVPN_CUSTOM_CONFIG=/gluetun/custom.ovpn
+      - OPENVPN_USER=${EXPRESSVPN_OPENVPN_USER:-}
+      - OPENVPN_PASSWORD=${EXPRESSVPN_OPENVPN_PASSWORD:-}
+      - HTTPPROXY=on
+      - HTTPPROXY_LISTENING_ADDRESS=:8888
+    volumes:
+      - ./vpn/srilanka.ovpn:/gluetun/custom.ovpn:ro
+    ports:
+      - "127.0.0.1:8892:8888"
+    mem_limit: "512m"
+
+volumes:
+  warp-data:

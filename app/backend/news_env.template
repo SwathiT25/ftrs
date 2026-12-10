@@ -1,0 +1,272 @@
+# ---------------------------------------------------------------------------
+# News Media Endpoint -- environment configuration template (sanitized).
+#
+# Copy to ".env" and fill in real values. Never commit real secrets.
+# Loaded at startup by news_backend.main via python-dotenv's load_dotenv().
+# See original source at:
+#   /data/keshav/News_Media_Endpoint/gdelt-agentic-rag/backend/.env.example
+# ---------------------------------------------------------------------------
+
+# --- Yukta --------------------------------------------------------------------
+# yukta is installed by cloning the forked repo to /opt/yukta-forked-1 at
+# Docker build time (see backend/Dockerfile) - this is that checkout's real
+# on-disk path inside the container, not a host dev path. Leave as-is unless
+# the Dockerfile's clone destination changes.
+YUKTA_ROOT=/opt/yukta-forked-1
+
+# --- Durable news conversation history (Postgres) ----------------------------
+# Fill these placeholders with the shaktidb_news connection values at deploy
+# time. Keep credentials out of this template and out of source control.
+NEWS_PG_HOST=<NEWS_PG_HOST>
+NEWS_PG_PORT=<NEWS_PG_PORT>
+NEWS_PG_USER=<NEWS_PG_USER>
+NEWS_PG_PASSWORD=<NEWS_PG_PASSWORD>
+NEWS_PG_DBNAME=<NEWS_PG_DBNAME>
+
+# --- Application login / RBAC (app_users, same shaktidb_news connection) -----
+# Accounts have exactly two roles: 'admin' (full access, including creating
+# users) and 'user' (everything except user management). The table is created
+# idempotently at startup from news_backend/migrations/app_users.sql.
+#
+# HS256 signing key for access tokens. Generate a fresh one per deployment:
+#   python -c "import secrets; print(secrets.token_urlsafe(48))"
+# Must be at least 32 characters; the placeholder below is rejected at runtime
+# on purpose, so a half-filled .env fails loudly instead of minting forgeable
+# tokens. Rotating it invalidates every issued token immediately.
+AUTH_JWT_SECRET=<AUTH_JWT_SECRET>
+# Access-token lifetime in seconds. Default 28800 (8h) if unset. There is no
+# refresh flow: when it expires the user signs in again.
+AUTH_TOKEN_TTL_SECONDS=28800
+
+# The first admin, seeded at startup only when no account with this username
+# exists. An existing account is NEVER overwritten by startup - otherwise every
+# container restart would undo a password rotated in the UI. To recover a
+# locked-out admin, run:
+#   python -m auth.seed_admin --reset
+AUTH_BOOTSTRAP_ADMIN_USERNAME=<AUTH_BOOTSTRAP_ADMIN_USERNAME>
+AUTH_BOOTSTRAP_ADMIN_PASSWORD=<AUTH_BOOTSTRAP_ADMIN_PASSWORD>
+
+# --- LLM / embedding / reranker bearer tokens -------------------------------
+# Leave blank for unauthenticated internal endpoints.
+RAG_LLM_API_KEY=
+RAG_EMBEDDING_API_KEY=
+RAG_RERANKER_API_KEY=
+
+# --- Reasoning, planning, India routing, and follow-up resolution ----------
+RAG_LLM_ENDPOINT=http://<LLM_HOST>:<LLM_PORT>
+RAG_LLM_MODEL=<MODEL_NAME>
+RAG_PLANNER_MODEL=<MODEL_NAME>
+RAG_INDIA_ROUTER_MODEL=<MODEL_NAME>
+RAG_QUERY_RESOLVER_MODEL=<MODEL_NAME>
+RAG_PLANNER_MAX_TOKENS=8192
+RAG_QUERY_RESOLVER_MAX_TOKENS=2048
+RAG_REASONING_MAX_TOKENS=16384
+
+# --- BGE-M3 embeddings -------------------------------------------------------
+RAG_EMBEDDING_ENDPOINT=http://<EMBEDDING_HOST>:<EMBEDDING_PORT>/v1/embeddings
+RAG_EMBEDDING_MODEL=bge-m3
+RAG_EMBEDDING_DIMENSION=1024
+
+# --- BGE reranker -------------------------------------------------------------
+RAG_RERANKER_ENDPOINT=http://<RERANKER_HOST>:<RERANKER_PORT>/v1/rerank
+RAG_RERANKER_MODEL=bge-reranker
+RAG_RERANKER_STYLE=jina
+RAG_RERANKER_TIMEOUT_S=120
+RAG_RERANKER_WORKERS=4
+
+# --- OpenSearch ---------------------------------------------------------------
+RAG_OPENSEARCH_URL=http://<OPENSEARCH_HOST>:9200
+RAG_OPENSEARCH_INDEX=gdelt-chunks
+RAG_OPENSEARCH_TIMEOUT_S=30.0
+RAG_OPENSEARCH_VERIFY_TLS=false
+
+# --- Index grain (T31) ---------------------------------------------------------
+# Selects the IndexGrainProfile the pipeline uses: "chunk" (gdelt-chunks,
+# default) or "article" (full-articles-v1). As of T39.5, hit-parsing is wired
+# to this setting, but query-body field projection is NOT yet (T39.6,
+# pending) -- setting "article" today still fails every query. Do not set to
+# "article" before T40's live verification is done.
+RAG_INDEX_GRAIN=chunk
+
+# --- OpenSearch basic auth ---------------------------------------------------
+RAG_OPENSEARCH_USER=
+RAG_OPENSEARCH_PASSWORD=
+
+# --- Retrieval bounds ---------------------------------------------------------
+RAG_BM25_K=50
+RAG_VECTOR_K=50
+RAG_RERANK_POOL_K=50
+RAG_PER_SUBQUERY_K=20
+# T50 review #048 finding 2: first-rollout global evidence cap is 20, per
+# plan.md/requirements -- do not raise past 20 without a separately-flagged
+# task (source doc's own staging rule).
+RAG_MAX_ARTICLES=20
+RAG_MAX_PER_DOMAIN=50
+RAG_ADJACENT_RADIUS=3
+RAG_MAX_EVIDENCE_CHUNKS=50
+RAG_MAX_EVIDENCE_CHARS=50000
+RAG_MAX_CHARS_PER_CHUNK=512
+# T51: deterministic evidence passage extraction -- passages per hit surviving
+# into the synthesis payload (extends RAG_MAX_CHARS_PER_CHUNK/
+# RAG_MAX_EVIDENCE_CHARS above; no new character budget).
+RAG_MAX_PASSAGES_PER_CHUNK=3
+# T51 review #052: set to false to instantly revert to pre-T51 legacy
+# whole-chunk_text rendering (same budgets, no code change).
+RAG_EVIDENCE_EXTRACTION_ENABLED=true
+
+# --- Trusted article BM25 (T14) ----------------------------------------------
+# One additional BM25-only subsearch against the trusted source_table
+# (raw.scraped_articles_trusted), issued inside the *same* batched _msearch as the
+# regular BM25+k-NN hybrid search (no extra HTTP round trip). Bounded by a
+# small result cap (trusted_max_hits), a short per-query timeout
+# (trusted_timeout_s), and no total-hit counting. Trusted hits are marked
+# (from_trusted_channel) without altering rrf_score/relevance -- trusted
+# membership contributes only via the coverage-aware selector's additive
+# trusted-weight utility term (T50), never as a ranking multiplier. Fails
+# open (trusted_fail_open) on the sequential offline/non-batch fallback path
+# only; normal BM25/vector results are always returned unchanged when there
+# are no trusted hits.
+RAG_TRUSTED_INDEX=scraped_articles_trusted
+RAG_TRUSTED_ENABLED=true
+RAG_TRUSTED_MAX_HITS=15
+RAG_TRUSTED_TIMEOUT_S=10.0
+RAG_TRUSTED_FAIL_OPEN=true
+
+# --- Metadata prefilter (T5) ---------------------------------------------------
+# Bounded metadata-only prefilter stage: for each subquery with whitelisted
+# metadata_filters, one batched _msearch collapses hits to unique article IDs
+# (capped at prefilter_max_article_ids), which are then added as an extra
+# filter on the BM25/vector/trusted searches. Fails open (continues
+# unfiltered) on any prefilter error or when disabled.
+RAG_PREFILTER_ENABLED=true
+RAG_PREFILTER_MAX_ARTICLE_IDS=20000
+
+# Publication-time-aware retrieval (T68). Disabled until the published_at
+# backfill and mapping readiness audit is complete. Only verified normalized
+# published_at values are eligible; scrape/ingest/update/event timestamps are
+# never used as publication time.
+RAG_RECENCY_POLICY_ENABLED=false
+RAG_RECENCY_DEFAULT_DAYS=90
+RAG_RECENCY_WEIGHT=0.05
+RAG_RECENCY_MIN_RELEVANCE_RATIO=0.85
+
+# --- Coverage-aware global evidence selection (T50) ----------------------------
+# Replaces the pure RRF/round-robin global merge with a 3-pass selector
+# (mandatory-branch coverage, corroboration, marginal utility) capped at the
+# unchanged max_articles/max_per_domain limits above. Trusted-source value is
+# one additive utility weight here, not a fixed multiplier that can override a
+# strong relevance difference. Selection utility weights are internal
+# deterministic defaults only (T50 review #048 finding 4) -- not
+# environment-configurable, per plan.md's own "no env wiring" record. A
+# freshness term was scaffolded and removed (review #048 finding 3):
+# published_at is unpopulated (T51.5), so any weight on it would have been
+# silently ignored rather than reward missing data.
+
+# Native k-NN retrieval is optional. The current gdelt-chunks deployment has
+# about 5.4M vectors but only a 4GB heap/50% native k-NN cache, so keep this
+# false there until the graph is resized or moved to the dedicated OpenSearch
+# deployment. BM25, metadata prefiltering, and trusted-article retrieval remain
+# available when vectors are disabled.
+RAG_VECTOR_SEARCH_ENABLED=true
+
+# Independent of RAG_VECTOR_SEARCH_ENABLED above -- that only gates
+# retrieval's own subquery embeddings. Conversation-memory capsule selection
+# (memory_selector.py) uses the same BGE-M3 client on a different code path
+# and keeps embedding turns even when retrieval-side vector search is off.
+# Set false to also stop that call (T45).
+RAG_MEMORY_SELECTOR_EMBEDDING_ENABLED=true
+
+# --- Specialist reasoning -----------------------------------------------------
+RAG_SPECIALIST_REASONING=false
+RAG_SPECIALIST_WORKERS=4
+RAG_SPECIALIST_MAX_TOKENS=2048
+# T52: independent rollback for adaptive routing. false preserves specialist
+# reasoning but uses the legacy deterministic keyword-only lens selection.
+RAG_ADAPTIVE_SPECIALISTS_ENABLED=true
+# T53: independent rollback for structured specialist claims. false restores
+# the pre-T53 prose-memo prompt/parser/conversion while specialist execution
+# remains enabled when RAG_SPECIALIST_REASONING=true.
+RAG_STRUCTURED_CLAIMS_ENABLED=true
+# T56: opt-in deterministic citations from structured paragraph doc_ids.
+RAG_STRUCTURED_DOC_ID_CITATIONS_ENABLED=false
+# T56: independent legacy marker-parser rollback/control.
+RAG_LEGACY_MARKER_PARSER_ENABLED=true
+
+# --- Tracing ------------------------------------------------------------------
+# Both production Compose services use the Phoenix service name. Tracing is
+# fail-open in both pipelines and can remain false for offline runs outside
+# Compose.
+RAG_TRACE=false
+RAG_TRACE_ENDPOINT=http://phoenix:6006/v1/traces
+
+# --- Stage metrics persistence (T44 code half) ---------------------------------
+# Do NOT set true until the live migration has actually been applied:
+#   ALTER TABLE news_turn_outcomes ADD COLUMN stage_metrics JSONB
+# Setting true before that migration lands does not silently no-op -- it logs
+# one ERROR per process and falls back to not persisting metrics (turns are
+# never affected either way; see news_backend/services/stage_metrics.py).
+RAG_PERSIST_STAGE_METRICS_ENABLED=false
+
+# --- Planner v3 profile/skeleton scaffolding (T47) -----------------------------
+# Master gate for rag_pipeline_updated/planner_profile.py (determine_plan_profile,
+# determine_india_coverage, BRANCH_TEMPLATES, build_plan_skeleton). Nothing
+# consumes this flag yet -- the legacy planner.py / query_planner_v2.md path
+# stays live and unaffected regardless of its value. T48 adds the compact
+# CompactQueryPlan schema and pure field-binder (rag_pipeline_updated/
+# planner_v3.py) but does NOT switch the live QueryPlanner.plan() path or do
+# missing-slot backfill -- T49 owns both of those, and T49 is what will
+# actually make this flag do something live.
+RAG_PLANNER_V3_ENABLED=false
+
+# --- Planner v3 SGLang JSON-schema constrained decoding (T48) ------------------
+# Scoped to the v3 planner's own LLM call only (rag_pipeline_updated.planner_v3.
+# compact_query_plan_response_format) -- india_router.py, query_resolver.py,
+# specialist_reasoning.py, reasoning.py, and the legacy v2 planner factory all
+# keep {"type": "json_object"} regardless of this flag. Returned content is
+# validated with Pydantic in either mode. Do NOT set true against a live
+# SGLang endpoint without separately confirming the deployed build's
+# constrained-decoding support for the emitted schema's $ref/$defs (nested
+# PlannedSubquery) -- same class of gate as any other live SGLang/deploy change.
+RAG_SGLANG_JSON_SCHEMA_ENABLED=false
+
+# --- Session evidence reuse (T57) ----------------------------------------------
+# Follow-up turns can reuse a prior turn's retrieved evidence when the topic
+# and requested dimensions match, within TTL, and the query isn't
+# freshness-sensitive (source doc §14.1-14.3). Defaults False: the
+# news_session_evidence Postgres schema this mirrors
+# (news_backend/migrations/news_session_evidence.sql) is a SEPARATE, UNAPPLIED
+# migration -- it is never run by session_store.py's startup path, and T51.5
+# (published_at backfill) is deferred, so freshness-aware reuse ships without
+# real publication-freshness data (ingested_at/scraped_at are never treated as
+# freshness; freshness-sensitive queries just bypass reuse instead). The
+# process-local in-memory store this flag enables is the only store that
+# actually skips a live retrieval call today; a Postgres-backed store (once
+# the migration is applied, a separate go-ahead) records durable reuse audit
+# rows but always fails open to full retrieval, same class of action as
+# T44's persist_stage_metrics live migration gate.
+RAG_SESSION_EVIDENCE_REUSE_ENABLED=false
+# How long (seconds) a session's cached evidence stays reusable before it
+# must be re-retrieved from scratch.
+RAG_SESSION_EVIDENCE_TTL_SECONDS=1800
+
+# --- Arize Phoenix tracing ----------------------------------------------------
+# Phoenix is included by the production docker-compose.yml.
+# UI + OTLP HTTP: http://localhost:6018 (host), http://phoenix:6006 (network)
+# OTLP gRPC:      http://localhost:4317
+# Persistent data: phoenix-data:/mnt/data
+# The Compose backend environment enables PHOENIX_ENABLED and RAG_TRACE and
+# overrides these endpoints with http://phoenix:6006/v1/traces.
+# The unified process uses the shared Phoenix project ``fortress-media-rag``;
+# social and news spans remain distinguishable by their stable span names.
+
+# ---------------------------------------------------------------------------
+# DevOps notes:
+#   - RAG_LLM_ENDPOINT, RAG_EMBEDDING_ENDPOINT, RAG_RERANKER_ENDPOINT,
+#     RAG_OPENSEARCH_URL must be reachable from inside the container.
+#     Use host.docker.internal:<port> if they run on the deployment host,
+#     or use Docker network service names if they run in the compose stack.
+#   - Phoenix is on the same Compose network; use its service name rather than
+#     localhost or host.docker.internal for OTLP exports.
+#   - Do NOT modify backend/.env (social backend). This template is for
+#     operator reference only.
+# ---------------------------------------------------------------------------

@@ -1,0 +1,32 @@
+/* News "Source" filter -- shared by the Report Generator and Alert Sessions. */
+
+.picker { display: flex; flex-direction: column; gap: 6px; max-width: 640px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-dim);
+  border-radius: 16px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.chip:hover:not(:disabled) { border-color: var(--blue-electric); color: var(--text-primary); }
+.chip:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.chipOn {
+  border-color: var(--blue-electric);
+  background: rgba(76, 141, 255, 0.14);
+  color: var(--text-primary);
+}
+
+.count { font-family: var(--font-mono, monospace); font-size: 11px; font-weight: 500; color: var(--text-muted); }
+.chipOn .count { color: var(--text-primary); }
+
+.hint { font-size: 12px; color: var(--text-muted); }
+.note { font-size: 12px; color: #d9a441; }

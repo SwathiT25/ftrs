@@ -1,0 +1,5 @@
+# Social lane via the warp profile (Baidu family only), SOCKS port 1081
+.baidu.com
+.bdstatic.com
+.bcebos.com
+.baidupcs.com

@@ -1,0 +1,22 @@
+[
+  {
+    "domain": "thedailystar.net",
+    "adapter": "feed",
+    "feed_urls": ["https://www.thedailystar.net/rss.xml"],
+    "content_strategy": "trafilatura",
+    "note": "The Daily Star Bangladesh. Live RSS at thedailystar.net/rss.xml.",
+    "language": "en",
+    "request_delay_seconds": 1.5,
+    "max_articles_per_run": 50
+  },
+  {
+    "domain": "thedailystar.com",
+    "adapter": "feed",
+    "feed_urls": ["https://www.thedailystar.net/rss.xml"],
+    "content_strategy": "trafilatura",
+    "note": "Domain alias to thedailystar.net RSS.",
+    "language": "en",
+    "request_delay_seconds": 1.5,
+    "max_articles_per_run": 50
+  }
+]

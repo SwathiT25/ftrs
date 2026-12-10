@@ -1,0 +1,7 @@
+# Root requirements: only what is needed to RUN THE TESTS and the generator on a developer machine.
+# The services do not use this file: each has its own pinned list (crawler/, preprocessing/, backend/requirements.txt), installed into its own image.
+-r backend/requirements.txt
+-r backend/requirements-dev.txt
+-r preprocessing/requirements.txt
+-r crawler/requirements.txt
+pytest

@@ -1,0 +1,143 @@
+[
+  {
+    "domain": "eurasiareview.com",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "khyberchronicles.pk",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "freebalochistan.com",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "understandingwar.org",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "prothomalo.com",
+    "adapter": "feed",
+    "feed_urls": ["https://www.prothomalo.com/sitemap.xml"]
+  },
+  {
+    "domain": "dhakatribune.com",
+    "adapter": "quintype"
+  },
+  {
+    "domain": "bdmilitary.com",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "globaldefensecorp.com",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "dailyamardesh.com",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://www.dailyamardesh.com/feed"
+    ]
+  },
+  {
+    "domain": "thedailystar.net",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://www.thedailystar.net/rss.xml"
+    ]
+  },
+  {
+    "domain": "bdnews24.com",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://bdnews24.com/?widgetName=rssfeed"
+    ]
+  },
+  {
+    "domain": "afd.gov.bd",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://afd.gov.bd/rss.xml"
+    ]
+  },
+  {
+    "domain": "ispr.gov.bd",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "defencejournalbd.com",
+    "adapter": "wordpress",
+    "_note": "Confirmed to be a real WordPress site (/wp-json/wp/v2/posts returns valid post data), but transport.py's TLS-verified request fails here with 'unable to get local issuer certificate' -- the server appears not to send a complete intermediate certificate chain. A bespoke adapter that set verify=False was written and then REMOVED: permanently disabling certificate verification for production crawls is a real man-in-the-middle exposure and was not something we're willing to ship without explicit sign-off. Registered as plain 'wordpress' (verify=True, the safe default) so it inherits the standard secure path; per dispatch.py's design this will simply fail closed and fall back to the generic pipeline for this domain until the underlying cert-chain issue is fixed server-side or someone explicitly decides to accept the risk."
+  },
+  {
+    "domain": "sangar.info",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": [
+        "https://www.sangar.info/en/news/n?limit=100&start={page}",
+        "https://www.sangar.info/en/news/r?limit=100&start={page}",
+        "https://www.sangar.info/en/news/t?limit=100&start={page}"
+      ],
+      "page_start": 0,
+      "page_step": 100,
+      "max_pages": 5,
+      "article_link_selector": "td.list-title a",
+      "date_selector": "time[datetime]",
+      "date_attr": "datetime"
+    }
+  },
+  {
+    "domain": "unglobalcompact.org",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://www.unglobalcompact.org/news?page={page}",
+      "page_start": 0,
+      "article_link_selector": "h6.article__title a",
+      "max_pages": 10,
+      "native_search": true,
+      "sitemap_fallback": true
+    },
+    "_note": "Site turned out higher-volume than expected (~102 listing pages, Drupal 'views' pager). max_pages caps a keyword-mode run to the most recent ~100-120 articles rather than fetching 1000+ full article pages every run -- raise/remove if a full-archive sweep is later wanted."
+  },
+  {
+    "domain": "turdef.com",
+    "adapter": "declarative",
+    "_note": "native_search/sitemap_fallback removed: confirmed live they were returning the bare homepage as the only 'supplementary' result, which yielded 0 real records and (per skip_listing_walk logic) never blocked the real listing walk itself -- but the adapter still gave up with 0 new articles, sending every run to the slow generic-pipeline fallback, which then ran an unbounded multi-level crawl (384+ listing pages, still climbing) well past any reasonable timeout. Confirmed via direct fetch that plain pagination works fine (page 1 = 23 articles, page 2 = 21, page 3+ repeats the same 9 -- capped at max_pages=4 accordingly).",
+    "spec": {
+      "listing_url_template": "https://www.turdef.com/country/Bangladesh-news?page={page}",
+      "page_start": 1,
+      "article_link_selector": "div.post-content h2 a",
+      "max_pages": 4
+    }
+  },
+  {
+    "domain": "thebalochistanpost.net",
+    "adapter": "wordpress",
+    "_note": "VERIFIED live 2026-08-20 through the Singapore VPN: the earlier 'connection timeout from this sandbox' was an ISP-level DNS sinkhole (this domain, dawn.com and brecorder.com all resolved to the same non-routable address), not a site problem. The site is fully alive -- /wp-json/wp/v2/posts returns 200 with x-wp-total=9337 and same-day articles -- so the 'wordpress' guess was correct. It reaches the VPN via config/chinese_sources.json's domains list (that file is the de-facto route-via-VPN set, see the note in it)."
+  },
+  {
+    "domain": "khaama.com",
+    "adapter": "wordpress",
+    "_note": "Was registered under a misspelled domain ('khama.com', missing an 'a') the whole time, hence the earlier 'dead/parked domain' misdiagnosis -- that was testing a domain that genuinely doesn't resolve to anything real. The correct domain, khaama.com (Khaama Press News Agency), is a live, real WordPress site with same-day articles -- confirmed via /wp-json/wp/v2/posts returning current dates on 2026-08-20."
+  },
+  {
+    "domain": "dawn.com",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://www.dawn.com/pakistan?page={page}",
+      "page_start": 1,
+      "article_link_selector": "article.story a.story__link, h2.story__title a"
+    },
+    "_note": "FIXED 2026-08-20: the old 'connection timeout' was an ISP-level DNS sinkhole (fixed via Singapore ExpressVPN routing), but a Cloudflare Managed Challenge sat behind that on every transport tried (curl_cffi TLS impersonation x6 profiles, ExpressVPN, CloakBrowser stealth mode). Routing through Cloudflare's own WARP network instead (config/warp_routed_domains.json, backend/warp_routing.py) got a clean 200 -- Cloudflare-protected origins evidently trust their own network more than an arbitrary VPN/residential exit. Selectors below confirmed live against real WARP-fetched HTML (105 article links matched) -- 71 articles, 90-day window."
+  },
+  {
+    "domain": "brecorder.com",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://www.brecorder.com/business-finance?page={page}",
+      "page_start": 1,
+      "article_link_selector": "h2.story__title a, h4.story__title a, article.story a"
+    },
+    "_note": "FIXED 2026-08-20, same story as dawn.com: DNS sinkhole (VPN-fixable) plus a Cloudflare Managed Challenge behind it, solved by routing through Cloudflare's own WARP network instead (config/warp_routed_domains.json). Selectors confirmed live (197 article links matched) -- 24 articles, 90-day window."
+  }
+]

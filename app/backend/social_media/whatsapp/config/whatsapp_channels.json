@@ -1,0 +1,84 @@
+{
+    "channels": [
+        {
+            "id": 1,
+            "name": "Aaj Tak",
+            "enabled": true
+        },
+        {
+            "id": 12,
+            "name": "ADGPI - INDIAN ARMY",
+            "enabled": true
+        },
+        {
+            "id": 2,
+            "name": "ARY News",
+            "enabled": true
+        },
+        {
+            "id": 3,
+            "name": "BBC News",
+            "enabled": true
+        },
+        {
+            "id": 10,
+            "name": "Bundesregierung",
+            "enabled": true
+        },
+        {
+            "id": 4,
+            "name": "CNN",
+            "enabled": true
+        },
+        {
+            "id": 11,
+            "name": "Indian Navy",
+            "enabled": true
+        },
+        {
+            "id": 16,
+            "name": "INTERPOL",
+            "enabled": true
+        },
+        {
+            "id": 5,
+            "name": "Ministry of Defence, Government of India",
+            "enabled": true
+        },
+        {
+            "id": 6,
+            "name": "News18 India",
+            "enabled": true
+        },
+        {
+            "id": 13,
+            "name": "NITI Aayog, Government of India",
+            "enabled": true
+        },
+        {
+            "id": 15,
+            "name": "Pakistan",
+            "enabled": true
+        },
+        {
+            "id": 9,
+            "name": "South China Morning Post",
+            "enabled": true
+        },
+        {
+            "id": 7,
+            "name": "TV9 Bangla",
+            "enabled": true
+        },
+        {
+            "id": 14,
+            "name": "UGC India",
+            "enabled": true
+        },
+        {
+            "id": 8,
+            "name": "Zee News",
+            "enabled": true
+        }
+    ]
+}

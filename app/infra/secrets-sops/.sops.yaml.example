@@ -1,0 +1,7 @@
+# Copy to .sops.yaml and replace the three recipients with the public keys printed by ./sops.sh keygen.
+# Public keys only; safe to commit. Each zone's files are readable by that zone's key and the offline ops key.
+creation_rules:
+  - path_regex: (^|/)crawler/[^/]+$
+    age: AGE_RECIPIENT_CRAWLER,AGE_RECIPIENT_OPS
+  - path_regex: (^|/)app/[^/]+$
+    age: AGE_RECIPIENT_APP,AGE_RECIPIENT_OPS

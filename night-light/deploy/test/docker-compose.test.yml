@@ -1,0 +1,92 @@
+# Private TEST stack: all four services, own images / containers / network / port, and a PRIVATE data folder. It never mounts the real NAS, so it cannot read or write live data.
+#   cd deploy/test
+#   docker compose -p nightlight-test --env-file test.env -f docker-compose.test.yml up -d --build
+#   open http://<server>:8302
+#   docker compose -p nightlight-test --env-file test.env -f docker-compose.test.yml down
+# The test data folder (TEST_DATA) is mounted at the SAME in-container paths the real stack uses, so no path in the application changes.
+# The crawler starts DISABLED and has no NASA credentials: nothing is downloaded until you enable it and give it a token (see docs/RUNBOOK.md).
+name: nightlight-test
+
+x-user: &user
+  user: "${APP_UID:-1002}:${APP_GID:-1003}"
+x-nas: &nas ${TEST_DATA}/nas:/mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data
+x-conv: &conv ${TEST_DATA}/convention:/mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Geoint_Night_Light
+x-proj: &proj /home/keerthana/thrisha/NightLight_Live
+x-env: &env
+  DATA_DIR: /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data
+
+services:
+  crawler:
+    <<: *user
+    image: nightlight-test-crawler:test
+    container_name: nightlight-test-crawler
+    build: { context: ../.., dockerfile: crawler/Dockerfile, args: { APP_UID: "${APP_UID:-1002}", APP_GID: "${APP_GID:-1003}" } }
+    environment:
+      <<: *env
+      CRAWLER_ENABLED: "0"
+      CRAWLER_POLL_S: "10"
+    volumes:
+      - *nas
+    mem_limit: 1g
+    cpus: 1
+
+  preprocessing:
+    <<: *user
+    image: nightlight-test-preprocessing:test
+    container_name: nightlight-test-preprocessing
+    build: { context: ../.., dockerfile: preprocessing/Dockerfile, args: { APP_UID: "${APP_UID:-1002}", APP_GID: "${APP_GID:-1003}" } }
+    environment:
+      <<: *env
+      JPSS_STORE: fotress
+      JPSS_NIGHTLIGHT_ROOT: /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Geoint_Night_Light
+      PREPROC_POLL_S: "10"
+    volumes:
+      - *nas
+      - *conv
+      - ${TEST_DATA}/data:/home/keerthana/thrisha/NightLight_Live/data
+      - ${TEST_DATA}/outputs:/home/keerthana/thrisha/NightLight_Live/outputs
+    mem_limit: 4g
+    cpus: 2
+
+  backend:
+    <<: *user
+    image: nightlight-test-backend:test
+    container_name: nightlight-test-backend
+    build: { context: ../.., dockerfile: backend/Dockerfile, args: { APP_UID: "${APP_UID:-1002}", APP_GID: "${APP_GID:-1003}" } }
+    expose: ["8099"]
+    environment:
+      <<: *env
+      JPSS_STORE: fotress
+      JPSS_NIGHTLIGHT_ROOT: /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Geoint_Night_Light
+      JPSS_NO_SCHEDULER: "1"
+      BACKEND_BRIDGE_POLL_S: "10"
+    volumes:
+      - *nas
+      - *conv
+      - ${TEST_DATA}/data:/home/keerthana/thrisha/NightLight_Live/data
+      - ${TEST_DATA}/outputs:/home/keerthana/thrisha/NightLight_Live/outputs
+      - ../../backend/docs:/home/keerthana/thrisha/NightLight_Live/docs:ro
+    mem_limit: 4g
+    cpus: 2
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8099/health"]
+      interval: 15s
+      timeout: 10s
+      start_period: 60s
+      retries: 3
+
+  frontend:
+    image: nightlight-test-frontend:test
+    container_name: nightlight-test-frontend
+    build: { context: ../../frontend }
+    ports: ["${TEST_PORT:-8302}:8099"]
+    depends_on:
+      backend: { condition: service_healthy }
+    mem_limit: 256m
+    cpus: 1
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${TEST_SUBNET:-10.231.0.0/24}

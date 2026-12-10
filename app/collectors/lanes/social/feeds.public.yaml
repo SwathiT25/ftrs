@@ -1,0 +1,32 @@
+# Social lane, PUBLIC platforms only (no login, no provider key): what can run before cutover (G-66).
+# Today: Mastodon (mastodon.social's unauthenticated hashtag timeline). The team's own worker (main.py) and ingest.py run
+# unchanged; the hashtags + ingest mappings come from the server copy (lanes/social/server-files, gitignored), mounted
+# read-only by deploy/compose/social-public.yml. Logged-in platforms wait for their sessions at cutover.
+lane: social
+write_mode: direct
+feeds:
+  - name: mastodon
+    kind: job
+    class: http
+    schedule: "every:3600~120"
+    cmd: ["sh", "-c", "python -c \"import main; main._mastodon_worker(str(main.OUTPUT['mastodon']))\" && python ingest.py"]
+    cwd: /app/social_media
+    timeout_s: 1800
+    secrets: [social-db.env]
+    egress_profile: direct
+    env:
+      SKIP_DEPENDENCY_INSTALL: "1"
+    env_alias:
+      PGHOST: DB_HOST
+      PGPORT: DB_PORT
+      PGDATABASE: DB_NAME
+      PGUSER: DB_USER
+      PGPASSWORD: DB_PASSWORD
+      PG_HOST: DB_HOST
+      PG_PORT: DB_PORT
+      PG_NAME: DB_NAME
+      PG_USER: DB_USER
+      PG_PASSWORD: DB_PASSWORD
+      PG_DBNAME: DB_NAME
+    max_restarts_per_hour: 4
+    owner: pazil

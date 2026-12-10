@@ -1,0 +1,6 @@
+# Credentials blanked at import (file:line:rule). Values are never recorded.
+services/ingestion_service/tests/unit/test_jpss_download.py:338:literal
+services/ingestion_service/tests/unit/test_jpss_download.py:340:literal
+services/ingestion_service/tests/unit/test_jpss_download.py:341:literal
+services/ingestion_service/tests/unit/test_jpss_download.py:378:literal
+services/ingestion_service/tests/unit/test_jpss_download.py:456:literal

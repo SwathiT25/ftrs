@@ -1,0 +1,19 @@
+[Unit]
+Description=Trusted Sources Scraper Backend Service (Port 8020)
+After=network.target
+
+[Service]
+Type=simple
+User=pazil
+WorkingDirectory=/home/pazil/website-scraper
+ExecStart=/home/pazil/website-scraper/.venv/bin/python -m uvicorn backend.main:app --host 0.0.0.0 --port 8020
+Restart=on-failure
+RestartSec=10
+EnvironmentFile=/home/pazil/website-scraper/.env
+StandardOutput=journal
+StandardError=journal
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+

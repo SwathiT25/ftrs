@@ -1,0 +1,4 @@
+comment = 'Test stand-in for ShaktiGIS: pulls in PostGIS + raster (no code of its own)'
+default_version = '0.2.0'
+requires = 'postgis, postgis_raster'
+relocatable = true

@@ -1,0 +1,127 @@
+# Standalone copy of docker-compose.yml for this Reference checkout, with
+# distinct container names, host ports, and a distinct network subnet so it
+# can run alongside the Fotress_SNSF-Raw checkout's stack (which uses the
+# same container_name/port values in its own docker-compose.yml). Passed
+# explicitly via -f so Compose does not also merge in docker-compose.yml.
+services:
+  phoenix:
+    image: arizephoenix/phoenix:latest
+    container_name: reference-fotress-snsf-phoenix
+
+    environment:
+      - PHOENIX_WORKING_DIR=/mnt/data
+      - PHOENIX_ALLOW_EXTERNAL_RESOURCES=false
+
+    ports:
+      - "6028:6006"
+      - "4327:4317"
+
+    volumes:
+      - phoenix-data:/mnt/data
+
+    restart: unless-stopped
+
+    networks:
+      - social-media-net
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:6006/', timeout=3)"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  backend:
+    build:
+      context: ./backend
+      args:
+        GITHUB_USER: ${GITHUB_USER}
+        GITHUB_TOKEN: ${GITHUB_TOKEN}
+
+    container_name: reference-social-media-backend
+
+    env_file:
+      - ./backend/.env
+
+    environment:
+      PHOENIX_ENABLED: "true"
+      PHOENIX_ENDPOINT: http://phoenix:6006/v1/traces
+      PHOENIX_PROJECT_NAME: fortress-media-rag
+      OTEL_SERVICE_NAME: fortress-media-backend
+      RAG_TRACE: "true"
+      RAG_TRACE_ENDPOINT: http://phoenix:6006/v1/traces
+      PYTHONPATH: /app/vendor/yukta
+      # Docker Desktop's bind-mount file-change events aren't reliably picked
+      # up by watchfiles' default (inotify-style) backend on Windows -- this
+      # forces polling instead, so --reload below actually triggers.
+      WATCHFILES_FORCE_POLLING: "true"
+
+    ports:
+      - "8310:8300"
+
+    # Bind-mounting the whole backend/ dir over /app (instead of only
+    # ./backend/data:/app/data, which this subsumes) means a source edit is
+    # live on container restart -- no `--build` needed. This is a dev-loop
+    # convenience for this local test stack only; the checked-in Dockerfile
+    # still COPYs source for the actual deployable image.
+    volumes:
+      - ./backend:/app
+
+    # Adds --reload to the Dockerfile's base CMD so a restart isn't even
+    # necessary for most edits -- uvicorn picks up the change on save.
+    command: ["uvicorn", "unified_api:app", "--host", "0.0.0.0", "--port", "8300", "--reload"]
+
+    restart: unless-stopped
+
+    networks:
+      - social-media-net
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8300/health')\" || exit 1"
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+    depends_on:
+      phoenix:
+        condition: service_started
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+
+    container_name: reference-social-media-frontend
+
+    ports:
+      - "8311:80"
+
+    environment:
+      TZ: Asia/Kolkata
+
+    volumes:
+      - ./logs/nginx:/var/log/nginx
+
+    restart: unless-stopped
+
+    depends_on:
+      - backend
+
+    networks:
+      - social-media-net
+
+networks:
+  social-media-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.94.0.0/24
+
+volumes:
+  phoenix-data:

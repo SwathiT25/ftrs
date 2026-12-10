@@ -1,0 +1,50 @@
+# News Intelligence POC: final report (2026-11-24)
+
+Unit of everything: the **distinct news item** (latest `news_split_pipeline` approach). Evidence tags: **[ref]** = Claude blind-review reference (dev 87 items, held-out 65 items; NOT human-validated), **[silver]** = Gemma labels, **[ext]** = external ground truth (ACLED), **[audit]** = independent Gemma vote on the stream. No human-labelled gold exists; every number below is agreement, not verified accuracy.
+
+## 1. Status against the plan
+
+| Component | Result | Gate / bar | Status |
+|---|---|---|---|
+| **T1 segmenter** (ModernBERT-large) | dev count match 0.944, boundary F1 0.944, over-split 0.000 (Gemma 0.889 / 0.882 / 0.051). Held-out 0.944 / 0.975 / 0.023 (Gemma 0.963 / 0.975 / 0.023) [ref] | count ≥0.95, boundary F1 ≥0.95, over-split ≤0.023 | **Held-out count match 1 article short**; dev beats Gemma. 10% of stream articles routed to Gemma (low confidence) |
+| **T2 domain / topic / category** (frozen BGE-M3 heads + legacy transfer) | primary exact dev 0.778 / held-out 0.828 (Gemma 0.840 / 0.859); pooled 0.800; auto-decided only 0.808 / 0.852 [ref]. Topic given same domain 0.841 / 0.868. Category 0.870 acc, macro-F1 0.826, subtopic 0.749 (161 of 297 subtopics supported) [silver, legacy val]. **Stream audit: 0.723 agreement with an independent Gemma vote (n=195)** [audit] | primary ≥0.82 | **Short of the gate**; stream (new web sources) is lower than dev/held-out |
+| **Secondary domains** (evidence-gated) | dev precision 0.54, recall 0.32 [ref]; Claude-vs-Claude ceiling is 0.61 precision | ≥0.85 | **Not reachable with these labels** (inter-reviewer ceiling) |
+| **D00 gate** (three zones + security veto) | OOF auto-D00 precision 0.877, in-scope retention 0.989, review band ~8% [silver]; nothing in scope auto-dropped on dev/held-out [ref]; stream: **6.4% of auto-D00 are in scope by Gemma (n=94)** [audit] | precision ≥0.98 | **Bounded by label noise** (~0.88–0.94); never deleted, reversible, hidden by default |
+| **T3 extractor** (GLiNER fine-tune + linker + Gemma hybrid on 15% lowest-confidence frames) | dev F1 initiator **0.729**, target **0.505**, date **0.726**, grounding violations 0 (Gemma 0.762 / 0.526 / 0.752); T3 alone 0.680 / 0.459 / 0.726 [ref]. Held-out key-entity recall 0.622 / 0.542 / 0.723 (T3 only; Gemma 0.556 / 0.500 / 0.745). ACLED slice F1 0.924 / 0.662 / 1.0 [ext, lower bound] | ini ≥0.73, tgt ≥0.50, date ≥0.72 | **Target and date pass, initiator at gate (0.001 short)**; cut-offs tuned on the same 81 dev items (optimistic); hybrid not re-checked for grounding or on held-out |
+| Locations (linker) | initiator-location recall 0.82, target-location 0.69; precision 0.45 / 0.28 [ref] | — | Weak precision, same as Gemma's own labels |
+| Normalisation | geocoded 90.3% of 4,370 frame locations; dates resolved 93.7% when a publish date exists, 59.5% overall; canonical actor ids | geocode ≥85% | Pass. Dates for bulk/dev/held-out need the DB back-fill |
+| **Dynamic entities** (existing M2 GLiNER) | 678 stream items, 3,196 typed entities | — | Working; not scored |
+| **Event grouping** | rule scorer AUC 0.972 vs Gemma strict same-event labels (30 positives in 392 candidate pairs); at tau 0.55 precision 0.95, recall 0.60 [audit]. Trained LightGBM: CV AUC 0.972, precision 0.88 / recall 0.70; no CV gain, so the rule scorer stays the default | — | Working; only 30 positives, so quality estimates are wide |
+| **Storylines** | 24 stories from 536 events; phases from change-points; titles currently = largest event's headline (Gemma naming not run) | — | Working, unvalidated |
+| **Severity** (per domain, fitted weights) | held-out pair agreement 0.788 vs rubric 0.744 (Gemma pairs, CV); **after the casualty-parsing fix (section 6):** ACLED proxy Spearman 0.63, AUC 0.84 for ≥1 death, 0.84 / 0.82 / 0.95 for ≥5 / ≥10 / ≥25; levels 1–5 on stream 260 / 151 / 80 / 36 / 10 | — | Working; proxy checks only |
+| **Dynamics** | 8,960 daily rows (domain, location, actor, event, story), top movers, 7-day outlook; 8 of 10 known ACLED spikes detected within ±3 days | — | Working |
+
+## 2. The 14-day stream run (2026-11-07 to 11-20)
+754 English Trusted articles -> 718 segmented -> **860 items** -> 549 in scope, 213 auto-D00, 97 D00 by Gemma review, 1 unresolved (D00 total 36%). In-scope domains: D02 194, D03 92, D01 76, D07 54, D09 52, D05 28, D08 27, D04 15, D06 11; 19.7% carry a secondary domain. Frames: 647, of which 642 have an initiator, 575 a target, 465 a resolved date. **536 events (10 with more than one article, 4 with more than one source), 24 stories.** The stream is from a deduplicated pool, so mention counts undercount.
+
+## 3. Known issues and honest gaps
+1. **News-DB credentials were never provided** (`NEWSDB_*`): no publish-date back-fill for bulk/dev/held-out items, and the stream is the densest 14 days of `sources100/pool.json`, not the live DB.
+2. **NGA ASAM unavailable** (server 503): the D04 actor data was dropped.
+3. **Option-2 hierarchy bake-off was not run** (time); Option 1 (supervised hierarchy + dynamic themes) is what exists. BERTopic dynamic themes are not wired into `run_daily.py`.
+4. **Headline residue**: some item headlines contain markdown or boilerplate (e.g. "- # TSMC banks record aid ..."), which appears in some event/story titles. Fix: strip markup and cut at the first sentence in `run_daily.py`, and run Gemma story naming (`story/name.py`, written, untested).
+5. **Stream domain accuracy 0.72** is below the dev/held-out figure: the stream is new web sources, and the largest class is D02. More item-level silver from the unlabeled pool would help.
+6. **Extractor hybrid** depends on the shared Gemma server; target/location labels inherited from Gemma are weak (target F1 0.53, target-location precision 0.33).
+7. **Held-out has no frame reference** (only primary domain and key entities), so extractor F1 gates are scored on dev only (81 items, thresholds tuned there).
+8. The G6 Gemma relabel and GLiNER ablations were **cancelled** in this session to protect GPU/Gemma capacity; another session may be running them (see section 4).
+
+## 4. Concurrent work in another session
+A second Claude session works in the same directory and has its own plan: ablations (`tools/run_ablation.sh`), a full Gemma relabel of about 3,500 frames, and a final GLiNER retrain (about 01:00). Shared limits: GPU 32 GB, Gemma max 40 concurrent (soft cap 28; another service `news_service.py` also uses it), 4 threads / 3 GB RAM per job. It must write only to new directories and must not overwrite `store/ext_gliner/final`, `store/ext_link` or `store/run_stream/*`.
+
+## 5. How to run / file map
+- `run_daily.py --input <articles.parquet> --out <dir> --stages seg,cls,ext,group,story,sev,dyn` (seg / cls / ext are wired; group / story / severity / dynamics are run via `python -m group.run_daily`, `severity/run_events.py` (`EVENTS_FILE`, `ITEMS_FILE`, `SEVERITY_OUT`), `dynamics/run_stream.py`). Review band: `teacher/review_band.py <dir>`; hybrid frames: `ext/run_stream_hybrid.py`; assembly: `run_stream_assemble.py <dir>`.
+- Models: `store/seg_model`, `store/t2_final_nets.pt` + `t2_cat_net.pt`, `store/ext_gliner/final` + `store/ext_link`, M2 via `norm/dynamic.py`.
+- Stream outputs in `store/run_stream/`: items_enriched, events, stories, severity, metrics_daily, top_movers, audit_g5, g2_labels. Dashboard: http://127.0.0.1:8892 (repointed to these files), resource status `store/resmon_status.json`.
+- Progress log: `PROGRESS.md`.
+
+## 6. Casualty-parsing fix (2026-11-25)
+**Defect:** the severity evidence took the largest number next to a killed/dead/died word anywhere in the text, so background figures became the event's casualties and forced level 5 (Gaza "74,000 killed since Israel began", Myanmar talks 100,000, ICJ ruling 10,000, a 1994 bombing 85, Cyclone Sidr 500 in a "19 yrs after" story, "KP recorded 475 deaths, 61 per cent of the national total", "shot ... 20 times and killed him" read as 20 dead).
+**Fix:** `severity/casualty.py` keeps a count only when its sentence passes context tests (earlier year or month, anniversary / "years ago", cumulative "since <war|year>", "this year", percentages and shares, past-event relative clauses, age ranges, a conjunction or another number between number and verb). Beyond the headline a count also needs an incident cue in the headline/summary; question-style headlines and ruling/summit/talks headlines keep only headline counts. M2 entity spans are checked with the same test. Event casualties are rebuilt from member items (`severity/fix_casualties.py`, new `killed_lead` field for hard floors). `CAS_V1=1` restores the old parser for A/B.
+**Effect on the stream (536 events):** casualty fields changed on 30 events; largest count 100,000 → 1,000 (Myanmar earthquake toll, real); L5 events 21 → 10, L4 33 → 36; cumulative casualty series maximum 110,000 → 1,073; severity, dynamics (metrics_daily, top_movers, outlook) rebuilt. Originals are in `store/run_stream/pre_casfix/`.
+**Parser quality (ACLED notes with a stated count, n≈2,000):** Spearman 0.812 → 0.855, exact match 0.796 → 0.813; on an 8,000-note sample recall of fatal events 0.764 → 0.799, over-count >2x 10.5% → 9.2%. Checks: 17/17 hand-built cases, 7/7 monotonicity series, ladder and certainty checks, rank stability unchanged (0.9966).
+**Why the ACLED severity correlation fell (0.66 → 0.63, AUC for ≥1 death 0.87 → 0.84):** the old parser read "shot a man 20 times and killed him" as 20 dead and fired the mass-casualty floor on single-death events; those false counts happened to track fatal violence. They are gone, and AUC for ≥5 / ≥10 / ≥25 deaths rose (0.820 → 0.839, 0.790 → 0.821, 0.930 → 0.955).
+**Still open (same class, not casualties):** the USD floor ("value ≥ 100B USD") fires on market-value background (TSMC, AMD, Saudi tourism); a named victim without a number ("commander X killed") counts 0; some L4/L5 events come from non-casualty factors (talks, summits) and may need cut-point review; not re-run on dev/held-out severity (they were not touched).

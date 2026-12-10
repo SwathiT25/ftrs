@@ -1,0 +1,26 @@
+{
+ "engine": "postgis",
+ "phase": "users",
+ "mix": "gis",
+ "wall_s": 86.7,
+ "data": {
+  "800": {
+   "n": 8292,
+   "mean": 2941.449570249342,
+   "p50": 2708.3270534931216,
+   "p95": 7723.072276468156,
+   "p99": 10822.166334813812,
+   "min": 0.5589280044659972,
+   "max": 26522.230889997445,
+   "users": 800,
+   "seconds": 85.6,
+   "throughput_rps": 96.9,
+   "offered_rps": 266.7,
+   "errors": 0,
+   "first_error": "",
+   "pool": 32,
+   "pool_wait_p95_ms": 7511.4,
+   "slo_ok": false
+  }
+ }
+}

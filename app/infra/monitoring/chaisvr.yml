@@ -1,0 +1,42 @@
+# Chaisvr overlay (V.2 crawler host, project fc-shadow). Same design as local.yml, for what runs on Chaisvr:
+#   bash chaisvr/setup.sh          # once: read-only monitor role on OUR landing-pg + secrets/sql_exporter.yml + .env
+#   docker compose -f docker-compose.yml -f chaisvr.yml up -d
+# Grafana: http://<chaisvr>:3000 (LAN), user admin, password GF_SECURITY_ADMIN_PASSWORD in monitoring/.env (mode 600).
+# Prometheus joins the crawler network to PULL the lanes' /metrics (control port 8780; only the kit lanes news, social,
+# adsb have one: acled, factcheck, imagery and the adsb consumer are watched by table freshness instead); it exposes no port, so nothing
+# in the crawler zone can open anything on it. It also reads the host's cAdvisor (:8082; host CPU/memory/disk from its root cgroup, because
+# the host firewall keeps containers off node_exporter :9100), which belongs to another user's monitoring set on Chaisvr: read only, never restarted or reconfigured by us.
+# Alert mails go to the shadow Mailpit (fc-shadow-shadow-mail-1), never to a real mailbox.
+services:
+  # fixed addresses .40-.42 on the crawler network (free on 07/12; a dynamic one could take the gateway's .2/.3)
+  prometheus:
+    volumes: ["./chaisvr/targets:/etc/prometheus/targets:ro"]
+    networks: {default: {}, crawler: {ipv4_address: 172.30.0.40}}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    mem_limit: 1g
+  sql-exporter:
+    # secrets/sql_exporter.yml stays mode 600: run as the user who owns it (MONITOR_UID in monitoring/.env, `id -u`)
+    user: "${MONITOR_UID:-1000}"
+    networks: {default: {}, crawler: {ipv4_address: 172.30.0.41}}
+    mem_limit: 128m
+  alertmanager:
+    networks: {default: {}, crawler: {ipv4_address: 172.30.0.42}}
+    mem_limit: 128m
+  grafana:
+    ports: !override ["${GRAFANA_BIND:-127.0.0.1}:3000:3000"]
+    environment: {GF_USERS_ALLOW_SIGN_UP: "false", GF_ANALYTICS_REPORTING_ENABLED: "false", GF_ANALYTICS_CHECK_FOR_UPDATES: "false",
+                  GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false", GF_NEWS_NEWS_FEED_ENABLED: "false"}
+    mem_limit: 256m
+  loki:
+    mem_limit: 512m
+  promtail:
+    image: grafana/promtail:3.3.2
+    command: ["-config.file=/etc/promtail/promtail.yml"]
+    volumes: ["./loki/promtail.yml:/etc/promtail/promtail.yml:ro", "squid-logs:/var/log/squid:ro", "promtail-pos:/positions"]
+    mem_limit: 128m
+    restart: unless-stopped
+volumes:
+  squid-logs: {external: true, name: fortress-egress_squid-logs}
+  promtail-pos: {}
+networks:
+  crawler: {external: true}

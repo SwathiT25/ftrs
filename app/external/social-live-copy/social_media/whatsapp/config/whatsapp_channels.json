@@ -1,0 +1,174 @@
+{
+    "channels": [
+        {
+            "id": 17,
+            "name": "@AJ_FI (Andrew Jones)",
+            "enabled": false
+        },
+        {
+            "id": 18,
+            "name": "@NASASpaceflight",
+            "enabled": false
+        },
+        {
+            "id": 19,
+            "name": "@planet4589 (Jonathan McDowell)",
+            "enabled": false
+        },
+        {
+            "id": 22,
+            "name": "@Space_Station",
+            "enabled": false
+        },
+        {
+            "id": 21,
+            "name": "@SpaceflightNow",
+            "enabled": false
+        },
+        {
+            "id": 20,
+            "name": "@thesheetztweetz (Michael Sheetz)",
+            "enabled": false
+        },
+        {
+            "id": 1,
+            "name": "Aaj Tak",
+            "enabled": true
+        },
+        {
+            "id": 12,
+            "name": "ADGPI - INDIAN ARMY",
+            "enabled": true
+        },
+        {
+            "id": 28,
+            "name": "afghanistan",
+            "enabled": false
+        },
+        {
+            "id": 2,
+            "name": "ARY News",
+            "enabled": true
+        },
+        {
+            "id": 3,
+            "name": "BBC News",
+            "enabled": true
+        },
+        {
+            "id": 10,
+            "name": "Bundesregierung",
+            "enabled": true
+        },
+        {
+            "id": 25,
+            "name": "China-in-Space (china-in-space.com)",
+            "enabled": false
+        },
+        {
+            "id": 4,
+            "name": "CNN",
+            "enabled": true
+        },
+        {
+            "id": 11,
+            "name": "Indian Navy",
+            "enabled": true
+        },
+        {
+            "id": 27,
+            "name": "Interesting Engineering (space section)",
+            "enabled": false
+        },
+        {
+            "id": 16,
+            "name": "INTERPOL",
+            "enabled": true
+        },
+        {
+            "id": 32,
+            "name": "khyber",
+            "enabled": false
+        },
+        {
+            "id": 5,
+            "name": "Ministry of Defence, Government of India",
+            "enabled": true
+        },
+        {
+            "id": 6,
+            "name": "News18 India",
+            "enabled": true
+        },
+        {
+            "id": 13,
+            "name": "NITI Aayog, Government of India",
+            "enabled": true
+        },
+        {
+            "id": 31,
+            "name": "pakhtunkhwa",
+            "enabled": false
+        },
+        {
+            "id": 15,
+            "name": "Pakistan",
+            "enabled": true
+        },
+        {
+            "id": 34,
+            "name": "pakTTP",
+            "enabled": false
+        },
+        {
+            "id": 29,
+            "name": "pashto",
+            "enabled": false
+        },
+        {
+            "id": 30,
+            "name": "pashtun",
+            "enabled": false
+        },
+        {
+            "id": 26,
+            "name": "SatNews",
+            "enabled": false
+        },
+        {
+            "id": 9,
+            "name": "South China Morning Post",
+            "enabled": true
+        },
+        {
+            "id": 24,
+            "name": "Space.com",
+            "enabled": true
+        },
+        {
+            "id": 23,
+            "name": "SpaceNews (spacenews.com)",
+            "enabled": false
+        },
+        {
+            "id": 33,
+            "name": "taliban",
+            "enabled": false
+        },
+        {
+            "id": 7,
+            "name": "TV9 Bangla",
+            "enabled": true
+        },
+        {
+            "id": 14,
+            "name": "UGC India",
+            "enabled": true
+        },
+        {
+            "id": 8,
+            "name": "Zee News",
+            "enabled": true
+        }
+    ]
+}

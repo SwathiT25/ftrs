@@ -1,0 +1,16 @@
+{
+ "tau_event": 0.95,
+ "tau_dom": 0.5,
+ "tau_type_default": 0.65,
+ "tau_type": {
+  "ACT_INITIATOR": 0.65,
+  "ACT_TARGET": 0.65,
+  "EVT_OUTCOME": 0.65,
+  "LOC_POINT": 0.75,
+  "LOC_COUNTRY": 0.65,
+  "EVT_DATE": 0.75,
+  "LOC_ADMIN": 0.75,
+  "ACT_GOVT": 0.55,
+  "ACT_LEADER": 0.55
+ }
+}

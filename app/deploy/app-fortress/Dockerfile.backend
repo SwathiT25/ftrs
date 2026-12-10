@@ -1,0 +1,10 @@
+# Fortress backend = the unchanged Fotress_07122026/backend source on top of the dependency image that already carries python 3.10, requirements and Yukta
+# (/opt/yukta-forked-1). The source is COPIED (the app writes under its own tree), never bind-mounted, and backend/.env is excluded by
+# Dockerfile.backend.dockerignore: the container gets its settings from the mounted backend.env instead.
+#   docker build -f deploy/app-fortress/Dockerfile.backend -t fortress-app-backend:fotress-07122026 "$FORTRESS_APP_DIR/backend"
+ARG BASE=fortress-app-backend:v1
+FROM ${BASE}
+WORKDIR /app
+COPY . /app
+ENV TZ=Asia/Kolkata YUKTA_ROOT=/opt/yukta-forked-1 PYTHONUNBUFFERED=1
+CMD ["uvicorn", "unified_api:app", "--host", "0.0.0.0", "--port", "8300"]

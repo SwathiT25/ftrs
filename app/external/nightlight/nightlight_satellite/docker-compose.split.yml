@@ -1,0 +1,84 @@
+# NightLight JPSS Live - SPLIT stack (work in progress; sandbox variant)
+#   dev/make_sandbox.sh                                   # once: private writable copy of the small data
+#   docker compose -f docker-compose.split.yml up -d --build
+#   open http://<host>:8199                               # production stays on :8099
+# Services:
+#   frontend  nginx, static UI, proxies everything else to backend        (only published port)
+#   backend   FastAPI API + processing (scheduler OFF in the sandbox)
+# Sandbox safety: the live NAS is mounted READ-ONLY, data/ and outputs/ are the private copies on the NAS in Night_Light_split_sandbox/,
+# the big folders are mounted read-only on top of them. Nothing here can write to the live data.
+name: nightlight-split
+
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+    image: nightlight-split-frontend:dev
+    container_name: nightlight-split-frontend
+    restart: unless-stopped
+    ports:
+      - "${SPLIT_PORT:-8199}:8099"
+    depends_on:
+      backend:
+        condition: service_healthy
+    mem_limit: 256m
+    cpus: 1
+    logging:
+      driver: json-file
+      options: { max-size: "20m", max-file: "5" }
+
+  backend:
+    build:
+      context: .
+      args:
+        APP_UID: ${APP_UID:-1002}
+        APP_GID: ${APP_GID:-1003}
+    image: nightlight-split-backend:dev
+    container_name: nightlight-split-backend
+    user: "${APP_UID:-1002}:${APP_GID:-1003}"
+    restart: unless-stopped
+    expose:
+      - "8099"
+    environment:
+      JPSS_STORE: fotress
+      JPSS_NIGHTLIGHT_ROOT: /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Geoint_Night_Light
+      JPSS_NO_SCHEDULER: "1"                       # sandbox: never run the daily NASA check / processing
+      JPSS_TILE_SERVER: http://host.docker.internal:8091
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - /mnt/satellite_nets_2:/mnt/satellite_nets_2:ro                     # live NAS, read-only
+      - ${SANDBOX_DIR:-/mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_split_sandbox}/data:/home/keerthana/thrisha/NightLight_JPSS_Live/data
+      - ${SANDBOX_DIR:-/mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_split_sandbox}/outputs:/home/keerthana/thrisha/NightLight_JPSS_Live/outputs
+      - ./docs:/home/keerthana/thrisha/NightLight_JPSS_Live/docs:ro
+      # big folders: read-only views of the live ones
+      - { type: bind, read_only: true, source: "${NAS_DIR:-/mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data}/data/economic_boom",   target: /home/keerthana/thrisha/NightLight_JPSS_Live/data/economic_boom }
+      - { type: bind, read_only: true, source: "${NAS_DIR:-/mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data}/data/change_pixel",    target: /home/keerthana/thrisha/NightLight_JPSS_Live/data/change_pixel }
+      - { type: bind, read_only: true, source: "${NAS_DIR:-/mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data}/data/patterns",        target: /home/keerthana/thrisha/NightLight_JPSS_Live/data/patterns }
+      - { type: bind, read_only: true, source: "${NAS_DIR:-/mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data}/data/reference",       target: /home/keerthana/thrisha/NightLight_JPSS_Live/data/reference }
+      - { type: bind, read_only: true, source: "${NAS_DIR:-/mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data}/outputs/economic_boom", target: /home/keerthana/thrisha/NightLight_JPSS_Live/outputs/economic_boom }
+      - { type: bind, read_only: true, source: "${NAS_DIR:-/mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data}/outputs/region_raw",   target: /home/keerthana/thrisha/NightLight_JPSS_Live/outputs/region_raw }
+      - { type: bind, read_only: true, source: "${NAS_DIR:-/mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data}/raw/nightly",          target: /home/keerthana/thrisha/NightLight_JPSS_Live/outputs/nightly }
+      - { type: bind, read_only: true, source: "${NAS_DIR:-/mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data}/raw/composites",       target: /home/keerthana/thrisha/NightLight_JPSS_Live/outputs/composites }
+      - { type: bind, read_only: true, source: "${NAS_DIR:-/mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data}/raw/pngs_raw",         target: /home/keerthana/thrisha/NightLight_JPSS_Live/outputs/pngs_raw }
+      - { type: bind, read_only: true, source: "${NAS_DIR:-/mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data}/raw/pngs_raw_full",    target: /home/keerthana/thrisha/NightLight_JPSS_Live/outputs/pngs_raw_full }
+    mem_limit: 6g
+    cpus: 4
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8099/health"]
+      interval: 30s
+      timeout: 10s
+      start_period: 90s
+      retries: 3
+    logging:
+      driver: json-file
+      options: { max-size: "20m", max-file: "5" }
+
+# Own subnet, different from production (10.201.0.0/24); checked unused on this host.
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 10.202.0.0/24

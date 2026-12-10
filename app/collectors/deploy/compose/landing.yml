@@ -1,0 +1,96 @@
+# v2 landing run (DB_SEPARATION_PLAN S2/S3, branch v2/db-separation): the lanes write ONLY to landing-pg, a database in
+# the crawler zone that holds crawl tables plus the envelope. The air-gapped side (app-pg here) pulls the published
+# tables with logical replication over a separate transfer network. Production is not touched.
+# usage:
+#   python tools/make_landing_secrets.py deploy/secrets-shadow deploy/secrets-landing
+#   FC_SECRETS_PATH=../secrets-landing WRITE_MODE=landing docker compose -p fc-shadow \
+#     -f docker-compose.yml -f shadow.yml -f landing.yml -f local-4g.yml up -d landing-pg app-pg shadow-mail
+#   ... up landing-link            (once: creates the subscriptions on the app side)
+#   ... up -d --no-build news adsb (the lanes, in landing mode)
+# The kit refuses a landing feed whose DB target is not landing-pg (or mail/OpenSearch not the sinks).
+x-landing-lane: &landing-lane
+  WRITE_MODE: landing
+  FC_NO_PROXY: "landing-pg,shadow-os,shadow-mail"
+services:
+  landing-pg:     # crawler zone
+    image: pgvector/pgvector:pg18
+    environment: {POSTGRES_USER: landing, POSTGRES_DB: postgres, POSTGRES_PASSWORD_FILE: /run/secrets/landing-admin.pw}
+    command: ["postgres", "-c", "wal_level=logical", "-c", "max_replication_slots=10", "-c", "max_wal_senders=10",
+              "-c", "shared_buffers=256MB", "-c", "max_connections=300", "-c", "password_encryption=scram-sha-256"]
+    secrets: [landing-pg.env, landing-admin.pw]
+    tmpfs: ["/var/run/postgresql"]
+    volumes:
+      - landing-pg:/var/lib/postgresql
+      - ./landing/landing-init.sh:/docker-entrypoint-initdb.d/00-init.sh:ro
+      - ./landing/envelope.sql:/landing/envelope.sql:ro
+      - ./landing/control.sql:/landing/control.sql:ro
+      - ./landing/social_functions.sql:/landing/social_functions.sql:ro
+      - ./landing/enrichment_columns.sql:/landing/enrichment_columns.sql:ro
+      - ../../lanes/imagery/landing_relay/schema.sql:/landing/imagery_schema.sql:ro
+      - ./landing/publish.sql:/landing/publish.sql:ro
+      - ./lane_roles.sql:/landing/lane_roles.sql:ro
+      - ./social_tables.regex:/landing/social_tables.regex:ro
+      - ./social_exclude.regex:/landing/social_exclude.regex:ro
+      - ../shadow-schema:/shadow-schema:ro
+    healthcheck: {test: ["CMD-SHELL", "test -f $$PGDATA/landing-ready && pg_isready -U landing -d postgres"], interval: 5s, retries: 120}
+    mem_limit: 1g
+    networks: {crawler: {ipv4_address: 172.30.0.23}, transfer: {ipv4_address: 172.31.0.2}}
+  app-pg:         # air-gapped zone (stands in for the app databases)
+    image: pgvector/pgvector:pg18
+    environment: {POSTGRES_USER: app, POSTGRES_DB: postgres, POSTGRES_PASSWORD_FILE: /run/secrets/app-admin.pw}
+    command: ["postgres", "-c", "shared_buffers=256MB", "-c", "max_logical_replication_workers=8",
+              "-c", "max_sync_workers_per_subscription=2"]
+    secrets: [app-admin.pw]
+    tmpfs: ["/var/run/postgresql"]
+    volumes:
+      - app-pg:/var/lib/postgresql
+      - ./landing/app-init.sh:/docker-entrypoint-initdb.d/00-init.sh:ro
+      - ./landing/envelope.sql:/landing/envelope.sql:ro
+      - ./landing/control.sql:/landing/control.sql:ro
+      - ./landing/social_functions.sql:/landing/social_functions.sql:ro
+      - ./landing/enrichment_columns.sql:/landing/enrichment_columns.sql:ro
+      - ../../lanes/imagery/landing_relay/schema.sql:/landing/imagery_schema.sql:ro
+      - ./social_tables.regex:/landing/social_tables.regex:ro
+      - ./social_exclude.regex:/landing/social_exclude.regex:ro
+      - ../shadow-schema:/shadow-schema:ro
+    healthcheck: {test: ["CMD-SHELL", "test -f $$PGDATA/app-ready && pg_isready -U app -d postgres"], interval: 5s, retries: 120}
+    mem_limit: 1g
+    networks: {transfer: {ipv4_address: 172.31.0.3}, secure: {}}
+  landing-link:   # one-shot, app side: create the subscriptions (pull)
+    image: pgvector/pgvector:pg18
+    entrypoint: ["sh", "/landing/subscribe.sh"]
+    secrets: [app-pull.env, app-admin.pw]
+    volumes: [./landing/subscribe.sh:/landing/subscribe.sh:ro]
+    depends_on: {landing-pg: {condition: service_healthy}, app-pg: {condition: service_healthy}}
+    networks: {secure: {}}
+    profiles: [link]
+  news:
+    environment: *landing-lane
+    secrets: [gdelt.landing.env]
+  adsb:   {environment: *landing-lane}
+  imagery-relay:  # crawler zone: SICD delivers here instead of to the app (INGEST_DELIVERY_BASE_URL); see lanes/imagery/landing_relay
+    image: fortress/imagery-relay:dev
+    build: {context: ../../lanes/imagery/landing_relay}
+    env_file: ["${FC_SECRETS_PATH:-../secrets-landing}/imagery-relay.env"]   # collector_imagery on landing_imagery + the token
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    networks: {crawler: {ipv4_address: 172.30.0.17}}
+    dns: [172.30.0.3]
+  imagery:
+    env_file: ["${FC_SECRETS_PATH:-../secrets-landing}/imagery-delivery.env"]   # base URL = the relay, + its token; no DB credential
+  social: {environment: *landing-lane}
+volumes: {landing-pg: {}, app-pg: {}}
+networks:
+  transfer: {internal: true, ipam: {config: [{subnet: 172.31.0.0/24}]}}   # landing <- app pull only
+  secure:   {internal: true}                                              # app side; no route to the crawler network
+secrets:
+  landing-pg.env:    {file: "${FC_SECRETS_PATH:-../secrets-landing}/landing-pg.env"}
+  landing-admin.pw:  {file: "${FC_SECRETS_PATH:-../secrets-landing}/landing-admin.pw"}
+  app-admin.pw:      {file: "${FC_SECRETS_PATH:-../secrets-landing}/app-admin.pw"}
+  app-pull.env:      {file: "${FC_SECRETS_PATH:-../secrets-landing}/app-pull.env"}
+  gdelt.landing.env: {file: "${FC_SECRETS_PATH:-../secrets-landing}/gdelt.landing.env"}
+  # shadow.yml (loaded first, for shadow-mail and the laptop limits) declares gdelt.shadow.env; in a landing run that
+  # name must not resolve to a shadow file, so it points at the landing copy (the kit uses gdelt.landing.env anyway)
+  gdelt.shadow.env:  {file: "${FC_SECRETS_PATH:-../secrets-landing}/gdelt.landing.env"}

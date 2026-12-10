@@ -1,0 +1,178 @@
+/* Styled on S2Grid.module.css's conventions -- see SocialReportGenerator.module.css's own header
+   comment for the reasoning, and PlatformHandlePicker.module.css for the shared list/grid patterns. */
+
+.root {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  background: var(--bg-void);
+  color: var(--text-primary);
+  padding: 20px 28px 56px;
+}
+
+.header { margin-bottom: 4px; }
+.title { font-family: var(--font-display); font-size: 20px; font-weight: 800; color: var(--text-primary); }
+.subtitle { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.04em; color: var(--text-muted); margin-top: 2px; }
+
+.subhead { margin: 14px 0 12px; }
+.subheadTitle { font-family: var(--font-display); font-size: 15px; font-weight: 800; color: var(--text-primary); }
+.subheadText { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+
+.error { background: var(--red-glow, rgba(220,38,38,0.1)); border: 1px solid rgba(220,38,38,0.3); color: var(--red-alert); border-radius: 5px; padding: 9px 14px; font-size: 12px; margin-bottom: 14px; }
+.success { background: var(--green-glow, rgba(5,150,105,0.1)); border: 1px solid rgba(5,150,105,0.3); color: var(--green-ok); border-radius: 5px; padding: 9px 14px; font-size: 12px; margin-bottom: 14px; }
+
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-dim);
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.topRow { display: flex; gap: 20px; align-items: flex-start; }
+.leftCol { flex: 1; min-width: 0; }
+.platformsCol { width: 320px; flex-shrink: 0; border-left: 1px solid var(--border-dim); padding-left: 18px; }
+
+.field { display: flex; flex-direction: column; gap: 5px; }
+
+.label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.input {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  border-radius: 4px;
+  padding: 7px 9px;
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-family: inherit;
+  outline: none;
+}
+.input:focus { border-color: var(--blue-electric); }
+
+.hint { font-size: 10.5px; line-height: 1.5; color: var(--text-muted); }
+
+.bottomRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-dim);
+}
+
+.sendField { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 5px; }
+.sendToHeader { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+.tempEmailToggle { font-size: 10px; font-weight: 600; padding: 0; background: none; border: none; color: var(--blue-electric); cursor: pointer; }
+.tempEmailToggle:hover { text-decoration: underline; }
+
+.timeField, .tzField { display: flex; flex-direction: column; gap: 5px; }
+
+.enabledField {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding-bottom: 7px;
+}
+.enabledField input { accent-color: var(--blue-electric); cursor: pointer; margin: 0; }
+
+.saveBtn {
+  padding: 8px 18px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--blue-electric);
+  border: none;
+  border-radius: 4px;
+}
+.saveBtn:hover:not(:disabled) { filter: brightness(1.1); }
+.saveBtn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.testBtn {
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green-ok);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-mid);
+  border-radius: 4px;
+}
+.testBtn:hover:not(:disabled) { border-color: var(--green-ok); }
+.testBtn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.historyHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.refreshBtn {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: normal;
+  padding: 4px 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  border-radius: 4px;
+  color: var(--blue-electric);
+  cursor: pointer;
+}
+.refreshBtn:hover:not(:disabled) { border-color: var(--blue-electric); }
+.refreshBtn:disabled { opacity: 0.5; cursor: default; }
+
+.historyList { display: flex; flex-direction: column; gap: 8px; }
+.empty { font-size: 11px; color: var(--text-muted); padding: 18px 0; }
+
+.statusBadge { font-size: 9px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 7px; border-radius: 4px; flex-shrink: 0; }
+.status_sent { background: var(--green-glow, rgba(5,150,105,0.12)); color: var(--green-ok); border: 1px solid rgba(5,150,105,0.3); }
+.status_failed { background: var(--red-glow, rgba(220,38,38,0.12)); color: var(--red-alert); border: 1px solid rgba(220,38,38,0.3); }
+.status_no_results { background: var(--amber-glow, rgba(217,119,6,0.12)); color: var(--amber); border: 1px solid rgba(217,119,6,0.3); }
+
+.runRow { display: flex; flex-direction: column; gap: 5px; background: var(--bg-panel); border: 1px solid var(--border-dim); border-radius: 6px; padding: 9px 12px; font-size: 12px; }
+.runMain { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+.runOutcome { font-weight: 700; color: var(--text-primary); }
+.runMeta { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--text-muted); font-size: 11px; }
+.runKeyword { max-width: 360px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.historyTime { font-family: var(--font-mono); color: var(--text-muted); font-size: 10.5px; margin-left: auto; }
+
+.historyDeleteBtn {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--border-mid);
+  border-radius: 4px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+.historyDeleteBtn:hover:not(:disabled) { border-color: var(--red-alert); color: var(--red-alert); }
+.historyDeleteBtn:disabled { opacity: 0.4; cursor: not-allowed; }

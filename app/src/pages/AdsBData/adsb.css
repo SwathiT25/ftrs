@@ -1,0 +1,494 @@
+/* Tailwind for the ported ADS-B app, scoped so it cannot reach the rest of
+ * the platform.
+ *
+ * This is the only Tailwind in the repo — every other page is CSS modules.
+ * The ported app is ~15k lines of Tailwind utility markup, so rewriting it
+ * into modules would have meant redrawing the UI by hand; bringing Tailwind in
+ * behind a fence was the smaller and far more faithful change.
+ *
+ * Two things are fenced, for different reasons:
+ *
+ * 1. PREFLIGHT IS NOT IMPORTED. Tailwind's reset targets bare element
+ *    selectors — html, body, h1-h6, button, input, img — so importing it would
+ *    restyle all seventeen CSS-module pages this repo already had. The three
+ *    layers are imported individually (the `@import "tailwindcss"` shorthand
+ *    would pull preflight in with them) and the reset the ported UI actually
+ *    relies on is restated below, scoped under .adsb-root.
+ *
+ * 2. SOURCE SCANNING IS PINNED TO ./app. `source(none)` switches off Tailwind's
+ *    automatic detection, which would otherwise walk the whole repo and emit a
+ *    utility for every class-shaped string it found in the other pages.
+ *
+ * Utilities themselves are emitted globally — .flex, .hidden and friends are
+ * plain class names and cannot be scoped without prefixing all 15k lines. That
+ * is safe here, and was checked rather than assumed: no markup outside
+ * src/pages/AdsBData uses a bare Tailwind utility name as a class. If that ever
+ * stops being true, the fix is Tailwind's prefix() option plus a rename pass
+ * over the ported files, not widening this fence.
+ */
+
+@import './app/index.css';
+@import 'tailwindcss/theme.css' layer(theme);
+
+/* Tailwind's default --font-sans theme token is a generic system-ui stack,
+ * so every `font-sans` class in the ported markup (UserPreferencesWindow's
+ * root wrapper, Navbar, Login, RuleBuilder, Statistics, Chatbot,
+ * CustomRuleModal) rendered in the browser's default UI font instead of
+ * matching the rest of the app. This overrides the token Tailwind's own
+ * generated `.font-sans` utility reads -- not a competing class rule, which
+ * a plain CSS one here couldn't win against that utility anyway (see
+ * ./app/index.css). DM Sans because that's what's actually rendered as body
+ * text platform-wide (see .adsb-root below for why). */
+@theme {
+  --font-sans: 'DM Sans', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* NOT wrapped in layer(utilities): the platform's global src/index.css carries
+ * an unlayered `* { margin: 0; padding: 0; }` reset (its own box-model reset,
+ * predating this port). Per the CSS Cascade Layers spec, ANY unlayered rule
+ * beats ANY layered rule regardless of specificity or source order -- so a
+ * layered utilities.css would have every Tailwind padding/margin/gap utility
+ * in this entire app silently zeroed out by that reset. Importing unlayered
+ * instead makes utility classes plain specificity-based CSS (0,1,0 per class),
+ * which correctly outranks the reset's universal selector (0,0,0) the normal
+ * way. Verified via computed-style: a button's `px-2.5` was resolving to 0px
+ * padding under the layered import and its real value once this changed.
+ */
+@import 'tailwindcss/utilities.css';
+
+@layer theme, base, components;
+@source './app';
+
+/* ── Scoped preflight ──────────────────────────────────────────────────────
+ * The parts of Tailwind's reset the ported UI is built on, confined to the
+ * subtree. Everything here is a descendant selector of .adsb-root, so no rule
+ * can match an element on any other page.
+ *
+ * Wrapped in `@layer base` -- not left unlayered like the rules above. Every
+ * rule here uses `:where(...)`, which always contributes zero specificity, so
+ * e.g. `.adsb-root :where(button, input, ...)` resolves to the same (0,1,0)
+ * as a single Tailwind utility class. Left unlayered, that's a TIE with any
+ * utility setting the same property on the same element, and since these
+ * rules previously came later in the file, the tie went to them by source
+ * order -- silently overriding `bg-*`, `text-*`, `font-*`, `border-*` and
+ * `tracking-*` on every button/input in the app, and `text-*`/`font-*`/
+ * `mt-*`/`mb-*` on every heading (the Chat page's "Intelligence" hero and the
+ * markdown renderer's h1/h2/h3 both rely on exactly those). Verified via
+ * computed style: a button with `bg-emerald-500/15 text-emerald-400 border
+ * font-mono font-bold text-[10px]` was resolving to a transparent background,
+ * inherited (non-emerald) text color, no border, and the wrong font/size/
+ * weight entirely -- every one of those utilities was being discarded.
+ * Layering this block fixes it the same way real Tailwind preflight works:
+ * `@layer base` is unconditionally lower priority than the unlayered
+ * utilities import above (regardless of specificity or order), so a utility
+ * always wins where one is given, and this remains the baseline everywhere
+ * else. */
+@layer base {
+  .adsb-root :where(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: inherit;
+    margin: 0;
+  }
+
+  .adsb-root :where(p, figure, blockquote, dl, dd, hr, pre) {
+    margin: 0;
+  }
+
+  .adsb-root :where(ol, ul, menu) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .adsb-root :where(button, input, optgroup, select, textarea) {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+    border: 0;
+  }
+
+  .adsb-root :where(button, [type='button'], [type='reset'], [type='submit']) {
+    appearance: button;
+    cursor: pointer;
+  }
+
+  /* Tailwind's border utilities assume a solid default, so `border` alone
+   * paints a line. Without this the ported UI loses most of its panel edges. */
+  .adsb-root :where(*, *::before, *::after) {
+    border-width: 0;
+    border-style: solid;
+    border-color: currentColor;
+  }
+
+  .adsb-root :where(img, svg, video, canvas, audio, iframe, embed, object) {
+    display: block;
+    vertical-align: middle;
+  }
+
+  .adsb-root :where(img, video) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .adsb-root :where(table) {
+    border-collapse: collapse;
+    border-color: inherit;
+    text-indent: 0;
+  }
+
+  .adsb-root :where(a) {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  /* ::placeholder is a pseudo-ELEMENT, and :where() only accepts selectors —
+   * wrapping it produced an empty :where() and a css-syntax-error at minify.
+   * Written out directly instead; the .adsb-root prefix already scopes it. */
+  .adsb-root ::placeholder {
+    opacity: 1;
+    color: color-mix(in oklab, currentColor 50%, transparent);
+  }
+}
+
+/* ── Page frame ────────────────────────────────────────────────────────────
+ * Upstream this was `html, body, #root { height: 100%; overflow: hidden }`,
+ * which as a global rule would have locked scrolling on every other page.
+ * The ported app still needs a fixed-height, non-scrolling box to lay its map
+ * and panels out in; it gets one here instead of taking it from the document. */
+.adsb-root {
+  /* --font-ui, --font-mono, --bg-base and --text-primary used to be
+   * redeclared here with fixed dark values, sharing their names with the
+   * platform's own light/dark tokens in src/index.css. A value declared
+   * directly on .adsb-root always wins over an inherited one regardless of
+   * specificity, so this permanently shadowed the platform's light-mode
+   * palette for everything in this subtree -- the page stayed dark no
+   * matter what the platform's theme toggle said. Removed (they were the
+   * only four of this block actually referenced anywhere in this file or
+   * under ./app -- checked via grep) so these inherit the platform's real
+   * cascading values the same way S2 Grid's module CSS does, giving the
+   * same palette/fonts in both themes without duplicating them here. */
+
+  /* 'DM Sans', not var(--font-ui) ('Inter'): ./app/index.css has its own
+   * unscoped `body { font-family: 'DM Sans' }` (a leftover from the
+   * standalone app, never fenced to .adsb-root like its other html/body/
+   * #root rules were) that wins the cascade over the platform's own
+   * `body { font-family: var(--font-ui) }` in src/index.css on every OTHER
+   * page -- so DM Sans, not Inter, is what S2 Grid and the rest of the
+   * platform actually render today despite what --font-ui says. Matching
+   * that directly here (rather than fixing the leak, which would change
+   * every other page's body font) is what makes this subtree's base
+   * typeface match what's actually on screen elsewhere, not just the token
+   * name. Headings/labels still use var(--font-display)/var(--font-mono),
+   * which really do resolve to Inter/JetBrains Mono everywhere already. */
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  font-family: 'DM Sans', var(--font-ui);
+  line-height: 1.5;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+}
+
+/* ── Unified Form Controls & Select Dropdowns ──────────────────────────────── */
+/* Layered for the same reason as the scoped preflight above: `.adsb-root
+ * button` etc carry a tag selector, giving them HIGHER specificity (0,1,1)
+ * than a single utility class like `.font-mono` (0,1,0) -- left unlayered,
+ * that's not even a tie, this rule wins outright regardless of source order,
+ * silently forcing every button/input back to the UI font even when it
+ * explicitly asked for the mono one. Layering it makes the (now-unlayered)
+ * utilities import win regardless of specificity, exactly like preflight. */
+@layer base {
+  .adsb-root select,
+  .adsb-root option,
+  .adsb-root input,
+  .adsb-root textarea,
+  .adsb-root button {
+    font-family: var(--font-ui);
+  }
+}
+
+.adsb-root select option {
+  background-color: #0A112B !important;
+  color: #EEEEF5 !important;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-family: var(--font-ui);
+}
+
+.adsb-root select:focus option {
+  background-color: #0A112B !important;
+  color: #3B82F6 !important;
+}
+
+.adsb-root select option:checked {
+  background-color: #16223A !important;
+  color: #3B82F6 !important;
+  font-weight: 600;
+}
+
+/* Custom Flight Hover Box Tooltip (Image 1 Style) */
+.leaflet-tooltip.custom-flight-hover-tooltip {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+.leaflet-tooltip.custom-flight-hover-tooltip::before {
+  display: none !important;
+}
+
+/* Smooth aircraft position updates between live-poll ticks (every 5s,
+   FlightContext.jsx's POLL_INTERVAL_MS). AircraftLayer.jsx reuses one marker
+   per aircraft and moves it with setLatLng(), which Leaflet applies as an
+   instant inline `transform` -- without a transition each poll snapped the
+   plane straight to its new spot, reading as laggy. This glides it there
+   instead, the same way the heading arrow's own rotation already eases. */
+.custom-aircraft-marker-icon {
+  transition: transform 0.3s linear;
+}
+
+/* Visible Custom Scrollbar */
+.adsb-root .custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #1e293b transparent;
+}
+
+.adsb-root .custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.adsb-root .custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.adsb-root .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+
+.adsb-root .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* ── Tactical Card & Component Classes ─────────────────────────────────── */
+.adsb-root .adsb-card {
+  background-color: #0A1328;
+  border: 1px solid #1B2D4F;
+  border-radius: 0.75rem;
+  transition: all 0.15s ease-in-out;
+}
+
+.adsb-root .adsb-card:hover {
+  background-color: #0D1933;
+  border-color: #27406C;
+}
+
+.adsb-root .adsb-card-selected {
+  background-color: #0F2044 !important;
+  border-color: #3B82F6 !important;
+  box-shadow: 0 0 16px rgba(59, 130, 246, 0.22) !important;
+}
+
+.adsb-root .adsb-subcard {
+  background-color: #060B18;
+  border: 1px solid #16243E;
+  border-radius: 0.5rem;
+}
+
+.adsb-root .adsb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.5rem;
+  background-color: #060914;
+  border: 1px solid #182844;
+  border-radius: 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #CBD5E1;
+}
+
+.adsb-root .adsb-nav-link {
+  display: flex;
+  align-items: center;
+  border-radius: 0.75rem;
+  border: 1px solid transparent;
+  color: #94A3B8;
+  font-family: var(--font-ui), 'Inter', system-ui, -apple-system, sans-serif !important;
+  transition: all 0.15s ease-in-out;
+}
+
+.adsb-root .adsb-nav-link:hover {
+  background-color: #0C152B;
+  border-color: #1E3154;
+  color: #F1F5F9;
+}
+
+.adsb-root .adsb-nav-link-active {
+  background-color: #0D1935 !important;
+  border-color: rgba(59, 130, 246, 0.45) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.12) !important;
+}
+
+/* ── Map-overlay filter-rail toggle (collapsed >> tab / expanded << button) ──
+ * Dashboard.jsx used to inline these as bg-[#060B18]/border-[#1E3A8A]/
+ * text-white arbitrary-value utilities, which (unlike .adsb-card etc.) had no
+ * light-theme override at all -- the button stayed dark navy no matter what
+ * the platform's theme toggle said. Named classes here so it can get the same
+ * html:not(.dark) treatment as the rest of this file. */
+.adsb-root .adsb-filter-toggle {
+  background-color: rgba(6, 11, 24, 0.95);
+  border: 1px solid #1E3A8A;
+  color: #ffffff;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.8);
+}
+
+.adsb-root .adsb-filter-toggle:hover {
+  background-color: #0A112B;
+  border-color: #3B82F6;
+}
+
+.adsb-root .adsb-filter-toggle-icon {
+  background-color: #0A112B;
+  border: 1px solid #234580;
+  color: #3B82F6;
+}
+
+.adsb-root .adsb-filter-toggle:hover .adsb-filter-toggle-icon {
+  border-color: #3B82F6;
+  color: #ffffff;
+}
+
+.adsb-root .adsb-filter-toggle-label {
+  color: #3B82F6;
+}
+
+.adsb-root .adsb-filter-toggle:hover .adsb-filter-toggle-label {
+  color: #38bdf8;
+}
+
+.adsb-root .adsb-filter-toggle-sublabel {
+  color: #94a3b8;
+}
+
+.adsb-root .adsb-filter-collapse {
+  background-color: rgba(10, 17, 43, 0.9);
+  border: 1px solid #1E3A8A;
+  color: #3B82F6;
+}
+
+.adsb-root .adsb-filter-collapse:hover {
+  border-color: #3B82F6;
+  color: #ffffff;
+}
+
+html:not(.dark) .adsb-root .adsb-filter-toggle {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-color: #e2e8f0;
+  color: #1e293b;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.15);
+}
+
+html:not(.dark) .adsb-root .adsb-filter-toggle:hover {
+  background-color: #f8fafc;
+  border-color: #93c5fd;
+}
+
+html:not(.dark) .adsb-root .adsb-filter-toggle-icon {
+  background-color: #eff6ff;
+  border-color: #bfdbfe;
+  color: #3B82F6;
+}
+
+html:not(.dark) .adsb-root .adsb-filter-toggle:hover .adsb-filter-toggle-icon {
+  border-color: #3B82F6;
+  color: #ffffff;
+  background-color: #3B82F6;
+}
+
+html:not(.dark) .adsb-root .adsb-filter-toggle-label {
+  color: #2563eb;
+}
+
+html:not(.dark) .adsb-root .adsb-filter-toggle-sublabel {
+  color: #64748b;
+}
+
+html:not(.dark) .adsb-root .adsb-filter-collapse {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-color: #e2e8f0;
+  color: #2563eb;
+}
+
+html:not(.dark) .adsb-root .adsb-filter-collapse:hover {
+  border-color: #3B82F6;
+  color: #1e3a8a;
+}
+
+/* ── Light-mode overrides for the classes above ───────────────────────────
+ * ThemeContext toggles a `dark` class on <html>; these classes are shared by
+ * many components (flight cards, chips, the nav rail) that otherwise only
+ * know a single hardcoded-dark palette. Higher specificity than the base
+ * rules above, so no !important arms race is needed except where the base
+ * rule already used one. */
+html:not(.dark) .adsb-root .adsb-card {
+  background-color: #ffffff;
+  border-color: #e2e8f0;
+}
+
+html:not(.dark) .adsb-root .adsb-card:hover {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+html:not(.dark) .adsb-root .adsb-card-selected {
+  background-color: #eff6ff !important;
+  border-color: #3B82F6 !important;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.15) !important;
+}
+
+html:not(.dark) .adsb-root .adsb-subcard {
+  background-color: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+html:not(.dark) .adsb-root .adsb-chip {
+  background-color: #f1f5f9;
+  border-color: #e2e8f0;
+  color: #475569;
+}
+
+html:not(.dark) .adsb-root .adsb-nav-link {
+  color: #64748b;
+}
+
+html:not(.dark) .adsb-root .adsb-nav-link:hover {
+  background-color: #dbeafe;
+  border-color: #93c5fd;
+  color: #1e3a8a;
+}
+
+html:not(.dark) .adsb-root .adsb-nav-link-active {
+  background-color: #eff6ff !important;
+  border-color: rgba(59, 130, 246, 0.45) !important;
+  color: #1e3a8a !important;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.1) !important;
+}
+
+
+
+/* Shimmer bar in the ADS-B chat activity panel (ChatActivity.jsx) while an answer is generating. */
+@keyframes adsbShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}

@@ -1,0 +1,27 @@
+"""Platform tables for the production read (generated from post-viwer platform_config.py: table, label, id, time, text and translated columns only).
+No credentials, no UI fields. text_cols[i] pairs with translated_cols[i] when present."""
+PLATFORMS = {
+    'twitter_posts': dict(label='Twitter', id_col='tweet_id', time_col='posted_at', text_cols=['text'], translated_cols=['translated_text']),
+    'x_posts': dict(label='X (Twitter)', id_col='tweet_id', time_col='posted_at', text_cols=['text'], translated_cols=['translated_text']),
+    'instagram_posts': dict(label='Instagram', id_col='id', time_col='posted_at', text_cols=['caption'], translated_cols=['translated_caption']),
+    'facebook_posts': dict(label='Facebook', id_col='post_id', time_col='posted_time', text_cols=['post_text'], translated_cols=['translated_post_text']),
+    'facebook_profile_posts': dict(label='Facebook Profile', id_col='post_id', time_col='posted_time', text_cols=['message'], translated_cols=['translated_message']),
+    'tiktok_posts': dict(label='TikTok', id_col='post_id', time_col='create_time_local', text_cols=['desc'], translated_cols=['translated_desc']),
+    'youtube_videos': dict(label='YouTube Videos', id_col='video_id', time_col='video_published_at', text_cols=['video_title', 'video_description'], translated_cols=['translated_video_title', 'translated_video_description']),
+    'youtube_comments': dict(label='YouTube Comments', id_col='comment_id', time_col='published_at', text_cols=['comment_text'], translated_cols=['translated_comment_text']),
+    'reddit_posts': dict(label='Reddit', id_col='id', time_col='posted_at', text_cols=['title', 'body'], translated_cols=['translated_title', 'translated_body']),
+    'baidu_tieba_posts': dict(label='Baidu Tieba', id_col='id', time_col='posted_time', text_cols=['title', 'content'], translated_cols=['translated_title', 'translated_content']),
+    'baidu_video_posts': dict(label='Baidu Video', id_col='id', time_col='posted_time', text_cols=['title'], translated_cols=['translated_title']),
+    'mastodon_posts': dict(label='Mastodon', id_col='id', time_col='created_at', text_cols=['content_text'], translated_cols=['translated_content_text']),
+    'truthsocial_posts': dict(label='Truth Social', id_col='post_id', time_col='created_at', text_cols=['text_plain'], translated_cols=['translated_text_plain']),
+    'whatsapp_posts': dict(label='WhatsApp', id_col='id', time_col='posted_at', text_cols=['text', 'caption'], translated_cols=['translated_text', 'translated_caption']),
+    'telegram_posts': dict(label='Telegram', id_col='id', time_col='posted_at', text_cols=['text'], translated_cols=['translated_text']),
+    'linkedin_posts': dict(label='LinkedIn', id_col='id', time_col='posted_at', text_cols=['title', 'main_text'], translated_cols=['translated_title', 'translated_main_text']),
+    'pinterest_posts': dict(label='Pinterest', id_col='id', time_col='posted_at', text_cols=['title', 'description'], translated_cols=['translated_title', 'translated_description']),
+    'snapchat_posts': dict(label='Snapchat', id_col='id', time_col='posted_at', text_cols=['title', 'caption'], translated_cols=['translated_title', 'translated_caption']),
+    'weibo_posts': dict(label='Weibo', id_col='id', time_col='posted_at', text_cols=['text'], translated_cols=['translated_text']),
+    'chirpwire_posts': dict(label='ChirpWire', id_col='id', time_col='posted_at', text_cols=['post_text'], translated_cols=['translated_post_text']),
+    'kashmirfight_posts': dict(label='KashmirFight', id_col='id', time_col='posted_at', text_cols=['message_content'], translated_cols=['translated_message_content']),
+    'rocketchat_messages': dict(label='RocketChat', id_col='id', time_col='posted_at', text_cols=['text'], translated_cols=['translated_text']),
+    'discord_posts': dict(label='Discord', id_col='id', time_col='timestamp', text_cols=['content'], translated_cols=['translated_content']),
+}

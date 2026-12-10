@@ -1,0 +1,15 @@
+# Copy to secrets/sql_exporter.yml (gitignored) and fill the DSNs. The account needs only pg_monitor
+# (CREATE ROLE fortress_monitor LOGIN PASSWORD ... IN ROLE pg_monitor; default_transaction_read_only=on).
+global: {scrape_timeout: 10s, scrape_timeout_offset: 500ms, min_interval: 0s, max_connections: 2, max_idle_connections: 1}
+collector_files: ["/etc/sql_exporter/collectors/*.collector.yml"]
+jobs:
+  - job_name: dbs                     # v1.0: the production lane DBs; v2: the landing DBs
+    collectors: [writes]
+    static_configs:
+      - targets:
+          news: "postgres://fortress_monitor:PASSWORD@HOST:PORT/DB?sslmode=require"
+  - job_name: app_copy                # v2 only: the app side copy (replication lag)
+    collectors: [writes, replication]
+    static_configs:
+      - targets:
+          app_news: "postgres://fortress_monitor:PASSWORD@HOST:PORT/DB?sslmode=require"

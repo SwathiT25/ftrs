@@ -1,0 +1,13 @@
+data/
+frontend/
+docs/
+tests/
+.env
+.git/
+.pytest_cache/
+*.log
+*.dump
+.backend.pid
+.frontend.pid
+__pycache__/
+*.pyc

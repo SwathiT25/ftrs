@@ -1,0 +1,41 @@
+# The Fortress app built from /home/sherya/Sharan/Crawler_rewamp (branch v2/gpu-deploy: backend + frontend of that repo), run NEXT TO the
+# Fotress_07122026 app (compose.yml, :8310/:8311), against the same TEST environment (Chaisvr landing DB, app-os, shared models, our evidence-desk).
+#   docker build -f deploy/app-fortress/Dockerfile.backend -t fortress-app-backend:crawler-rewamp /home/sherya/Sharan/Crawler_rewamp/backend
+#   (cd /home/sherya/Sharan/Crawler_rewamp && docker build -f Dockerfile.frontend -t fortress-app-frontend:crawler-rewamp .)
+#   docker network create --internal --subnet 10.232.0.0/24 fc-cr_app
+#   docker network connect --alias evidence-desk fc-cr_app fc-app-evidence-desk-1       # the engine of compose.yml; the frontend resolves it at start
+#   docker compose -p fc-cr -f deploy/app-fortress/compose.crawler-rewamp.yml up -d
+# UI http://<this host>:8321   API http://<this host>:8320.  Same backend.env (same accounts, JWT secret and database) as the other app.
+# Two networks on purpose: the alias `backend` exists ONLY on fc-cr_app, so this frontend can never reach the other app's backend.
+name: fc-cr
+networks:
+  cr: {external: true, name: fc-cr_app}
+  app: {external: true, name: fc-app_app}      # only for the test mail sink (fc-mail-sink)
+  lan: {external: true, name: fc-shadow_lan}
+volumes:
+  backend-data: {}
+services:
+  backend:
+    image: fortress-app-backend:crawler-rewamp
+    restart: unless-stopped
+    mem_limit: ${CR_BACKEND_MEM:-1500m}
+    networks:
+      cr: {aliases: [backend]}
+      app: {aliases: [backend-cr]}
+      lan: {}
+    ports: ["${CR_BACKEND_PORT:-8320}:8300"]
+    volumes:
+      - ./backend.env:/app/.env:ro
+      - backend-data:/app/data
+      - ../../processing/evg/evg_worker/state:/evgstate:ro
+    environment: {TZ: Asia/Kolkata}
+  frontend:
+    image: fortress-app-frontend:crawler-rewamp
+    restart: unless-stopped
+    mem_limit: 256m
+    networks: [cr, lan]
+    ports: ["${CR_FRONTEND_PORT:-8321}:80"]
+    environment:
+      FACTCHECK_UPSTREAM: "${APP_FACTCHECK_UPSTREAM:-http://evidence-desk:8767}"   # never the production engine (192.168.200.23:8767)
+      TILES_UPSTREAM: "${APP_TILES_UPSTREAM:-http://links:8091}"
+    depends_on: [backend]

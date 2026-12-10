@@ -1,0 +1,390 @@
+{
+  "gdelt_cameo_event_codes": [
+    {
+      "action": "Threaten",
+      "root_code": "13",
+      "source": "CAMEO_Original",
+      "event_codes": [
+        { "code": "130", "description": "Threaten, not specified below" },
+        { "code": "131", "description": "Threaten non-force, not specified below" },
+        { "code": "1311", "description": "Threaten to reduce or stop aid" },
+        { "code": "1312", "description": "Threaten to boycott, embargo, or sanction" },
+        { "code": "1313", "description": "Threaten to reduce or break relations" },
+        { "code": "132", "description": "Threaten with administrative sanctions, not specified below" },
+        { "code": "133", "description": "Threaten political dissent, protest" },
+        { "code": "134", "description": "Threaten to halt negotiations" },
+        { "code": "135", "description": "Threaten to halt mediation" },
+        { "code": "136", "description": "Threaten to halt international involvement (non-mediation)" },
+        { "code": "137", "description": "Threaten with violent repression" },
+        { "code": "138", "description": "Threaten to use military force, not specified below" },
+        { "code": "1381", "description": "Threaten blockade" },
+        { "code": "1382", "description": "Threaten occupation" },
+        { "code": "1383", "description": "Threaten unconventional violence" },
+        { "code": "1384", "description": "Threaten conventional attack" },
+        { "code": "1385", "description": "Threaten attack with WMD" },
+        { "code": "139", "description": "Give ultimatum" }
+      ]
+    },
+    {
+      "action": "Protest",
+      "root_code": "14",
+      "source": "CAMEO_Original",
+      "event_codes": [
+        { "code": "140", "description": "Engage in political dissent, not specified below" },
+        { "code": "141", "description": "Demonstrate or rally" },
+        { "code": "142", "description": "Conduct hunger strike, not specified below" },
+        { "code": "143", "description": "Conduct strike or boycott, not specified below" },
+        { "code": "144", "description": "Obstruct passage, block" },
+        { "code": "145", "description": "Protest violently, riot" }
+      ]
+    },
+    {
+      "action": "Exhibit Military Posture",
+      "root_code": "15",
+      "source": "CAMEO_Original",
+      "event_codes": [
+        { "code": "150", "description": "Demonstrate military or police power, not specified below" },
+        { "code": "151", "description": "Increase police alert status" },
+        { "code": "152", "description": "Increase military alert status" },
+        { "code": "153", "description": "Mobilize or increase police power" },
+        { "code": "154", "description": "Mobilize or increase armed forces" }
+      ]
+    },
+    {
+      "action": "Reduce Relations",
+      "root_code": "16",
+      "source": "CAMEO_Original",
+      "event_codes": [
+        { "code": "160", "description": "Reduce relations, not specified below" },
+        { "code": "161", "description": "Reduce or break diplomatic relations" },
+        { "code": "162", "description": "Reduce or stop aid, not specified below" },
+        { "code": "163", "description": "Impose embargo, boycott, or sanctions" },
+        { "code": "164", "description": "Halt negotiations" },
+        { "code": "165", "description": "Halt mediation" },
+        { "code": "166", "description": "Expel or withdraw, not specified below" }
+      ]
+    },
+    {
+      "action": "Coerce",
+      "root_code": "17",
+      "source": "CAMEO_Original",
+      "event_codes": [
+        { "code": "170", "description": "Coerce, not specified below" },
+        { "code": "171", "description": "Seize or damage property, not specified below" },
+        { "code": "172", "description": "Impose administrative sanctions, not specified below" },
+        { "code": "173", "description": "Arrest, detain, or charge with legal action" },
+        { "code": "174", "description": "Expel or deport individuals" },
+        { "code": "175", "description": "Use tactics of violent repression" }
+      ]
+    },
+    {
+      "action": "Assault",
+      "root_code": "18",
+      "source": "CAMEO_Original",
+      "event_codes": [
+        { "code": "180", "description": "Use unconventional violence, not specified below" },
+        { "code": "181", "description": "Abduct, hijack, or take hostage" },
+        { "code": "182", "description": "Physically assault, not specified below" },
+        { "code": "183", "description": "Conduct suicide, car, or other non-military bombing, not specified below" },
+        { "code": "184", "description": "Use as human shield" },
+        { "code": "185", "description": "Attempt to assassinate" },
+        { "code": "186", "description": "Assassinate" }
+      ]
+    },
+    {
+      "action": "Fight",
+      "root_code": "19",
+      "source": "CAMEO_Original",
+      "event_codes": [
+        { "code": "190", "description": "Use conventional military force, not specified below" },
+        { "code": "191", "description": "Impose blockade, restrict movement" },
+        { "code": "192", "description": "Occupy territory" },
+        { "code": "193", "description": "Fight with small arms and light weapons" },
+        { "code": "194", "description": "Fight with artillery and tanks" },
+        { "code": "195", "description": "Employ aerial weapons" },
+        { "code": "196", "description": "Violate ceasefire" }
+      ]
+    },
+    {
+      "action": "Political and Diplomatic Relations",
+      "root_code": "21",
+      "source": "Extended_Thematic",
+      "mapped_from_cameo": ["01", "02", "04", "05"],
+      "event_codes": [
+        { "code": "2101", "description": "Public statement on bilateral political relations", "original_cameo": "01" },
+        { "code": "2102", "description": "Appeal for diplomatic engagement or political dialogue", "original_cameo": "02" },
+        { "code": "2104", "description": "Consult on bilateral political relations", "original_cameo": "04" },
+        { "code": "2105", "description": "Diplomatic visit or state-level political cooperation", "original_cameo": "05" },
+        { "code": "2106", "description": "Sign political or diplomatic agreement", "original_cameo": "06" },
+        { "code": "2110", "description": "Demand political reform or diplomatic action", "original_cameo": "10" },
+        { "code": "2111", "description": "Disapprove of political or diplomatic action", "original_cameo": "11" },
+        { "code": "2112", "description": "Reject diplomatic proposal or political overture", "original_cameo": "12" }
+      ]
+    },
+    {
+      "action": "Economic and Trade Relations",
+      "root_code": "22",
+      "source": "Extended_Thematic",
+      "mapped_from_cameo": ["03", "06", "08"],
+      "event_codes": [
+        { "code": "2201", "description": "Public statement on economic or trade relations", "original_cameo": "01" },
+        { "code": "2203", "description": "Express intent to cooperate economically or on trade", "original_cameo": "03" },
+        { "code": "2206", "description": "Material economic cooperation, trade deal, or investment agreement", "original_cameo": "06" },
+        { "code": "2207", "description": "Provide economic aid or financial assistance", "original_cameo": "07" },
+        { "code": "2208", "description": "Yield on economic or trade dispute", "original_cameo": "08" },
+        { "code": "2210", "description": "Demand economic concession or trade action", "original_cameo": "10" },
+        { "code": "2211", "description": "Disapprove of economic or trade policy", "original_cameo": "11" },
+        { "code": "2212", "description": "Reject trade deal or economic proposal", "original_cameo": "12" }
+      ]
+    },
+    {
+      "action": "Belt and Road Initiative (BRI)",
+      "root_code": "23",
+      "source": "Extended_Thematic",
+      "mapped_from_cameo": ["03", "06", "07"],
+      "event_codes": [
+        { "code": "2301", "description": "Public statement on BRI project or policy", "original_cameo": "01" },
+        { "code": "2303", "description": "Express intent to cooperate on BRI infrastructure or investment", "original_cameo": "03" },
+        { "code": "2306", "description": "Sign BRI agreement, MOU, or material cooperation on BRI project", "original_cameo": "06" },
+        { "code": "2307", "description": "Provide BRI-related funding, loan, or development aid", "original_cameo": "07" },
+        { "code": "2310", "description": "Demand BRI project renegotiation or accountability", "original_cameo": "10" },
+        { "code": "2311", "description": "Disapprove of BRI project or debt terms", "original_cameo": "11" },
+        { "code": "2312", "description": "Reject or cancel BRI project or agreement", "original_cameo": "12" }
+      ]
+    },
+    {
+      "action": "Energy Security",
+      "root_code": "24",
+      "source": "Extended_Thematic",
+      "mapped_from_cameo": ["01", "03", "06", "07"],
+      "event_codes": [
+        { "code": "2401", "description": "Public statement on energy policy, oil, gas, or nuclear security", "original_cameo": "01" },
+        { "code": "2403", "description": "Express intent to cooperate on energy supply or infrastructure", "original_cameo": "03" },
+        { "code": "2406", "description": "Material cooperation on energy trade, oil deal, or LNG shipment", "original_cameo": "06" },
+        { "code": "2407", "description": "Provide energy aid, fuel subsidy, or energy infrastructure investment", "original_cameo": "07" },
+        { "code": "2409", "description": "Investigate energy security breach, pipeline sabotage, or supply disruption", "original_cameo": "09" },
+        { "code": "2410", "description": "Demand energy supply guarantee or oil production action", "original_cameo": "10" },
+        { "code": "2411", "description": "Disapprove of energy policy, nuclear program, or fuel pricing", "original_cameo": "11" },
+        { "code": "2412", "description": "Reject energy deal or oil supply agreement", "original_cameo": "12" }
+      ]
+    },
+    {
+      "action": "Maritime Security and Dimensions",
+      "root_code": "25",
+      "source": "Extended_Thematic",
+      "mapped_from_cameo": ["01", "02", "03", "05", "06"],
+      "event_codes": [
+        { "code": "2501", "description": "Public statement on maritime security, strait, or shipping route", "original_cameo": "01" },
+        { "code": "2502", "description": "Appeal for maritime cooperation or strait reopening", "original_cameo": "02" },
+        { "code": "2503", "description": "Express intent to cooperate on naval or maritime security", "original_cameo": "03" },
+        { "code": "2505", "description": "Diplomatic engagement on maritime boundary or shipping corridor", "original_cameo": "05" },
+        { "code": "2506", "description": "Material cooperation on port development, shipping, or naval exercise", "original_cameo": "06" },
+        { "code": "2509", "description": "Investigate maritime incident, shipping disruption, or naval confrontation", "original_cameo": "09" },
+        { "code": "2510", "description": "Demand maritime access, strait passage, or shipping compliance", "original_cameo": "10" },
+        { "code": "2511", "description": "Disapprove of maritime action, naval deployment, or shipping restriction", "original_cameo": "11" }
+      ]
+    },
+    {
+      "action": "Security and Military Relations",
+      "root_code": "26",
+      "source": "Extended_Thematic",
+      "mapped_from_cameo": ["03", "04", "05"],
+      "event_codes": [
+        { "code": "2601", "description": "Public statement on defense or military relations", "original_cameo": "01" },
+        { "code": "2603", "description": "Express intent to cooperate on defense, arms, or military training", "original_cameo": "03" },
+        { "code": "2604", "description": "Consult on security alliance or military strategy", "original_cameo": "04" },
+        { "code": "2605", "description": "Diplomatic cooperation on defense pact or joint military exercise", "original_cameo": "05" },
+        { "code": "2606", "description": "Material military cooperation, arms transfer, or defense deal", "original_cameo": "06" },
+        { "code": "2610", "description": "Demand military withdrawal or defense policy change", "original_cameo": "10" },
+        { "code": "2611", "description": "Disapprove of military action, arms sale, or defense policy", "original_cameo": "11" }
+      ]
+    },
+    {
+      "action": "Border Issues and Territorial Disputes",
+      "root_code": "27",
+      "source": "Extended_Thematic",
+      "mapped_from_cameo": ["04", "05", "09", "10"],
+      "event_codes": [
+        { "code": "2701", "description": "Public statement on border dispute or territorial claim", "original_cameo": "01" },
+        { "code": "2704", "description": "Consult on border management or territorial negotiation", "original_cameo": "04" },
+        { "code": "2705", "description": "Diplomatic cooperation on border agreement or demarcation", "original_cameo": "05" },
+        { "code": "2709", "description": "Investigate border incursion, clash, or territorial violation", "original_cameo": "09" },
+        { "code": "2710", "description": "Demand border withdrawal or territorial concession", "original_cameo": "10" },
+        { "code": "2711", "description": "Disapprove of border action or territorial claim", "original_cameo": "11" },
+        { "code": "2712", "description": "Reject border proposal or territorial settlement", "original_cameo": "12" }
+      ]
+    },
+    {
+      "action": "Internal Conflict and China Role",
+      "root_code": "28",
+      "source": "Extended_Thematic",
+      "mapped_from_cameo": ["01", "09", "10", "11", "12"],
+      "event_codes": [
+        { "code": "2801", "description": "Public statement on internal conflict, insurgency, or civil unrest involving China", "original_cameo": "01" },
+        { "code": "2809", "description": "Investigate internal conflict, rebel activity, or China-linked unrest", "original_cameo": "09" },
+        { "code": "2810", "description": "Demand ceasefire, peace, or China intervention in internal conflict", "original_cameo": "10" },
+        { "code": "2811", "description": "Disapprove of internal conflict escalation or China role in domestic affairs", "original_cameo": "11" },
+        { "code": "2812", "description": "Reject peace proposal or China-mediated conflict resolution", "original_cameo": "12" }
+      ]
+    },
+    {
+      "action": "Technology and Digital Influence",
+      "root_code": "29",
+      "source": "Extended_Thematic",
+      "mapped_from_cameo": ["03", "04", "06"],
+      "event_codes": [
+        { "code": "2901", "description": "Public statement on technology policy, cyber security, or digital influence", "original_cameo": "01" },
+        { "code": "2903", "description": "Express intent to cooperate on technology, 5G, AI, or cyber security", "original_cameo": "03" },
+        { "code": "2904", "description": "Consult on technology transfer, digital infrastructure, or telecom", "original_cameo": "04" },
+        { "code": "2906", "description": "Material cooperation on technology deal, semiconductor, or digital platform", "original_cameo": "06" },
+        { "code": "2910", "description": "Demand technology compliance, data access, or cyber accountability", "original_cameo": "10" },
+        { "code": "2911", "description": "Disapprove of technology policy, surveillance, or digital censorship", "original_cameo": "11" },
+        { "code": "2912", "description": "Reject technology deal, ban, or digital regulation", "original_cameo": "12" }
+      ]
+    },
+    {
+      "action": "Humanitarian Dimension",
+      "root_code": "30",
+      "source": "Extended_Thematic",
+      "mapped_from_cameo": ["07", "10"],
+      "event_codes": [
+        { "code": "3001", "description": "Public statement on humanitarian crisis, refugees, or disaster relief", "original_cameo": "01" },
+        { "code": "3007", "description": "Provide humanitarian aid, disaster relief, or refugee assistance", "original_cameo": "07" },
+        { "code": "3010", "description": "Demand humanitarian access, ceasefire for aid, or refugee protection", "original_cameo": "10" },
+        { "code": "3011", "description": "Disapprove of humanitarian blockade, aid restriction, or refugee policy", "original_cameo": "11" }
+      ]
+    },
+    {
+      "action": "International Relations and Multilateral",
+      "root_code": "31",
+      "source": "Extended_Thematic",
+      "mapped_from_cameo": ["01", "04", "05", "11"],
+      "event_codes": [
+        { "code": "3101", "description": "Public statement at UN, multilateral summit, or international forum", "original_cameo": "01" },
+        { "code": "3104", "description": "Consult at multilateral summit, UN session, or international conference", "original_cameo": "04" },
+        { "code": "3105", "description": "Diplomatic cooperation through international organization or treaty", "original_cameo": "05" },
+        { "code": "3106", "description": "Material cooperation via international organization or multilateral fund", "original_cameo": "06" },
+        { "code": "3111", "description": "Disapprove of international organization action or multilateral resolution", "original_cameo": "11" },
+        { "code": "3112", "description": "Reject UN resolution, international treaty, or multilateral proposal", "original_cameo": "12" }
+      ]
+    },
+    {
+      "action": "Domestic Instabilities",
+      "root_code": "32",
+      "source": "Extended_Thematic",
+      "mapped_from_cameo": ["01", "02", "10", "11"],
+      "event_codes": [
+        { "code": "3201", "description": "Public statement on domestic unrest, coup, or political crisis", "original_cameo": "01" },
+        { "code": "3202", "description": "Appeal for domestic calm, national unity, or political stability", "original_cameo": "02" },
+        { "code": "3210", "description": "Demand government resignation, democratic reform, or end to repression", "original_cameo": "10" },
+        { "code": "3211", "description": "Disapprove of domestic crackdown, coup, or political violence", "original_cameo": "11" }
+      ]
+    },
+    {
+      "action": "Policy Shifts and Elections",
+      "root_code": "33",
+      "source": "Extended_Thematic",
+      "mapped_from_cameo": ["01", "02", "04", "08"],
+      "event_codes": [
+        { "code": "3301", "description": "Public statement on election, policy shift, or legislative reform", "original_cameo": "01" },
+        { "code": "3302", "description": "Appeal for electoral integrity, policy reform, or legislative action", "original_cameo": "02" },
+        { "code": "3304", "description": "Consult on election monitoring, policy coordination, or reform agenda", "original_cameo": "04" },
+        { "code": "3308", "description": "Yield on policy dispute, concede election, or accept reform demand", "original_cameo": "08" },
+        { "code": "3311", "description": "Disapprove of election result, policy reversal, or legislative action", "original_cameo": "11" },
+        { "code": "3312", "description": "Reject election outcome, policy proposal, or reform package", "original_cameo": "12" }
+      ]
+    },
+    {
+      "action": "Infrastructure and Supply Chain Risks",
+      "root_code": "34",
+      "source": "Extended_Thematic",
+      "mapped_from_cameo": ["01", "06", "09", "12"],
+      "event_codes": [
+        { "code": "3401", "description": "Public statement on infrastructure risk, project delay, or supply chain disruption", "original_cameo": "01" },
+        { "code": "3406", "description": "Material cooperation on infrastructure project, pipeline, railway, or port development", "original_cameo": "06" },
+        { "code": "3409", "description": "Investigate infrastructure failure, pipeline vulnerability, or shipping disruption", "original_cameo": "09" },
+        { "code": "3410", "description": "Demand infrastructure repair, supply chain restoration, or project completion", "original_cameo": "10" },
+        { "code": "3412", "description": "Reject infrastructure deal, cancel project, or halt supply chain agreement", "original_cameo": "12" }
+      ]
+    },
+    {
+      "action": "Sanctions and International Pressure",
+      "root_code": "35",
+      "source": "Extended_Thematic",
+      "mapped_from_cameo": ["01", "10", "11", "12"],
+      "event_codes": [
+        { "code": "3501", "description": "Public statement on sanctions, embargo, tariff, or diplomatic pressure", "original_cameo": "01" },
+        { "code": "3510", "description": "Demand sanctions enforcement, tariff compliance, or diplomatic accountability", "original_cameo": "10" },
+        { "code": "3511", "description": "Disapprove of sanctions regime, tariff policy, or international pressure campaign", "original_cameo": "11" },
+        { "code": "3512", "description": "Reject sanctions proposal, tariff demand, or diplomatic pressure", "original_cameo": "12" }
+      ]
+    },
+    {
+      "action": "Leadership Actions",
+      "root_code": "36",
+      "source": "Extended_Thematic_Entity",
+      "entity_type": "Political Leader, Military Leader, Diplomat, Business Executive",
+      "mapped_from_cameo": ["01", "02", "04", "05"],
+      "event_codes": [
+        { "code": "3601", "description": "Head of state, minister, or CEO makes public statement on geopolitical issue", "original_cameo": "01" },
+        { "code": "3602", "description": "Political or military leader appeals for action or cooperation", "original_cameo": "02" },
+        { "code": "3604", "description": "Diplomat, ambassador, or envoy conducts bilateral consultation", "original_cameo": "04" },
+        { "code": "3605", "description": "Head of state or military leader engages in diplomatic cooperation or summit", "original_cameo": "05" },
+        { "code": "3610", "description": "Political or military leader issues demand or ultimatum", "original_cameo": "10" },
+        { "code": "3611", "description": "Leader disapproves of geopolitical action or policy", "original_cameo": "11" }
+      ]
+    },
+    {
+      "action": "Organizational Actions",
+      "root_code": "37",
+      "source": "Extended_Thematic_Entity",
+      "entity_type": "Ministries, State-Owned Enterprises, Armed Groups, International Organizations",
+      "mapped_from_cameo": ["01", "03", "05", "09"],
+      "event_codes": [
+        { "code": "3701", "description": "Ministry, SOE, armed group, or international org issues public statement", "original_cameo": "01" },
+        { "code": "3703", "description": "Organization expresses intent to cooperate on geopolitical issue", "original_cameo": "03" },
+        { "code": "3705", "description": "Ministry or international org engages in diplomatic cooperation", "original_cameo": "05" },
+        { "code": "3706", "description": "SOE or ministry signs material cooperation deal or investment", "original_cameo": "06" },
+        { "code": "3709", "description": "International org or ministry investigates conflict, corruption, or violation", "original_cameo": "09" },
+        { "code": "3711", "description": "Armed group or international org disapproves of military or political action", "original_cameo": "11" }
+      ]
+    },
+    {
+      "action": "Location-Specific Events",
+      "root_code": "38",
+      "source": "Extended_Thematic_Entity",
+      "entity_type": "Ports, Border Towns, Economic Zones, Pipelines, Railways",
+      "mapped_from_cameo": ["01", "04", "06", "09"],
+      "event_codes": [
+        { "code": "3801", "description": "Public statement regarding port, border town, economic zone, pipeline, or railway", "original_cameo": "01" },
+        { "code": "3804", "description": "Consultation on infrastructure at port, border crossing, or economic zone", "original_cameo": "04" },
+        { "code": "3806", "description": "Material cooperation on port development, pipeline construction, or railway project", "original_cameo": "06" },
+        { "code": "3809", "description": "Investigate incident at port, border town, pipeline, or railway", "original_cameo": "09" },
+        { "code": "3810", "description": "Demand access to port, border crossing, pipeline, or economic zone", "original_cameo": "10" },
+        { "code": "3812", "description": "Reject infrastructure project at port, border, pipeline, or railway", "original_cameo": "12" }
+      ]
+    },
+    {
+      "action": "Major Security Developments",
+      "root_code": "39",
+      "source": "Extended_Thematic",
+      "mapped_from_cameo": ["01", "02", "04", "11"],
+      "event_codes": [
+        { "code": "3901", "description": "Public statement on major security development, military escalation, or strategic shift", "original_cameo": "01" },
+        { "code": "3902", "description": "Appeal for de-escalation, ceasefire, or security dialogue", "original_cameo": "02" },
+        { "code": "3904", "description": "Consult on major security crisis, NATO action, or strategic realignment", "original_cameo": "04" },
+        { "code": "3905", "description": "Diplomatic cooperation on security framework or peace process", "original_cameo": "05" },
+        { "code": "3911", "description": "Disapprove of major security escalation, military strike, or strategic provocation", "original_cameo": "11" },
+        { "code": "3912", "description": "Reject security proposal, peace plan, or ceasefire agreement", "original_cameo": "12" }
+      ]
+    }
+  ],
+  "mapping_notes": {
+    "original_cameo_range": "01-20",
+    "new_extended_range": "21-39",
+    "collision_risk": "None - CAMEO codes end at 20",
+    "code_structure": "First 2 digits = Thematic Root (21-39), Last 2 digits = Original CAMEO Action (01-12)",
+    "example": "Code 2406 = Energy Security (Root 24) + Material Cooperation (CAMEO 06) = Oil/Gas trade deal",
+    "deduplication_applied": "Level 2 (1 event per article, most severe retained) + Level 4 (Aggregated entities per article)"
+  }
+}

@@ -1,0 +1,599 @@
+﻿
+  instagram\src\monitor_profiles.py:140:CONFIG_PATH = os.path.join(os.path.dirname(__file__), "..", 
+"config", "profiles.json")
+  instagram\src\monitor_profiles.py:141:with open(CONFIG_PATH, "r", encoding="utf-8") as f:
+> instagram\src\monitor_profiles.py:142:    CONFIG = json.load(f)
+  instagram\src\monitor_profiles.py:143:
+  instagram\src\monitor_profiles.py:144:def shortcode_to_mediaid(shortcode):
+  instagram\src\monitor_profiles.py:145:    """Convert Instagram shortcode to numeric media ID."""
+  instagram\src\monitor_profiles.py:165:        try:
+  instagram\src\monitor_profiles.py:166:            with open(state_file, "r", encoding="utf-8") as sf:
+> instagram\src\monitor_profiles.py:167:                state = json.load(sf)
+  instagram\src\monitor_profiles.py:168:                next_index = state.get("next_index", 0)
+  instagram\src\monitor_profiles.py:169:        except Exception:
+  instagram\src\monitor_profiles.py:170:            pass
+  instagram\src\monitor_profiles.py:386:                recent_count += 1
+  instagram\src\monitor_profiles.py:387:
+> instagram\src\monitor_profiles.py:388:                hashtags = re.findall(r"#(\w+)", post["caption"]) 
+if post["caption"] else []
+  instagram\src\monitor_profiles.py:389:
+  instagram\src\monitor_profiles.py:390:                post_data = {
+  instagram\src\monitor_profiles.py:391:                    "platform": "instagram",
+  instagram\src\monitor_profiles.py:394:                    "created_time": post_time.isoformat(),
+  instagram\src\monitor_profiles.py:395:                    "collected_time": now.isoformat(),
+> instagram\src\monitor_profiles.py:396:                    "posthashtags": " ".join([f"#{tag}" for tag in 
+hashtags]),
+  instagram\src\monitor_profiles.py:397:                    "post_url": post["post_url"],
+  instagram\src\monitor_profiles.py:398:                    "shortcode": post.get("shortcode", 
+post["post_url"].split("/p/")[-1].strip("/")),
+  instagram\src\monitor_profiles.py:399:                    "caption": post["caption"],
+  instagram\src\monitor_profiles.py:655:                            for json_str in embedded_data:
+  instagram\src\monitor_profiles.py:656:                                try:
+> instagram\src\monitor_profiles.py:657:                                    data = json.loads(json_str)
+  instagram\src\monitor_profiles.py:658:                                    comments = 
+extract_comments_from_response(data)
+  instagram\src\monitor_profiles.py:659:                                    if comments:
+  instagram\src\monitor_profiles.py:660:                                        
+intercepted_comments.extend(comments)
+  instagram\src\monitor_profiles.py:712:
+  instagram\src\monitor_profiles.py:713:                                try:
+> instagram\src\monitor_profiles.py:714:                                    data = json.loads(api_result)
+  instagram\src\monitor_profiles.py:715:                                except json.JSONDecodeError:
+  instagram\src\monitor_profiles.py:716:                                    print(f"    [API-DIRECT] Page 
+{api_page + 1}: Invalid JSON, stopping")
+  instagram\src\monitor_profiles.py:717:                                    break
+  instagram\src\monitor_profiles.py:784:                                            break
+  instagram\src\monitor_profiles.py:785:                                        try:
+> instagram\src\monitor_profiles.py:786:                                            child_data = 
+json.loads(child_result)
+  instagram\src\monitor_profiles.py:787:                                        except 
+json.JSONDecodeError:
+  instagram\src\monitor_profiles.py:788:                                            break
+  instagram\src\monitor_profiles.py:789:
+  instagram\src\monitor_profiles.py:907:        try:
+  instagram\src\monitor_profiles.py:908:            with open(OUTPUT_FILE2, "r", encoding="utf-8") as f:
+> instagram\src\monitor_profiles.py:909:                existing_posts = json.load(f)
+  instagram\src\monitor_profiles.py:910:        except Exception:
+  instagram\src\monitor_profiles.py:911:            pass
+  instagram\src\monitor_profiles.py:912:
+  linkedin\linkedin_source_monitor.py:34:
+  linkedin\linkedin_source_monitor.py:35:
+> linkedin\linkedin_source_monitor.py:36:def load_sources():
+  linkedin\linkedin_source_monitor.py:37:    with open(CONFIG_FILE, "r", encoding="utf-8") as f:
+> linkedin\linkedin_source_monitor.py:38:        data = json.load(f)
+  linkedin\linkedin_source_monitor.py:39:
+  linkedin\linkedin_source_monitor.py:40:    return data.get("sources", [])
+  linkedin\linkedin_source_monitor.py:41:
+  linkedin\linkedin_source_monitor.py:121:
+  linkedin\linkedin_source_monitor.py:122:
+> linkedin\linkedin_source_monitor.py:123:def main():
+  linkedin\linkedin_source_monitor.py:124:
+  linkedin\linkedin_source_monitor.py:125:    collected_dt = datetime.now(
+  linkedin\linkedin_source_monitor.py:126:        timezone.utc
+  Mastodon.Social\src\mastodon.py:2:Mastodon hashtag collector.
+  Mastodon.Social\src\mastodon.py:3:
+> Mastodon.Social\src\mastodon.py:4:Fetches public posts for the hashtags listed in config/hashtag.json 
+from
+  Mastodon.Social\src\mastodon.py:5:mastodon.social's unauthenticated hashtag timeline API (no app 
+registration,
+  Mastodon.Social\src\mastodon.py:6:no OAuth, no account -- just a plain HTTP GET), and appends newly found
+  Mastodon.Social\src\mastodon.py:7:posts to output/output.jsonl (one JSON object per line), deduped by 
+status
+  Mastodon.Social\src\mastodon.py:14:collected, not with the size of the whole archive.
+  Mastodon.Social\src\mastodon.py:15:
+> Mastodon.Social\src\mastodon.py:16:config/hashtag.json's "hashtags" list is {id, keyword, enabled} 
+objects.
+> Mastodon.Social\src\mastodon.py:17:Each run only processes a rotating batch of "hashtags_per_run" of them
+  Mastodon.Social\src\mastodon.py:18:(tracked via log/batch_cursor.json), so a large hashtag list gets 
+worked
+  Mastodon.Social\src\mastodon.py:19:through a slice at a time across successive runs instead of all at 
+once.
+  Mastodon.Social\src\mastodon.py:20:"""
+  Mastodon.Social\src\mastodon.py:59:MAX_RETRIES = 5
+  Mastodon.Social\src\mastodon.py:60:BACKOFF_BASE = 2  # seconds
+> Mastodon.Social\src\mastodon.py:61:COURTESY_PAUSE = 1.0  # seconds between hashtags
+  Mastodon.Social\src\mastodon.py:62:RATE_LIMIT_FLOOR = 5  # pause proactively once remaining drops to this
+  Mastodon.Social\src\mastodon.py:63:COLLECT_WINDOW_HOURS = 24  # only keep posts created within this many 
+hours of collection time
+> Mastodon.Social\src\mastodon.py:64:HASHTAGS_PER_RUN = 10  # how many hashtags a single run works through
+  Mastodon.Social\src\mastodon.py:65:LOCK_STALE_AFTER_HOURS = 3  # a lock older than this is assumed to be 
+from a crashed run, not a slow one
+  Mastodon.Social\src\mastodon.py:66:
+  Mastodon.Social\src\mastodon.py:67:TAG_RE = re.compile(r"<[^>]+>")
+  Mastodon.Social\src\mastodon.py:146:
+  Mastodon.Social\src\mastodon.py:147:
+> Mastodon.Social\src\mastodon.py:148:def load_config(logger: logging.Logger, pipeline_logger: 
+MastodonPipelineRunLogger) -> dict:
+  Mastodon.Social\src\mastodon.py:149:    with open(CONFIG_PATH, "r", encoding="utf-8") as f:
+> Mastodon.Social\src\mastodon.py:150:        config = json.load(f)
+> Mastodon.Social\src\mastodon.py:151:    if not config.get("hashtags"):
+> Mastodon.Social\src\mastodon.py:152:        logger.warning("No hashtags configured in %s", CONFIG_PATH)
+> Mastodon.Social\src\mastodon.py:153:        pipeline_logger.warning(f"No hashtags configured in 
+{CONFIG_PATH}")
+  Mastodon.Social\src\mastodon.py:154:    return config
+  Mastodon.Social\src\mastodon.py:155:
+  Mastodon.Social\src\mastodon.py:156:
+  Mastodon.Social\src\mastodon.py:157:def validate_config(config: dict, logger: logging.Logger) -> None:
+> Mastodon.Social\src\mastodon.py:158:    """Check config["hashtags"] entries are well-formed before 
+anything uses them.
+  Mastodon.Social\src\mastodon.py:159:
+  Mastodon.Social\src\mastodon.py:160:    Catches failure modes downstream code can't handle gracefully: a 
+missing
+> Mastodon.Social\src\mastodon.py:161:    "id" crashes select_enabled_hashtags() with an unhelpful 
+KeyError, a
+  Mastodon.Social\src\mastodon.py:162:    missing "keyword" silently drops the entry from every future 
+run, and a
+  Mastodon.Social\src\mastodon.py:163:    duplicate "id" can permanently strand one of the colliding 
+entries out of
+  Mastodon.Social\src\mastodon.py:164:    the batch rotation. Every problem found is collected and reported
+  Mastodon.Social\src\mastodon.py:167:    load_state() applies to individual unreadable lines in 
+output.jsonl.
+  Mastodon.Social\src\mastodon.py:168:    """
+> Mastodon.Social\src\mastodon.py:169:    entries = config.get("hashtags", [])
+  Mastodon.Social\src\mastodon.py:170:    problems: list[str] = []
+  Mastodon.Social\src\mastodon.py:171:    seen_ids: dict[int, list[int]] = {}
+> Mastodon.Social\src\mastodon.py:172:    seen_keywords: dict[str, list[tuple[int, str]]] = {}
+  Mastodon.Social\src\mastodon.py:173:
+  Mastodon.Social\src\mastodon.py:174:    for i, entry in enumerate(entries):
+> Mastodon.Social\src\mastodon.py:175:        label = f"hashtags[{i}]"
+  Mastodon.Social\src\mastodon.py:176:        if not isinstance(entry, dict):
+  Mastodon.Social\src\mastodon.py:177:            problems.append(f"{label} is not an object: {entry!r}")
+  Mastodon.Social\src\mastodon.py:178:            continue
+  Mastodon.Social\src\mastodon.py:190:            problems.append(f'{label} (id={entry_id!r}) is missing a 
+non-empty "keyword"')
+  Mastodon.Social\src\mastodon.py:191:        else:
+> Mastodon.Social\src\mastodon.py:192:            seen_keywords.setdefault(keyword.lower(), []).append((i, 
+keyword))
+  Mastodon.Social\src\mastodon.py:193:
+  Mastodon.Social\src\mastodon.py:194:    for entry_id, indices in seen_ids.items():
+  Mastodon.Social\src\mastodon.py:195:        if len(indices) > 1:
+> Mastodon.Social\src\mastodon.py:196:            positions = ", ".join(f"hashtags[{i}]" for i in indices)
+  Mastodon.Social\src\mastodon.py:197:            problems.append(f"id {entry_id} is used by 
+{len(indices)} entries: {positions}")
+  Mastodon.Social\src\mastodon.py:198:
+> Mastodon.Social\src\mastodon.py:199:    for key, occurrences in seen_keywords.items():
+  Mastodon.Social\src\mastodon.py:200:        if len(occurrences) > 1:
+> Mastodon.Social\src\mastodon.py:201:            named = ", ".join(f"hashtags[{i}]={kw!r}" for i, kw in 
+occurrences)
+  Mastodon.Social\src\mastodon.py:202:            problems.append(f"keyword {key!r} is duplicated 
+(case-insensitive) across: {named}")
+  Mastodon.Social\src\mastodon.py:203:
+  Mastodon.Social\src\mastodon.py:204:    if problems:
+  Mastodon.Social\src\mastodon.py:212:
+  Mastodon.Social\src\mastodon.py:213:
+> Mastodon.Social\src\mastodon.py:214:def select_enabled_hashtags(config: dict) -> list:
+  Mastodon.Social\src\mastodon.py:215:    """Enabled {id, keyword, enabled} entries from config, sorted by 
+id."""
+> Mastodon.Social\src\mastodon.py:216:    entries = config.get("hashtags", [])
+  Mastodon.Social\src\mastodon.py:217:    enabled = [e for e in entries if e.get("enabled", True) and 
+e.get("keyword")]
+  Mastodon.Social\src\mastodon.py:218:    return sorted(enabled, key=lambda e: e["id"])
+  Mastodon.Social\src\mastodon.py:219:
+  Mastodon.Social\src\mastodon.py:220:
+> Mastodon.Social\src\mastodon.py:221:def load_batch_cursor(logger: logging.Logger, pipeline_logger: 
+MastodonPipelineRunLogger) -> int | None:
+  Mastodon.Social\src\mastodon.py:222:    """Id of the last hashtag entry processed, so runs can pick up 
+after it."""
+  Mastodon.Social\src\mastodon.py:223:    if not BATCH_CURSOR_FILE.exists():
+  Mastodon.Social\src\mastodon.py:224:        return None
+  Mastodon.Social\src\mastodon.py:225:    try:
+  Mastodon.Social\src\mastodon.py:226:        with open(BATCH_CURSOR_FILE, "r", encoding="utf-8") as f:
+> Mastodon.Social\src\mastodon.py:227:            return json.load(f).get("last_processed_id")
+  Mastodon.Social\src\mastodon.py:228:    except (json.JSONDecodeError, OSError) as exc:
+  Mastodon.Social\src\mastodon.py:229:        logger.warning("Could not read %s (%s); starting from the 
+first hashtag.", BATCH_CURSOR_FILE, exc)
+  Mastodon.Social\src\mastodon.py:230:        pipeline_logger.warning(f"Could not read {BATCH_CURSOR_FILE} 
+({exc}); starting from the first hashtag.")
+  Mastodon.Social\src\mastodon.py:265:
+  Mastodon.Social\src\mastodon.py:266:
+> Mastodon.Social\src\mastodon.py:267:def load_state(logger: logging.Logger, pipeline_logger: 
+MastodonPipelineRunLogger) -> tuple[set, dict]:
+  Mastodon.Social\src\mastodon.py:268:    """Read output.jsonl once, returning (known_ids, 
+cursor_by_hashtag).
+  Mastodon.Social\src\mastodon.py:269:
+> Mastodon.Social\src\mastodon.py:270:    known_ids is every post id already stored, across all hashtags 
+-- used
+> Mastodon.Social\src\mastodon.py:271:    for dedup (a post matching two tracked hashtags must only be 
+stored
+  Mastodon.Social\src\mastodon.py:272:    once). cursor_by_hashtag is {hashtag: highest_id_seen}, built in 
+this
+  Mastodon.Social\src\mastodon.py:273:    same single pass instead of collect_hashtag() re-scanning the 
+whole
+  Mastodon.Social\src\mastodon.py:274:    archive once per hashtag it processes.
+  Mastodon.Social\src\mastodon.py:291:                continue
+  Mastodon.Social\src\mastodon.py:292:            try:
+> Mastodon.Social\src\mastodon.py:293:                post = json.loads(line)
+  Mastodon.Social\src\mastodon.py:294:            except json.JSONDecodeError as exc:
+  Mastodon.Social\src\mastodon.py:295:                logger.warning("Skipping unreadable line %d in %s 
+(%s)", line_num, OUTPUT_FILE, exc)
+  Mastodon.Social\src\mastodon.py:296:                pipeline_logger.warning(f"Skipping unreadable line 
+{line_num} in {OUTPUT_FILE} ({exc})")
+  Mastodon.Social\src\mastodon.py:539:        pipeline_logger.increment_pagination_cap_hits()
+  Mastodon.Social\src\mastodon.py:540:
+> Mastodon.Social\src\mastodon.py:541:    logger.info("#%s: +%d new posts (known total across all 
+hashtags=%d)", hashtag, new_count, len(known_ids))
+  Mastodon.Social\src\mastodon.py:542:    return new_count
+  Mastodon.Social\src\mastodon.py:543:
+  Mastodon.Social\src\mastodon.py:544:
+> Mastodon.Social\src\mastodon.py:545:def main() -> None:
+  Mastodon.Social\src\mastodon.py:546:    logger = setup_logging()
+  Mastodon.Social\src\mastodon.py:547:    logger.info("=== Collection run started ===")
+  Mastodon.Social\src\mastodon.py:548:
+  Mastodon.Social\src\mastodon.py:582:            max_pages = config.get("max_pages_per_run", 20)
+  Mastodon.Social\src\mastodon.py:583:            window_hours = config.get("window_hours", 
+COLLECT_WINDOW_HOURS)
+> Mastodon.Social\src\mastodon.py:584:            batch_size = config.get("hashtags_per_run", 
+HASHTAGS_PER_RUN)
+  Mastodon.Social\src\mastodon.py:585:
+> Mastodon.Social\src\mastodon.py:586:            enabled_entries = select_enabled_hashtags(config)
+  Mastodon.Social\src\mastodon.py:587:            
+pipeline_logger.set_items_enabled_total(len(enabled_entries))
+  Mastodon.Social\src\mastodon.py:588:            if not enabled_entries:
+  Mastodon.Social\src\mastodon.py:589:                logger.info("Nothing to do -- exiting.")
+> Mastodon.Social\src\mastodon.py:590:                pipeline_logger.finish_skipped("No hashtags enabled 
+in config.")
+  Mastodon.Social\src\mastodon.py:591:                return
+  Mastodon.Social\src\mastodon.py:592:
+  Mastodon.Social\src\mastodon.py:593:            last_processed_id = load_batch_cursor(logger, 
+pipeline_logger)
+  telegram\telegram_pipeline.py:139:        try:
+  telegram\telegram_pipeline.py:140:            with open(batch_state_path, "r", encoding="utf-8") as f:
+> telegram\telegram_pipeline.py:141:                state = json.load(f)
+  telegram\telegram_pipeline.py:142:            return state.get("next_batch_index", 0)
+  telegram\telegram_pipeline.py:143:        except Exception:
+  telegram\telegram_pipeline.py:144:            log.error(
+  telegram\telegram_pipeline.py:1012:            ) as f:
+  telegram\telegram_pipeline.py:1013:
+> telegram\telegram_pipeline.py:1014:                existing = json.load(f)
+  telegram\telegram_pipeline.py:1015:
+  telegram\telegram_pipeline.py:1016:            if not isinstance(
+  telegram\telegram_pipeline.py:1017:                existing,
+  telegram\telegram_pipeline.py:1129:    ) as f:
+  telegram\telegram_pipeline.py:1130:
+> telegram\telegram_pipeline.py:1131:        config = json.load(f)
+  telegram\telegram_pipeline.py:1132:
+  telegram\telegram_pipeline.py:1133:    # Check session
+  telegram\telegram_pipeline.py:1134:
+  telegram\telegram_pipeline.py:1369:
+  telegram\telegram_pipeline.py:1370:    with open(CONFIG_FILE, "r", encoding="utf-8") as f:
+> telegram\telegram_pipeline.py:1371:        interval_minutes = 
+json.load(f)["telegram_settings"].get("crawl_interval_minutes", 30)
+  telegram\telegram_pipeline.py:1372:
+  telegram\telegram_pipeline.py:1373:    configured_interval = timedelta(minutes=interval_minutes)
+  telegram\telegram_pipeline.py:1374:
+  telegram\telegram_pipeline.py:1409:
+  telegram\telegram_pipeline.py:1410:    with open(CONFIG_FILE, "r", encoding="utf-8") as f:
+> telegram\telegram_pipeline.py:1411:        _cfg = json.load(f)
+  telegram\telegram_pipeline.py:1412:
+  telegram\telegram_pipeline.py:1413:    _tg = _cfg["telegram_settings"]
+  telegram\telegram_pipeline.py:1414:    _channels_count = len(_cfg.get("channels", []))
+  truthsocial\collector.py:127:DATA_DIR = BASE_DIR / "data"
+  truthsocial\collector.py:128:LOG_DIR = BASE_DIR / "logs"
+> truthsocial\collector.py:129:CONFIG_PATH = BASE_DIR / "config" / "keywords.json"
+  truthsocial\collector.py:130:
+  truthsocial\collector.py:131:DATA_DIR.mkdir(exist_ok=True)
+  truthsocial\collector.py:132:LOG_DIR.mkdir(exist_ok=True)
+  truthsocial\collector.py:198:# Config loading + validation (§2.1, §2.2)
+  truthsocial\collector.py:199:# --------------------------------------------------------------------------
+> truthsocial\collector.py:200:def load_keyword_map(path: Path = CONFIG_PATH) -> dict:
+> truthsocial\collector.py:201:    """Loads config/keywords.json. Detects duplicate top-level keys (which
+> truthsocial\collector.py:202:    plain json.load silently resolves by keeping only the last occurrence --
+  truthsocial\collector.py:203:    a landmine for whoever edits either block next) and merges them instead
+  truthsocial\collector.py:204:    of discarding one silently."""
+  truthsocial\collector.py:205:    if not path.exists():
+  truthsocial\collector.py:234:        return dict(pairs)
+  truthsocial\collector.py:235:
+> truthsocial\collector.py:236:    parsed_list_or_dict = json.loads(raw_text, 
+object_pairs_hook=_pairs_hook)
+  truthsocial\collector.py:237:
+  truthsocial\collector.py:238:    if isinstance(parsed_list_or_dict, list):
+  truthsocial\collector.py:239:        keyword_map = {kw: [kw] for kw in parsed_list_or_dict}
+  truthsocial\collector.py:243:    if duplicate_keys:
+  truthsocial\collector.py:244:        logger.warning(
+> truthsocial\collector.py:245:            f"config/keywords.json has {len(duplicate_keys)} duplicate 
+top-level "
+  truthsocial\collector.py:246:            f"key(s): {sorted(duplicate_keys)} -- merged (union of 
+variants) "
+  truthsocial\collector.py:247:            f"instead of silently keeping only the last one. Recommend 
+cleaning "
+  truthsocial\collector.py:248:            f"these up in the source file."
+  truthsocial\collector.py:270:    if problems:
+  truthsocial\collector.py:271:        raise ValueError(
+> truthsocial\collector.py:272:            "config/keywords.json failed validation:\n  - " + "\n  - 
+".join(problems)
+  truthsocial\collector.py:273:        )
+  truthsocial\collector.py:274:    if empty_topics:
+  truthsocial\collector.py:275:        logger.warning(f"topics with empty variant lists (will never match 
+anything): {empty_topics}")
+  whatsapp\whatsapp_scraper.py:106:
+  whatsapp\whatsapp_scraper.py:107:
+> whatsapp\whatsapp_scraper.py:108:def load_channels():
+  whatsapp\whatsapp_scraper.py:109:    """
+  whatsapp\whatsapp_scraper.py:110:    Reads the dashboard-managed channel list (enabled channels
+  whatsapp\whatsapp_scraper.py:111:    only) from config/whatsapp_channels.json. Falls back to
+  whatsapp\whatsapp_scraper.py:116:    try:
+  whatsapp\whatsapp_scraper.py:117:        with open(CHANNELS_CONFIG_FILE, "r", encoding="utf-8") as f:
+> whatsapp\whatsapp_scraper.py:118:            data = json.load(f)
+  whatsapp\whatsapp_scraper.py:119:
+  whatsapp\whatsapp_scraper.py:120:        channels = [
+  whatsapp\whatsapp_scraper.py:121:            item["name"]
+  whatsapp\whatsapp_scraper.py:361:
+  whatsapp\whatsapp_scraper.py:362:    with open("config.json", "r", encoding="utf-8") as f:
+> whatsapp\whatsapp_scraper.py:363:        CONFIG = json.load(f)
+  whatsapp\whatsapp_scraper.py:364:
+  whatsapp\whatsapp_scraper.py:365:    logger.info("config.json loaded successfully")
+  whatsapp\whatsapp_scraper.py:366:
+  whatsapp\whatsapp_scraper.py:457:try:
+  whatsapp\whatsapp_scraper.py:458:    with open(output_file, "r", encoding="utf-8") as f:
+> whatsapp\whatsapp_scraper.py:459:        existing_data = json.load(f)
+  whatsapp\whatsapp_scraper.py:460:
+  whatsapp\whatsapp_scraper.py:461:        for item in existing_data:
+  whatsapp\whatsapp_scraper.py:462:            if "message_id" in item:
+  whatsapp\whatsapp_scraper.py:856:# =========================================================
+  whatsapp\whatsapp_scraper.py:857:
+> whatsapp\whatsapp_scraper.py:858:def load_historical_messages():
+  whatsapp\whatsapp_scraper.py:859:
+  whatsapp\whatsapp_scraper.py:860:    logger.info("====================================")
+  whatsapp\whatsapp_scraper.py:861:    logger.info("LOADING HISTORICAL DATA")
+  twitter\src\username_reader.py:39:
+  twitter\src\username_reader.py:40:    with open(USERNAMES_FILE, "r", encoding="utf-8") as f:
+> twitter\src\username_reader.py:41:        data = json.load(f)
+  twitter\src\username_reader.py:42:
+  twitter\src\username_reader.py:43:    if not isinstance(data, list):
+  twitter\src\username_reader.py:44:        raise ValueError(
+  twitter\src\main.py:829:# ---------------------------------------------------------------------------
+  twitter\src\main.py:830:
+> twitter\src\main.py:831:def main() -> int:
+  twitter\src\main.py:832:
+  twitter\src\main.py:833:    run_started_at = datetime.now(timezone.utc)
+  twitter\src\main.py:834:
+  youtube\scripts\hybrid_youtube_scraper_v2.py:33:MIN_RELEVANCE_SCORE_TO_FETCH = 2
+  youtube\scripts\hybrid_youtube_scraper_v2.py:34:FETCH_REPLIES = True
+> youtube\scripts\hybrid_youtube_scraper_v2.py:35:KEYWORDS_PER_RUN = 8
+  youtube\scripts\hybrid_youtube_scraper_v2.py:36:DEBUG = False
+  youtube\scripts\hybrid_youtube_scraper_v2.py:37:
+> youtube\scripts\hybrid_youtube_scraper_v2.py:38:KEYWORDS_FILE = BASE_DIR / "config" / 
+"youtube_keywords.json"
+  youtube\scripts\hybrid_youtube_scraper_v2.py:39:STATE_FILE = BASE_DIR / "logs" / 
+"hybrid_youtube_batch_state.json"
+  youtube\scripts\hybrid_youtube_scraper_v2.py:40:OUTPUT_DIR = BASE_DIR / "output"
+  youtube\scripts\hybrid_youtube_scraper_v2.py:41:
+  youtube\scripts\hybrid_youtube_scraper_v2.py:102:
+  youtube\scripts\hybrid_youtube_scraper_v2.py:103:
+> youtube\scripts\hybrid_youtube_scraper_v2.py:104:def load_keywords():
+  youtube\scripts\hybrid_youtube_scraper_v2.py:105:    
+  youtube\scripts\hybrid_youtube_scraper_v2.py:106:    try:
+  youtube\scripts\hybrid_youtube_scraper_v2.py:107:
+  youtube\scripts\hybrid_youtube_scraper_v2.py:108:        with open(
+> youtube\scripts\hybrid_youtube_scraper_v2.py:109:            KEYWORDS_FILE,
+  youtube\scripts\hybrid_youtube_scraper_v2.py:110:            "r",
+  youtube\scripts\hybrid_youtube_scraper_v2.py:111:            encoding="utf-8"
+  youtube\scripts\hybrid_youtube_scraper_v2.py:112:        ) as f:
+  youtube\scripts\hybrid_youtube_scraper_v2.py:113:
+> youtube\scripts\hybrid_youtube_scraper_v2.py:114:            data = json.load(f)
+  youtube\scripts\hybrid_youtube_scraper_v2.py:115:
+  youtube\scripts\hybrid_youtube_scraper_v2.py:116:        return [
+  youtube\scripts\hybrid_youtube_scraper_v2.py:117:            k.strip()
+> youtube\scripts\hybrid_youtube_scraper_v2.py:118:            for k in data.get("keywords", [])
+  youtube\scripts\hybrid_youtube_scraper_v2.py:119:            if isinstance(k, str)
+  youtube\scripts\hybrid_youtube_scraper_v2.py:120:            and k.strip()
+  youtube\scripts\hybrid_youtube_scraper_v2.py:121:        ]
+  youtube\scripts\hybrid_youtube_scraper_v2.py:130:
+  youtube\scripts\hybrid_youtube_scraper_v2.py:131:
+> youtube\scripts\hybrid_youtube_scraper_v2.py:132:def load_batch_state():
+  youtube\scripts\hybrid_youtube_scraper_v2.py:133:    
+  youtube\scripts\hybrid_youtube_scraper_v2.py:134:    if not STATE_FILE.exists():
+  youtube\scripts\hybrid_youtube_scraper_v2.py:135:        return {"start_index": 0}
+  youtube\scripts\hybrid_youtube_scraper_v2.py:143:        ) as f:
+  youtube\scripts\hybrid_youtube_scraper_v2.py:144:
+> youtube\scripts\hybrid_youtube_scraper_v2.py:145:            return json.load(f)
+  youtube\scripts\hybrid_youtube_scraper_v2.py:146:
+  youtube\scripts\hybrid_youtube_scraper_v2.py:147:    except Exception as e:
+  youtube\scripts\hybrid_youtube_scraper_v2.py:148:
+  youtube\scripts\hybrid_youtube_scraper_v2.py:154:    
+  youtube\scripts\hybrid_youtube_scraper_v2.py:155:
+> youtube\scripts\hybrid_youtube_scraper_v2.py:156:def load_processed_videos():
+  youtube\scripts\hybrid_youtube_scraper_v2.py:157:    
+  youtube\scripts\hybrid_youtube_scraper_v2.py:158:    if not PROCESSED_VIDEOS_FILE.exists():
+  youtube\scripts\hybrid_youtube_scraper_v2.py:159:        return {}
+  youtube\scripts\hybrid_youtube_scraper_v2.py:167:        ) as f:
+  youtube\scripts\hybrid_youtube_scraper_v2.py:168:
+> youtube\scripts\hybrid_youtube_scraper_v2.py:169:            return json.load(f)
+  youtube\scripts\hybrid_youtube_scraper_v2.py:170:
+  youtube\scripts\hybrid_youtube_scraper_v2.py:171:    except Exception:
+  youtube\scripts\hybrid_youtube_scraper_v2.py:172:
+  youtube\scripts\hybrid_youtube_scraper_v2.py:196:
+  youtube\scripts\hybrid_youtube_scraper_v2.py:197:def get_current_keyword_batch():
+> youtube\scripts\hybrid_youtube_scraper_v2.py:198:    keywords = load_keywords()
+  youtube\scripts\hybrid_youtube_scraper_v2.py:199:    state = load_batch_state()
+  youtube\scripts\hybrid_youtube_scraper_v2.py:200:    start = state.get("start_index", 0)
+  youtube\scripts\hybrid_youtube_scraper_v2.py:201:
+> youtube\scripts\hybrid_youtube_scraper_v2.py:202:    end = min(start + KEYWORDS_PER_RUN, len(keywords))
+> youtube\scripts\hybrid_youtube_scraper_v2.py:203:    batch = keywords[start:end]
+  youtube\scripts\hybrid_youtube_scraper_v2.py:204:
+> youtube\scripts\hybrid_youtube_scraper_v2.py:205:    next_start = 0 if end >= len(keywords) else end
+  youtube\scripts\hybrid_youtube_scraper_v2.py:206:    save_batch_state(next_start)
+  youtube\scripts\hybrid_youtube_scraper_v2.py:207:
+  youtube\scripts\hybrid_youtube_scraper_v2.py:208:    return start, batch
+  youtube\scripts\hybrid_youtube_scraper_v2.py:226:            depth -= 1
+  youtube\scripts\hybrid_youtube_scraper_v2.py:227:            if depth == 0:
+> youtube\scripts\hybrid_youtube_scraper_v2.py:228:                return json.loads(html[start:i + 1])
+  youtube\scripts\hybrid_youtube_scraper_v2.py:229:    return None
+  youtube\scripts\hybrid_youtube_scraper_v2.py:230:
+  youtube\scripts\hybrid_youtube_scraper_v2.py:231:def extract_reply_tokens(data):
+  youtube\scripts\hybrid_youtube_scraper_v2.py:447:        "channel_id": vd.get("channelId"),
+  youtube\scripts\hybrid_youtube_scraper_v2.py:448:        "tags": vd.get(
+> youtube\scripts\hybrid_youtube_scraper_v2.py:449:            "keywords",
+  youtube\scripts\hybrid_youtube_scraper_v2.py:450:            []
+  youtube\scripts\hybrid_youtube_scraper_v2.py:451:        ),
+  youtube\scripts\hybrid_youtube_scraper_v2.py:452:        "view_count": safe_int(
+  youtube\scripts\hybrid_youtube_scraper_v2.py:1320:
+  youtube\scripts\hybrid_youtube_scraper_v2.py:1321:
+> youtube\scripts\hybrid_youtube_scraper_v2.py:1322:def main():
+  youtube\scripts\hybrid_youtube_scraper_v2.py:1323:
+> youtube\scripts\hybrid_youtube_scraper_v2.py:1324:    start_index, keywords = get_current_keyword_batch()
+  youtube\scripts\hybrid_youtube_scraper_v2.py:1325:    processed_videos = load_processed_videos()
+  youtube\scripts\hybrid_youtube_scraper_v2.py:1326:
+  youtube\scripts\hybrid_youtube_scraper_v2.py:1327:    cutoff = utc_now() - 
+timedelta(hours=LOOKBACK_HOURS)
+  youtube\scripts\hybrid_youtube_scraper_v2.py:1338:    all_records = []
+  youtube\scripts\hybrid_youtube_scraper_v2.py:1339:
+> youtube\scripts\hybrid_youtube_scraper_v2.py:1340:    print(f"Keywords this run: {len(keywords)}")
+  youtube\scripts\hybrid_youtube_scraper_v2.py:1341:
+> youtube\scripts\hybrid_youtube_scraper_v2.py:1342:    for keyword in keywords:
+  youtube\scripts\hybrid_youtube_scraper_v2.py:1343:
+  youtube\scripts\hybrid_youtube_scraper_v2.py:1344:        try:
+  youtube\scripts\hybrid_youtube_scraper_v2.py:1345:
+  youtube\scripts\hybrid_youtube_scraper_v2.py:1470:
+  youtube\scripts\hybrid_youtube_scraper_v2.py:1471:    print(
+> youtube\scripts\hybrid_youtube_scraper_v2.py:1472:        f"Keywords processed: {len(keywords)}"
+  youtube\scripts\hybrid_youtube_scraper_v2.py:1473:    )
+  youtube\scripts\hybrid_youtube_scraper_v2.py:1474:
+  youtube\scripts\hybrid_youtube_scraper_v2.py:1475:    print(
+  YOUTUBE1\scripts\keywordScraper_v2.py:57:MIN_RELEVANCE_SCORE_TO_FETCH = 2
+  YOUTUBE1\scripts\keywordScraper_v2.py:58:FETCH_REPLIES = True
+> YOUTUBE1\scripts\keywordScraper_v2.py:59:KEYWORDS_PER_RUN = 8
+  YOUTUBE1\scripts\keywordScraper_v2.py:60:DEBUG = False
+  YOUTUBE1\scripts\keywordScraper_v2.py:61:
+  YOUTUBE1\scripts\keywordScraper_v2.py:62:KEYWORD_WORKERS = 8
+  YOUTUBE1\scripts\keywordScraper_v2.py:74:COMMENT_SLEEP_RANGE = (1, 3)
+  YOUTUBE1\scripts\keywordScraper_v2.py:75:
+> YOUTUBE1\scripts\keywordScraper_v2.py:76:KEYWORDS_FILE = BASE_DIR / "config" / "youtube_keywords.json"
+  YOUTUBE1\scripts\keywordScraper_v2.py:77:STATE_FILE = BASE_DIR / "logs" / 
+"hybrid_youtube_batch_state.json"
+  YOUTUBE1\scripts\keywordScraper_v2.py:78:OUTPUT_DIR = BASE_DIR / "output"
+  YOUTUBE1\scripts\keywordScraper_v2.py:79:
+  YOUTUBE1\scripts\keywordScraper_v2.py:205:
+  YOUTUBE1\scripts\keywordScraper_v2.py:206:
+> YOUTUBE1\scripts\keywordScraper_v2.py:207:def load_keywords():
+  YOUTUBE1\scripts\keywordScraper_v2.py:208:    
+  YOUTUBE1\scripts\keywordScraper_v2.py:209:    try:
+  YOUTUBE1\scripts\keywordScraper_v2.py:210:
+  YOUTUBE1\scripts\keywordScraper_v2.py:211:        with open(
+> YOUTUBE1\scripts\keywordScraper_v2.py:212:            KEYWORDS_FILE,
+  YOUTUBE1\scripts\keywordScraper_v2.py:213:            "r",
+  YOUTUBE1\scripts\keywordScraper_v2.py:214:            encoding="utf-8"
+  YOUTUBE1\scripts\keywordScraper_v2.py:215:        ) as f:
+  YOUTUBE1\scripts\keywordScraper_v2.py:216:
+> YOUTUBE1\scripts\keywordScraper_v2.py:217:            data = json.load(f)
+  YOUTUBE1\scripts\keywordScraper_v2.py:218:
+> YOUTUBE1\scripts\keywordScraper_v2.py:219:        keywords = []
+  YOUTUBE1\scripts\keywordScraper_v2.py:220:
+> YOUTUBE1\scripts\keywordScraper_v2.py:221:        for item in data.get("keywords", []):
+  YOUTUBE1\scripts\keywordScraper_v2.py:222:
+  YOUTUBE1\scripts\keywordScraper_v2.py:223:            #
+  YOUTUBE1\scripts\keywordScraper_v2.py:224:            # Backwards compatibility
+  YOUTUBE1\scripts\keywordScraper_v2.py:229:                if item.strip():
+  YOUTUBE1\scripts\keywordScraper_v2.py:230:
+> YOUTUBE1\scripts\keywordScraper_v2.py:231:                    keywords.append(item.strip())
+  YOUTUBE1\scripts\keywordScraper_v2.py:232:
+  YOUTUBE1\scripts\keywordScraper_v2.py:233:            elif isinstance(item, dict):
+  YOUTUBE1\scripts\keywordScraper_v2.py:234:
+  YOUTUBE1\scripts\keywordScraper_v2.py:239:                    if keyword:
+  YOUTUBE1\scripts\keywordScraper_v2.py:240:
+> YOUTUBE1\scripts\keywordScraper_v2.py:241:                        keywords.append(keyword)
+  YOUTUBE1\scripts\keywordScraper_v2.py:242:
+> YOUTUBE1\scripts\keywordScraper_v2.py:243:        return keywords
+  YOUTUBE1\scripts\keywordScraper_v2.py:244:
+  YOUTUBE1\scripts\keywordScraper_v2.py:245:    except Exception as e:
+  YOUTUBE1\scripts\keywordScraper_v2.py:246:
+  YOUTUBE1\scripts\keywordScraper_v2.py:253:    
+  YOUTUBE1\scripts\keywordScraper_v2.py:254:
+> YOUTUBE1\scripts\keywordScraper_v2.py:255:def load_batch_state():
+  YOUTUBE1\scripts\keywordScraper_v2.py:256:    
+  YOUTUBE1\scripts\keywordScraper_v2.py:257:    if not STATE_FILE.exists():
+  YOUTUBE1\scripts\keywordScraper_v2.py:258:        return {"start_index": 0}
+  YOUTUBE1\scripts\keywordScraper_v2.py:266:        ) as f:
+  YOUTUBE1\scripts\keywordScraper_v2.py:267:
+> YOUTUBE1\scripts\keywordScraper_v2.py:268:            return json.load(f)
+  YOUTUBE1\scripts\keywordScraper_v2.py:269:
+  YOUTUBE1\scripts\keywordScraper_v2.py:270:    except Exception as e:
+  YOUTUBE1\scripts\keywordScraper_v2.py:271:
+  YOUTUBE1\scripts\keywordScraper_v2.py:278:    
+  YOUTUBE1\scripts\keywordScraper_v2.py:279:
+> YOUTUBE1\scripts\keywordScraper_v2.py:280:def load_processed_videos():
+  YOUTUBE1\scripts\keywordScraper_v2.py:281:    
+  YOUTUBE1\scripts\keywordScraper_v2.py:282:    if not PROCESSED_VIDEOS_FILE.exists():
+  YOUTUBE1\scripts\keywordScraper_v2.py:283:        return {}
+  YOUTUBE1\scripts\keywordScraper_v2.py:291:        ) as f:
+  YOUTUBE1\scripts\keywordScraper_v2.py:292:
+> YOUTUBE1\scripts\keywordScraper_v2.py:293:            return json.load(f)
+  YOUTUBE1\scripts\keywordScraper_v2.py:294:
+  YOUTUBE1\scripts\keywordScraper_v2.py:295:    except Exception as e:
+  YOUTUBE1\scripts\keywordScraper_v2.py:296:
+  YOUTUBE1\scripts\keywordScraper_v2.py:360:
+  YOUTUBE1\scripts\keywordScraper_v2.py:361:def get_current_keyword_batch():
+> YOUTUBE1\scripts\keywordScraper_v2.py:362:    keywords = load_keywords()
+  YOUTUBE1\scripts\keywordScraper_v2.py:363:    state = load_batch_state()
+  YOUTUBE1\scripts\keywordScraper_v2.py:364:    start = state.get("start_index", 0)
+  YOUTUBE1\scripts\keywordScraper_v2.py:365:
+> YOUTUBE1\scripts\keywordScraper_v2.py:366:    end = min(start + KEYWORDS_PER_RUN, len(keywords))
+> YOUTUBE1\scripts\keywordScraper_v2.py:367:    batch = keywords[start:end]
+  YOUTUBE1\scripts\keywordScraper_v2.py:368:
+> YOUTUBE1\scripts\keywordScraper_v2.py:369:    next_start = 0 if end >= len(keywords) else end
+  YOUTUBE1\scripts\keywordScraper_v2.py:370:    save_batch_state(next_start)
+  YOUTUBE1\scripts\keywordScraper_v2.py:371:
+  YOUTUBE1\scripts\keywordScraper_v2.py:372:    return start, batch
+  YOUTUBE1\scripts\keywordScraper_v2.py:392:                try:
+  YOUTUBE1\scripts\keywordScraper_v2.py:393:
+> YOUTUBE1\scripts\keywordScraper_v2.py:394:                    return json.loads(
+  YOUTUBE1\scripts\keywordScraper_v2.py:395:                        html[start:i + 1]
+  YOUTUBE1\scripts\keywordScraper_v2.py:396:                    )
+  YOUTUBE1\scripts\keywordScraper_v2.py:397:
+  YOUTUBE1\scripts\keywordScraper_v2.py:628:            "channel_id": vd.get("channelId"),
+  YOUTUBE1\scripts\keywordScraper_v2.py:629:            "tags": vd.get(
+> YOUTUBE1\scripts\keywordScraper_v2.py:630:                "keywords",
+  YOUTUBE1\scripts\keywordScraper_v2.py:631:                []
+  YOUTUBE1\scripts\keywordScraper_v2.py:632:            ),
+  YOUTUBE1\scripts\keywordScraper_v2.py:633:            "view_count": safe_int(
+  YOUTUBE1\scripts\keywordScraper_v2.py:1913:
+  YOUTUBE1\scripts\keywordScraper_v2.py:1914:
+> YOUTUBE1\scripts\keywordScraper_v2.py:1915:def main():
+  YOUTUBE1\scripts\keywordScraper_v2.py:1916:
+  YOUTUBE1\scripts\keywordScraper_v2.py:1917:    run_start = time.perf_counter()
+  YOUTUBE1\scripts\keywordScraper_v2.py:1918:    global PIPELINE_RECOVERABLE_ERRORS
+  YOUTUBE1\scripts\keywordScraper_v2.py:1932:        logger.start()
+  YOUTUBE1\scripts\keywordScraper_v2.py:1933:
+> YOUTUBE1\scripts\keywordScraper_v2.py:1934:        start_index, keywords = get_current_keyword_batch()
+> YOUTUBE1\scripts\keywordScraper_v2.py:1935:        logger.set_items_loaded(len(keywords))
+> YOUTUBE1\scripts\keywordScraper_v2.py:1936:        processed_keywords = 0
+  YOUTUBE1\scripts\keywordScraper_v2.py:1937:        processed_videos = load_processed_videos()
+  YOUTUBE1\scripts\keywordScraper_v2.py:1938:
+  YOUTUBE1\scripts\keywordScraper_v2.py:1939:        cutoff = utc_now() - timedelta(hours=LOOKBACK_HOURS)
+  YOUTUBE1\scripts\keywordScraper_v2.py:1956:        futures = []
+  YOUTUBE1\scripts\keywordScraper_v2.py:1957:
+> YOUTUBE1\scripts\keywordScraper_v2.py:1958:        print(f"Keywords this run: {len(keywords)}")
+  YOUTUBE1\scripts\keywordScraper_v2.py:1959:
+> YOUTUBE1\scripts\keywordScraper_v2.py:1960:        for keyword in keywords:
+  YOUTUBE1\scripts\keywordScraper_v2.py:1961:            
+  YOUTUBE1\scripts\keywordScraper_v2.py:1962:            futures.append(
+  YOUTUBE1\scripts\keywordScraper_v2.py:1963:
+  YOUTUBE1\scripts\keywordScraper_v2.py:1982:
+  YOUTUBE1\scripts\keywordScraper_v2.py:1983:                records, videos = future.result()
+> YOUTUBE1\scripts\keywordScraper_v2.py:1984:                processed_keywords += 1
+  YOUTUBE1\scripts\keywordScraper_v2.py:1985:
+  YOUTUBE1\scripts\keywordScraper_v2.py:1986:                logger.set_items_processed(
+> YOUTUBE1\scripts\keywordScraper_v2.py:1987:                    processed_keywords
+  YOUTUBE1\scripts\keywordScraper_v2.py:1988:                )
+  YOUTUBE1\scripts\keywordScraper_v2.py:1989:
+  YOUTUBE1\scripts\keywordScraper_v2.py:1990:                if records:
+  YOUTUBE1\scripts\keywordScraper_v2.py:2075:
+  YOUTUBE1\scripts\keywordScraper_v2.py:2076:        print(
+> YOUTUBE1\scripts\keywordScraper_v2.py:2077:            f"Keywords processed: {len(keywords)}"
+  YOUTUBE1\scripts\keywordScraper_v2.py:2078:        )
+  YOUTUBE1\scripts\keywordScraper_v2.py:2079:
+  YOUTUBE1\scripts\keywordScraper_v2.py:2080:        print(
+  YOUTUBE1\scripts\keywordScraper_v2.py:2097:            
+  YOUTUBE1\scripts\keywordScraper_v2.py:2098:            logger.finish_failed(
+> YOUTUBE1\scripts\keywordScraper_v2.py:2099:                "No keywords could be processed."
+  YOUTUBE1\scripts\keywordScraper_v2.py:2100:            )
+  YOUTUBE1\scripts\keywordScraper_v2.py:2101:
+  YOUTUBE1\scripts\keywordScraper_v2.py:2102:        elif PIPELINE_RECOVERABLE_ERRORS > 0:
+  YOUTUBE1\scripts\keywordScraper_v2.py:2104:            logger.finish_partial_success(
+  YOUTUBE1\scripts\keywordScraper_v2.py:2105:                f"Processed {PIPELINE_SUCCESSFUL_ITEMS} of "
+> YOUTUBE1\scripts\keywordScraper_v2.py:2106:                f"{processed_keywords} keywords successfully."
+  YOUTUBE1\scripts\keywordScraper_v2.py:2107:            )
+  YOUTUBE1\scripts\keywordScraper_v2.py:2108:
+  YOUTUBE1\scripts\keywordScraper_v2.py:2109:        else:
+
+

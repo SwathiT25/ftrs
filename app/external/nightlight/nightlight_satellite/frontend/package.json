@@ -1,0 +1,22 @@
+{
+  "name": "nightlight-ui",
+  "private": true,
+  "version": "0.1.0",
+  "description": "NightLight JPSS Live UI (offline: all libraries vendored locally)",
+  "scripts": {
+    "vendor": "node scripts/vendor.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.1.0",
+    "@fontsource/jetbrains-mono": "5.1.0",
+    "@fontsource/share-tech-mono": "5.1.0",
+    "leaflet": "1.9.4",
+    "maplibre-gl": "4.7.1",
+    "terra-draw": "1.0.0",
+    "terra-draw-maplibre-gl-adapter": "1.0.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.1",
+    "pngjs": "^7.0.0"
+  }
+}

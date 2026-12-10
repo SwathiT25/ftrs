@@ -1,0 +1,11 @@
+# GPU variant of the vendored Dockerfile (rewamp addition; the upstream Dockerfile next to it is unchanged and CPU-only).
+# The default PyPI torch wheel bundles the CUDA runtime; the host only needs the NVIDIA driver and `docker run --gpus`.
+FROM python:3.12-slim
+WORKDIR /app
+ENV PYTHONUNBUFFERED=1 HF_HOME=/models
+COPY requirements.txt .
+RUN pip install --no-cache-dir torch && pip install --no-cache-dir -r requirements.txt
+# bake the model into the image so the container starts offline
+RUN python -c "from transformers import pipeline; pipeline('ner', model='paniyoor/ModernBERT_NER_SocialMedia_v6')"
+COPY ner_pipeline ner_pipeline
+CMD ["python", "-m", "ner_pipeline", "run"]

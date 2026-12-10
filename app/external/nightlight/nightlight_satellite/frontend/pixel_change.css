@@ -1,0 +1,107 @@
+.pc-pixel{image-rendering:-moz-crisp-edges;image-rendering:crisp-edges;image-rendering:pixelated}
+.pc-mono{font-family:var(--font-mono);font-size:10px;color:var(--text-secondary)}
+.pc-al{font-size:11px;line-height:1.45;padding:5px 8px;margin:4px 0;border-radius:5px;border:1px solid var(--border-mid);border-left:3px solid var(--red-alert);background:var(--bg-elevated);color:var(--text-primary);cursor:pointer}
+.pc-al.fast{border-left-color:var(--orange)}.pc-al.esc{border-left-color:var(--purple)}
+.pc-al small{color:var(--text-secondary)}
+.pc-tag{background:var(--amber-glow);color:var(--amber);border-radius:3px;padding:0 4px;font-size:10px}
+.pc-bell-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12px}
+.pc-method{font-size:10px;line-height:1.5;color:var(--muted);margin-top:3px}
+#topbarAlertPopover .popover-body{max-height:68vh;overflow-y:auto}
+
+.temporal-date-chip{position:relative}
+.pc-chip-badge{position:absolute;top:-6px;right:-4px;font:700 9px/1 var(--font-mono);padding:2px 4px;border-radius:8px;pointer-events:auto}
+.pc-chip-badge.on{background:var(--red-alert);color:var(--text-primary)}
+.pc-chip-badge.off{background:var(--bg-elevated);color:var(--text-secondary)}
+
+.pc-spike-mk{position:absolute !important;z-index:50 !important;overflow:visible !important;pointer-events:none !important}
+.pc-spike-mk.is-open{z-index:80 !important}
+.pc-spike-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;padding:0;border:0;background:transparent;cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 2px 6px var(--bg-glass));transition:transform .16s ease}
+.pc-spike-btn:hover{transform:translate(-50%,-50%) scale(1.14)}
+.pc-spike-svg{display:block;overflow:visible}
+.pc-spike-pulse{position:absolute;left:50%;top:50%;width:34px;height:34px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--ring-col);opacity:0;pointer-events:none}
+.pc-spike-pulse.is-active{animation:pcSpikePulse 2s ease-out infinite}
+@keyframes pcSpikePulse{0%{width:26px;height:26px;opacity:.85}100%{width:54px;height:54px;opacity:0}}
+.pc-spike-card{display:none;position:absolute;min-width:240px;max-width:295px;padding:9px 11px;border-radius:7px;background:var(--bg-glass);border:1px solid color-mix(in srgb, var(--text-muted) 35%, transparent);border-left:3px solid var(--ring-col);box-shadow:0 12px 30px rgba(0,0,0,.78);color:var(--text-primary);font:500 11px/1.4 var(--font-ui);pointer-events:auto;white-space:nowrap;backdrop-filter:blur(8px);z-index:900}
+.pc-spike-card.is-open{display:block}
+.pc-spike-card-hd{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:10px;letter-spacing:0.05em}
+.pc-spike-kind{font-weight:800}
+.pc-spike-date{color:var(--text-secondary);font-family:var(--font-mono);margin-left:auto}
+.pc-spike-close{background:none;border:0;color:var(--text-secondary);font-size:14px;line-height:1;padding:0 2px;cursor:pointer}
+.pc-spike-close:hover{color:var(--text-primary)}
+.pc-spike-val{font:600 12px/1.3 var(--font-mono);color:var(--text-primary)}
+.pc-spike-val strong{color:var(--text-primary)}
+.pc-lbl-delta{color:var(--amber);font-weight:800;margin-left:4px}
+.pc-spike-meta{font-size:10px;color:var(--text-secondary);margin-top:3px;white-space:normal}
+.pc-spike-coord{font:500 10px/1.2 var(--font-mono);color:var(--text-muted);margin-top:3px}
+
+.pc-chip-badge.cloud{background:var(--text-muted);color:var(--text-primary)}
+.pc-chip-badge.warn{background:var(--amber);color:var(--bg-void)}
+
+.pc-smooth{image-rendering:auto}
+
+.pc-msg{background:var(--bg-glass);color:var(--text-primary);border:1px solid var(--text-muted);border-radius:6px;font:600 11px/1.4 var(--font-ui);padding:6px 10px;white-space:normal;max-width:260px;text-align:center;box-shadow:none}
+.pc-msg:before{display:none}
+
+.pc-ctl{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:11px;color:var(--text-secondary);margin:4px 0 6px}
+.pc-ctl label{display:flex;align-items:center;gap:5px;cursor:pointer}
+.pc-ctl input[type=range]{width:90px}
+.pc-ctl input[type=checkbox]{width:13px;height:13px;flex:none}
+
+.pc-ctl{display:block}
+.pc-ctl>label{display:flex;margin-bottom:4px}
+.pc-ctl .pc-ctl-row{display:flex;flex-wrap:wrap;gap:4px 12px}
+.pc-ctl .pc-ctl-row label{white-space:nowrap}
+#topbarAlertPopover .popover-body{max-height:68vh;overflow-y:auto}
+
+/* ---- Change Detection tab: flat, design-system tokens only (the heat-scale colours below belong to the heat-map picture itself) ---- */
+:root{--hm-green:#4f1b49;--hm-yellow:#e17f3e;--hm-red:#fff1d0}
+.hm-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 3px 0 6px;vertical-align:0}
+.hm-dot.g{background:var(--hm-green)}.hm-dot.y{background:var(--hm-yellow)}.hm-dot.r{background:var(--hm-red)}
+#changeWindow .cd-cs-title{letter-spacing:0.06em}
+.pc-kpis{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.pc-kpi{display:flex;flex-direction:column;gap:2px;padding:7px 9px;border-radius:6px;background:var(--bg-elevated);border:1px solid var(--border-mid)}
+.pc-kpi .l{font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted)}
+.pc-kpi strong{font:700 18px/1.1 var(--font-mono)}
+.pc-kpi .s{font-size:10px;color:var(--text-secondary)}
+.pc-peakchart{margin-bottom:8px}.pc-peakchart .pcb{cursor:pointer}.pc-peakchart .pcb:hover rect{opacity:.8}
+.pc-leg{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:10px;color:var(--text-secondary);margin:3px 0}
+.pc-leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.pc-leg i.fl{background:color-mix(in srgb, var(--amber) 50%, transparent);border:1px dashed var(--amber)}
+
+/* ---- "Night Heat Map & Spike Telemetry" panel ---- */
+#changeWindow .cd-alert-icon{display:none}
+.pc-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:2px 0 8px}
+.pc-head b{font-size:14px;color:var(--text-primary);margin-right:8px}
+.pc-sub{font-size:11px;color:var(--text-secondary)}
+.pc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+.pc-st{display:flex;flex-direction:column;gap:1px;padding:6px 8px;border-radius:6px;background:var(--bg-card);border:1px solid var(--border-mid);min-width:0}
+.pc-st .l{font:800 9px/1 var(--font-ui);letter-spacing: .04em;text-transform:uppercase;color:var(--text-muted)}
+.pc-st b{font:700 13px/1.2 var(--font-mono);font-variant-numeric:tabular-nums;color:var(--text-primary);white-space:nowrap}
+.pc-st .s{font:10px/1.2 var(--font-mono);color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-scale{margin:4px 0 8px}
+.pc-scale>i{display:block;height:7px;border-radius:4px;background:linear-gradient(90deg,#1a0a18 0%,var(--hm-green) 28%,var(--hm-yellow) 66%,var(--hm-red) 100%);border:1px solid rgba(148,163,184,0.22)}   /* heat-map colour scale */
+.pc-scale>div{display:flex;justify-content:space-between;gap:6px;margin-top:3px;font-size:10px;color:var(--text-secondary)}
+.pc-scale small{display:block;margin-top:2px;font-size:10px;color:var(--text-muted)}
+.pc-flag{padding:7px 10px;border-radius:6px;background:var(--amber-glow);border:1px solid color-mix(in srgb,var(--amber) 30%,transparent);font-size:11px;line-height:1.45;color:var(--text-secondary)}
+.pc-flag b{display:block;margin-bottom:2px;color:var(--amber)}
+.pc-flag details{margin-top:4px;color:var(--text-secondary)}
+.pc-flag summary{cursor:pointer;color:var(--amber);font-size:11px}
+.pc-cloudmsg{background:var(--bg-elevated);border-color:var(--border-mid);margin-bottom:8px}
+.pc-cloudmsg b{color:var(--text-primary)}
+.pc-cloudkey{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--text-secondary);margin-bottom:6px}
+.pc-cloudkey i{width:12px;height:12px;border-radius:3px;background:var(--text-primary);border:1px solid var(--border-mid);flex:none}
+.pc-src{font-size:11px;color:var(--text-secondary)}
+.pc-src summary{cursor:pointer;color:var(--blue-electric)}
+.pc-src .mono{font:10px/1.5 var(--font-mono);margin-top:4px;word-break:break-all;color:var(--text-muted)}
+/* controls: one block */
+.pc-ctl{display:grid !important;grid-template-columns:1fr;gap:8px;margin:6px 0 10px !important;padding:8px 10px;border-radius:6px;background:var(--bg-card);border:1px solid var(--border-mid)}
+.pc-ctl>label{display:grid !important;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin:0 !important;font-size:11px}
+.pc-ctl input[type=range]{width:100% !important}
+.pc-ctl .pc-ctl-row{display:flex;flex-wrap:wrap;gap:6px}
+.pc-ctl .pc-ctl-row label{padding:4px 10px;border-radius:4px;border:1px solid var(--border-mid);font-size:11px}
+.pc-ctl .pc-ctl-row label:has(input:checked){border-color:var(--blue-electric);color:var(--text-primary);background:var(--blue-glow)}
+.pc-ctl .pc-ctl-row input{display:none}
+
+/* timeline badges: red ▲N = new spike(s), ☁ = cloudy night (not used), ⚑ = flagged night, 0 = clear. Inside the chip's top-right corner they cannot be clipped by the scrolling chip row. */
+.temporal-date-chip .pc-chip-badge{top:3px;right:3px}
+#temporalDateChipsTrack{padding-top:2px}

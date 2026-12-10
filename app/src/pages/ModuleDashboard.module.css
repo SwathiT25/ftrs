@@ -1,0 +1,206 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  overflow-y: auto;
+}
+
+/* Overview row */
+.overviewRow {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.overviewCard {
+  flex: 1;
+  background: color-mix(in srgb, var(--mc) 6%, var(--bg-card));
+  border: 1px solid color-mix(in srgb, var(--mc) 20%, transparent);
+  border-radius: 4px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+}
+.overviewCard::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--mc);
+}
+.overviewIcon { font-size: 24px; flex-shrink: 0; }
+.overviewInfo { flex: 1; }
+.overviewName {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  margin-bottom: 3px;
+}
+.overviewTagline {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.overviewBadge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 4px 10px;
+  border-radius: 3px;
+  border: 1px solid;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  flex-shrink: 0;
+}
+.statCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border-dim);
+  border-radius: 4px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.statValue {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+}
+.statLabel {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Body grid */
+.bodyGrid {
+  display: grid;
+  grid-template-columns: 220px 1fr 220px;
+  grid-template-rows: auto auto;
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+}
+
+.panelCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border-dim);
+  border-radius: 4px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+.panelCardWide {
+  grid-column: 2;
+}
+.panelTitle {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-dim);
+  flex-shrink: 0;
+}
+.panelIcon { font-size: 11px; }
+
+/* Data sources */
+.sourcesList { display: flex; flex-direction: column; gap: 8px; }
+.sourceItem {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 8px;
+  background: var(--bg-surface);
+  border-radius: 3px;
+}
+.sourceLabel { flex: 1; font-size: 12px; color: var(--text-secondary); }
+.sourceStatus {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* Features */
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 6px;
+  overflow-y: auto;
+}
+.featureChip {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 7px 10px;
+  background: color-mix(in srgb, var(--mg) 40%, transparent);
+  border: 1px solid color-mix(in srgb, var(--mc) 15%, transparent);
+  border-radius: 3px;
+}
+.featureCheck { font-size: 10px; flex-shrink: 0; margin-top: 1px; }
+.featureText { font-size: 11px; color: var(--text-secondary); line-height: 1.4; }
+
+/* Bar chart */
+.barChart { display: flex; flex-direction: column; gap: 5px; overflow-y: auto; }
+.barRow { display: flex; align-items: center; gap: 7px; }
+.barLabel {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-dim);
+  width: 36px;
+  flex-shrink: 0;
+}
+.barTrack {
+  flex: 1;
+  height: 12px;
+  background: var(--bg-surface);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.barFill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.6s var(--ease);
+}
+.barVal {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-muted);
+  width: 36px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* Pipeline */
+.pipelineList { display: flex; flex-direction: column; gap: 10px; }
+.pipelineItem { display: flex; flex-direction: column; gap: 4px; }
+.pipelineTop { display: flex; justify-content: space-between; align-items: center; }
+.pipelineLabel { font-size: 11px; color: var(--text-secondary); }
+.pipelinePct {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+}

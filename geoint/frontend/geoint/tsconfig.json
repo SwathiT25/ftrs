@@ -1,0 +1,22 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ],
+      "@app/*": [
+        "./src/*"
+      ],
+      "@customer/active": [
+        "./src/modules/no-customer.ts"
+      ]
+    }
+  },
+  "include": [
+    "src",
+    "../fortress/src"
+  ],
+  "references": []
+}

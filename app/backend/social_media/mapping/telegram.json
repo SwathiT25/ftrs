@@ -1,0 +1,163 @@
+{
+  "platform": "telegram",
+  "source_format": "nested",
+  "id_strategy": {
+    "type": "field",
+    "field": "message_id"
+  },
+  "field_map": {
+    "platform": {
+      "source": null,
+      "default": "telegram"
+    },
+    "post_id": {
+      "source": "message_id",
+      "type": "string",
+      "default": ""
+    },
+    "post_url": {
+      "source": "telegram_post_url",
+      "type": "string",
+      "default": ""
+    },
+    "author_username": {
+      "source": "channel",
+      "type": "string",
+      "default": ""
+    },
+    "author_display_name": {
+      "source": "channel",
+      "type": "string",
+      "default": ""
+    },
+    "author_profile_url": {
+      "source": null,
+      "type": "string",
+      "default": ""
+    },
+    "author_is_verified": {
+      "source": null,
+      "type": "bool",
+      "default": false
+    },
+    "page_name": {
+      "source": "channel",
+      "type": "string",
+      "default": ""
+    },
+    "page_url": {
+      "source": null,
+      "type": "string",
+      "default": ""
+    },
+    "title": {
+      "source": null,
+      "type": "string",
+      "default": ""
+    },
+    "text": {
+      "source": "text",
+      "type": "string",
+      "default": ""
+    },
+    "language": {
+      "source": "language",
+      "type": "string",
+      "default": ""
+    },
+    "hashtags": {
+      "source": "text",
+      "type": "hashtags_from_text",
+      "default": [],
+      "pattern": "#\\w+"
+    },
+    "external_links": {
+      "source": "urls",
+      "type": "list",
+      "default": []
+    },
+    "keyword_used": {
+      "source": null,
+      "type": "string",
+      "default": ""
+    },
+    "image_urls": {
+      "source": "media.image_post_url",
+      "type": "list_from_scalar",
+      "default": [],
+      "caution": "In current Telegram scraper output this field holds the t.me post permalink (identical to telegram_post_url), not a direct CDN/asset URL. Treat as an 'attached, view at this link' signal, not a hotlinkable media URL."
+    },
+    "video_urls": {
+      "source": "media.video_post_url",
+      "type": "list_from_scalar",
+      "default": [],
+      "caution": "In current Telegram scraper output this field holds the t.me post permalink (identical to telegram_post_url), not a direct CDN/asset URL. Treat as an 'attached, view at this link' signal, not a hotlinkable media URL."
+    },
+    "likes": {
+      "source": null,
+      "type": "int",
+      "default": 0
+    },
+    "comments": {
+      "source": null,
+      "type": "int",
+      "default": 0
+    },
+    "shares": {
+      "source": "forwards",
+      "type": "int",
+      "default": 0
+    },
+    "views": {
+      "source": "views",
+      "type": "int",
+      "default": 0
+    },
+    "reactions": {
+      "source": null,
+      "type": "int",
+      "default": 0
+    },
+    "published_at": {
+      "source": "created_at_utc",
+      "type": "datetime",
+      "default": null,
+      "format": "iso8601"
+    },
+    "collected_at": {
+      "source": "scraped_at",
+      "type": "datetime",
+      "default": null,
+      "format": "iso8601"
+    },
+    "category": {
+      "source": null,
+      "type": "string",
+      "default": ""
+    },
+    "relevance_score": {
+      "source": null,
+      "type": "float",
+      "default": null
+    },
+    "raw": {
+      "source": "__whole_record"
+    }
+  },
+  "platform_metadata": {
+    "description": "Extra platform-specific fields that have no home in the unified schema. Preserved verbatim for downstream use.",
+    "fields": {
+      "content_language_confidence": "content_language_confidence",
+      "display_time": "display_time",
+      "created_at_ist": "created_at_ist",
+      "media": "media",
+      "aggression_detected": "aggression_detected",
+      "aggression_score": "aggression_score",
+      "violence_score": "violence_score",
+      "credibility_score": "credibility_score",
+      "entities": "entities"
+    }
+  },
+  "content_type_notes": "content_type is hardcoded to 'message' — the Telegram scraper does not emit a per-record type field (every record is a channel post/message).",
+  "data_quality_notes": "post_id (message_id) is an integer in raw output and must be cast to string. likes and comments are always null — Telegram does not expose a public reaction/comment count on channel messages. author_profile_url and author_is_verified are always null — not captured by this scraper. keyword_used is always null — Telegram channels are scraped by channel, not by search keyword. hashtags has no dedicated source field; it is extracted via regex (#\\w+) from the text field. image_urls/video_urls are sourced from media.image_post_url / media.video_post_url, but in current scraper output these are identical to telegram_post_url (the post's own permalink) rather than direct CDN asset URLs — treat as an 'attached, view at this link' signal, not a hotlinkable media URL (see per-field 'caution' note in field_map). aggression_score, violence_score, and credibility_score are always null in the current sample, even on records where aggression_detected is true — those scorers are not yet wired into this scraper. entities is always [] in the current sample."
+}

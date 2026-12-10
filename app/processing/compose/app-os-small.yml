@@ -1,0 +1,7 @@
+# Overlay for collectors/deploy/server/preproc.yml on the shared GPU server (about 6 GB RAM free): OpenSearch with a 2 GB heap; 5 GB container limit (4 GB was OOM-killed once ~600k vectors were in the k-NN graphs).
+#   docker compose -p fc-preproc -f collectors/deploy/server/preproc.yml -f processing/compose/app-os-small.yml up -d app-os
+services:
+  app-os:
+    mem_limit: 5g
+    environment:
+      OPENSEARCH_JAVA_OPTS: -Xms2g -Xmx2g

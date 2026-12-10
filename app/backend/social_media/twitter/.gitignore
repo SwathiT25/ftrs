@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+data/raw_json/*.json
+logs/*.log
+data/tweets.db
+data/tweets.xlsx
+data/tweets.json
+scheduler.pid
+
+data/profiles.json
+data/profiles.xlsx
+data/batch_state.json

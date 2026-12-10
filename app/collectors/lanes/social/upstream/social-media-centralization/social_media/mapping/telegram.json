@@ -1,0 +1,163 @@
+{
+  "platform": "telegram",
+  "field_map": {
+    "post_id": {
+      "source": "message_id",
+      "type": "string",
+      "note": "Telethon message integer id, cast to str in normalize()"
+    },
+    "content_type": {
+      "source": null,
+      "default": "message",
+      "note": "Hardcoded in normalize() — all Telegram records are channel messages"
+    },
+    "author_id": {
+      "source": "channel",
+      "type": "string",
+      "note": "Channel handle used as author identifier (no user-level sender in channel posts)"
+    },
+    "author_name": {
+      "source": "channel",
+      "type": "string",
+      "note": "Same channel handle — Telegram channel posts have no individual author name"
+    },
+    "author_url": {
+      "source": null,
+      "default": null,
+      "note": "Always null — scraper does not construct a t.me/<channel> profile URL"
+    },
+    "is_author_verified": {
+      "source": null,
+      "default": null,
+      "note": "Always null — Telegram API does not expose a verified flag for channels"
+    },
+    "platform_channel": {
+      "source": "channel",
+      "type": "string",
+      "note": "Channel handle, e.g. 'OSINTdefender'"
+    },
+    "text": {
+      "source": "text",
+      "type": "string",
+      "note": "Raw message text including markdown/entity markup"
+    },
+    "language": {
+      "source": "language",
+      "type": "string",
+      "note": "ISO 639-1 language code detected by langdetect, or 'unknown'"
+    },
+    "created_at_utc": {
+      "source": "created_at_utc",
+      "type": "datetime",
+      "format": "iso8601",
+      "note": "Message timestamp from Telethon, normalised to UTC ISO-8601"
+    },
+    "posted_at": {
+      "source": "posted_at",
+      "type": "datetime",
+      "format": "iso8601",
+      "note": "Alias of created_at_utc written by telegram_pipeline.py for DB column posted_at"
+    },
+    "scraped_at": {
+      "source": "scraped_at",
+      "type": "datetime",
+      "format": "iso8601",
+      "note": "Wall-clock UTC time at which the scraper collected this message"
+    },
+    "display_time": {
+      "source": "display_time",
+      "type": "string",
+      "note": "Human-readable UTC timestamp string, e.g. '2026-08-06 04:31:04 UTC'"
+    },
+    "post_url": {
+      "source": "telegram_post_url",
+      "type": "string",
+      "note": "Canonical deep-link to the message: https://t.me/<channel>/<message_id>"
+    },
+    "views_count": {
+      "source": "views",
+      "type": "int",
+      "note": "Telegram channel post view counter (null for group messages)"
+    },
+    "shares_count": {
+      "source": "forwards",
+      "type": "int",
+      "note": "Number of times this message was forwarded to other chats"
+    },
+    "likes": {
+      "source": null,
+      "default": null,
+      "note": "Always null — Telegram channel posts have no like/reaction count in the scraper"
+    },
+    "comments_count": {
+      "source": null,
+      "default": null,
+      "note": "Always null — comment thread counts are not collected by the scraper"
+    },
+    "media_link": {
+      "source": "media_link",
+      "type": "string",
+      "note": "Flat URL of the attached media (photo or document deep-link). Populated in normalize() via _telegram_media() fallback to this field when the old nested media keys (image_post_url etc.) are absent — which is always the case for the new telegram_pipeline.py output format."
+    },
+    "media": {
+      "source": "media",
+      "type": "object",
+      "note": "Raw media dict from scraper: {type: 'photo'|'document', url: '...'} or {}. The nested keys (image_post_url, video_post_url, audio_post_url, document_post_url) used by the old _telegram_media() helper do NOT appear in this format — media_link (above) is the canonical source for the DB column."
+    },
+    "external_link": {
+      "source": "external_link",
+      "type": "string",
+      "note": "First non-t.me URL found in the message text, or null. Stored as a flat string. In normalize(), ext_links falls back to [record['external_link']] when the legacy 'urls' list is empty, so this field IS written to the external_link DB column."
+    },
+    "urls": {
+      "source": "urls",
+      "type": "list",
+      "note": "Legacy list of non-t.me URLs extracted from text. Always [] in the new telegram_pipeline.py output because the scraper now stores only the first URL in 'external_link'. Kept for backward compatibility."
+    },
+    "channel_id": {
+      "source": "channel_id",
+      "type": "string",
+      "note": "Telegram numeric channel/chat id as string, e.g. '1633659700'. Used as channel_id in telegram_posts and as part of the (channel_id, message_id) dedup key."
+    },
+    "channel_name": {
+      "source": "channel_name",
+      "type": "string",
+      "note": "Channel handle string (same as 'channel'), e.g. 'OSINTdefender'. Redundant with channel but kept for clarity in platform_metadata."
+    },
+    "content_language_confidence": {
+      "source": "content_language_confidence",
+      "type": "float",
+      "note": "langdetect confidence score [0.0, 1.0] for the detected language. Stored in platform_metadata only."
+    },
+    "hashtags": {
+      "source": "text",
+      "type": "list",
+      "note": "Extracted in normalize() via _telegram_hashtags(text) — regex #(\\w+) over the message text. Not a raw field in the record."
+    },
+    "aggression_detected": {
+      "source": "aggression_detected",
+      "default": null,
+      "note": "Always null in the new telegram_pipeline.py format — aggression detection was removed from the pipeline. Present in schema for backward compatibility with old output files."
+    },
+    "aggression_score": {
+      "source": "aggression_score",
+      "default": null,
+      "note": "Always null in the new format — see aggression_detected note."
+    },
+    "violence_score": {
+      "source": "violence_score",
+      "default": null,
+      "note": "Always null in the new format."
+    },
+    "credibility_score": {
+      "source": "credibility_score",
+      "default": null,
+      "note": "Always null in the new format."
+    },
+    "entities": {
+      "source": "entities",
+      "default": null,
+      "note": "Always null in the new format — entity extraction was removed from the pipeline."
+    }
+  }
+}

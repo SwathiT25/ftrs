@@ -1,0 +1,4 @@
+# Build context of social-live/Dockerfile is the whole live tree (~33 GB: images, browser profiles, logs).
+# The image only needs its requirements files, so send nothing else (BuildKit reads <Dockerfile>.dockerignore).
+**
+!**/requirements*.txt

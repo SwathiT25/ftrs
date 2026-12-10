@@ -1,0 +1,8 @@
+# Collected data (large, regenerated at runtime)
+data/*.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

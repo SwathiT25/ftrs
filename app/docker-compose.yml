@@ -1,0 +1,149 @@
+services:
+  phoenix:
+    image: arizephoenix/phoenix:latest
+    container_name: fotress-snsf-phoenix
+
+    environment:
+      - PHOENIX_WORKING_DIR=/mnt/data
+      - PHOENIX_ALLOW_EXTERNAL_RESOURCES=false
+      - TZ=Asia/Kolkata
+
+    ports:
+      # Phoenix UI + OTLP HTTP
+      - "6018:6006"
+
+      # OTLP gRPC
+      - "4317:4317"
+
+    volumes:
+      - phoenix-data:/mnt/data
+
+    restart: unless-stopped
+
+    networks:
+      - social-media-net
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:6006/', timeout=3)"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  backend:
+    build:
+      context: ./backend
+      args:
+        GITHUB_USER: ${GITHUB_USER}
+        GITHUB_TOKEN: ${GITHUB_TOKEN}
+
+    container_name: social-media-backend
+
+    env_file:
+      - ./backend/.env
+
+    environment:
+      TZ: Asia/Kolkata
+
+      PHOENIX_ENABLED: "true"
+      PHOENIX_ENDPOINT: http://phoenix:6006/v1/traces
+      PHOENIX_PROJECT_NAME: fortress-media-rag
+
+      OTEL_SERVICE_NAME: fortress-media-backend
+
+      RAG_TRACE: "true"
+      RAG_TRACE_ENDPOINT: http://phoenix:6006/v1/traces
+
+      # yukta_bootstrap._candidate_paths() checks this before YUKTA_ROOT.
+      # backend/Dockerfile clones and installs yukta at /opt/yukta-forked-1;
+      # YUKTA_ROOT is set here too because backend/.env carries another
+      # machine's path for it.
+      PYTHONPATH: /opt/yukta-forked-1
+      YUKTA_ROOT: /opt/yukta-forked-1
+
+      # Satellite Imagery single sign-on:
+      # SNSF accepts GeoInt's sign-in callback only from this address. Taken from the root .env's
+      # VITE_SATELLITE_IMAGERY_URL (the address the page frames) unless backend/.env sets it explicitly.
+      # Empty -> /api/auth/sso/* answer 404 and GeoInt shows its own login page.
+      SNSF_SSO_GEOINT_URL: ${SNSF_SSO_GEOINT_URL:-${VITE_SATELLITE_IMAGERY_URL:-}}
+
+    ports:
+      - "8300:8300"
+
+    volumes:
+      - ./backend/data:/app/data
+      # social_media/ (the platforms' scraper config read by socialmon_backend) lives in backend/, so it is built into
+      # the image at /app/social_media -- no mount needed. Settings saved from the UI stay in the running container.
+
+    restart: unless-stopped
+
+    networks:
+      - social-media-net
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8300/health')\" || exit 1"
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+    depends_on:
+      phoenix:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+
+    container_name: social-media-frontend
+
+    ports:
+      - "8301:80"
+
+    environment:
+      TZ: Asia/Kolkata
+
+    # Persist Nginx access/error logs on the host.
+    # nginx.conf should continue logging to stdout/stderr as well.
+    volumes:
+      - ./logs/nginx:/var/log/nginx
+
+    restart: unless-stopped
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    networks:
+      - social-media-net
+
+
+# Reuse the existing SNSF Docker network.
+# This prevents Docker subnet conflicts with the existing
+# 10.92.0.0/24 network.
+networks:
+  social-media-net:
+    driver: bridge
+    ipam:
+      config:
+        # Moved off 10.92.0.0/24 -- an inactive leftover network from a
+        # previous compose project (recent_fotress_snsf_social-media-net)
+        # already holds that subnet on this host and docker refuses to
+        # allocate an overlapping pool.
+        - subnet: 10.93.0.0/24
+
+# Reuse the existing Phoenix persistent volume.
+# Existing volume:
+#   fotress_snsf_phoenix-data
+volumes:
+  phoenix-data:
+    external: true
+    # Set PHOENIX_VOLUME_NAME in the root .env when this host's volume has another name.
+    name: ${PHOENIX_VOLUME_NAME:-fotress_snsf_phoenix-data}

@@ -1,0 +1,11 @@
+backend/rag_pipeline_updated/india_router.py whitespace=cr-at-eol
+backend/rag_pipeline_updated/reasoning.py whitespace=cr-at-eol
+backend/rag_pipeline_updated/specialist_reasoning.py whitespace=cr-at-eol
+
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.zip binary
+*.gz binary
+*.sqlite binary

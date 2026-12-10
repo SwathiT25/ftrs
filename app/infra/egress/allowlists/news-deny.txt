@@ -1,0 +1,3 @@
+# News lane blocklist (Squid dstdomain; a leading dot also blocks subdomains). Operator-maintained:
+# add domains security wants blocked (malware, adult, known-hostile). Reviewed with the weekly news egress report.
+.example-blocked.invalid

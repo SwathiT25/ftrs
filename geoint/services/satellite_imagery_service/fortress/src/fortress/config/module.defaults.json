@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "fortress_sicd",
+  "branding": {
+    "app_name": "GeoInt",
+    "logo": null,
+    "favicon": null,
+    "accent": "#0ea5e9"
+  },
+  "terminology": {
+    "location": "Sector",
+    "alert": "Alert",
+    "watchstander": "User"
+  },
+  "features": {
+    "assistant": true,
+    "trend_analysis": true,
+    "timeline": true,
+    "alerts_email": true,
+    "live_planet_ingestion": true,
+    "stitching": true,
+    "gis_workstation": true
+  },
+  "assistant": {
+    "region_aliases": {
+      "eastern ladakh": {
+        "min_lat": 32.0,
+        "max_lat": 36.5,
+        "min_lon": 76.0,
+        "max_lon": 81.5
+      },
+      "ladakh": {
+        "min_lat": 32.0,
+        "max_lat": 36.5,
+        "min_lon": 75.0,
+        "max_lon": 81.5
+      },
+      "bhutan border regions": {
+        "min_lat": 26.0,
+        "max_lat": 30.5,
+        "min_lon": 88.0,
+        "max_lon": 92.5
+      },
+      "bhutan": {
+        "min_lat": 26.0,
+        "max_lat": 30.5,
+        "min_lon": 88.0,
+        "max_lon": 92.5
+      }
+    }
+  }
+}

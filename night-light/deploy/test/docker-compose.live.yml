@@ -1,0 +1,88 @@
+# LIVE-VIEW test stack: the real NAS is mounted READ-ONLY, so the UI shows the live data but nothing can write to it.
+# data/ and outputs/ are a private copy (a snapshot of the small working data, incl. the database); the big folders are the live ones, read-only (same layout as docker-compose.split.yml).
+# The hand-off folder is private too (HANDOFF_DIR=/handoff), because the read-only NAS cannot hold it.
+#   cd deploy/test
+#   docker compose -p nightlight-test --env-file live.env -f docker-compose.live.yml up -d
+#   open http://<server>:8302          stop: ... down
+# The crawler holds the NASA credentials (live.crawler.env, git-ignored) but starts DISABLED, and the NAS is read-only for it: nothing is downloaded or changed.
+name: nightlight-test
+
+x-user: &user
+  user: "${APP_UID:-1002}:${APP_GID:-1003}"
+x-env: &env
+  DATA_DIR: /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data
+  HANDOFF_DIR: /handoff
+x-nas-ro: &nas_ro /mnt/satellite_nets_2:/mnt/satellite_nets_2:ro
+x-handoff: &handoff ${LIVE}/handoff:/handoff
+
+services:
+  crawler:
+    <<: *user
+    image: nightlight-test-crawler:test
+    container_name: nightlight-test-crawler
+    env_file: [./live.crawler.env]
+    environment: { <<: *env, CRAWLER_ENABLED: "0", CRAWLER_POLL_S: "10" }
+    volumes: [*nas_ro, *handoff]
+    mem_limit: 1g
+    cpus: 1
+
+  preprocessing:
+    <<: *user
+    image: nightlight-test-preprocessing:test
+    container_name: nightlight-test-preprocessing
+    environment: { <<: *env, PREPROC_ENABLED: "0", PREPROC_POLL_S: "10" }
+    volumes: [*nas_ro, *handoff]
+    mem_limit: 1g
+    cpus: 1
+
+  backend:
+    <<: *user
+    image: nightlight-test-backend:test
+    container_name: nightlight-test-backend
+    expose: ["8099"]
+    environment:
+      <<: *env
+      JPSS_STORE: fotress
+      JPSS_NIGHTLIGHT_ROOT: /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Geoint_Night_Light
+      JPSS_NO_SCHEDULER: "1"
+      JPSS_TILE_SERVER: http://host.docker.internal:8091
+      BACKEND_BRIDGE_POLL_S: "10"
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes:
+      - *nas_ro
+      - *handoff
+      - ${LIVE}/data:/home/keerthana/thrisha/NightLight_Live/data
+      - ${LIVE}/outputs:/home/keerthana/thrisha/NightLight_Live/outputs
+      - ../../backend/docs:/home/keerthana/thrisha/NightLight_Live/docs:ro
+      - { type: bind, read_only: true, source: "${NAS}/data/economic_boom",    target: /home/keerthana/thrisha/NightLight_Live/data/economic_boom }
+      - { type: bind, read_only: true, source: "${NAS}/data/change_pixel",     target: /home/keerthana/thrisha/NightLight_Live/data/change_pixel }
+      - { type: bind, read_only: true, source: "${NAS}/data/patterns",         target: /home/keerthana/thrisha/NightLight_Live/data/patterns }
+      - { type: bind, read_only: true, source: "${NAS}/data/reference",        target: /home/keerthana/thrisha/NightLight_Live/data/reference }
+      - { type: bind, read_only: true, source: "${NAS}/outputs/economic_boom", target: /home/keerthana/thrisha/NightLight_Live/outputs/economic_boom }
+      - { type: bind, read_only: true, source: "${NAS}/outputs/region_raw",    target: /home/keerthana/thrisha/NightLight_Live/outputs/region_raw }
+      - { type: bind, read_only: true, source: "${NAS}/raw/nightly",           target: /home/keerthana/thrisha/NightLight_Live/outputs/nightly }
+      - { type: bind, read_only: true, source: "${NAS}/raw/composites",        target: /home/keerthana/thrisha/NightLight_Live/outputs/composites }
+      - { type: bind, read_only: true, source: "${NAS}/raw/pngs_raw",          target: /home/keerthana/thrisha/NightLight_Live/outputs/pngs_raw }
+      - { type: bind, read_only: true, source: "${NAS}/raw/pngs_raw_full",     target: /home/keerthana/thrisha/NightLight_Live/outputs/pngs_raw_full }
+    mem_limit: 6g
+    cpus: 4
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8099/health"]
+      interval: 15s
+      timeout: 10s
+      start_period: 60s
+      retries: 3
+
+  frontend:
+    image: nightlight-test-frontend:test
+    container_name: nightlight-test-frontend
+    ports: ["${TEST_PORT:-8302}:8099"]
+    depends_on: { backend: { condition: service_healthy } }
+    mem_limit: 256m
+    cpus: 1
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${TEST_SUBNET:-10.231.0.0/24}

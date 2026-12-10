@@ -1,0 +1,106 @@
+{
+  "next_keyword_index": 0,
+  "batch_number": 1,
+  "cycles": [
+    {
+      "pipelineRunId": "692f311f-afc8-4dca-b46c-bcfe68a3700f",
+      "startedAt": "2026-11-30T17:32:31.533277+00:00",
+      "completedAt": "2026-11-30T17:35:58.962809+00:00",
+      "status": "COMPLETED",
+      "totalKeywords": 3,
+      "keywordsAttempted": 3,
+      "totalBatches": 1,
+      "failedBatches": 0,
+      "recordsReturned": 73,
+      "newRecordsSaved": 0,
+      "batches": [
+        {
+          "batchNumber": 1,
+          "keywords": [
+            "indian defence",
+            "south china sea",
+            "indo pacific"
+          ],
+          "status": "ARTICLES_COLLECTED",
+          "actorRuns": [
+            {
+              "actorRunId": "bjU2OZK5jUf2kP7wW",
+              "datasetId": "UCz85wvE6bUqRMl1e",
+              "status": "SUCCEEDED",
+              "startedAt": "2026-11-30 17:32:31.908000+00:00",
+              "finishedAt": "2026-11-30 17:35:49.542000+00:00",
+              "keywords": [
+                "indian defence",
+                "south china sea",
+                "indo pacific"
+              ],
+              "recordsReturned": 73
+            }
+          ],
+          "recordsReturned": 73,
+          "newRecordsSaved": 0,
+          "monthlyTotal": 93,
+          "unassignedRecords": 0,
+          "output": {
+            "masterFile": "output\\2026-11\\wechat_articles.json",
+            "batchFile": "output\\2026-11\\by_batch\\batch_0001_bjU2OZK5jUf2kP7wW.json",
+            "recordsReturned": 73,
+            "newRecords": 0,
+            "monthlyTotal": 93,
+            "unassignedRecords": 0
+          },
+          "error": null,
+          "nextKeywordIndex": 0,
+          "timestamp": "2026-11-30T17:35:58.920607+00:00"
+        }
+      ],
+      "nextKeywordIndex": 0
+    }
+  ],
+  "errors": [],
+  "keyword_checkpoints": [
+    {
+      "batchNumber": 1,
+      "keywords": [
+        "indian defence",
+        "south china sea",
+        "indo pacific"
+      ],
+      "status": "ARTICLES_COLLECTED",
+      "actorRuns": [
+        {
+          "actorRunId": "bjU2OZK5jUf2kP7wW",
+          "datasetId": "UCz85wvE6bUqRMl1e",
+          "status": "SUCCEEDED",
+          "startedAt": "2026-11-30 17:32:31.908000+00:00",
+          "finishedAt": "2026-11-30 17:35:49.542000+00:00",
+          "keywords": [
+            "indian defence",
+            "south china sea",
+            "indo pacific"
+          ],
+          "recordsReturned": 73
+        }
+      ],
+      "recordsReturned": 73,
+      "newRecordsSaved": 0,
+      "monthlyTotal": 93,
+      "unassignedRecords": 0,
+      "output": {
+        "masterFile": "output\\2026-11\\wechat_articles.json",
+        "batchFile": "output\\2026-11\\by_batch\\batch_0001_bjU2OZK5jUf2kP7wW.json",
+        "recordsReturned": 73,
+        "newRecords": 0,
+        "monthlyTotal": 93,
+        "unassignedRecords": 0
+      },
+      "error": null,
+      "nextKeywordIndex": 0,
+      "timestamp": "2026-11-30T17:35:58.920607+00:00"
+    }
+  ],
+  "lastBatchAt": "2026-11-30T17:35:58.920578+00:00",
+  "lastBatchStatus": "ARTICLES_COLLECTED",
+  "lastCycleAt": "2026-11-30T17:35:58.962853+00:00",
+  "lastCycleStatus": "COMPLETED"
+}

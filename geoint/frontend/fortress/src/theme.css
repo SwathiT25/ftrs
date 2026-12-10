@@ -1,0 +1,100 @@
+/*
+ * Fortress theme — the palette from color.md ("Fortress SNSF design system"), mapped onto the shell's shadcn tokens
+ * so every shell/customer component repaints with no per-component change. Bundled only for VITE_CUSTOMER=fortress.
+ * The default blue accent follows color.md; the user-selectable accent schemes (data-theme) still win when chosen.
+ */
+/* The JPSS night-light app's two typefaces, bundled with the app (no request to a font service): Inter for the interface, JetBrains Mono for code and numbers. */
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+/* Unlayered on purpose: wins over the shell's @layer base tokens regardless of stylesheet load order. */
+:root {
+  --background: 210.0 40.0% 98.0%; /* #f8fafc */
+  --foreground: 222.2 47.4% 11.2%; /* #0f172a */
+  --card: 0.0 0.0% 100.0%; /* #ffffff */
+  --card-foreground: 222.2 47.4% 11.2%; /* #0f172a */
+  --popover: 0.0 0.0% 100.0%; /* #ffffff */
+  --popover-foreground: 222.2 47.4% 11.2%; /* #0f172a */
+  --primary-foreground: 0.0 0.0% 100.0%; /* #ffffff */
+  --secondary: 210.0 40.0% 96.1%; /* #f1f5f9 */
+  --secondary-foreground: 215.3 25.0% 26.7%; /* #334155 */
+  --muted: 210.0 40.0% 96.1%; /* #f1f5f9 */
+  --muted-foreground: 215.4 16.3% 46.9%; /* #64748b */
+  --accent: 210.0 40.0% 96.1%; /* #f1f5f9 */
+  --accent-foreground: 222.2 47.4% 11.2%; /* #0f172a */
+  --destructive: 0.0 72.2% 50.6%; /* #dc2626 */
+  --destructive-foreground: 0.0 0.0% 100.0%; /* #ffffff */
+  --border: 214.3 31.8% 91.4%; /* #e2e8f0 */
+  --input: 212.7 26.8% 83.9%; /* #cbd5e1 */
+  --radius: 0.5rem;
+  --state-success: 160 94% 30%; --state-danger: 0 72% 51%; --state-warning: 32 95% 44%; --state-info: 189 94% 37%;
+  --amber: #d97706; --amber-dim: #b45309; --blue-electric: #2563eb; --cyan: #0891b2; --green-ok: #059669; --red-alert: #dc2626; --purple: #7c3aed; --orange: #ea580c;
+  --amber-glow: rgba(217,119,6,.12); --blue-glow: rgba(37,99,235,.12); --cyan-glow: rgba(8,145,178,.12); --green-glow: rgba(5,150,105,.12); --red-glow: rgba(220,38,38,.12);
+  --border-glow: #94a3b8; --border-accent: #3b82f6; --text-dim: #94a3b8;
+  --bg-glass: rgba(255,255,255,.92);
+  --card-shadow: 0 2px 10px rgba(15,23,42,.04), 0 1px 3px rgba(15,23,42,.06); --panel-shadow: 0 10px 25px rgba(15,23,42,.07); --glow-shadow: 0 0 20px rgba(37,99,235,.1);
+}
+:root:not([data-theme]) {
+  --primary: 221.2 83.2% 53.3%; /* #2563eb */
+  --ring: 221.2 83.2% 53.3%;
+}
+.dark {
+  --background: 231.4 53.8% 5.1%; /* #060814 */
+  --foreground: 240.0 25.9% 94.7%; /* #EEEEF5 */
+  --card: 227.3 62.3% 10.4%; /* #0A112B */
+  --card-foreground: 240.0 25.9% 94.7%; /* #EEEEF5 */
+  --popover: 218.7 50.8% 12.0%; /* #0F1A2E */
+  --popover-foreground: 240.0 25.9% 94.7%; /* #EEEEF5 */
+  --primary-foreground: 0.0 0.0% 100.0%; /* #ffffff */
+  --secondary: 218.7 50.8% 12.0%; /* #0F1A2E */
+  --secondary-foreground: 225.7 30.9% 73.3%; /* #A6B0D0 */
+  --muted: 218.7 50.8% 12.0%; /* #0F1A2E */
+  --muted-foreground: 229.4 47.3% 67.3%; /* #8492D3 */
+  --accent: 220.0 45.0% 15.7%; /* #16223A */
+  --accent-foreground: 240.0 25.9% 94.7%; /* #EEEEF5 */
+  --destructive: 0.0 84.2% 60.2%; /* #ef4444 */
+  --destructive-foreground: 0.0 0.0% 100.0%; /* #ffffff */
+  --border: 213.5 45.3% 18.6%; /* #1a2d45 */
+  --input: 214.4 47.4% 22.4%; /* #1e3554 */
+  --state-success: 160 84% 39%; --state-danger: 0 84% 60%; --state-warning: 38 92% 50%; --state-info: 189 94% 43%;
+  --amber: #f59e0b; --amber-dim: #92610a; --blue-electric: #3b82f6; --cyan: #06b6d4; --green-ok: #10b981; --red-alert: #ef4444; --purple: #8b5cf6; --orange: #f97316;
+  --amber-glow: rgba(245,158,11,.12); --blue-glow: rgba(59,130,246,.12); --cyan-glow: rgba(6,182,212,.12); --green-glow: rgba(16,185,129,.12); --red-glow: rgba(239,68,68,.12);
+  --border-glow: #2a4a6a; --border-accent: #1e4a7a; --text-dim: #2E3979;
+  --bg-glass: rgba(10,17,43,.92);
+  --card-shadow: 0 4px 14px rgba(0,0,0,.4); --panel-shadow: 0 10px 30px rgba(0,0,0,.5); --glow-shadow: 0 0 20px rgba(59,130,246,.2);
+}
+.dark:not([data-theme]) {
+  /* Light blue links and dark button text meet contrast requirements on the dark palette. */
+  --primary: 213.1 93.9% 67.8%; /* #60a5fa */
+  --primary-foreground: 222.2 47.4% 11.2%; /* #0f172a */
+  --ring: 213.1 93.9% 67.8%;
+}
+body { font-family: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif; font-size: 13px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+code, kbd, samp, pre, .font-mono { font-family: 'JetBrains Mono Variable', 'JetBrains Mono', 'Courier New', monospace; }
+
+/* Mosaic time slider (maplibre-gl-time-slider): its own --ts-* palette follows the Fortress tokens in both modes. */
+html:root .maplibregl-time-slider-dock,
+html:root .maplibregl-time-slider-dock.ts-theme-light,
+html:root .maplibregl-time-slider-dock.ts-theme-dark {
+  --ts-bg: hsl(var(--card));
+  --ts-shadow: rgba(15, 23, 42, 0.18);
+  --ts-fg: hsl(var(--foreground));
+  --ts-fg-strong: hsl(var(--foreground));
+  --ts-fg-muted: hsl(var(--muted-foreground));
+  --ts-fg-subtle: hsl(var(--muted-foreground));
+  --ts-border: hsl(var(--border));
+  --ts-tick: hsl(var(--muted-foreground));
+  --ts-marker: var(--amber);
+  --ts-display-bg: hsl(var(--muted));
+  --ts-btn-bg: hsl(var(--secondary));
+  --ts-btn-border: hsl(var(--input));
+  --ts-btn-hover-bg: hsl(var(--accent));
+  --ts-btn-hover-border: var(--border-glow);
+  --ts-input-bg: hsl(var(--background));
+  --ts-input-border: hsl(var(--input));
+  --ts-accent: var(--blue-electric);
+  --ts-accent-hover: hsl(var(--primary));
+  --ts-accent-ring: var(--blue-glow);
+  --ts-danger: var(--red-alert);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+.dark .maplibregl-time-slider-dock { --ts-shadow: rgba(0, 0, 0, 0.5); }

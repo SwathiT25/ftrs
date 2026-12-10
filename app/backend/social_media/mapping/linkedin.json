@@ -1,0 +1,149 @@
+{
+  "platform": "linkedin",
+  "source_format": "flat",
+  "id_strategy": {
+    "type": "hash",
+    "fields": [
+      "url",
+      "published_date",
+      "author_or_page"
+    ]
+  },
+  "field_map": {
+    "platform": {
+      "source": null,
+      "default": "linkedin"
+    },
+    "post_id": {
+      "source": "__generated_id"
+    },
+    "post_url": {
+      "source": "url",
+      "type": "string",
+      "default": ""
+    },
+    "author_username": {
+      "source": "author_or_page",
+      "type": "string",
+      "default": ""
+    },
+    "author_display_name": {
+      "source": "author_or_page",
+      "type": "string",
+      "default": ""
+    },
+    "author_profile_url": {
+      "source": null,
+      "type": "string",
+      "default": ""
+    },
+    "author_is_verified": {
+      "source": null,
+      "type": "bool",
+      "default": false
+    },
+    "page_name": {
+      "source": null,
+      "type": "string",
+      "default": ""
+    },
+    "page_url": {
+      "source": null,
+      "type": "string",
+      "default": ""
+    },
+    "title": {
+      "source": "title",
+      "type": "string",
+      "default": ""
+    },
+    "text": {
+      "source": "main_text",
+      "type": "string",
+      "default": ""
+    },
+    "language": {
+      "source": null,
+      "type": "string",
+      "default": ""
+    },
+    "hashtags": {
+      "source": "hashtags",
+      "type": "list_from_delimited_string",
+      "default": [],
+      "delimiter": "whitespace",
+      "strip_chars": "#"
+    },
+    "external_links": {
+      "source": "external_links",
+      "type": "list_from_delimited_string",
+      "default": [],
+      "delimiter": ","
+    },
+    "keyword_used": {
+      "source": "keyword",
+      "type": "string",
+      "default": ""
+    },
+    "image_urls": {
+      "source": "media_url",
+      "type": "list_from_scalar",
+      "default": []
+    },
+    "video_urls": {
+      "source": null,
+      "type": "list",
+      "default": []
+    },
+    "likes": {
+      "source": null,
+      "type": "int",
+      "default": 0
+    },
+    "comments": {
+      "source": "comment_count_hint",
+      "type": "int",
+      "default": 0
+    },
+    "shares": {
+      "source": null,
+      "type": "int",
+      "default": 0
+    },
+    "views": {
+      "source": null,
+      "type": "int",
+      "default": 0
+    },
+    "reactions": {
+      "source": "reaction_count_hint",
+      "type": "int",
+      "default": 0
+    },
+    "published_at": {
+      "source": "published_date",
+      "type": "datetime",
+      "default": null,
+      "format": "%Y-%m-%d"
+    },
+    "collected_at": {
+      "source": "collected_at",
+      "type": "datetime",
+      "default": null,
+      "format": "iso8601"
+    },
+    "category": {
+      "source": "content_type",
+      "type": "string",
+      "default": ""
+    },
+    "relevance_score": {
+      "source": null,
+      "type": "float",
+      "default": null
+    },
+    "raw": {
+      "source": "__whole_record"
+    }
+  }
+}

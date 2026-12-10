@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "baidu-video-scraper"
+version = "0.3.0"
+requires-python = ">=3.10"
+dependencies = [
+    "playwright>=1.44",
+    "tzdata",
+    "APScheduler==3.11.2",
+    "SQLAlchemy==2.0.35",
+    "psycopg2-binary==2.9.9",
+    "python-dotenv==1.0.1",
+]
+
+[tool.setuptools]
+packages = ["utils", "scraper"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

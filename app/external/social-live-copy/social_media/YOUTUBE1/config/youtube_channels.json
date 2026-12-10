@@ -1,0 +1,165 @@
+{
+    "channels": [
+        {
+            "id": 13,
+            "name": "DVB TV News",
+            "url": "https://www.youtube.com/@DVBdigital",
+            "channel_id": "UCuaRmKJLYaVMDHrnjhWUcHw",
+            "enabled": true
+        },
+        {
+            "id": 21,
+            "name": "India Today Global",
+            "url": "https://www.youtube.com/@IndiaTodayGlobal",
+            "channel_id": "UCq6L7JFb3gqCNDD2tjWAhBw",
+            "enabled": true
+        },
+        {
+            "id": 18,
+            "name": "Interesting Engineering",
+            "url": "https://www.youtube.com/@interestingeng",
+            "channel_id": "UCEuiOszNd6msGgqsD0f9YAQ",
+            "enabled": true
+        },
+        {
+            "id": 7,
+            "name": "Malaysia Institute of Maritime Affairs",
+            "url": "https://www.youtube.com/@mima_malaysia",
+            "channel_id": "UCCTnE9dBQ8EppkAnidNA7ig",
+            "enabled": true
+        },
+        {
+            "id": 8,
+            "name": "Malaysia National Defence",
+            "url": "https://www.youtube.com/@mndf_official",
+            "channel_id": "UCSaxi9RmhrNwPW6trIz4fqg",
+            "enabled": true
+        },
+        {
+            "id": 23,
+            "name": "MILITARNYI Global",
+            "url": "https://www.youtube.com/@MilitarnyiGlobal",
+            "channel_id": "UCNpdQumvEgdxURu69tfwfjQ",
+            "enabled": true
+        },
+        {
+            "id": 14,
+            "name": "Myanmar Now News",
+            "url": "https://www.youtube.com/@myanmarnownews",
+            "channel_id": "UCKud809KUMIyNhqwuy5JeFw",
+            "enabled": true
+        },
+        {
+            "id": 15,
+            "name": "NASASpaceflight",
+            "url": "https://www.youtube.com/@NASASpaceflight",
+            "channel_id": "UCSUu1lih2RifWkKtDOJdsBA",
+            "enabled": true
+        },
+        {
+            "id": 22,
+            "name": "NEWS9 Live",
+            "url": "https://www.youtube.com/News9live",
+            "channel_id": "UCRK4FDIkUyslEAUdyRDdCtQ",
+            "enabled": true
+        },
+        {
+            "id": 1,
+            "name": "Official CLAWS",
+            "url": "https://www.youtube.com/channel/UCi8jLGp-l1_SIS7Oc1z4yRA",
+            "channel_id": "UCi8jLGp-l1_SIS7Oc1z4yRA",
+            "enabled": true
+        },
+        {
+            "id": 5,
+            "name": "Pakistan Navy",
+            "url": "https://www.youtube.com/@PakistanNavy",
+            "channel_id": "UCz1uezW4jCpyluk8qYVVfgA",
+            "enabled": true
+        },
+        {
+            "id": 3,
+            "name": "RAND Corporation",
+            "url": "https://www.youtube.com/user/TheRANDCorporation",
+            "channel_id": "UCTnsIW_melVWGQC_dxQh45g",
+            "enabled": true
+        },
+        {
+            "id": 12,
+            "name": "Revolut Burma News Channel (Official)",
+            "url": "https://www.youtube.com/@revolutburmanewschannel",
+            "channel_id": "UC_hjkVomJrBiu_MaHAs7Z0Q",
+            "enabled": true
+        },
+        {
+            "id": 10,
+            "name": "Royal Thai Naval Academy",
+            "url": "https://www.youtube.com/@royalthainavalacademy4359",
+            "channel_id": "UCDZgwZFOzV_anHqWzcuWsXw",
+            "enabled": true
+        },
+        {
+            "id": 11,
+            "name": "Scientia Militaria",
+            "url": "https://www.youtube.com/channel/UC2DsurtK9ylGZw7Dk4Ze2FQ",
+            "channel_id": "UC2DsurtK9ylGZw7Dk4Ze2FQ",
+            "enabled": true
+        },
+        {
+            "id": 2,
+            "name": "Some PLA OSINT",
+            "url": "https://www.youtube.com/@SomePLAOSINT",
+            "channel_id": "UCdVYcZMPpCuYl4Dc99jMGlA",
+            "enabled": true
+        },
+        {
+            "id": 17,
+            "name": "Space.com (VideoFromSpace)",
+            "url": "https://www.youtube.com/@VideoFromSpace",
+            "channel_id": "UCVTomc35agH1SM6kCKzwW_g",
+            "enabled": true
+        },
+        {
+            "id": 19,
+            "name": "Spaceflight Now",
+            "url": "https://www.youtube.com/@SpaceflightNowVideo",
+            "channel_id": "UCoLdERT4-TJ82PJOHSrsZLQ",
+            "enabled": true
+        },
+        {
+            "id": 16,
+            "name": "SpaceNews",
+            "url": "https://www.youtube.com/@SpaceNewsInc",
+            "channel_id": "UCuUBRfile85O8bGzHwuVccg",
+            "enabled": true
+        },
+        {
+            "id": 6,
+            "name": "Sri Lanka Navy",
+            "url": "https://www.youtube.com/channel/UCrOKCHkvmNbnZNlJds5XjlQ",
+            "channel_id": "UCrOKCHkvmNbnZNlJds5XjlQ",
+            "enabled": true
+        },
+        {
+            "id": 20,
+            "name": "Times Of India",
+            "url": "https://www.youtube.com/@timesofindia",
+            "channel_id": "UCckHqySbfy5FcPP6MD_S-Yg",
+            "enabled": true
+        },
+        {
+            "id": 9,
+            "name": "US Naval Institute",
+            "url": "https://www.youtube.com/USNavalInstitute",
+            "channel_id": "UCfC-k7f1Cd-Av-NVpuVPzmQ",
+            "enabled": true
+        },
+        {
+            "id": 4,
+            "name": "Zaobao SG",
+            "url": "https://www.youtube.com/@zaobaodotsg",
+            "channel_id": "UCrbQxu0YkoVWu2dw5b1MzNg",
+            "enabled": true
+        }
+    ]
+}

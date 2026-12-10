@@ -1,0 +1,9 @@
+{
+  "action": "toggle",
+  "params": {
+    "enabled": false
+  },
+  "posted_at_ist": "2026-12-10T13:32:42+05:30",
+  "schema": 1,
+  "target": "all"
+}

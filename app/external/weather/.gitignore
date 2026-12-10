@@ -1,0 +1,2 @@
+# upstream ignore rules dropped in the production hand-off export: they hid real source folders (e.g. reports/).
+# Secrets and runtime data are kept out by the root .gitignore and by deploy/export_repo.py.

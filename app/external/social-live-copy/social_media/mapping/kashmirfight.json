@@ -1,0 +1,30 @@
+{
+  "platform": "kashmirfight",
+  "source_format": "flat",
+  "output_filename": "kashmirfight_posts.json",
+  "dedup_key": "dedupe_key",
+  "_note": "normalize() in ingest.py hardcodes KashmirFight field extraction directly (see _kashmirfight_row() and the 'elif platform == \"kashmirfight\":' branches) rather than driving it from field_map below — field_map is kept here for documentation/consistency with the other mapping files and so this file satisfies mapping['platform'] / mapping['field_map'], which normalize() reads unconditionally for every platform. Without this file existing at all, ingest.py logs '[SKIP] No mapping file' and KashmirFight is skipped entirely every run. The raw records are the messages of kashmirfight/all_data.json: Matrix room messages (rooms in kashmirfight/config/rooms.json) read from the Element Desktop window through Windows UI Automation by a Windows-only collector that cannot run on this server (README: pywinauto). The operator copies the collector's all_data.json into kashmirfight/; main.py's _kashmirfight_worker() validates it (a list of records, each with a dedupe_key), keeps one record per dedupe_key and writes them to output/kashmirfight/kashmirfight_posts.json (the whole archive, REPLACED every cycle). The collector never writes the database, so ingest.py is the loader: the insert is ON CONFLICT DO NOTHING on dedupe_key (UNIQUE), so a message is stored once and its translated_message_content / embedding are never overwritten. dedupe_key is the collector's own 'h:<sha256>' of username + timestamp + content + filename — message_id is always null (Element does not show the Matrix event id) and the record's numeric 'id' is only its position in the file, so neither is used as a key. posted_at comes from 'timestamp': Element's date separator + HH:MM as a naive ISO string in the collector PC's local time (date only = midnight when Element showed no time), stored as-is. collected_at is DB-defined (load time). file_size is stored only when it is an integer. links (list) and the complete record (raw_data) are JSONB. local_path/element_*_link are kept as text; media files themselves (kashmirfight/media/) are not loaded. The DB columns the translation/embedding/search stages need (language, detected_language, translated_message_content, embedding, text_search + GIN index) are created together with the table by db_scripts/kashmirfight_schema.sql.",
+  "field_map": {
+    "dedupe_key":      {"source": "dedupe_key", "type": "string"},
+    "room_id":         {"source": "room_id", "type": "string"},
+    "room_name":       {"source": "room_name", "type": "string"},
+    "username":        {"source": "username", "type": "string"},
+    "message_id":      {"source": "message_id", "type": "string"},
+    "message_content": {"source": "message_content", "type": "string"},
+    "message_type":    {"source": "message_type", "type": "string"},
+    "posted_at":       {"source": "timestamp", "type": "datetime", "format": "%Y-%m-%dT%H:%M:%S"},
+    "time_text":       {"source": "time_text", "type": "string"},
+    "image_url":       {"source": "image_url", "type": "string"},
+    "video_url":       {"source": "video_url", "type": "string"},
+    "document_url":    {"source": "document_url", "type": "string"},
+    "source_url":      {"source": "source_url", "type": "string"},
+    "media_filename":  {"source": "media_filename", "type": "string"},
+    "media_type":      {"source": "media_type", "type": "string"},
+    "file_size":       {"source": "file_size", "type": "int"},
+    "links":           {"source": "links", "type": "json"},
+    "local_path":      {"source": "local_path", "type": "string"},
+    "element_web_link":{"source": "element_web_link", "type": "string"},
+    "element_app_link":{"source": "element_app_link", "type": "string"},
+    "raw_data":        {"source": "__whole_record"}
+  }
+}

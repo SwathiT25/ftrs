@@ -1,0 +1,11 @@
+﻿media/*
+!media/images/.gitkeep
+!media/videos/.gitkeep
+all_data*.json
+all_media_and_links.json
+*.bak
+*.backup-*.json
+logs/
+element_profile/
+*.db
+.env

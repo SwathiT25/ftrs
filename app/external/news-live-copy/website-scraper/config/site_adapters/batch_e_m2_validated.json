@@ -1,0 +1,161 @@
+[
+  {
+    "domain": "spaceflightnow.com",
+    "adapter": "wordpress",
+    "_note": "S.NO 9: Spaceflight Now. Typo sapceflightnow.com corrected. Verified via WP REST API (/wp-json/wp/v2/posts)."
+  },
+  {
+    "domain": "theasialive.com",
+    "adapter": "wordpress",
+    "_note": "S.NO 16: The Asia Live. Verified via WP REST API."
+  },
+  {
+    "domain": "mima.gov.my",
+    "adapter": "wordpress",
+    "_note": "S.NO 43: Maritime Institute of Malaysia (MIMA). Verified via WP REST API."
+  },
+  {
+    "domain": "maritimeindia.org",
+    "adapter": "wordpress",
+    "_note": "S.NO 47: National Maritime Foundation (NMF). Verified via WP REST API."
+  },
+  {
+    "domain": "andrewerickson.com",
+    "adapter": "wordpress",
+    "_note": "S.NO 49: Andrew S. Erickson China Maritime Studies. Verified via WP REST API."
+  },
+  {
+    "domain": "un-spider.org",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://www.un-spider.org/rss.xml"
+    ],
+    "_note": "S.NO 6: UN-SPIDER Space-based Information for Disaster Management. Verified RSS feed."
+  },
+  {
+    "domain": "armscontrol.org",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://www.armscontrol.org/rss.xml",
+      "https://www.armscontrol.org/feed"
+    ],
+    "_note": "S.NO 21 & 22: Arms Control Association (Arms Control Today). Verified RSS/Atom feeds."
+  },
+  {
+    "domain": "iobm.edu.pk",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://iobm.edu.pk/feed/"
+    ],
+    "_note": "S.NO 27: Institute of Business Management Pakistan. Verified RSS feed."
+  },
+  {
+    "domain": "isp.edu.pk",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://www.isp.edu.pk/feed/"
+    ],
+    "_note": "S.NO 28: Institute of Southern Punjab (SJET). Verified RSS feed."
+  },
+  {
+    "domain": "orfonline.org",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://www.orfonline.org/expert-speak-sitemap.xml",
+      "https://www.orfonline.org/research-sitemap.xml"
+    ],
+    "_note": "S.NO 50: Observer Research Foundation (ORF). Live XML sitemaps."
+  },
+  {
+    "domain": "spacelaunchschedule.com",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://spacelaunchschedule.com/category/news/page/{page}/",
+      "page_start": 1,
+      "max_pages": 5,
+      "article_link_selector": "article a[href*='/news/']"
+    },
+    "_note": "S.NO 1: Space Launch Schedule. News category pagination."
+  },
+  {
+    "domain": "nextspaceflight.com",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://nextspaceflight.com/launches/",
+      "page_start": 1,
+      "max_pages": 1,
+      "article_link_selector": "a[href*='/launches/details/']"
+    },
+    "_note": "S.NO 3: Next Spaceflight Tracker. Launch details listing."
+  },
+  {
+    "domain": "armyrecognition.com",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": [
+        "https://www.armyrecognition.com/news/army-news",
+        "https://www.armyrecognition.com/news/navy-news",
+        "https://www.armyrecognition.com/news/aerospace-news"
+      ],
+      "page_start": 1,
+      "max_pages": 1,
+      "article_link_selector": "a[href*='/news/army-news/202'], a[href*='/news/navy-news/202'], a[href*='/news/aerospace-news/202']"
+    },
+    "_note": "S.NO 8: Army Recognition live Army/Navy/Aerospace 2026 news listings."
+  },
+  {
+    "domain": "nti.org",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://www.nti.org/news/page/{page}/",
+      "page_start": 1,
+      "max_pages": 5,
+      "article_link_selector": "a[href*='/news/']"
+    },
+    "_note": "S.NO 20 & 24: Nuclear Threat Initiative (NTI News / Analysis)."
+  },
+  {
+    "domain": "academicjournals.org",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://academicjournals.org/journal/AJET/articles",
+      "page_start": 1,
+      "max_pages": 1,
+      "article_link_selector": "a[href*='/article-full-text-pdf/']"
+    },
+    "_note": "S.NO 34: Academic Journals (AJET). Article listings."
+  },
+  {
+    "domain": "maritimejournal.id",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://maritimejournal.id/index.php/jmi/issue/archive",
+      "page_start": 1,
+      "max_pages": 1,
+      "article_link_selector": "a[href*='/index.php/jmi/article/view/']"
+    },
+    "_note": "S.NO 41: Maritime Journal Indonesia (JMI). OJS archive listing."
+  },
+  {
+    "domain": "ojs.mul.edu.pk",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://ojs.mul.edu.pk/index.php/index/index",
+      "page_start": 1,
+      "max_pages": 1,
+      "article_link_selector": "a[href*='/index.php/'][href*='/issue/view/']"
+    },
+    "_note": "S.NO 53: Minhaj University OJS. Issue and article archive listing."
+  },
+  {
+    "domain": "beacon.mcepk.org",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://beacon.mcepk.org/index.php/ojs/issue/archive",
+      "page_start": 1,
+      "max_pages": 1,
+      "article_link_selector": "a[href*='/index.php/ojs/article/view/']"
+    },
+    "_note": "S.NO 35 & 54: The Beacon Military College of Engineering (MCE). OJS archive listing."
+  }
+]

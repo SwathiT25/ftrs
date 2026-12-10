@@ -1,0 +1,32 @@
+{
+  "platform": "mastodon",
+  "source_format": "flat",
+  "output_filename": "mastodon_posts.json",
+  "dedup_key": "id",
+  "_note": "normalize() in ingest.py hardcodes Mastodon field extraction directly (see _mastodon_row() and the 'elif platform == \"mastodon\":' branch) rather than driving it from field_map below — field_map is kept here for documentation/consistency with the other mapping files and so this file satisfies mapping['platform'] / mapping['field_map'], which normalize() reads unconditionally for every platform. Without this file existing at all, ingest.py logs '[SKIP] No mapping file' and Mastodon is skipped entirely every run.",
+  "field_map": {
+    "id":                      { "source": "id",                     "type": "string" },
+    "url":                     { "source": "url",                    "type": "string" },
+    "created_at":              { "source": "created_at",             "type": "datetime", "format": "iso8601" },
+    "edited_at":               { "source": "edited_at",              "type": "datetime", "format": "iso8601" },
+    "language":                { "source": "language",               "type": "string" },
+    "visibility":              { "source": "visibility",             "type": "string" },
+    "sensitive":               { "source": "sensitive",              "type": "bool" },
+    "spoiler_text":            { "source": "spoiler_text",           "type": "string" },
+    "content_html":            { "source": "content_html",           "type": "string" },
+    "content_text":            { "source": "content_text",           "type": "string" },
+    "reblogs_count":           { "source": "reblogs_count",          "type": "int" },
+    "favourites_count":        { "source": "favourites_count",       "type": "int" },
+    "replies_count":           { "source": "replies_count",          "type": "int" },
+    "tags":                    { "source": "tags",                   "type": "list", "default": [] },
+    "media_attachments":       { "source": "media_attachments",      "type": "list", "default": [] },
+    "account_id":              { "source": "account.id",             "type": "string" },
+    "account_acct":            { "source": "account.acct",           "type": "string" },
+    "account_display_name":    { "source": "account.display_name",   "type": "string" },
+    "account_url":             { "source": "account.url",            "type": "string" },
+    "account_bot":             { "source": "account.bot",            "type": "bool" },
+    "account_followers_count": { "source": "account.followers_count", "type": "int" },
+    "matched_hashtag":         { "source": "matched_hashtag",        "type": "string" },
+    "collected_at":            { "source": "collected_at",           "type": "datetime", "format": "iso8601" }
+  }
+}

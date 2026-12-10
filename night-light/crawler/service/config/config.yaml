@@ -1,0 +1,161 @@
+# VIIRS India Nighttime Lights Processing System Configuration
+# Reference: Earth Observation Group (EOG), Colorado School of Mines logic
+# Specifications: docs/VIIRS_India_Nightlights_Antigravity_Prompt.md
+
+project_root: "/home/keerthana/thrisha/NightLight_Live"
+nas_output_root: "/mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/years/NOAA21/outputs"
+quality_display_root: "/mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/years/NOAA21/outputs/data/quality_v2"
+nas_input_root: "/mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/raw"
+
+project:
+  name: "VIIRS India Nighttime Lights (NOAA-20 / NOAA-21)"
+  version: "1.0.0"
+  region: "India (Mainland, Islands, EEZ)"
+  grid_res_arcsec: 15.0  # 15 arc-seconds = 1/240 degree (~463m at equator)
+  crs: "EPSG:4326"
+  equal_area_crs: "EPSG:7755"  # India Albers for area and SOL calculations
+
+paths:
+  raw_data_dir: "/mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/raw"
+  output_dir: "/home/keerthana/thrisha/NightLight_Live/outputs"
+  eez_gpkg: "/home/keerthana/thrisha/NightLight_Live/data/reference/World_EEZ_v12_20231025_gpkg/World_EEZ_v12_20231025_gpkg/eez_v12.gpkg"
+  mpa_csv_dir: "/home/keerthana/thrisha/NightLight_Live/data/reference"
+  quarantine_dir: "/home/keerthana/thrisha/NightLight_Live/data/quarantine"
+
+# Night window used by the download planner (/plan): same as the live pipeline (download/config.py), IST.
+night_window_local: { start: "19:00", end: "05:30" }
+utc_offset_hours: 5.5
+
+domain:
+  # Asia regional bounding box covering all downloaded granules
+  lat_min: -15.0
+  lat_max: 75.0
+  lon_min: 25.0
+  lon_max: 180.0
+  andaman_nicobar:
+    lat_min: 6.0
+    lat_max: 14.0
+    lon_min: 92.0
+    lon_max: 94.5
+  lakshadweep:
+    lat_min: 8.0
+    lat_max: 12.5
+    lon_min: 71.5
+    lon_max: 74.0
+
+satellites:
+  noaa20:
+    enabled: true
+    name: "NOAA-20 (JPSS-1)"
+    dnb_prefix: "VJ102DNB"
+    geo_prefix: "VJ103DNB"
+    cld_prefix: "CLDMSK_L2_VIIRS_NOAA20"
+    fire_prefix: "VJ114IMG"
+    img_prefix: "VJ102IMG"
+    img_geo_prefix: "VJ103IMG"
+    mod_prefix: "VJ102MOD"
+    mod_geo_prefix: "VJ103MOD"
+  noaa21:
+    enabled: true
+    name: "NOAA-21 (JPSS-2)"
+    dnb_prefix: "VJ202DNB"
+    geo_prefix: "VJ203DNB"
+    cld_prefix: "CLDMSK_L2_VIIRS_NOAA21"
+    fire_prefix: "VJ214IMG"
+    img_prefix: "VJ202IMG"
+    img_geo_prefix: "VJ203IMG"
+    mod_prefix: "VJ202MOD"
+    mod_geo_prefix: "VJ203MOD"
+
+preprocessing:
+  # Solar zenith angle filter (Section 4.4)
+  solar_zenith_min_deg: 108.0    # strict astronomical night (>108 deg)
+  solar_zenith_relaxed_deg: 102.0
+
+  # Lunar filter (Section 4.5, Option A default: moon-free)
+  lunar:
+    policy: "option_a_strict"
+    lunar_zenith_min_deg: 90.0   # moon below horizon
+    lunar_illum_max: 0.08        # maximum illuminated fraction (8%)
+    correction_enabled: false    # Option B off by default
+
+  # View-angle filter (Section 4.6)
+  view_zenith_max_deg: 60.0      # edge of scan exclusion (|VZA| < 60)
+
+  # Cloud filter (Section 4.8)
+  cloud:
+    mode: "standard"             # 'strict' (confident_clear=3 only) or 'standard' ({2, 3})
+    buffer_pixels: 1             # dilate cloud mask by 1 pixel to remove cloud edges/shadows
+    allow_no_cloudmask: true     # NOAA21 Nov 1-3 has missing cloud mask; process as partial if allowed
+
+  # Ephemeral / fire filter (Section 4.9)
+  ephemeral:
+    exclude_fire: true
+    fire_buffer_pixels: 1        # ~1 km buffer around fire detections
+
+  # Gridding (Section 4.10)
+  grid:
+    res_deg: 0.004166666666666667 # 15 arc-seconds = 1/240 deg
+    resample_method: "nearest"   # nearest neighbor accumulation from swath pixel centers
+
+compositing:
+  # Section 4.13 & Section 25.4 (pilot 12-night window)
+  n_min_pilot: 3                 # minimum cloud-free observations required per cell
+  festival_nights:
+    - "2026-11-08"
+    - "2026-11-09"
+  outlier_cleaning:
+    mad_z_max: 3.5               # robust z-score cutoff
+
+lit_detection:
+  # Method A: EOG-style Data Range (Section 4.16)
+  method_a_eog_dr:
+    enabled: true
+    window_size: 3               # 3x3 Data Range (DR = max - min)
+    q_percentile: 99.5           # percentile over dark references
+    margin_nW: 0.2               # margin added to DR threshold
+    m_min_nW: 0.3                # minimum median radiance
+
+  # Method B: Adaptive MAD (Section 4.17)
+  method_b_mad:
+    enabled: true
+    window_size: 15              # 15x15 local window
+    n_sigma: 3.0                 # tau = b + n_sigma * sigma
+    persistence_min: 0.5         # lit frequency threshold
+
+  # Dark reference regions for noise floor & DR threshold calibration
+  dark_reference_areas:
+    thar_desert:
+      lat_min: 26.5
+      lat_max: 27.5
+      lon_min: 70.0
+      lon_max: 71.5
+    open_arabian_sea:
+      lat_min: 15.0
+      lat_max: 18.0
+      lon_min: 68.0
+      lon_max: 70.0
+    ladakh_plateau:
+      lat_min: 33.5
+      lat_max: 34.5
+      lon_min: 78.5
+      lon_max: 79.5
+
+intercalibration:
+  # Section 4.12
+  reference_sensor: "noaa20"
+  target_sensor: "noaa21"
+  method: "deming"               # Total least squares / orthogonal regression
+  min_radiance_nW: 1.0
+  max_radiance_nW: 500.0
+
+maritime_vbd:
+  # Section 14 & 24
+  window_size: 15
+  z_threshold: 4.0
+  min_radiance_nW: 1.5
+  coast_buffer_km: 2.0
+  gfw_matching:
+    time_window_min: 75
+    gate_k: 2.5
+    v_max_kn: 11.0

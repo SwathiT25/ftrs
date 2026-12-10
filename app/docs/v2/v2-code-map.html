@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortress V.2 — code, files and interconnects</title>
+<!--
+  HOW TO UPDATE THIS FILE
+  - All facts live in the DATA block (search "const DATA"): tree, nodes, edges, settings files, checks, pros/cons, steps.
+  - Add a line to DATA.changelog for every change (newest first) and bump DATA.asOf.
+  - Single file, works offline. NEVER put a password, token or other secret value in here (names only).
+  - Companion page: v2-architecture.html (architecture, HLD/LLD, status, roadmap).
+-->
+<style>
+:root{
+  --bg:#070b16; --bg2:#0d1426; --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.18);
+  --ink:#e7ecf6; --ink2:#a9b3c7; --ink3:#748098;
+  --internet:#94a3b8; --gateway:#f472b6; --crawler:#fb923c; --landing:#60a5fa; --processing:#a78bfa; --app:#2dd4bf; --users:#e2e8f0;
+  --good:#22c55e; --warn:#eab308; --bad:#ef4444; --info:#60a5fa;
+  --shadow:0 10px 40px rgba(0,0,0,.45);
+  --r:16px;
+}
+[data-theme=light]{
+  --bg:#f5f7fb; --bg2:#ffffff; --card:rgba(15,23,42,.035); --card2:rgba(15,23,42,.06);
+  --line:rgba(15,23,42,.10); --line2:rgba(15,23,42,.20);
+  --ink:#0f172a; --ink2:#43506a; --ink3:#6b7790;
+  --internet:#64748b; --gateway:#db2777; --crawler:#ea580c; --landing:#2563eb; --processing:#7c3aed; --app:#0d9488; --users:#334155;
+  --good:#16a34a; --warn:#ca8a04; --bad:#dc2626; --info:#2563eb;
+  --shadow:0 10px 30px rgba(15,23,42,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;color:var(--ink);background:var(--bg);
+  background-image:radial-gradient(1200px 600px at 10% -10%,rgba(96,165,250,.13),transparent 60%),
+  radial-gradient(900px 500px at 100% 0%,rgba(167,139,250,.12),transparent 60%),
+  radial-gradient(800px 600px at 50% 120%,rgba(45,212,191,.08),transparent 60%);background-attachment:fixed}
+a{color:var(--landing)}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:.86em}
+code{background:var(--card2);padding:1px 6px;border-radius:6px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px 22px;
+  background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px;white-space:nowrap}
+.logo{width:28px;height:28px;border-radius:8px;background:conic-gradient(from 200deg,var(--crawler),var(--landing),var(--processing),var(--app),var(--crawler));
+  box-shadow:0 0 18px rgba(96,165,250,.45)}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav a{color:var(--ink2);text-decoration:none;padding:6px 11px;border-radius:999px;font-size:13.5px;white-space:nowrap}
+.nav a:hover{background:var(--card2);color:var(--ink)}
+.nav a.on{background:var(--card2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.btn{border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.btn:hover{background:var(--card2)}
+.btn:focus-visible,.seg button:focus-visible,.nav a:focus-visible{outline:2px solid var(--landing);outline-offset:2px}
+
+main{max-width:1320px;margin:0 auto;padding:0 22px 80px}
+section{padding:46px 0 14px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.eyebrow{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--ink3);font-weight:700}
+h1{font-size:clamp(30px,4.4vw,52px);line-height:1.08;margin:.25em 0 .3em;letter-spacing:-.8px}
+h2{font-size:clamp(23px,2.6vw,32px);margin:.2em 0 .35em;letter-spacing:-.4px}
+h3{font-size:17px;margin:0 0 .4em}
+.lead{font-size:18px;color:var(--ink2);max-width:880px}
+.grad{background:linear-gradient(90deg,var(--crawler),var(--landing) 40%,var(--processing) 70%,var(--app));-webkit-background-clip:text;background-clip:text;color:transparent}
+.muted{color:var(--ink2)} .small{font-size:13px} .tiny{font-size:12px;color:var(--ink3)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:980px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+/* stat tiles */
+.stat{position:relative;overflow:hidden}
+.stat .v{font-size:34px;font-weight:750;letter-spacing:-1px;line-height:1.1}
+.stat .l{color:var(--ink2);font-size:13.5px}
+.stat .s{font-size:12px;color:var(--ink3);margin-top:4px}
+.stat::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:var(--accent,var(--landing));opacity:.10}
+
+/* segmented control */
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}
+.seg button{border:0;background:transparent;color:var(--ink2);font:inherit;font-size:13.5px;padding:7px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--ink);color:var(--bg);font-weight:650}
+.seg.small button{font-size:12.5px;padding:5px 11px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+
+/* diagram */
+.diagram-wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
+@media (max-width:1100px){.diagram-wrap{grid-template-columns:1fr}}
+.diagram{padding:8px;overflow:hidden}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.zone-bg{rx:18}
+.node{cursor:pointer;transition:opacity .25s}
+.node rect.box{transition:stroke-width .15s,filter .15s}
+.node:hover rect.box,.node.sel rect.box{stroke-width:2.4;filter:drop-shadow(0 0 10px var(--glow))}
+.node:focus{outline:none}.node:focus-visible rect.box{stroke-width:3}
+.dim{opacity:.13}
+.edge{fill:none;stroke-width:1.8;transition:opacity .25s}
+.edge.flow{stroke-dasharray:7 7;animation:dash 1.1s linear infinite}
+.edge.ctl{stroke-dasharray:2 6;stroke-linecap:round;animation:dash 1.4s linear infinite}
+.edge.badline{stroke-dasharray:10 5;animation:dash .9s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+@media (prefers-reduced-motion:reduce){.edge,.packet{animation:none!important}}
+.elabel{font-size:10.5px;fill:var(--ink2);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.panel{position:sticky;top:84px;min-height:300px}
+.panel h3{display:flex;align-items:center;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--ink2);white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--c,var(--ink3));display:inline-block}
+.kv{display:grid;grid-template-columns:96px 1fr;gap:6px 10px;font-size:13.5px;margin-top:10px}
+.kv b{color:var(--ink3);font-weight:600}
+.panel ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:var(--ink2)}
+.panel li{margin:3px 0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12.5px;color:var(--ink2);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:4px;display:inline-block}
+.ln{width:22px;height:0;border-top:2px dashed currentColor;display:inline-block}
+
+/* principles */
+.pr{display:flex;gap:14px}
+.pr .n{flex:0 0 38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:var(--bg);background:var(--accent)}
+.pr p{margin:4px 0 0;color:var(--ink2);font-size:14px}
+
+/* steppers (LLD) */
+.steps{display:flex;gap:0;align-items:stretch;overflow-x:auto;padding:6px 2px 14px;position:relative}
+.step{flex:1 0 170px;max-width:240px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:14px;padding:12px 13px;position:relative;transition:transform .25s,box-shadow .25s}
+.step.lit{transform:translateY(-4px);box-shadow:0 0 0 1px var(--accent),0 12px 30px rgba(0,0,0,.35)}
+.step h4{margin:0 0 3px;font-size:14px}
+.step .z{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--accent);font-weight:700}
+.step p{margin:6px 0 0;font-size:12.8px;color:var(--ink2)}
+.step .t{margin-top:8px;font-size:12px;color:var(--ink3)}
+.arrow{flex:0 0 34px;display:grid;place-items:center;color:var(--ink3);font-size:18px}
+.lld-detail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
+@media (max-width:900px){.lld-detail{grid-template-columns:1fr}}
+
+/* tables */
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--ink3);font-weight:700;position:sticky;top:0;background:var(--bg2)}
+tr:hover td{background:var(--card)}
+td.k{color:var(--ink);font-weight:650;white-space:nowrap}
+.cmp td.diff{position:relative}
+.cmp.hl td.same{opacity:.35}
+.tag{font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--card2);color:var(--ink2);white-space:nowrap}
+
+/* status chips */
+.st{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:650;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.st.ok{color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
+.st.run{color:var(--info);background:color-mix(in srgb,var(--info) 14%,transparent)}
+.st.warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 16%,transparent)}
+.st.bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+
+/* waffle */
+.waffle{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.cell{border-radius:12px;padding:9px 10px;border:1px solid var(--line);background:var(--card);font-size:12.5px;position:relative;cursor:default}
+.cell b{display:block;font-size:13px;margin-bottom:2px}
+.cell::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--c)}
+.cell:hover{background:var(--card2)}
+
+/* matrix */
+.matrix td,.matrix th{text-align:center;padding:8px 6px}
+.matrix td:first-child,.matrix th:first-child{text-align:left}
+.mx{display:inline-grid;place-items:center;min-width:64px;padding:4px 8px;border-radius:9px;font-size:12px;font-weight:650}
+.mx.y{color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
+.mx.n{color:var(--ink3);background:var(--card)}
+.mx.v{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+
+/* bars */
+.bar-row{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;margin:8px 0;font-size:13px}
+.track{position:relative;height:14px;background:var(--card2);border-radius:7px}
+.range{position:absolute;top:0;bottom:0;border-radius:7px}
+.axis{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;font-size:11px;color:var(--ink3)}
+.axis div:nth-child(2){display:flex;justify-content:space-between}
+
+/* timeline */
+.tl{position:relative;margin-left:10px;padding-left:24px;border-left:2px solid var(--line2)}
+.tl .it{position:relative;margin:0 0 16px}
+.tl .it::before{content:"";position:absolute;left:-32px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px var(--bg)}
+.tl .d{font-size:12px;color:var(--ink3);font-weight:700;letter-spacing:.5px}
+.tl .it p{margin:2px 0 0;color:var(--ink2);font-size:14px}
+
+.tip{position:fixed;z-index:99;pointer-events:none;background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:8px 10px;font-size:12.5px;box-shadow:var(--shadow);max-width:280px;opacity:0;transition:opacity .12s}
+.foot{color:var(--ink3);font-size:12.5px;margin-top:24px}
+.kbd{display:inline-block;border:1px solid var(--line2);border-bottom-width:2px;border-radius:6px;padding:0 6px;font-size:12px;color:var(--ink2)}
+.hidden{display:none!important}
+@media print{.top{position:static}.panel{position:static}.edge{animation:none}}
+/* code-map extras */
+.tree{font-size:14px}
+.tree details{margin:2px 0 2px 14px;border-left:1px dashed var(--line2);padding-left:10px}
+.tree summary{cursor:pointer;list-style:none;padding:4px 6px;border-radius:8px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.tree summary::-webkit-details-marker{display:none}
+.tree summary:hover{background:var(--card2)}
+.tree summary::before{content:"▸";color:var(--ink3);transition:transform .15s;display:inline-block}
+.tree details[open]>summary::before{transform:rotate(90deg)}
+.tree .leaf{margin:2px 0 2px 24px;padding:3px 6px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;border-radius:8px}
+.tree .leaf:hover{background:var(--card2)}
+.tree .nm{font-family:ui-monospace,Consolas,monospace;font-weight:650;color:var(--ink)}
+.tree .ds{color:var(--ink2);font-size:13px}
+.zt{font-size:11px;padding:1px 8px;border-radius:999px;color:var(--bg);font-weight:700;background:var(--c)}
+.search{border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;min-width:240px}
+.copy{float:right;font-size:11.5px;padding:3px 9px}
+pre.cmd{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow-x:auto;font-size:12.8px;line-height:1.6;margin:8px 0 0}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:800px){.pc{grid-template-columns:1fr}}
+.pc ul{margin:6px 0 0;padding-left:18px}.pc li{margin:5px 0;color:var(--ink2);font-size:14px}
+.pc h4{margin:0;font-size:13px;letter-spacing:1px;text-transform:uppercase}
+.plus h4{color:var(--good)}.minus h4{color:var(--bad)}
+.envgrp{margin-top:10px}
+.envgrp summary{cursor:pointer;font-weight:650;padding:6px 0}
+.env td{font-size:13px;padding:6px 10px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true"></span>Fortress V.2 · code map</div>
+  <nav class="nav" id="nav">
+    <a href="#overview">Overview</a>
+    <a href="#tree">Files</a>
+    <a href="#links">Interconnects</a>
+    <a href="#conn">Connections</a>
+    <a href="#settings">Settings</a>
+    <a href="#check">Separation check</a>
+    <a href="#pc">Before vs now</a>
+    <a href="#deploy">Deploy</a>
+    <a href="#other">Open items</a>
+  </nav>
+  <button class="btn" id="themeBtn" title="Light / dark (T)">◐ Theme</button>
+</header>
+
+<main>
+
+<section id="overview">
+  <div class="eyebrow" id="asof"></div>
+  <h1>The code, the files, and <span class="grad">how every piece connects</span></h1>
+  <p class="lead">One repository plus a few server folders run 30 containers in 8 compose projects (plus the GTM host process), in four network
+  zones. Only the crawler zone can reach the internet, and only through the gateway. Everything below is what runs on
+  Chaisvr today; <code>deploy/</code> moves it to another server as it is.</p>
+  <div class="grid g4" id="kpis" style="margin-top:18px"></div>
+  <div class="legend" id="zoneLegend" style="margin-top:14px"></div>
+</section>
+
+<section id="tree">
+  <div class="eyebrow">Files</div>
+  <h2>Repository and server folders</h2>
+  <p class="muted">Click a folder to open it. The coloured tag is the zone the code runs in. Folders marked
+  <span class="tag">server</span> are not in git: they live beside the repo under <code>FORTRESS_ROOT</code> and move with
+  <code>deploy/move_data.sh folders</code>.</p>
+  <div class="toolbar"><input class="search" id="treeQ" placeholder="Filter files (e.g. adsb, compose, env)…" aria-label="Filter the file tree">
+    <button class="btn" id="treeOpen">Open all</button><button class="btn" id="treeClose">Close all</button></div>
+  <div class="card tree" id="treeBox"></div>
+</section>
+
+<section id="links">
+  <div class="eyebrow">Interconnects</div>
+  <h2>Every running service and what it talks to</h2>
+  <div class="toolbar">
+    <div class="seg" id="laneSeg" role="group" aria-label="Show one flow"></div>
+  </div>
+  <div class="diagram-wrap">
+    <div class="card diagram"><svg id="map" viewBox="0 0 1360 760" role="img" aria-label="Service interconnect diagram"></svg>
+      <div class="legend" id="edgeLegend"></div></div>
+    <div class="card panel" id="panel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="conn">
+  <div class="eyebrow">Connections</div>
+  <h2>Who connects to whom, on which network</h2>
+  <div class="card" style="padding:0;overflow:auto;max-height:620px"><table id="connT"></table></div>
+</section>
+
+<section id="settings">
+  <div class="eyebrow">Settings</div>
+  <h2>72 settings files → one file</h2>
+  <p class="muted"><code>deploy/env_collect.py</code> gathers every file below into <b>one</b> <code>fortress.env</code>
+  (secret, mode 600, handed over privately); <code>deploy/env_split.py</code> writes them back on the new server.
+  Round trip tested on Chaisvr: all 72 files byte-identical. Names and key counts only here, never values.</p>
+  <div class="grid g4" id="envKpis" style="margin:12px 0"></div>
+  <div id="envBox"></div>
+</section>
+
+<section id="check">
+  <div class="eyebrow">Separation check</div>
+  <h2>Is the app free of crawlers and internet? (06/12, live)</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Network (what can actually connect)</h3><div id="netChecks"></div></div>
+    <div class="card"><h3>Code (what the app image still contains)</h3>
+      <p class="small muted" style="margin-top:0">The app image still carries some internet code from the original single-server app.
+      None of it can reach the internet (no route), and each piece is switched off, redirected or unused:</p>
+      <div style="overflow:auto"><table id="codeT"></table></div></div>
+  </div>
+</section>
+
+<section id="pc">
+  <div class="eyebrow">Before vs now</div>
+  <h2>Advantages and disadvantages</h2>
+  <div class="seg" id="pcSeg" role="group" aria-label="Choose version"></div>
+  <div class="card" id="pcBox" style="margin-top:12px"></div>
+</section>
+
+<section id="deploy">
+  <div class="eyebrow">Deploy</div>
+  <h2>Move it to the GPU server</h2>
+  <p class="muted">Full runbook: <code>deploy/README.md</code>. Tested on Chaisvr 06/12: settings round trip (72/72 files identical), DB dump + restore into a scratch container (326 tables, 16/16 roles, 11/11 access rules, 6.5 min), whole start order as a dry run. Not run yet (they need the new server): image save/load and the folder copy.</p>
+  <div class="grid g2" id="steps"></div>
+</section>
+
+<section id="other">
+  <div class="eyebrow">Open items</div>
+  <h2>Other things to know</h2>
+  <div class="card" style="padding:0;overflow:auto"><table id="openT"></table></div>
+  <h3 style="margin-top:26px">Changelog</h3>
+  <div class="tl" id="changelog"></div>
+  <p class="foot">Single offline file. Companion: <code>v2-architecture.html</code>. Keys: <span class="kbd">←</span> <span class="kbd">→</span> sections, <span class="kbd">T</span> theme.</p>
+</section>
+</main>
+<div class="tip" id="tip"></div>
+
+<script>
+const DATA = {
+  asOf: "10/12/2026 01:50 IST",
+  changelog: [
+    ["10/12/2026", "Production hand-off tooling (nothing pushed, nothing changed on live services). A new server gets code from a git repo and secrets from a private zip: deploy/PROD_DEPLOY.md (new: wiring, folder layout, install steps, LAN services, cut-over, known issues, credentials to rotate), deploy/export_repo.py (clean one-commit snapshot of teamrepo + the code of social-live-copy, news-live-copy, nightlight, weather, tiles, geoint under external/; allow-list, deny-list, size caps, manifest), deploy/make_prod_zip.py (fortress.env, nas.env, Telegram/X/Instagram sessions, optional browser-profile zip, plain, mode 600), deploy/siblings.sh, deploy/preflight.sh, deploy/fresh_db_roles.sh (creates the preproc role on an empty landing DB), stack.sh part dbgate. Fixes: root .gitignore lib/ anchored (it hid 143 tracked source files), *.orig* and user-data patterns ignored, collectors/.gitignore secrets README visible, .dockerignore excludes secrets folders, migrate_linkedin_gap.py no longer holds a DB login, the full-article index script no longer falls back to the production OpenSearch, env_collect.py also takes sql_exporter.yml. Later the same day: login-pattern scrub in the export (production DB passwords found in 4 crawler SQL/py files and Telegram/X/Instagram config .json files are replaced by a redaction marker in git; the originals ride in the private zip), nested crawler .gitignore files neutralised in the plain source trees, DRY_RUN=1 of stack.sh no longer runs the grant/role scripts (wire, processing, preproc, evg, factcheck) and prints the GTM venv plan. Verified on a fresh clone in a scratch root: siblings.sh sync/check, env_split.py, bash -n 151 scripts, py compile 5,226 files (12 pre-existing failures), full DRY_RUN stack.sh up (16 parts), fresh_db_roles.sh on a throwaway Postgres (role created login-only, repeat leaves it alone), unit tests newsmon 80, kit 82, social_topics 7 passed."],
+    ["09/12/2026", "Deploy scripts match the M3 handover. deploy/stack.sh: new parts geoint (apps/geoint/gi.sh with $ROOT/geoint + $ROOT/geoint-local, skipped without the NAS volume), forward (make_forwarder_role.sh, idempotent, + forwarder.yml) - both now in 'up' - and scheduler (fortress.sh processing up/down; by name only, ONE server). deploy/move_data.sh folders also copies geoint and geoint-local (stop GeoInt first for a consistent DuckDB). M3_DEPLOY/README order updated. Dry-run on Chaisvr: compose config OK for both; on Chaisvr 'up geoint' would recreate backend-nl/-osm onto the committed config."],
+    ["09/12/2026", "Checked against production page by page, fixed before M3. (1) Report Generator: backend/.env gets SUMMARIZER_OPENSEARCH_URL/USER/PASSWORD/INDEX (it used the dead .48 default) and summarizer_service.py no longer passes connect_timeout twice (TypeError); backend image rebuilt. (2) Social analytics (Trending, Sentiment, Viral, Spread, Entity Tracking showed 0): processing/social_analytics now built as fortress/social-analytics:dev (fortress.sh processing images), pandas added, posts read per platform in bounded, newest-first batches (SOCIAL_ANALYTICS_POST_LIMIT / _SINCE_DAYS) because one 5-minute transaction was killed; infra/db/social_analytics_grants.sql (CREATE on public for preproc, SELECT for app_service) applied on our landing_social only; 30-day catch-up then a 5-minute loop on Chaisvr (feeds.yaml social-analytics on M3). make_processing_env.py keeps keys it does not generate (the 6 team keys were being dropped). (3) Night Light reads ONLY production's NAS folder Common_Team/Night_Light_data (Trisha): new nightlink service in nightlight.nas.yml (read-only NAS, no network) links processed nights, PNG renders and manifest.csv every 10 min; Geoint_Night_Light links removed; 08/12 now renders like production. (4) GeoInt: /mnt/fortress-live-images mounted read-only from NAS Common_Team/GeoInt/locations; 829/829 catalogue files found. (5) deploy/M3_DEPLOY.md: new sections 'Added on 09/12' and 'Production data that V.2 does not have' (accounts, alert rules, ADS-B watchlist/areas, chat history, feedback, history depth: copy at cutover or start clean, team + DBA decision); START_HERE no longer says 'usual account, same database'. MISSING_ARTIFACTS: social-signal tables resolved, entity tables mostly resolved (watchlist + corrections DDL still missing). Env pack regenerated: 85 files."],
+    ["09/12/2026", "M3 deployment pack. deploy/M3_DEPLOY.md (new): what the deployer gets (encrypted 82-file settings file + passphrase by a separate channel; names-only template; redacted copy), the M3 settings to check (WRITE_MODE=landing, FR24_RECOVERY_ENABLED=true for ADS-B FR24 flight recovery, FR24_API_TOKEN, processing/secrets/processing.env, PHOTO_*), order, known issues. Fixes: deploy/stack.sh now hands the root .env to the control relay (compose read .env from collectors/deploy/server, so WRITE_MODE was empty and FR24 recovery always off); deploy/env_collect.py skips _move/ and earlier bundles (it nested the previous fortress.env). deploy/fortress.env.example regenerated from Chaisvr (82 files). CONTROL_CHANNEL.md: FR24 recovery is relayed and gated. Root README points to the M3 page."],
+    ["09/12/2026", "Afternoon, Chaisvr brought to the private head and fully rebuilt. (1) Server work of 08-09/12 (social/SATP indexes, social kNN filter, unified chat, monitoring fixes; 59 files) committed as 0cf0ead3, three-way merged so no earlier commit was undone. (2) PR #8 (Shreya, social 3-zone pipeline + ADS-B rule seed) squash-merged as 75b436b4 after review fixes: production DB host/port/password defaults and a committed credential removed (fallback runners, main12.py, Truecaller apply_sql.py, .env.example files), redacted values restored in ingest.py/main.py, control-relay.yml kept without the root .env and with paid FR24 recovery OFF by default, processing/social_topics/scripts/lib/ added (dropped by the repo-wide lib/ ignore rule; social_topics tests 7 passed), ner_social.sh merged. (3) Chaisvr checkout synced file-by-file to 75b436b4 (158 changed + 142 added, byte-verified; 73 line-ending-only files left; backup _backup-sync-75b436b4-1205.tgz); this brought PR #4 (ADS-B control channel) to Chaisvr for the first time. (4) All images rebuilt (rollback tag :pre-sync-20261209); social-live now builds: sitecustomize.py comes in as the named build context site, and Dockerfile.dockerignore keeps the 33 GB live tree out of the build (only requirements files). 24 containers recreated (weather-pg, fc-preproc-indexer and the temporary translate router left as they were). Checks: isolation 20 PASS / 0 FAIL; landing DBs growing (flight, social, news, factcheck, imagery); app :8301 and Night Light :8199 200; ADS-B core rules 23 (were 0), FR24 recovery routes through the control relay, ADS-B consumer clean after restart; social chat 13 citations (98 s); unified chat answers but needs more than 5 min on the shared Gemma. Shreya: processing/secrets/processing.env installed (600, git-ignored; endpoints reachable); 4 missing backend/.env keys added (LLM_API_KEY, PHOTO_*); FR24_API_TOKEN and OpenSky credentials NOT added (paid production token, needs the user's OK). GeoInt (Kavin): NAS mount fine (201 locations, ~48k mosaics resolve); 904 catalogue rows point at production's local /mnt/fortress-live-images (not on the NAS, which ends 05/07/2026), so those mosaics answer 404; Collector (ingestion service) is not deployed here by design (crawler imagery lane + forwarder)."],
+    ["09/12/2026", "Indexing: social-posts and satp-v1 on the local app-os now carry the live cluster's query-relevant fields (social engagement_available + engagement.forwards; SATP source_id keyword + title.raw): processing/tools/create_social_satp_indices_fp16.sh updated, existing 52,271 + 24,411 docs copied with _reindex via temporary indices (counts checked equal, no re-embedding, checkpoint untouched), then the real backfill started (social, then SATP; resumable; feed index-social-satp stays enabled: false). Deliberate differences from live: faiss hnsw fp16 vectors, ignore_above on keyword fields, stricter engagement object, wider event_date format, 5 extra SATP fields."],
+    ["09/12/2026", "Search: Social filtered vector queries can now put the platform/date filter inside the kNN clause (SOCIAL_OPENSEARCH_NATIVE_KNN_FILTER, default OFF because the live social-posts index is nmslib, which refuses filters; ON in the shadow backend/.env, whose OpenSearch is the local faiss app-os). A 400 'does not support filters' falls back to the post-filter. build_vector_query and SocialOpenSearchClient.vector_search; 5 new tests in modules/social/tests/test_opensearch.py (14 pass). Rollback: remove the env line or set it to false."],
+    ["09/12/2026", "Shadow app: UNIFIED_CHAT_ENABLED, UNIFIED_CHAT_HYBRID_ENABLED and UNIFIED_CHAT_WORKERS=1 added to the shadow backend/.env (backup backend/.env.bak-20261209-unified), backend recreated. Tested logged in as admin: News mode returned 11 SATP citations (satp.org, scores 0.67-0.84), Social 10 Telegram posts, Hybrid 6 (news + social). The SATP hits are from 2000-2004 because only part of satp-v1 is indexed so far; recency improves after the backfill. Rollback: restore the backup and recreate the backend."],
+    ["09/12/2026", "Translate-social sample (telegram_posts, limit 50, via a temporary local router on 127.0.0.1:18048 -> IndicTrans2 on the tower and Gemma at :30004): 23 rows translated over two capped runs, no stand-in text; Gemma timeouts dominate, one IndicTrans2 Bengali output was garbled. Google Translate is not in the router (the image has no Node.js; needs an approved download); Qwen is not hosted."],
+    ["09/12/2026", "app_service password rotation was tried and rolled back: the shadow stack and its ADS-B URL took the new password, but another client through the DB gateway (peer 10.10.180.68, the app host side) kept using the old one and was locked out. The old password is live again. A rotation needs the new app-service.env delivered to that host in the same window."],
+    ["09/12/2026", "Indexing: fortress/appside:dev now carries the scoped social/SATP loader (thin COPY layer, built offline; rollback tag pre-scope-20261209) and processing/jobs/index_social_satp.sh passes SOCIAL_TABLES (default: the 10 platforms the app knows) and INDEX_ONLY (backup .orig-before-scope); the index-social-satp feed stays disabled. search_satp verified end to end with the real reranker. Proposal for a filter-inside-kNN Social query in docs/v2/PROPOSAL_social_filtered_knn.md (app code not changed)."],
+    ["09/12/2026", "Indexing: capped real run of indexer.social_satp on the local app-os (8.5 min): social-posts 52,271 docs (9 app-known tables) and satp-v1 24,411 docs, vectors faiss hnsw fp16, recall vs exact 78-79/80, app query code and the Social summarizer index lane verified. indexer/social_satp.py gained SOCIAL_TABLES and INDEX_ONLY (tests added). Remaining backlog not run yet; nothing in production or on the tower was touched."],
+    ["09/12/2026", "Indexing: social-posts and satp-v1 created on the local app-os (processing/tools/create_social_satp_indices_fp16.sh) with the bundle's fields and a faiss hnsw fp16 vector field, because on OpenSearch 2.19.1 the bundle's on_disk 16x vector field gives flat 0.001 kNN scores (same on full-articles-v1). Sample indexed: 855 social docs (the 9 app-known tables) + 570 SATP docs; verified with the app's own query code (BM25 + kNN, recall 48-50/50). Full backlog not run. Nothing in production or on the tower was touched."],
+    ["09/12/2026", "Full rebuild on Chaisvr 01:15-01:30 IST: PR #7 applied as an overlay (backup _backup-pr7-20261209-0114.tgz); every image rebuilt with deploy/images.sh build (old images tagged :pre-rebuild-20261209), EVG GPU image skipped (never built here; large download). 13/14 steps OK; the social-live step fails because images.sh builds it from social-live-copy/social_media while its sitecustomize.py sits in collectors/deploy/server/social-live (script bug; a fresh image built at 01:18 exists). Recreated news, relay, social, imagery, factcheck, backend, frontend and Night Light on the new images. Checks: isolation 18 PASS / 0 FAIL, all 6 landing DBs growing, app :8301 / Night Light :8199 / GeoInt :8396 answer 200, S2, summarizers, ADS-B, sessions, feedback 200. Still open: Social chat finds nothing (no social-posts index in app-os; only full-articles-v1, 359,507 docs), GeoInt osm-status 500 to the forwarder (2 units pending), unified chat off. Egress check for 4 failing social platforms: Instagram/Pinterest/BaiduImage/old Twitter .env point at 127.0.0.1:1080 (dead in our container; warp:1080 works); Reddit www 403/429 on direct and WARP, old.reddit.com RSS 200 on direct; Matrix reachable (token expired, not egress); Baidu Tieba: TLS reset on direct, captcha on WARP (v4 and v6)."],
+    ["09/12/2026", "PR #7 (Thrisha, 'Night light: crawler takes over NightLight_Live's pipeline') squash-merged into v2/gpu-deploy as 9cad58d9, all of her code kept (hourly NASA check, last 7 nights, 60-DNB gate, cloud update, give-up/retry rules, scheduler switch + per-night state, own nightlight.duckdb, delivery to the owner API, copies of Live's service/ and tools/). One commit added before merge (4d919c68): a NEW auto_pipeline_config.json starts with the scheduler OFF (cutover step: UI toggle or INGEST_NIGHTLIGHT_SCHEDULER_DEFAULT=on) and the seed copy of Live's DuckDB is taken only when Live is not mid-write (.wal), checked unchanged, opened read-only, then moved into place. NAS paths left as she wrote them (user decision: this pipeline's home is the NAS). Found 08/12 23:34 through the read-only mount: her test copy geoint-Dev-ingest (not on Chaisvr) runs with the scheduler on inside production's Night_Light_data (data/crawler/, re-download + processing of night 07/12 at 21:09-21:52 next to NightLight_Live). Not applied to the Chaisvr checkout (owned by the Chaisvr session)."],
+    ["08/12/2026", "Monitoring: Social Monitoring shows the truth again. landing_social got the 3 missing log functions (ensure_log_partition, prune_central_pipeline_logs, close_stale_scraper_runs; SECURITY DEFINER, owner social_crawl_owner), so platform_log_entries and scraper_runs fill and Logs pages list events. WhatsApp now logs CRAWL COMPLETED after its run row is written; Truth Social reads truthsocial_pipeline_run; Statistics fixes for Snapchat, Reddit, Pinterest, Truecaller and Truth Social (IST day window). Backend image overlay fortress-app-backend:v1 (backup tag :pre-monfix-0812)."],
+    ["08/12/2026", "Monitoring: News Monitoring buckets GDELT runs under the day of the hour they cover (late/backfilled windows land on their own day), drops a failed attempt when a later attempt of the same window succeeded, counts Trusted Source sites by the last result line per run (PARTIAL_SUCCESS/BLOCKED understood), credits articles to a run up to the next run's start, and counts SKIPPED once (final pass). 15 new offline tests (tests/newsmon/test_backfill_views.py). Backup tags :pre-monfix-0812 and :pre-monfix2-0812."],
+    ["08/12/2026", "Trusted Source scheduler (live copy of KeywordScout): missed schedule slots are written to raw.website_scraper_logs as 'SLOT MISSED' lines (pipeline trusted_sources_scheduler) and shown on the Trusted Source day view; a stale-run sweep now runs every 10 min (was once at start-up); HOME falls back to the writable logs mount so the Selenium driver cache (~/.wdm) no longer hits the read-only filesystem. Takes effect when trusted-sites restarts between runs."],
+    ["08/12/2026", "GDELT: HOURLY_MAX_WINDOWS_PER_RUN 1 -> 6 (gdelt.env, gdelt.landing.env; about 3-4 min per window, run limit 3300 s) so a backlog shrinks by up to 6 hours per run. No checkpoint was rewound."],
+    ["08/12/2026", "Egress: WARP container has a watchdog (infra/egress/docker-compose.yml): after a 120 s grace it checks warp-cli status every 30 s and exits after 3 failures in a row, so restart: unless-stopped brings the tunnel back (warp-svc died on 07/12 while the container stayed up)."],
+    ["08/12/2026", "Fake-news crawler (fc-shadow-factcheck-1): the social half (Telegram / WhatsApp / Instagram) is OFF unless FC_SOCIAL_ENABLED=1, because the copied sessions are live logins of another user; inline LLM enrichment is OFF (FC_ENRICH_INLINE=0, the crawler zone cannot reach the LLM). The articles loop still runs hourly."],
+    ["08/12/2026", "Database: the preproc account is capped at 40 connections (processing_open.sh keeps it on every deploy; proc_evg 20, proc_adsb 60). On 08/12 23 idle sessions of orphaned tower translation jobs pushed Postgres to 207/200 and broke the backend; they were ended on our side only."],
+    ["08/12/2026", "PR #6 (Kavin, night-light sync + Sentinel-2 basemap STAC feed) squash-merged into v2/gpu-deploy as 25993b3b: imagery collector only. Night Light processing fixes (per pass, cloud layer, delivery retry) and Night Light now runs only when triggered (INGEST_NIGHTLIGHT_RUN_AT=manual); new 'sentinel' feed = STAC search against Planetary Computer, manual, inert until its 4 folders are mounted (no imagery download). Applied to the Chaisvr checkout (backup _backup-pr6-20261208-2310.tgz); imagery image NOT rebuilt (needs pystac/pystac-client/pyproj downloads; inert on Chaisvr: Night Light folder not mounted there). Health check 23:12 IST: 33 containers up, app/chat backend/Night Light/GeoInt/tiles/weather answer; data fresh (ADS-B to the minute, social posts, GDELT 106k/24h, trusted 1.5k/24h, ACLED, SATP daily, fact-checks); search index 339,508. Open: WARP unhealthy (traffic leaves direct), imagery forwarder's osm-status batch refused by GeoInt (HTTP 500, 2 units, since >30 h), fact-check crawler's social half broken (copied sessions question)."],
+    ["08/12/2026", "PR #5 (Sharan, News and social fix) squash-merged into v2/gpu-deploy as 10a71c48 after removing a committed pickle cache (gaz_multi.pkl). Applied on Chaisvr as an overlay of its 340 files (backup _backup-pr5-20261208-2135.tgz). Rebuilt fortress/collector-news:dev (crawler kit run-once/compute; news lane cloakbrowser port 8803 -> 8801, which had stalled the trusted-sites crawl since 07/12: crawling again) and fortress/appside:dev (old images tagged :pre-pr5-20261208); indexer and imagery-forward untouched (their code did not change). DBA grants from the PR run on our landing DB (processing_grants.sql news+social, satp_pipeline_runs_grants.sql) and folded into processing_open.sh. News chat: LINKS gains 9200=app-os:9200; new read-only OpenSearch account app_reader (role app_read: full-articles*, satp*, social-posts*; writes refused) made by collectors/deploy/server/app_os_reader.sh (stack.sh preproc step); RAG_OPENSEARCH_* + index full-articles / grain article, plus 35 non-secret tuning keys copied from production (compact planner V3, vector search, rerank, prefilter, token sizes). Checked: news chat ok (planner 50 s instead of 3 x 60 s timeouts; answer step slow on shared Gemma, ~5 min), News summarizer 28 sources / 159 s, Social summarizer 60 sources / 89 s, ADS-B chat ok. Social chat finds nothing: no social-posts index on Chaisvr (the processing zone that builds it runs on the GPU server). Processing zone (translate, trending, GTM, EVG tick, NER) not started on Chaisvr: by the runbook it lives on 10.10.180.68."],
+    ["08/12/2026", "ADS-B AI chat failed on Chaisvr ('Error reaching analysis engine'): every LLM setting in V.2's backend/.env was blank (LLM_BASE, LLM_BASE_URL, LLM_MODEL, RAG_LLM_ENDPOINT), so the chats fell back to production's model address in the code (10.10.180.241 / .48:30004), which the app zone cannot reach. Set them to the links forwarder (http://links:30004, gemma-4-26b-a4b-it) and turned on the ADS-B quick-answer harness (ADSB_CHAT_HARNESS_ENABLED=true, as production). Backend recreated; model answers via links in 0.3 s. Backup backend/.env.bak-20261208-llm. Deploy note: the team env file must carry these values."],
+    ["08/12/2026", "Processing roles opened (Sharan blocked on DBA grants): preproc, proc_evg and proc_adsb may connect to and read EVERY landing DB on Chaisvr (news 197, social 84, flight 65, imagery 5, factcheck 4, keywordscout 12 tables; new tables too); preproc may UPDATE news/social tables (translation, publication metadata, embeddings) and CREATE its own schemas there (trending). Crawler roles stay locked per lane (they browse hostile sites). Kept in the deploy pack: collectors/deploy/compose/landing/processing_open.sh (idempotent; skips roles not yet created), run by deploy/stack.sh after wire, processing, preproc and evg. Open: Sharan's processing_grants.sql is in no branch; translated_* columns conflict with G-68 (landing does not publish them to the app)."],
+    ["08/12/2026", "Night Light at parity with production (Chaisvr): the folders it was missing (country outlines, RGB composites, region alerts, pattern runs, pilot/fires/calibration, 7 composites, marine-area data) and the pipeline status files are now symlinks to production's Night_Light_data on the NAS, read-only (list in nightlight/nas-links-20261208.txt; ours moved aside, not deleted). Pipeline Health dashboard now shows production's scheduler, runs and nights (our own downloader stays off: JPSS_NO_SCHEDULER=1). Database: never opened on the NAS (DuckDB locks the file it opens and could block production's writer); new dbsync service (nightlight.nas.yml + nightlight_db_refresh.py, no network) copies it every 6 h only when production is not writing, checks the copy opens, then swaps it in (keeps .prev). Endpoint check 56: 9 heavy pages time out on production only; still different: /catalog (NASA reachable, but it saves to the read-only NAS), pipeline log list (in memory of production's process). Basemap styles: production's newer style files installed (English-first labels, 112/105 layers); Central America still skipped. Open: dashboard write buttons fail on read-only files; area timelines cannot reach any tile server (egress 403)."],
+    ["08/12/2026", "Night Light map + timeline fixed: the page asks the browser for basemap tiles at <host>:8091 and our tile server was internal only (blank map) - a read-only nginx now publishes it on :8091 (tiles.lan.yml; GET of tiles only). The timeline listed only nights processed locally (2); production's finished nights on the NAS are now linked into the local outputs folder (nightlight_link_nas_nights.sh, symlinks, no copy): 42 nights up to 07/12. First view of a night ~50 s, then cached; all 42 being pre-drawn. New nights need the link script re-run (no cron: the pazil crontab is Pazil's)."],
+    ["08/12/2026", "Night Light fixed on Chaisvr: it read a 1.5 GB local copy (2 nights) instead of the NAS, so the page showed 2 nights, its analysis endpoints answered 503 and the layer panel stopped before the India border. Now it reads the real share \\10.10.180.51\nets_2 (Common_Team) READ-ONLY (volume fc-nas2-medsat-ro, collectors/deploy/server/nightlight.nas.yml, NL_NAS_VOLUME in nl.env): 42 nights up to 07/12, written by production's Night Light; ours only reads (own NASA download stays off, read-only so its retention job cannot delete production files). Analysis summary + inspection layers 200. Left: pipeline-health panel shows our (off) downloader as pending; analysis AOIs (e.g. test_delhi) are production's own, not on the NAS."],
+    ["07/12/2026", "Fake News & Propaganda engine STARTED on Chaisvr (fc-factcheck: API + vector service, app zone, memory limits 2 GB / 3 GB, ~0.4 GB used): DB account app_factcheck created (reads fact_checks, trusted news, 22 social tables; writes only human_labels; Chaisvr is the one label writer), LINKS forwards 8772 re-ranker / 8771 propaganda encoder / 30004 LLM added, frontend now sends /api/factcheck to it. First sync 649 fact-checks, 17,487 trusted articles, 38,391 social posts (7 days); signed-in test through :8301: 9/9 page endpoints OK. Gap: insights/entities panel empty (et_entity table not in our social DB). Same day: Chaisvr ran out of memory at ~18:30 (load 630, swap full) from processes outside our stack; it recovered by itself; our test OpenSearch fc-os-keshav-test stopped (7 GB freed). Pazil's production Evidence Desk on the same host untouched."],
+    ["07/12/2026", "Crawler-to-GeoInt forwarder live on Chaisvr (apps/geoint/forwarder.yml, container fc-imagery-forward, own DB account app_imagery_fwd: reads landing_imagery deliveries, writes only the reference documents and its own progress table). Every 2 min it sends new crawler deliveries to our GeoInt (pictures + annotations to the main backend, night lights and OSM to their own services) and publishes GeoInt's known pictures / annotations / nights and OSM watch areas back for the crawler, so the crawler reads only what is new. Checked: the NAS catalog run found 7,498 new pictures in 95 places and the annotations run 160 change pairs; after one cycle every one of them is in GeoInt (catalog now 56,451 pictures; places with annotations 67 -> 95). Left: ~900 Planet pictures (only on .26), change detection (GPU + weights), the GPU server copy."],
+    ["07/12/2026", "Satellite works on Chaisvr with OUR OWN GeoInt (apps/geoint; Kavin's Fotress_SICD kavin/dev-sync-20261203 6f1f606, unchanged + 1 sign-in patch): fc-geoint stack on :8396 in the app zone (backend, night-light, OSM, frontend), NAS read-only, restored from GeoInt's own 06/12 nightly backup WITHOUT its account tables (100 places, 49,183 picture records), sign-in through our Fortress (tested end to end: sign-in, places, a picture from the NAS). Not yet: ~900 Planet daily-scan pictures (on .26's disk), change detection (no GPU/weights), the crawler-to-GeoInt forwarder, the GPU server copy. NAS mounted read-only into the imagery crawler too."],
+    ["07/12/2026", "Grafana monitoring on Chaisvr (fortress-monitoring, infra/monitoring/chaisvr.yml): Grafana on LAN :3000 (admin login), Prometheus pulling the kit lanes news/social/adsb and the host cAdvisor, sql_exporter reading pg_stat of all six landing DBs as the read-only fortress_monitor role, Loki + promtail for the egress gateway logs, alerts to the Mailpit test inbox. Dashboards: Collection health, Chaisvr host and containers. Satellite re-checked: GeoInt (.26) frame-ancestors allows only 192.168.200.26:8301, so the Satellite page is blank on BOTH servers; the imagery lane delivers nothing (3 NAS feeds not mounted, OSM monitor fails every run for lack of watch areas, app-side forwarder not deployed); landing_imagery is empty."],
+    ["07/12/2026", "Fake News & Propaganda engine (fnpEngine, Euphoric Das, fe81ff2) put into V.2: copied unchanged to apps/factcheck/upstream; API + vector service run in the APP zone (no internet; DB, models and sign-in through links/backend); its account app_factcheck may only read fact_checks, trusted news and the 22 social tables and write its own human_labels schema in landing_factcheck. The internet part (fact-check scraping) is already our factcheck lane. Production FNP_* values are not used anywhere. Label writing off by default (one writer). Built and pushed; not started yet: waiting for the OK (role on Chaisvr, image build downloads, LINKS forwards)."],
+    ["07/12/2026", "New page 'What we changed' (architecture page): measured with git against the team's Dev (487c14b): 1,462 files added (1,140 of them team code copied in unchanged), 37 team files changed, 0 deleted; ~26k lines written by us. Lists every change to their files and why, every folder we added, the file tree before/now and how it runs before/now. Code map: EVG and chat on the GPU server, Satellite (.26) open item, proc_evg password to rotate."],
+    ["07/12/2026", "Afternoon, after a full check of code against DB (every table each account reads or writes, in all landing DBs): one real gap: proc_evg could read only 1 of the 3 SATP tables EVG uses; our role script had left 2 out. Granted (read-only, tested through the gateway: 141,516 + 213 rows) and fixed in make_proc_evg_role.sh, which now also writes the gateway access line. EVG storyline bug fixed in code (a quiet window with no links crashed the build; Sharan had patched only his copy) + test. SATP search-index script got a --pause throttle for the shared embedder + test. Checked and fine: app reads/writes, control channel, EVG schema for the app. Known, not blocking: gazetteer (place search in Validate) and CAMEO names not loaded; Satellite page blocked by the .26 server (its owners must allow our servers). Sharan: Social chat now works (282k posts); EVG All-sources live (8,185 events, 317 storylines). Partial 21 GB bundle on Chaisvr deleted."],
+    ["07/12/2026", "GPU server test PASSED (Sharan, remote-DB mode): app + search index on the GPU server, data read from Chaisvr through fc-dbgate :15432. Isolation 6/6; S2 map 23,814 events (3-6 Dec); ADS-B ~860 live aircraft, 20-30 s old; search index 105,200 articles and growing; login, ADS-B statistics, Social Monitoring, Night Light, News Monitoring, User Management, Feedback, Report Generator all work. Fixed the same day: News chat/sessions (owner_id column), Alert Sessions tables (14, owned by app_service), proc_evg allowed through the gateway (landing_news only, tested; other DBs refused), images pull retries. Open: social-posts search index (Social chat), GPU driver mismatch before EVG, Fake News upstream off on purpose."],
+    ["06/12/2026", "GPU server plan changed to REMOTE-DB: the data side (crawlers, landing DB, ADS-B, GTM, Night Light, weather) stays on Chaisvr; the GPU server runs only the app + search index (later EVG) and reads the landing DB through a new gateway fc-dbgate (nginx, 192.168.200.15:15432 -> landing-pg over lan). pg_hba still decides: app_service/app_puller/app_controller + preproc log in (tested from the LAN address), admin and crawler accounts are refused (tested). Hand-over = code (v2/gpu-deploy) + a 5-file settings file + 5 images (~5 GB) pulled over ssh; no data copied, no second crawler copy."],
+    ["06/12/2026", "Open items: mail relay spelled out with owners (Lead picks the sending account + relay server, Ops builds it and opens the one firewall rule). Until then every alert e-mail lands in the Mailpit test inbox; Twilio SMS needs the same way out."],
+    ["06/12/2026", "Code pushed for the GPU server: branch v2/gpu-deploy on the private repo Thiruvikramanpravartak/Fortress-Crawler-Revamp. One commit, no history (3,918 files, a copy of teamrepo v2/dev-sync 9333104); feedback exports and uploaded screenshots left out. gitleaks: 9 findings, all false positives; vault-value scan: no password or token. fortress.env is NOT in git (handed over privately). Team-repo PR only after the user and the GPU-server person both say OK."],
+    ["06/12/2026", "First version: file tree, interconnect map (30 containers + GTM), connections, 72 settings files, separation check (6/6 + 12/12), before vs now, deploy steps."]
+  ],
+  zones: {
+    internet:{l:"Internet", c:"--internet"}, gateway:{l:"Egress gateway", c:"--gateway"}, crawler:{l:"Crawler zone", c:"--crawler"},
+    landing:{l:"Landing DB", c:"--landing"}, processing:{l:"Processing (no internet)", c:"--processing"},
+    app:{l:"App (no internet)", c:"--app"}, users:{l:"Users / LAN", c:"--users"}
+  },
+  kpis: [
+    {v:"30", l:"containers we run", s:"8 compose projects + the GTM host process; EVG planned", c:"--crawler"},
+    {v:"4", l:"network zones", s:"crawler · landing · processing · app", c:"--landing"},
+    {v:"72 → 1", l:"settings files → one file", s:"405 keys, round trip byte-identical", c:"--processing"},
+    {v:"18/18", l:"separation checks pass", s:"app isolation 6/6 · internet proof 12/12", c:"--app"},
+  ],
+  /* ---------- file tree: [name, description, zone|"", children[] | null, flags] ---------- */
+  tree: [
+    ["teamrepo/", "the git repo (team repo branch v2/dev-sync = dev-crawler + our V.2 work)", "", [
+      ["compose.yaml", "root compose: includes the crawler lanes, landing DB, live-copy lanes and the app (profiles crawler / app)", "", null],
+      [".env  (secret)", "compose variables: secrets path, ports, live-copy paths, VITE_* URLs, yukta build token", "", null],
+      ["deploy/", "NEW 06/12: move the whole stack to another server", "", [
+        ["README.md", "the runbook (start here)", "", null],
+        ["env_collect.py / env_split.py", "74 settings files → one fortress.env → back", "", null],
+        ["fortress.env.example", "every file and key name, no values", "", null],
+        ["stack.sh", "up / down / status / verify, in order (DRY_RUN=1 changes nothing)", "", null],
+        ["images.sh", "save / load the exact 24 images (or build from source)", "", null],
+        ["move_data.sh", "rsync the server folders; dump/restore our landing DBs incl. pg_hba rules", "", null]]],
+      ["backend/", "the app backend (FastAPI, one process, 10 sub-apps): News, Social, Summarizers, S2 grid, ADS-B, feedback, validation…", "app", [
+        ["unified_api.py", "dispatcher: routes /api/* to each sub-app", "app", null],
+        ["adsb_backend/", "ADS-B API (76 routes). Its ingestor/ folder is built into the COLLECTOR image, not run here", "app", null],
+        ["news_backend/ · social_media_service/ · summarizer_backend/ · s2grid_backend/", "chat, report generator, S2 map API (read the landing DBs as app_service)", "app", null],
+        [".env  (secret)", "app settings: landing DB via links, control-channel DSNs, flags (registry sync off, schedulers off)", "app", null],
+        ["Dockerfile", "backend image (needs the yukta GitHub token at build time)", "app", null]]],
+      ["src/ · public/ · Dockerfile.frontend · nginx.conf", "the React UI (Vite build, served by nginx); VITE_* URLs baked in at build", "app", null],
+      ["collectors/", "the crawler service: one kit + 4 lanes", "crawler", [
+        ["kit/fortress_collect/", "the runner: workload classes, ledger, budgets, /metrics, refusal logging", "crawler", null],
+        ["lanes/news/", "GDELT (Pazil's tested version), SATP, trusted sites (KeywordScout), fetch-gap report", "crawler", null],
+        ["lanes/social/", "social lane image; the live 24-worker pipeline runs from the social-live-copy folder", "crawler", null],
+        ["lanes/adsb/", "ADS-B lane: feeds.yaml (FR24 10 s, ADS-B 30 s, OpenSky 90 s), upstream ingestor, diode collector", "crawler", null],
+        ["lanes/imagery/", "SICD ingestion service + landing relay", "crawler", null],
+        ["images/", "base-http and base-browser images", "crawler", null],
+        ["deploy/compose/", "lane compose files, landing.yml (landing-pg + init)", "landing", null],
+        ["deploy/server/", "server compose files: control-relay, nightlight, preproc, tiles, weather, news/social-live, app-host; check scripts", "", null],
+        ["deploy/secrets-landing/  (secret)", "per-lane DB accounts, provider keys, API token (all in fortress.env)", "", null]]],
+      ["infra/", "egress gateway + ops", "gateway", [
+        ["egress/", "squid (per-lane allowlists), unbound DNS, warp, dante", "gateway", null],
+        ["db/", "lane roles, apply_lane_roles.py", "landing", null],
+        ["monitoring/ · relay/ · secrets-sops/", "Prometheus/Grafana, stream relay, SOPS+age (not used on Chaisvr)", "", null]]],
+      ["processing/", "processing zone (no internet)", "processing", [
+        ["adsb/", "adsb-diode.yml: one-way mover + ADS-B consumer (rules, PoL, alerts) → landing_flight", "processing", null],
+        ["evg/", "EVG worker (GPU, Gemma, bge-m3) → evg_implementation_testing; test run live on the GPU server since 07/12, writing back through fc-dbgate (all 3 SATP tables readable since 07/12 pm)", "processing", null]]],
+      ["appside/", "app-side workers: OpenSearch indexer (running), sanitiser, importer, translate/embed (v2, not running)", "processing", null],
+      ["vendor/social-monitoring-frontend/", "the Social Monitoring UI built into the app", "app", null],
+      ["app-patches/ · docs/ · scripts/", "final patched app files, design docs, audits", "", null]]],
+    ["social-live-copy/", "COPY of Pazil's live social pipeline (24 workers): code, configs, mappings, session state, 24 .env files", "crawler", null, "server"],
+    ["news-live-copy/", "COPY of the live ACLED, factcheck and KeywordScout (website-scraper) folders", "crawler", null, "server"],
+    ["GDELT_Topic_Metrics_Pipeline/", "pre-processing: classify → map → metrics into tmc.* (runs on the host, supervisor), models 2.2 GB", "processing", null, "server"],
+    ["nightlight/", "Night Light repo checkout + storage (store/nas, outputs) + nl.env", "crawler", null, "server"],
+    ["weather/", "Ravi's weather service source (GFS download, COGs, API)", "crawler", null, "server"],
+    ["tiles/", "own TileServer GL config + styles", "app", null, "server"],
+    ["_move/  (secret)", "made by deploy/: fortress.env, images, DB dump", "", null, "server"]
+  ],
+  /* ---------- interconnect diagram ---------- */
+  nodes: [
+    {id:"inet", l:"Internet", s:"sites · APIs · NASA", z:"internet", x:97, y:360, w:130, h:70,
+      what:"Everything outside. Only the gateway can reach it."},
+    {id:"squid", l:"squid", s:"HTTP proxy · allowlists", z:"gateway", x:255, y:240, p:"fortress-egress", net:["crawler","outside"], img:"ubuntu/squid:6.6",
+      what:"The only HTTP way out. Each lane has its own allowlist (infra/egress/allowlists); anything else gets ERR_FC_NOTALLOWED."},
+    {id:"unbound", l:"unbound", s:"DNS", z:"gateway", x:255, y:315, p:"fortress-egress", net:["crawler","outside"], img:"mvance/unbound", what:"DNS for the crawler zone."},
+    {id:"warp", l:"warp", s:"Cloudflare WARP · SOCKS", z:"gateway", x:255, y:390, p:"fortress-egress", net:["crawler","outside"], img:"caomingjun/warp", what:"Route for Baidu (as on the live social server)."},
+    {id:"dante", l:"dante", s:"SOCKS · Telegram", z:"gateway", x:255, y:465, p:"fortress-egress", net:["crawler","outside"], img:"vimagick/dante", what:"SOCKS for Telegram MTProto (sitecustomize in the social image)."},
+    {id:"news", l:"news", s:"GDELT · SATP · trusted", z:"crawler", x:470, y:70, p:"fc-shadow", lane:"news", what:"News lane: GDELT events/mentions/GKG + articles, SATP, KeywordScout trusted sites."},
+    {id:"social", l:"social", s:"24 platform workers", z:"crawler", x:470, y:130, p:"fc-shadow", lane:"social", what:"The live social pipeline from social-live-copy, behind the gateway, writing landing_social."},
+    {id:"adsb", l:"adsb collector", s:"FR24 10 s · ADS-B 30 s", z:"crawler", x:470, y:190, p:"fc-shadow", lane:"adsb", what:"Fetches only; writes gzip batches to a spool. No database credential."},
+    {id:"imagery", l:"imagery + relay", s:"SICD feeds", z:"crawler", x:470, y:250, p:"fc-shadow", lane:"imagery", what:"Imagery catalog/OSM/annotation feeds and the landing relay."},
+    {id:"acled", l:"acled · factcheck", s:"live copies", z:"crawler", x:470, y:310, p:"fc-shadow", lane:"news", what:"ACLED and factcheck scrapers from news-live-copy."},
+    {id:"browsers", l:"browsers", s:"botasaurus · cloakbrowser", z:"crawler", x:470, y:370, p:"fc-shadow", lane:"news", what:"Headless browsers used by the trusted-sites scraper."},
+    {id:"relays", l:"control relays", s:"relay · relay-adsb", z:"crawler", x:470, y:440, p:"fc-control", lane:"control", what:"Read control.requests rows the app wrote, do the internet part (aircraft photos, crawl requests), write the answer back."},
+    {id:"nl", l:"Night Light", s:"NASA download + UI :8199", z:"crawler", x:470, y:520, p:"fc-nightlight", lane:"nightlight", what:"Thrisha's Night Light: VIIRS download through the gateway, processing, its API and UI on :8199."},
+    {id:"wsched", l:"weather scheduler", s:"NOAA GFS", z:"crawler", x:470, y:610, p:"fc-weather", lane:"weather", what:"GFS download + GRIB→COG + DB load (4-day test, stops by itself)."},
+    {id:"lpg", l:"landing-pg", s:"6 landing DBs · 8.4 GB", z:"landing", x:690, y:250, h:120, p:"fc-shadow", lane:"*", net:["crawler","transfer","lan (wired by stack.sh)","fc-processing (wired by stack.sh)"],
+      what:"One Postgres server, one database per lane (landing_news / social / flight / imagery / keywordscout / factcheck). Crawlers write raw rows; processing writes only its own schemas (tmc, evg); the app reads as app_service (SELECT)."},
+    {id:"mail", l:"shadow-mail", s:"test inbox", z:"landing", x:690, y:430, p:"fc-shadow", lane:"adsb", what:"Mailpit: alert e-mails land here instead of real inboxes."},
+    {id:"wpg", l:"weather-pg", s:"PostGIS", z:"landing", x:690, y:610, p:"fc-weather", lane:"weather", what:"shaktidb_weather: rasters + station forecasts."},
+    {id:"mover", l:"one-way mover", s:"spool → inbox", z:"processing", x:905, y:130, p:"fc-adsb-diode", lane:"adsb", what:"Moves finished batch files from the collector's spool to the consumer's inbox, one way (diode pattern)."},
+    {id:"consumer", l:"adsb-consumer", s:"rules · PoL · alerts", z:"processing", x:905, y:200, p:"fc-adsb-diode", lane:"adsb", what:"Dedupes batches, merges sources, runs all rules, writes live + history + anomalies into landing_flight."},
+    {id:"indexer", l:"indexer", s:"articles → OpenSearch", z:"processing", x:905, y:280, p:"fc-preproc", lane:"news", what:"Every 5 min: new landing_news.raw.scraped_articles → bge-m3 embeddings → OpenSearch full-articles."},
+    {id:"gtm", l:"GTM pipeline", s:"host process · tmc.*", z:"processing", x:905, y:360, p:"host", lane:"news", what:"GDELT_Topic_Metrics_Pipeline supervisor: classify → map → metrics into tmc.* (what the S2 map reads)."},
+    {id:"os", l:"OpenSearch", s:"full-articles", z:"processing", x:905, y:440, p:"fc-preproc", lane:"news", what:"Our own OpenSearch (127.0.0.1:19200) with stored embeddings."},
+    {id:"evg", l:"EVG worker", s:"GPU · planned", z:"processing", x:905, y:520, p:"fc-evg", lane:"news", what:"Event grouping on the GPU (Gemma, bge-m3, reranker). Waits for the GPU server + models.", planned:true},
+    {id:"links", l:"links", s:"the app's only exit", z:"app", x:1115, y:190, p:"fc-shadow", lane:"app", what:"nginx stream relay: 8301 → frontend (users in); 5432 → landing-pg; 11450/11451 → embeddings/reranker; 8096 → GeoInt; 8091 → tiles; 8767 → Evidence Desk. Nothing else."},
+    {id:"backend", l:"backend", s:"FastAPI · 10 sub-apps", z:"app", x:1115, y:270, p:"fc-shadow", lane:"app", what:"The app API. Reads landing DBs (SELECT), writes control.requests for internet jobs. No internet."},
+    {id:"frontend", l:"frontend", s:"React · nginx", z:"app", x:1115, y:350, p:"fc-shadow", lane:"app", what:"The UI; frames Night Light and GeoInt."},
+    {id:"tiles", l:"tiles", s:"TileServer GL", z:"app", x:1115, y:430, p:"fc-tiles", lane:"app", what:"Own map tiles (no internet basemaps)."},
+    {id:"wapi", l:"weather-api", s:"tiles · wind · points", z:"app", x:1115, y:610, p:"fc-weather", lane:"weather", what:"Weather API on its own internal network."},
+    {id:"users", l:"Analysts", s:"browser → :8301", z:"users", x:1283, w:130, y:350, what:"Users open http://<host>:8301 (app) and :8199 (Night Light)."},
+    {id:"lan", l:"LAN services", s:"embeddings · GeoInt", z:"users", x:1283, y:190, w:130, what:"192.168.200.22 (bge-m3 + reranker), 192.168.200.26 (GeoInt), 192.168.200.23 (Evidence Desk), 10.10.180.241 (tiles/LLM; reachable from the production network)."}
+  ],
+  /* edges: [from, to, label, kind (flow|ctl|out), lane] */
+  edges: [
+    ["news","squid","HTTP","out","news"],["social","squid","HTTP","out","social"],["adsb","squid","HTTP","out","adsb"],["imagery","squid","HTTP","out","imagery"],
+    ["acled","squid","HTTP","out","news"],["browsers","squid","HTTP","out","news"],["relays","squid","HTTP","out","control"],["nl","squid","NASA","out","nightlight"],
+    ["wsched","squid","NOAA S3","out","weather"],["social","dante","Telegram","out","social"],["social","warp","Baidu","out","social"],
+    ["squid","inet","allow-listed","out","*"],["warp","inet","","out","social"],["dante","inet","","out","social"],
+    ["news","lpg","landing_news","flow","news"],["social","lpg","landing_social","flow","social"],["imagery","lpg","landing_imagery","flow","imagery"],
+    ["acled","lpg","factcheck/news","flow","news"],["relays","lpg","control.*","ctl","control"],
+    ["adsb","mover","spool files","flow","adsb"],["mover","consumer","inbox","flow","adsb"],["consumer","lpg","landing_flight","flow","adsb"],["consumer","mail","alerts","flow","adsb"],
+    ["lpg","indexer","read articles","flow","news"],["indexer","os","index","flow","news"],["lpg","gtm","read raw","flow","news"],["gtm","lpg","write tmc.*","flow","news"],["gtm","os","read","flow","news"],
+    ["lpg","evg","read raw / write evg","flow","news"],
+    ["wsched","wpg","rasters","flow","weather"],["wpg","wapi","read","flow","weather"],
+    ["links","lpg","5432 (SELECT)","flow","app"],["backend","links","DB + LAN","flow","app"],["backend","lpg","control.requests","ctl","control"],
+    ["frontend","backend","/api","flow","app"],["backend","tiles","tiles","flow","app"],["links","lan","fixed list","flow","app"],["indexer","lan","embeddings","flow","news"],
+    ["users","links",":8301","flow","app"],["users","nl",":8199","flow","nightlight"]
+  ],
+  lanes: [["all","All"],["news","News"],["social","Social"],["adsb","ADS-B"],["control","Control"],["nightlight","Night Light"],["weather","Weather"],["imagery","Imagery"],["app","App"]],
+  /* ---------- connections table ---------- */
+  conn: [
+    ["crawlers (news, social, adsb, imagery, acled, factcheck, relays, night light, weather)","squid :3128 / dante / warp","crawler (internal)","the only way out; per-lane allowlist"],
+    ["crawler lanes","landing-pg :5432","crawler (internal)","each lane writes its own DB with its own collector_* account"],
+    ["adsb collector → mover → adsb-consumer","files (spool → inbox)","none (volumes)","one-way: the collector has no DB credential"],
+    ["adsb-consumer","landing-pg (landing_flight) · shadow-mail","fc-processing (internal)","proc_adsb account"],
+    ["control relays","landing-pg control.* · squid","crawler","app asks, relay fetches, writes the answer back"],
+    ["indexer","landing-pg (landing_news, read) · OpenSearch · embeddings (LAN)","lan","preproc account"],
+    ["GTM pipeline (host)","127.0.0.1:5432 (landing_news) · 127.0.0.1:19200","host ports","reads raw.*, writes tmc.*"],
+    ["EVG worker (planned)","landing-pg (landing_news)","fc-processing","proc_evg account, owns evg_implementation_testing"],
+    ["backend","links → landing-pg :5432","app-internal (internal) → lan","app_service: SELECT only; control DSNs write control.requests"],
+    ["backend","links → 192.168.200.22:11450/11451","app-internal → lan","embeddings / reranker"],
+    ["frontend","backend · tiles · links (8096 GeoInt, 8767 Evidence Desk, 8091 tiles)","app-internal","pages and frames"],
+    ["analysts","links :8301 → frontend","host port","the only way into the app"],
+    ["analysts","Night Light UI :8199","host port","framed by the app's Night Light page"],
+    ["weather scheduler","squid (NOAA S3) · weather-pg","crawler · weather","download + load"],
+    ["weather-api","weather-pg","weather (internal)","read"]
+  ],
+  /* ---------- settings: path prefix → who uses it ---------- */
+  envUse: [
+    ["teamrepo/.env","compose variables for the root stack (ports, paths, VITE_*, build token)"],
+    ["teamrepo/backend/.env","app backend"],
+    ["teamrepo/collectors/deploy/secrets-landing/landing","landing-pg (admin + per-DB init)"],
+    ["teamrepo/collectors/deploy/secrets-landing/news-db","news lane, control relay"],
+    ["teamrepo/collectors/deploy/secrets-landing/gdelt","news lane (GDELT)"],
+    ["teamrepo/collectors/deploy/secrets-landing/website-scraper","news lane (trusted sites / KeywordScout)"],
+    ["teamrepo/collectors/deploy/secrets-landing/satp","news lane (SATP)"],
+    ["teamrepo/collectors/deploy/secrets-landing/social","social lane"],
+    ["teamrepo/collectors/deploy/secrets-landing/adsb","adsb collector, relay-adsb"],
+    ["teamrepo/collectors/deploy/secrets-landing/imagery","imagery lane + relay"],
+    ["teamrepo/collectors/deploy/secrets-landing/factcheck","factcheck"],
+    ["teamrepo/collectors/deploy/secrets-landing/control","control relay"],
+    ["teamrepo/collectors/deploy/secrets-landing/app","app accounts on landing (service / control / pull) + app OpenSearch"],
+    ["teamrepo/collectors/deploy/secrets-landing/preproc","indexer + GTM pipeline account"],
+    ["teamrepo/collectors/deploy/secrets-landing/indexer","OpenSearch index creation"],
+    ["teamrepo/collectors/deploy/secrets-landing/fc-api-token","collectors' management API token"],
+    ["teamrepo/collectors/deploy/secrets-landing/appside","v2 app-side workers (empty: not running)"],
+    ["teamrepo/collectors/deploy/secrets-landing/opensearch-writer","v2 (empty: not running)"],
+    ["teamrepo/collectors/deploy/server/weather","weather"],
+    ["teamrepo/processing/adsb","adsb-consumer (proc_adsb)"],
+    ["teamrepo/processing/evg","EVG worker (proc_evg)"],
+    ["teamrepo/vendor","Social Monitoring frontend build"],
+    ["social-live-copy","social lane: one .env per platform (copy of the live server's)"],
+    ["news-live-copy","ACLED / factcheck (copies)"],
+    ["nightlight/nl.env","Night Light compose variables (paths)"],
+    ["nightlight/","Night Light backend (Earthdata etc.)"],
+    ["GDELT_Topic_Metrics_Pipeline","GTM pipeline (DSN, OpenSearch, switches)"]
+  ],
+  envs: [{"p":"GDELT_Topic_Metrics_Pipeline/.env","k":11,"line":0},{"p":"news-live-copy/acled_scraper/.env","k":8,"line":0},{"p":"news-live-copy/factcheck_scrape/.env.fc","k":5,"line":0},{"p":"news-live-copy/factcheck_scrape/vendor/instagram/.env","k":1,"line":0},{"p":"nightlight/nl.env","k":7,"line":0},{"p":"nightlight/nightlight_satellite/.env","k":9,"line":0},{"p":"social-live-copy/social_media/.env","k":8,"line":0},{"p":"social-live-copy/social_media/BaiduImage/.env","k":15,"line":0},{"p":"social-live-copy/social_media/BaiduTieba/.env","k":5,"line":0},{"p":"social-live-copy/social_media/BaiduVideo/.env","k":5,"line":0},{"p":"social-live-copy/social_media/ChirpWire/.env","k":5,"line":0},{"p":"social-live-copy/social_media/Official_Twitter/.env","k":11,"line":0},{"p":"social-live-copy/social_media/RocketChat/.env","k":8,"line":0},{"p":"social-live-copy/social_media/Truecaller/.env","k":5,"line":0},{"p":"social-live-copy/social_media/WeChat/.env","k":7,"line":0},{"p":"social-live-copy/social_media/Weibo/.env","k":10,"line":0},{"p":"social-live-copy/social_media/YOUTUBE1/.env","k":5,"line":0},{"p":"social-live-copy/social_media/db_scripts/.env","k":5,"line":0},{"p":"social-live-copy/social_media/facebook/.env","k":5,"line":0},{"p":"social-live-copy/social_media/gemma_Topic_labelling/.env","k":13,"line":0},{"p":"social-live-copy/social_media/instagram/.env","k":6,"line":0},{"p":"social-live-copy/social_media/linkedIn/.env","k":5,"line":0},{"p":"social-live-copy/social_media/pinterest/.env","k":13,"line":0},{"p":"social-live-copy/social_media/reddit/.env","k":6,"line":0},{"p":"social-live-copy/social_media/snapchat/.env","k":5,"line":0},{"p":"social-live-copy/social_media/telegram/.env","k":6,"line":0},{"p":"social-live-copy/social_media/tiktok/.env","k":6,"line":0},{"p":"social-live-copy/social_media/tiktok_fallback/.env","k":7,"line":0},{"p":"social-live-copy/social_media/truth_social/.env","k":8,"line":0},{"p":"social-live-copy/social_media/whatsapp/.env","k":5,"line":0},{"p":"social-live-copy/social_media/x-crawler/.env","k":14,"line":0},{"p":"teamrepo/.env","k":18,"line":0},{"p":"teamrepo/backend/.env","k":45,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/adsb-db.env","k":4,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/adsb-providers.env","k":0,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/app-admin.pw","k":0,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/app-control.env","k":0,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/app-os.env","k":1,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/app-pull.env","k":0,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/app-service.env","k":2,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/appside-adsb.env","k":0,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/appside-embed.env","k":0,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/appside-imagery.env","k":0,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/appside-indexer.pw","k":0,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/appside-translate.env","k":0,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/appside.env","k":0,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/control-relay.env","k":2,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/factcheck-db.env","k":3,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/fc-api-token","k":0,"line":1},{"p":"teamrepo/collectors/deploy/secrets-landing/gdelt.env","k":9,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/gdelt.landing.env","k":9,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/imagery-delivery.env","k":2,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/imagery-owner.env","k":0,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/imagery-relay.env","k":6,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/imagery.env","k":0,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/indexer-social-satp.env","k":0,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/indexer.env","k":3,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/landing-admin.pw","k":0,"line":1},{"p":"teamrepo/collectors/deploy/secrets-landing/landing-pg.env","k":7,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/news-db.env","k":5,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/opensearch-writer.env","k":0,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/preproc-indexer.env","k":2,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/preproc.env","k":2,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/satp.env","k":2,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/social-db.env","k":6,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/social-providers.env","k":0,"line":0},{"p":"teamrepo/collectors/deploy/secrets-landing/website-scraper.env","k":27,"line":0},{"p":"teamrepo/collectors/deploy/server/weather/weather.env","k":3,"line":0},{"p":"teamrepo/processing/adsb/.proc_adsb.pw","k":0,"line":1},{"p":"teamrepo/processing/adsb/adsb-consumer.env","k":7,"line":0},{"p":"teamrepo/processing/evg/evg.env","k":8,"line":0},{"p":"teamrepo/vendor/social-monitoring-frontend/.env.fortress","k":3,"line":0}],
+  /* ---------- separation check ---------- */
+  netChecks: [
+    ["ok","app backend cannot reach google.com, planespotters, FR24 API, OpenSky"],["ok","no raw TCP to the internet (1.1.1.1:443)"],
+    ["ok","app reaches its database only through links:5432"],["ok","crawlers cannot go around the gateway (news, adsb, social)"],
+    ["ok","gateway lets adsb reach opensky (allow-listed) and refuses google.com (ERR_FC_NOTALLOWED)"],
+    ["ok","frontend cannot reach the internet"],["ok","links forwards only its fixed list of 7 ports"]
+  ],
+  code: [
+    ["adsb_backend/ingestor/*, scrapers/","ADS-B, FR24, OpenSky fetchers","in the image, never started by the app; the collector runs them","ok"],
+    ["services/registry_sync.py","FAA / OpenSky registry download","ADSB_REGISTRY_SYNC_IN_API=false → refuses (runs in the crawler)","ok"],
+    ["aircraft_photos.py","planespotters / Wikimedia","ADSB_CONTROL_DSN set → queued as control.requests, relay-adsb fetches","ok"],
+    ["main_v3.py flight recovery","FR24 paid API","still calls FR24 directly → fails (no route). Move to the control channel or drop","warn"],
+    ["summarizer / social schedulers","alert e-mails","schedulers off; SMTP host blank (no mail relay yet)","warn"],
+    ["LLM / OpenSearch for chat","10.10.180.241 / Gemma (tower 5)","blank on Chaisvr (left out); on the GPU server chat works (Social 22 s); News chat slow while EVG shares the model","warn"],
+    ["satp_lane.py, prepare_basemap.py, satp_index_sync.py","URLs as text / offline tools","not called at runtime","ok"]
+  ],
+  /* ---------- before vs now ---------- */
+  pc: {
+    before: {t:"Before (production today)", s:"One app server with internet; crawlers on Chaisvr write straight into the production databases.",
+      plus:["Simple: few moving parts, the team knows it","Features needing the internet just work (FR24 recovery, photos, registry sync, mail)","Lowest data delay (ADS-B ~10 s)","Full history in the production DBs"],
+      minus:["The app server can reach the internet: one bad page or package can send data out","Crawlers write production DBs with strong accounts (ADS-B uses a superuser DSN)","~70 settings files scattered over servers, some secrets in git history","Hand-run containers and cron jobs: no single way to start or move it","A crawler bug can damage production data","Hard to prove who can reach what"]},
+    now: {t:"Now (V.2 on Chaisvr)", s:"Crawler zone behind a gateway → landing DB → processing (no internet) → app (no internet, reads only).",
+      plus:["Internet only in the crawler zone, only allow-listed sites (proved 12/12)","App and processing have no route out (proved 6/6)","One-way data: crawlers write, processing writes its own schema, the app only reads","Per-lane DB accounts, least privilege; production DBs untouched","Internet jobs for the app go through audited control.requests rows","One settings file, one start script, same images: movable in an afternoon (round trip tested)","Rollback tags for every image"],
+      minus:["More moving parts: 30 containers, 8 compose projects (+ EVG)","Small extra delay (ADS-B newest update 12-20 s)","Some features wait: FR24 recovery, mail relay, LLM chat, EVG (GPU)","Landing DBs hold data only from when our crawlers started (no history unless migrated)","Session crawlers cannot run on two servers at once","One server = one point of failure; GTM still a host process; some pg_hba rules were hand-made (now carried by move_data.sh)"]},
+    future: {t:"Next (GPU server)", s:"Remote-DB, tested 07/12: the GPU server runs the app, search and EVG and reads Chaisvr through one gateway port (fc-dbgate :15432). Data side stays on Chaisvr.",
+      plus:["EVG and embeddings run locally on the GPU","LLM/OpenSearch/tiles on 10.10.180.241 reachable","Production network: GeoInt SSO already allows the host"],
+      minus:["Needs: GPU access, models zip, provider keys, mail relay","Pick one crawler server (sessions + paid APIs)"]}
+  },
+  steps: [
+    ["1 · Old server: collect", "python3 deploy/env_collect.py --root ~/fortress-v2 --out ~/fortress-v2/_move/fortress.env\nbash deploy/images.sh save ~/fortress-v2/_move/images\nbash deploy/move_data.sh dbdump ~/fortress-v2/_move/db\nbash deploy/move_data.sh folders user@NEW:/srv/fortress-v2"],
+    ["2 · New server: settings", "git clone -b v2/gpu-deploy https://github.com/Thiruvikramanpravartak/Fortress-Crawler-Revamp.git /srv/fortress-v2/teamrepo && cd /srv/fortress-v2/teamrepo\nnano ../_move/fortress.env      # only FORTRESS_ROOT and HOST_IP\npython3 deploy/env_split.py --in ../_move/fortress.env"],
+    ["3 · New server: images + database", "bash deploy/images.sh load ../_move/images\nbash deploy/stack.sh up net landing\nbash deploy/move_data.sh dbrestore ../_move/db"],
+    ["4 · New server: start + prove", "bash deploy/stack.sh up\nbash deploy/stack.sh verify      # 6/6 + 12/12 + every DB growing\n# then: stop the old stack (bash deploy/stack.sh down on Chaisvr)"]
+  ],
+  open: [
+    ["Fake News & Propaganda engine","Running on Chaisvr since 07/12 (fc-factcheck, 9/9 page endpoints OK). Left: insights/entities panel (et_entity not in our social DB); Euphoric to check and sign off; GPU server copy needs factcheck.env copied privately and FACTCHECK_LABELS_PG kept 0 there.","us + Euphoric"],
+    ["GPU server = reading side only (tested 07/12: PASSED)","App + search index run on the GPU server and read Chaisvr through fc-dbgate :15432 (app, indexer and proc_evg accounts only). Done since: Social chat works (282k posts), EVG All-sources live, SATP access granted. Left: SATP search index (throttled, after the EVG catch-up), News chat speed (planner 244 s; lower EVG model concurrency), Satellite page needs the .26 owners to allow our two servers, then decide when the Chaisvr app is retired.","Sharan / user"],
+    ["Run one crawler copy only","Sessions (Telegram, X, WhatsApp/Discord/Pinterest, Instagram) get logged out when used from two servers; paid APIs would be charged twice. Stop Chaisvr's stack when the GPU server takes over.","user"],
+    ["Frontend image has the host IP","VITE_NIGHTLIGHT_URL is baked in at build: rebuild the frontend on the new host (one command).","us"],
+    ["FR24 flight recovery","the one app feature that still calls the internet directly; move it to the control channel or drop it.","us"],
+    ["Mail relay (alerts' only way out)","The alert services have no internet, so ADS-B, S2 and alert-session e-mails all land in the Mailpit test inbox and reach nobody. Needed before go-live: one relay server that alone may reach the mail provider and alone holds the SMTP password; the services point SMTP at it. Twilio SMS needs the same way out. Lead decides the sending account and where the relay runs; Ops sets it up and opens the one firewall rule; we then point the settings at it and send a test alert.","Lead (decide) · Ops (set up) · us (point + test)"],
+    ["OpenSky account","anonymous budget today (~960 calls/day); an account raises it. Shreya/Pazil.","Shreya / Pazil"],
+    ["EVG on the GPU server","Test run live since 07/12 (8,185 events, 317 storylines). Next: catch-up from 04/12, then every 30 min; SATP search index (~336k docs) throttled with --pause; production models and memory sizing.","Sharan"],
+    ["Satellite on the GPU server","Chaisvr runs its own GeoInt (:8396) since 07/12; the GPU server still frames .26 (blocked). Same apps/geoint files there; change detection needs Kavin's weights.","us + Kavin"],
+    ["Satellite data flow","NAS mounted in the crawler and in our GeoInt (read-only). Forwarder landing_imagery -> our GeoInt live since 07/12 (7,498 pictures + 160 annotation pairs carried). Left: the ~900 Planet pictures only on .26 (ask Kavin for a copy; no paid Planet calls from V.2).","us"],
+    ["Grafana","running on Chaisvr :3000 since 07/12; not yet on the GPU server. acled/factcheck/imagery have no /metrics (watched by table freshness only).","us"],
+    ["Photo contact e-mail","PHOTO_CONTACT_EMAIL is a placeholder.","team"],
+    ["Rotate exposed secrets","the production backend .env was pasted into chat on 06/12: rotate those keys. Also the proc_evg password (shown in chat 07/12) after the GPU test.","user / owners"],
+    ["Weather","4-day test, stops ~10/12; continue on the GPU server when approved.","user"],
+    ["GitHub","pushed 06/12 as v2/gpu-deploy (private Revamp repo, scanned). One PR to dev-crawler only after the user AND the GPU-server person say OK.","user + GPU person"]
+  ]
+};
+
+/* ================= rendering ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const zc = z => `var(${DATA.zones[z]?.c || "--ink3"})`;
+$("#asof").textContent = "updated " + DATA.asOf;
+
+$("#kpis").innerHTML = DATA.kpis.map(k => `<div class="card stat" style="--accent:var(${k.c})"><div class="v">${esc(k.v)}</div><div class="l">${esc(k.l)}</div><div class="s">${esc(k.s)}</div></div>`).join("");
+$("#zoneLegend").innerHTML = Object.values(DATA.zones).map(z => `<span><i class="sw" style="background:var(${z.c})"></i>${esc(z.l)}</span>`).join("");
+
+/* tree */
+function treeHtml(items){
+  return items.map(([n, d, z, kids, flag]) => {
+    const tag = (z ? `<span class="zt" style="--c:${zc(z)}">${esc(DATA.zones[z].l)}</span>` : "") + (flag ? ` <span class="tag">${esc(flag)}</span>` : "");
+    const hay = (n + " " + d).toLowerCase();
+    if (kids) return `<details data-h="${esc(hay)}"><summary><span class="nm">${esc(n)}</span>${tag}<span class="ds">${esc(d)}</span></summary>${treeHtml(kids)}</details>`;
+    return `<div class="leaf" data-h="${esc(hay)}"><span class="nm">${esc(n)}</span>${tag}<span class="ds">${esc(d)}</span></div>`;
+  }).join("");
+}
+$("#treeBox").innerHTML = treeHtml(DATA.tree);
+$("#treeBox > details")?.setAttribute("open", "");
+$("#treeOpen").onclick = () => document.querySelectorAll("#treeBox details").forEach(d => d.open = true);
+$("#treeClose").onclick = () => document.querySelectorAll("#treeBox details").forEach(d => d.open = false);
+$("#treeQ").oninput = e => {
+  const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll("#treeBox .leaf, #treeBox details").forEach(el => {
+    const hit = !q || el.dataset.h.includes(q) || [...el.querySelectorAll("[data-h]")].some(c => c.dataset.h.includes(q));
+    el.classList.toggle("hidden", !hit); if (q && hit && el.tagName === "DETAILS") el.open = true;
+  });
+};
+
+/* interconnect map */
+const SVC = [{"project":"fortress-egress","name":"dante","image":"vimagick/dante:latest","files":["infra/egress/docker-compose.yml"],"networks":[],"env_file":[],"volumes":["$ROOT/teamrepo/infra/egress/dante.conf:/etc/sockd.conf"]},{"project":"fortress-egress","name":"squid","image":"ubuntu/squid:6.6-24.04_edge","files":["infra/egress/docker-compose.yml"],"networks":["crawler","outside"],"env_file":[],"volumes":["$ROOT/teamrepo/infra/egress/squid.conf:/etc/squid/squid.conf","$ROOT/teamrepo/infra/egress/allowlists:/etc/squid/allowlists","$ROOT/teamrepo/infra/egress/errors:/usr/share/squid/errors/fortress"]},{"project":"fortress-egress","name":"unbound","image":"mvance/unbound:latest","files":["infra/egress/docker-compose.yml"],"networks":["crawler","outside"],"env_file":[],"volumes":["$ROOT/teamrepo/infra/egress/unbound.conf.template:/etc/unbound.conf.template"]},{"project":"fortress-egress","name":"warp","image":"caomingjun/warp:latest","files":["infra/egress/docker-compose.yml"],"networks":["crawler","outside"],"env_file":[],"volumes":[]},{"project":"fc-shadow","name":"acled","image":"fortress/news-live:dev","files":["compose.yaml","collectors/deploy/server/news-trusted-live.override.yml"],"networks":["crawler"],"env_file":[],"volumes":[]},{"project":"fc-shadow","name":"adsb","image":"fortress/collector-adsb:${TAG:-dev}","files":["compose.yaml","collectors/deploy/server/news-trusted-live.override.yml"],"networks":["crawler"],"env_file":[],"volumes":[]},{"project":"fc-shadow","name":"backend","image":"fortress-app-backend:v1","files":["compose.yaml","collectors/deploy/server/news-trusted-live.override.yml"],"networks":["app-internal"],"env_file":["collectors/deploy/server/..}/backend/.env"],"volumes":[]},{"project":"fc-shadow","name":"botasaurus","image":"build:$ROOT/teamrepo/collectors/lanes/news/upstream/trusted","files":["compose.yaml","collectors/deploy/server/news-trusted-live.override.yml"],"networks":["crawler"],"env_file":[],"volumes":[]},{"project":"fc-shadow","name":"cloakbrowser","image":"build:$ROOT/teamrepo/collectors/lanes/news","files":["compose.yaml","collectors/deploy/server/news-trusted-live.override.yml"],"networks":["crawler"],"env_file":["collectors/deploy/secrets/cloakbrowser.env"],"volumes":[]},{"project":"fc-shadow","name":"factcheck","image":"fortress/news-live:dev","files":["compose.yaml","collectors/deploy/server/news-trusted-live.override.yml"],"networks":["crawler"],"env_file":[],"volumes":[]},{"project":"fc-shadow","name":"frontend","image":"fortress-app-frontend:v1","files":["compose.yaml","collectors/deploy/server/news-trusted-live.override.yml"],"networks":["app-internal"],"env_file":[],"volumes":[]},{"project":"fc-shadow","name":"imagery","image":"fortress/collector-imagery:dev","files":["compose.yaml","collectors/deploy/server/news-trusted-live.override.yml"],"networks":["crawler"],"env_file":["collectors/deploy/compose/${FC_SECRETS_PATH:-../secrets}/imagery.env","collectors/deploy/compose/${FC_SECRETS_PATH:-../secrets-landing}/imagery-delivery.env"],"volumes":[]},{"project":"fc-shadow","name":"imagery-relay","image":"fortress/imagery-relay:dev","files":["compose.yaml","collectors/deploy/server/news-trusted-live.override.yml"],"networks":["crawler"],"env_file":["collectors/deploy/compose/${FC_SECRETS_PATH:-../secrets-landing}/imagery-relay.env"],"volumes":[]},{"project":"fc-shadow","name":"landing-pg","image":"pgvector/pgvector:pg18","files":["compose.yaml","collectors/deploy/server/news-trusted-live.override.yml"],"networks":["crawler","transfer"],"env_file":[],"volumes":["$ROOT/teamrepo/collectors/deploy/compose/landing/landing-init.sh:/docker-entrypoint-initdb.d/00-init.sh","$ROOT/teamrepo/collectors/deploy/compose/landing/envelope.sql:/landing/envelope.sql","$ROOT/teamrepo/collectors/deploy/compose/landing/control.sql:/landing/control.sql","$ROOT/teamrepo/collectors/deploy/compose/landing/social_functions.sql:/landing/social_functions.sql","$ROOT/teamrepo/collectors/deploy/compose/landing/enrichment_columns.sql:/landing/enrichment_columns.sql","$ROOT/teamrepo/collectors/lanes/imagery/landing_relay/schema.sql:/landing/imagery_schema.sql"]},{"project":"fc-shadow","name":"links","image":"nginx:1.28-alpine","files":["compose.yaml","collectors/deploy/server/news-trusted-live.override.yml"],"networks":["app-internal","lan"],"env_file":[],"volumes":[]},{"project":"fc-shadow","name":"news","image":"fortress/collector-news:${TAG:-dev}","files":["compose.yaml","collectors/deploy/server/news-trusted-live.override.yml"],"networks":["crawler"],"env_file":[],"volumes":[]},{"project":"fc-shadow","name":"shadow-mail","image":"axllent/mailpit:v1.21","files":["compose.yaml","collectors/deploy/server/news-trusted-live.override.yml"],"networks":["crawler"],"env_file":[],"volumes":[]},{"project":"fc-shadow","name":"social","image":"fortress/collector-social-live:dev","files":["compose.yaml","collectors/deploy/server/news-trusted-live.override.yml"],"networks":["crawler"],"env_file":[],"volumes":["$ROOT/teamrepo/collectors/deploy/server/social-live.feeds.yaml:/etc/fortress/feeds.live.yaml"]},{"project":"fc-control","name":"relay","image":"${CONTROL_RELAY_IMAGE:-fortress/collector-news:dev}","files":["collectors/deploy/server/control-relay.yml"],"networks":["crawler"],"env_file":["collectors/deploy/secrets-landing/news-db.env","collectors/deploy/secrets-landing/control-relay.env"],"volumes":["$ROOT/teamrepo/collectors/kit:/opt/kit"]},{"project":"fc-control","name":"relay-adsb","image":"${CONTROL_RELAY_ADSB_IMAGE:-fortress/collector-adsb:dev}","files":["collectors/deploy/server/control-relay.yml"],"networks":["crawler"],"env_file":["collectors/deploy/secrets-landing/adsb-db.env"],"volumes":["$ROOT/teamrepo/collectors/kit:/opt/kit"]},{"project":"fc-adsb-diode","name":"adsb-consumer","image":"${ADSB_IMAGE:-fortress/collector-adsb:dev}","files":["processing/adsb/adsb-diode.yml"],"networks":["processing"],"env_file":["processing/adsb/adsb-consumer.env"],"volumes":[]},{"project":"fc-adsb-diode","name":"adsb-diode","image":"${MOVER_IMAGE:-fortress/collector-adsb:dev}","files":["processing/adsb/adsb-diode.yml"],"networks":[],"env_file":[],"volumes":["$ROOT/teamrepo/processing/adsb/diode_move.sh:/diode_move.sh"]},{"project":"fc-nightlight","name":"backend","image":"fortress/nightlight-backend:dev","files":["collectors/deploy/server/nightlight.yml"],"networks":["crawler"],"env_file":[],"volumes":[]},{"project":"fc-nightlight","name":"frontend","image":"fortress/nightlight-frontend:dev","files":["collectors/deploy/server/nightlight.yml"],"networks":["crawler","ui"],"env_file":[],"volumes":[]},{"project":"fc-tiles","name":"tiles","image":"maptiler/tileserver-gl:v5.3.1","files":["collectors/deploy/server/tiles.yml"],"networks":["app-internal"],"env_file":[],"volumes":[]},{"project":"fc-preproc","name":"app-os","image":"opensearchproject/opensearch:2.19.1","files":["collectors/deploy/server/preproc.yml"],"networks":["lan"],"env_file":["collectors/deploy/secrets-landing/app-os.env"],"volumes":[]},{"project":"fc-weather","name":"weather-api","image":"fortress/weather:dev","files":["collectors/deploy/server/weather/weather.yml"],"networks":["weather"],"env_file":["collectors/deploy/server/weather/weather.env"],"volumes":[]},{"project":"fc-weather","name":"weather-pg","image":"fortress/weather-pg:dev","files":["collectors/deploy/server/weather/weather.yml"],"networks":["crawler","weather"],"env_file":["collectors/deploy/server/weather/weather.env"],"volumes":[]},{"project":"fc-weather","name":"weather-scheduler","image":"fortress/weather:dev","files":["collectors/deploy/server/weather/weather.yml"],"networks":["crawler"],"env_file":["collectors/deploy/server/weather/weather.env"],"volumes":[]},{"project":"fc-evg","name":"evg-worker","image":"${EVG_IMAGE:-fortress/evg-worker:dev}","files":["processing/evg/evg.yml"],"networks":["processing"],"env_file":["processing/evg/evg.env"],"volumes":[]}];
+const NS = "http://www.w3.org/2000/svg";
+const N = Object.fromEntries(DATA.nodes.map(n => [n.id, Object.assign({w:150, h:46}, n)]));
+const svg = $("#map");
+const cols = [["internet",20,155],["gateway",190,135],["crawler",385,170],["landing",600,180],["processing",815,180],["app",1030,170],["users",1210,145]];
+let html = "";
+cols.forEach(([z, x, w]) => {
+  html += `<rect x="${x}" y="22" width="${w}" height="720" rx="18" fill="${zc(z)}" fill-opacity=".06" stroke="${zc(z)}" stroke-opacity=".35"/>`
+       + `<text x="${x + w/2}" y="44" text-anchor="middle" font-size="12.5" font-weight="700" fill="${zc(z)}">${esc(DATA.zones[z].l)}</text>`;
+});
+svg.innerHTML = html;
+const gE = document.createElementNS(NS, "g"), gN = document.createElementNS(NS, "g"); svg.append(gE, gN);
+function anchor(a, b){ // right/left side anchors
+  const ax = a.x, bx = b.x;
+  if (Math.abs(ax - bx) < 5) return [a.x, a.y + (b.y > a.y ? a.h/2 : -a.h/2), b.x, b.y + (b.y > a.y ? -b.h/2 : b.h/2)];
+  return bx > ax ? [a.x + a.w/2, a.y, b.x - b.w/2, b.y] : [a.x - a.w/2, a.y, b.x + b.w/2, b.y];
+}
+const kindColor = {out:"--gateway", flow:"--landing", ctl:"--processing"};
+DATA.edges.forEach(([f, t, l, k, lane], i) => {
+  const a = N[f], b = N[t]; if (!a || !b) return;
+  const [x1, y1, x2, y2] = anchor(a, b), mx = (x1 + x2) / 2;
+  const p = document.createElementNS(NS, "path");
+  p.setAttribute("d", Math.abs(x1 - x2) < 5 ? `M${x1},${y1} L${x2},${y2}` : `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`);
+  p.setAttribute("class", "edge " + (k === "ctl" ? "ctl" : "flow"));
+  p.setAttribute("stroke", `var(${kindColor[k]})`); p.setAttribute("stroke-opacity", ".75");
+  p.dataset.lane = lane; p.dataset.f = f; p.dataset.t = t; p.dataset.l = l;
+  gE.append(p);
+});
+DATA.nodes.forEach(n0 => {
+  const n = N[n0.id], g = document.createElementNS(NS, "g");
+  g.setAttribute("class", "node"); g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-label", n.l);
+  g.dataset.id = n.id; g.style.setProperty("--glow", zc(n.z));
+  g.innerHTML = `<rect class="box" x="${n.x - n.w/2}" y="${n.y - n.h/2}" width="${n.w}" height="${n.h}" rx="11" fill="var(--bg2)" stroke="${zc(n.z)}" stroke-width="1.4" ${n.planned ? 'stroke-dasharray="5 4"' : ""}/>`
+    + `<text x="${n.x}" y="${n.y - (n.h > 60 ? 10 : 3)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${esc(n.l)}</text>`
+    + `<text x="${n.x}" y="${n.y + (n.h > 60 ? 10 : 13)}" text-anchor="middle" font-size="10.5" fill="var(--ink2)">${esc(n.s || "")}</text>`;
+  g.onclick = () => select(n.id); g.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(n.id); } };
+  gN.append(g);
+});
+$("#edgeLegend").innerHTML = `<span><i class="ln" style="color:var(--landing)"></i>data</span><span><i class="ln" style="color:var(--processing)"></i>control request</span><span><i class="ln" style="color:var(--gateway)"></i>to the internet (gateway only)</span><span><i class="sw" style="border:1.5px dashed var(--processing)"></i>planned</span>`;
+function select(id){
+  const n = N[id];
+  document.querySelectorAll(".node").forEach(g => g.classList.toggle("sel", g.dataset.id === id));
+  const ins = DATA.edges.filter(e => e[1] === id).map(e => `${N[e[0]].l}${e[2] ? " (" + e[2] + ")" : ""}`);
+  const outs = DATA.edges.filter(e => e[0] === id).map(e => `${N[e[1]].l}${e[2] ? " (" + e[2] + ")" : ""}`);
+  const svc = SVC.filter(s => s.project === n.p && (n.l.includes(s.name) || n.id === s.name || s.name.startsWith(n.id)));
+  const nets = n.net || [...new Set(svc.flatMap(s => s.networks))];
+  const envs = [...new Set(svc.flatMap(s => s.env_file))];
+  $("#panel").innerHTML = `<h3><i class="sw" style="background:${zc(n.z)}"></i>${esc(n.l)}</h3>
+    <span class="pill"><i style="--c:${zc(n.z)}"></i>${esc(DATA.zones[n.z].l)}</span> ${n.planned ? '<span class="st warn">planned</span>' : ""}
+    <p class="muted small">${esc(n.what || "")}</p>
+    <div class="kv">${n.p ? `<b>runs in</b><span>${esc(n.p === "host" ? "host process (gtm.sh supervisor)" : "compose project " + n.p)}</span>` : ""}
+    ${svc.length ? `<b>file</b><span class="mono">${esc(svc[0].files.join(" + "))}</span><b>image</b><span class="mono">${esc([...new Set(svc.map(s => s.image))].join(", "))}</span>` : (n.img ? `<b>image</b><span class="mono">${esc(n.img)}</span>` : "")}
+    ${nets.length ? `<b>networks</b><span>${esc(nets.join(", "))}</span>` : ""}
+    ${envs.length ? `<b>settings</b><span class="mono">${esc(envs.join(", "))}</span>` : ""}
+    ${ins.length ? `<b>gets from</b><span>${esc(ins.join(" · "))}</span>` : ""}
+    ${outs.length ? `<b>sends to</b><span>${esc(outs.join(" · "))}</span>` : ""}</div>`;
+}
+let lane = "all";
+$("#laneSeg").innerHTML = DATA.lanes.map(([k, l]) => `<button data-k="${k}" class="${k === "all" ? "on" : ""}">${esc(l)}</button>`).join("");
+$("#laneSeg").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return; lane = b.dataset.k;
+  [...$("#laneSeg").children].forEach(x => x.classList.toggle("on", x === b));
+  const keep = new Set();
+  document.querySelectorAll(".edge").forEach(p => { const on = lane === "all" || p.dataset.lane === lane || p.dataset.lane === "*";
+    p.classList.toggle("dim", !on); if (on) { keep.add(p.dataset.f); keep.add(p.dataset.t); } });
+  document.querySelectorAll(".node").forEach(g => g.classList.toggle("dim", lane !== "all" && !keep.has(g.dataset.id)));
+};
+const tip = $("#tip");
+gE.addEventListener("mousemove", e => { const p = e.target.closest(".edge"); if (!p) return;
+  tip.textContent = `${N[p.dataset.f].l} → ${N[p.dataset.t].l}${p.dataset.l ? ": " + p.dataset.l : ""}`; tip.style.opacity = 1;
+  tip.style.left = e.clientX + 14 + "px"; tip.style.top = e.clientY + 12 + "px"; });
+gE.addEventListener("mouseleave", () => tip.style.opacity = 0);
+gE.style.pointerEvents = "stroke";
+select("lpg");
+
+/* connections */
+$("#connT").innerHTML = "<tr><th>From</th><th>To</th><th>Network</th><th>Why</th></tr>" + DATA.conn.map(r => `<tr><td class="k" style="white-space:normal">${esc(r[0])}</td><td>${esc(r[1])}</td><td><span class="tag">${esc(r[2])}</span></td><td class="muted">${esc(r[3])}</td></tr>`).join("");
+
+/* settings */
+const useOf = p => (DATA.envUse.filter(([k]) => p.startsWith(k)).sort((a, b) => b[0].length - a[0].length)[0] || [, "—"])[1];
+const groups = {};
+DATA.envs.forEach(f => { const g = f.p.split("/")[0]; (groups[g] = groups[g] || []).push(f); });
+const totalKeys = DATA.envs.reduce((a, f) => a + f.k, 0);
+$("#envKpis").innerHTML = [["72","files"],[String(totalKeys),"keys"],[String(Object.keys(groups).length),"top folders"],["600","file mode everywhere"]]
+  .map(([v, l]) => `<div class="card stat"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+$("#envBox").innerHTML = Object.entries(groups).map(([g, fs]) => `<details class="card envgrp" ${g === "teamrepo" ? "open" : ""}><summary>${esc(g)}/ <span class="tag">${fs.length} files · ${fs.reduce((a, f) => a + f.k, 0)} keys</span></summary>
+  <table class="env"><tr><th>File</th><th>Keys</th><th>Used by</th></tr>${fs.map(f => `<tr><td class="mono">${esc(f.p)}</td><td>${f.k || (f.line ? "1 line" : "empty")}</td><td class="muted">${esc(useOf(f.p))}</td></tr>`).join("")}</table></details>`).join("");
+
+/* checks */
+const chip = (s, short) => ({ok:`<span class="st ok">✓${short ? "" : " pass"}</span>`, warn:`<span class="st warn">!${short ? "" : " open"}</span>`, bad:'<span class="st bad">✗</span>'}[s]);
+$("#netChecks").innerHTML = DATA.netChecks.map(([s, t]) => `<div style="display:flex;gap:10px;align-items:baseline;margin:8px 0">${chip(s)}<span>${esc(t)}</span></div>`).join("");
+$("#codeT").innerHTML = "<tr><th>Code</th><th>Talks to</th><th>In V.2</th><th></th></tr>" + DATA.code.map(r => `<tr><td class="mono">${esc(r[0])}</td><td>${esc(r[1])}</td><td class="muted">${esc(r[2])}</td><td>${chip(r[3], true)}</td></tr>`).join("");
+
+/* pros / cons */
+const pcKeys = ["before", "now", "future"];
+$("#pcSeg").innerHTML = pcKeys.map(k => `<button data-k="${k}" class="${k === "now" ? "on" : ""}">${esc(DATA.pc[k].t)}</button>`).join("");
+function pc(k){
+  const d = DATA.pc[k];
+  [...$("#pcSeg").children].forEach(x => x.classList.toggle("on", x.dataset.k === k));
+  $("#pcBox").innerHTML = `<h3>${esc(d.t)}</h3><p class="muted" style="margin-top:0">${esc(d.s)}</p><div class="pc">
+    <div class="plus"><h4>Advantages</h4><ul>${d.plus.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div class="minus"><h4>Disadvantages</h4><ul>${d.minus.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></div>`;
+}
+$("#pcSeg").onclick = e => { const b = e.target.closest("button"); if (b) pc(b.dataset.k); };
+pc("now");
+
+/* deploy steps */
+$("#steps").innerHTML = DATA.steps.map(([t, c], i) => `<div class="card"><button class="btn copy" data-i="${i}">Copy</button><h3>${esc(t)}</h3><pre class="cmd">${esc(c)}</pre></div>`).join("");
+$("#steps").onclick = e => { const b = e.target.closest(".copy"); if (!b) return; const txt = DATA.steps[b.dataset.i][1];
+  const done = () => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1200); };
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, () => {}); else { const t = document.createElement("textarea"); t.value = txt; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); done(); } };
+
+/* open items + changelog */
+$("#openT").innerHTML = "<tr><th>Item</th><th>What</th><th>Who</th></tr>" + DATA.open.map(r => `<tr><td class="k" style="white-space:normal">${esc(r[0])}</td><td class="muted">${esc(r[1])}</td><td><span class="tag">${esc(r[2])}</span></td></tr>`).join("");
+$("#changelog").innerHTML = DATA.changelog.map(([d, t]) => `<div class="it" style="--c:var(--app)"><div class="d">${esc(d)}</div><p>${esc(t)}</p></div>`).join("");
+
+/* nav, theme, keys */
+const secs = [...document.querySelectorAll("main section")];
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), {rootMargin: "-45% 0px -50% 0px"});
+secs.forEach(s => io.observe(s));
+const setTheme = t => { document.documentElement.dataset.theme = t; try { localStorage.setItem("fv2-theme", t); } catch (e) {} };
+try { const t = localStorage.getItem("fv2-theme"); if (t) setTheme(t); } catch (e) {}
+$("#themeBtn").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+document.addEventListener("keydown", e => {
+  if (e.target.matches("input,textarea")) return;
+  if (e.key === "t" || e.key === "T") $("#themeBtn").click();
+  if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+    const y = scrollY + 90, i = secs.findIndex(s => s.offsetTop + s.offsetHeight > y);
+    const n = secs[Math.max(0, Math.min(secs.length - 1, i + (e.key === "ArrowRight" ? 1 : -1)))]; n.scrollIntoView();
+  }
+});
+</script>
+</body>
+</html>

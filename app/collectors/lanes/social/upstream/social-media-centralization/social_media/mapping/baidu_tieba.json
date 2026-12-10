@@ -1,0 +1,30 @@
+{
+  "platform": "baidu_tieba",
+  "source_format": "flat",
+  "output_filename": "baidu_tieba_posts.json",
+  "dedup_key": "url",
+  "_note": "normalize() in ingest.py hardcodes Baidu Tieba field extraction directly (see _baidu_tieba_row() and the 'elif platform == \"baidu_tieba\":' branches) rather than driving it from field_map below — field_map is kept here for documentation/consistency with the other mapping files and so this file satisfies mapping['platform'] / mapping['field_map'], which normalize() reads unconditionally for every platform. Without this file existing at all, ingest.py logs '[SKIP] No mapping file' and Baidu Tieba is skipped entirely every run. The raw records are the posts BaiduTieba/src/baidu_tieba_data.py (aiotieba: forum scan + global keyword search, last 24h) appends to BaiduTieba/data/YYYY-MM/baidu_tieba_posts.json, merged by main.py's _baidu_tieba_worker() (posts collected in the last 7 days, deduped by url) into output/BaiduTieba/baidu_tieba_posts.json, which is REPLACED every cycle. The scraper also upserts the same posts into baidu_tieba_posts itself, DB first (utils/baidu_tieba_db_insert.py, ON CONFLICT (post_url) DO UPDATE of the like/reply counts/engagement_score/raw_data) and writes its own scraper_runs row (platform 'baidu-tieba'); posts it could not store are parked in BaiduTieba/pending/ and pushed later. ingest.py's insert is ON CONFLICT DO NOTHING (post_url UNIQUE), so it only back-fills posts the scraper's own DB write missed and never overwrites its fresher counts or the translated_title/translated_content/embedding columns. Source keys on the left are the scraper's record names; the right column is the baidu_tieba_posts column they land in (same mapping as utils/baidu_tieba_db_insert.py _build_params()). posted_time / collected_time are naive scraper-host LOCAL time (%Y-%m-%d %H:%M:%S), stored as-is. author_url and is_verified have no source in the scraper's records (NULL / false). publishTime (epoch), searchTerm, source ('forum' = forum scan, 'keyword' = global search) and the other raw keys are kept only inside raw_data. The full record is kept in raw_data. The DB columns the translation/embedding/search stages need (language, detected_language, translated_title, translated_content, embedding, text_search + GIN index) are ensured by db_scripts/baidu_tieba_schema.sql.",
+  "field_map": {
+    "post_url":          { "source": "url",               "type": "string" },
+    "forum":             { "source": "forum",             "type": "string" },
+    "author_name":       { "source": "authorName",        "type": "string" },
+    "title":             { "source": "title",             "type": "string" },
+    "content":           { "source": "content",           "type": "string" },
+    "keyword_used":      { "source": "keyword_used",      "type": "string" },
+    "category":          { "source": "category",          "type": "string" },
+    "like_count":        { "source": "likes",             "type": "int" },
+    "reply_count":       { "source": "replies",           "type": "int" },
+    "posted_time":       { "source": "posted_time",       "type": "datetime", "format": "%Y-%m-%d %H:%M:%S" },
+    "collected_time":    { "source": "collected_time",    "type": "datetime", "format": "%Y-%m-%d %H:%M:%S" },
+    "platform":          { "source": "Platform",          "type": "string", "default": "Baidu Tieba" },
+    "tid":               { "source": "tid",               "type": "int" },
+    "pid":               { "source": "pid",               "type": "int" },
+    "forum_id":          { "source": "forum_id",          "type": "int" },
+    "author_id":         { "source": "author_id",         "type": "int" },
+    "engagement_score":  { "source": "engagement_score",  "type": "int" },
+    "collection_filter": { "source": "collection_filter", "type": "string" },
+    "log_month":         { "source": "log_month",         "type": "string" },
+    "run_id":            { "source": "run_id",            "type": "string" },
+    "raw_data":          { "source": "__whole_record" }
+  }
+}

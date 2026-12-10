@@ -1,0 +1,18 @@
+{
+  "complete": true,
+  "counts": {
+    "cloud": 76,
+    "dnb": 76,
+    "geo": 76,
+    "img": 75,
+    "mod": 75
+  },
+  "cycle": "1796849411926692605",
+  "data_dir": "/mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data",
+  "had_tifs": true,
+  "night": "2026-12-08",
+  "published_at_ist": "2026-12-10T02:20:11+05:30",
+  "schema": 1,
+  "skip_heavy": false,
+  "why_proc": "raw files newer than the nightly raster (late NASA files)"
+}

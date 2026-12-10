@@ -1,0 +1,169 @@
+{
+  "platform": "instagram",
+  "source_file": "instagram_posts.json / profile_posts.json",
+  "notes": "Your instagram scraper output is FLAT (no author/content/media/engagement/platform_metadata nesting). Field paths below reflect the ACTUAL raw JSON. See mismatch list at the bottom - normalize()'s instagram branch currently reads a nested shape that does not exist in this data.",
+  "field_map": {
+    "platform": {
+      "source": null,
+      "type": "string",
+      "default": "instagram"
+    },
+    "post_id": {
+      "note": "No 'id' field exists. Use 'shortcode' as the stable unique id instead.",
+      "source": "shortcode",
+      "type": "string"
+    },
+    "post_url": {
+      "source": "post_url",
+      "type": "string"
+    },
+    "content_type": {
+      "source": null,
+      "type": "string",
+      "default": "post"
+    },
+    "text": {
+      "source": "caption",
+      "type": "string"
+    },
+    "title": {
+      "note": "No dedicated title field in raw data.",
+      "source": null,
+      "type": "string",
+      "default": null
+    },
+    "language": {
+      "note": "No language field in raw data.",
+      "source": null,
+      "type": "string",
+      "default": null
+    },
+    "author_id": {
+      "note": "No numeric/user id field, only username.",
+      "source": null,
+      "type": "string",
+      "default": null
+    },
+    "author_name": {
+      "source": "username",
+      "type": "string"
+    },
+    "author_url": {
+      "note": "No profile URL field present; can be derived as https://www.instagram.com/{username}/ if needed.",
+      "source": null,
+      "type": "string",
+      "default": null
+    },
+    "is_author_verified": {
+      "source": "is_verified",
+      "type": "bool",
+      "default": false
+    },
+    "likes": {
+      "source": "likes",
+      "type": "int",
+      "default": 0
+    },
+    "comments_count": {
+      "source": "comments",
+      "type": "int",
+      "default": 0
+    },
+    "comments": {
+      "note": "NEW. Full comment thread data (top-level comments plus nested replies), each item carrying username, is_verified, text, created_at, likes, comment_id, parent_comment_id, replies[]. This is the actual comment content, distinct from comments_count (which is just the integer count). This duplicates platform_metadata.comments_data below now that comments is promoted to a top-level field — recommend deleting that platform_metadata entry unless you need the field kept in both places for backward compatibility with older consumers.",
+      "source": "comments_data",
+      "type": "list",
+      "default": []
+    },
+    "shares_count": {
+      "source": "shares",
+      "type": "int",
+      "default": 0
+    },
+    "views_count": {
+      "note": "No views field in raw data.",
+      "source": null,
+      "type": "int",
+      "default": null
+    },
+    "media_url": {
+      "source": "image_url",
+      "type": "string"
+    },
+    "attachments": {
+      "note": "No media.images/videos/documents arrays exist - only a single flat image_url. Build a single-item attachment list from image_url if attachments format is required downstream.",
+      "source": "image_url",
+      "type": "list_from_scalar"
+    },
+    "hashtags": {
+      "note": "'hashtags' (singular field, e.g. 'cbse') is a single search-keyword tag, NOT the post's hashtag list. The full hashtag set is in 'posthashtags' as a space-delimited '#tag' string and should be parsed the same way telegram's _telegram_hashtags regex works.",
+      "source": "posthashtags",
+      "type": "list_from_delimited_string",
+      "delimiter": "whitespace",
+      "strip_chars": "#"
+    },
+    "external_links": {
+      "note": "No external_links field in raw data.",
+      "source": null,
+      "type": "list",
+      "default": null
+    },
+    "created_at_utc": {
+      "source": "created_time",
+      "type": "datetime",
+      "format": "iso8601"
+    },
+    "scraped_at": {
+      "source": "collected_time",
+      "type": "datetime",
+      "format": "iso8601"
+    },
+    "category": {
+      "source": "category",
+      "type": "string"
+    },
+    "keyword": {
+      "note": "No keyword field for instagram; 'hashtags' (singular) is closest analog (the search tag that surfaced this post).",
+      "source": "hashtags",
+      "type": "string"
+    },
+    "relevance_score": {
+      "source": "relevance_score",
+      "type": "int",
+      "default": null
+    },
+    "matched_keywords": {
+      "source": "matched_keywords",
+      "type": "list",
+      "default": null
+    },
+    "location": {
+      "source": "location",
+      "type": "string"
+    },
+    "is_video": {
+      "note": "No video indicator field present; every sample record is a photo. Default false unless a future field distinguishes reels/videos.",
+      "source": null,
+      "type": "bool",
+      "default": false
+    },
+    "platform_metadata": {
+      "shortcode": { "source": "shortcode", "type": "string" },
+      "platform_label_raw": { "source": "platform", "type": "string" }
+    }
+  },
+  "hash_fallback_fields": ["post_url", "created_time", "username"],
+  "status": "FIXED — ingest.py's normalize() now has a dedicated instagram branch matching this flat shape. Confirmed against the actual scraper source (instagram.py + monitor_profiles.py): post_id derives from 'shortcode' (no 'id' field exists at all), author_name/author_id from flat 'username', hashtags parsed from the flat 'posthashtags' string, and all engagement/category/location fields read flat at top level. load_records() was also updated to load BOTH instagram_posts.json (instagram.py, hashtag discovery) AND profile_posts.json (monitor_profiles.py, fixed profile watchlist) — the old code only ever read instagram_posts.json and silently dropped every profile-monitor record.",
+  "previously_known_mismatches_now_resolved": [
+    "post_id = record.get('id') -> now record.get('shortcode'), with a post_url-derived fallback",
+    "author_id/author_name/author_url from nested 'author.*' -> now flat 'username' (author_url derived as https://www.instagram.com/{username}/)",
+    "created_at_utc/scraped_at from nested 'metadata.*' -> now flat 'created_time'/'collected_time'",
+    "text from nested 'content.text' -> now flat 'caption'",
+    "likes/comments_count/shares_count from nested 'engagement.*' -> now flat 'likes'/'comments'/'shares' (no views field exists, so views_count is None)",
+    "media_url/attachments from nested 'media.images[]' -> now flat 'image_url' (single string), wrapped into a one-item attachments list",
+    "hashtags from nested 'content.hashtags' -> now regex-parsed from flat 'posthashtags' string",
+    "category/relevance_score/matched_keywords/location from nested 'platform_metadata.*' -> now flat top-level fields (relevance_score/matched_keywords are only present on instagram_posts.json records, correctly None on profile_posts.json records)",
+    "load_records() only read instagram_posts.json -> now reads instagram_posts.json AND profile_posts.json and merges both",
+    "comments (full thread content) was previously only nested under platform_metadata.comments_data -> now promoted to a top-level 'comments' field, parallel to how 'comments_count' already sits at top level"
+  ]
+}

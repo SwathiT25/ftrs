@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fortress-sicd"
+version = "1.0.0"
+description = "Fortress_SICD customer module for GeoInt: mosaic backend, access policy, assistant vocabulary"
+requires-python = ">=3.10"
+# Runtime dependency on GeoInt is satisfied by the host image (the module imports only the GeoInt SDK
+# and, during Stage A, the engines it wraps).
+dependencies = [
+  "duckdb>=1.0.0",
+]
+
+[project.entry-points."geoint.modules"]
+fortress_sicd = "fortress.module:build_manifest"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+fortress = ["config/*.json", "assets/*", "reference/*.geojson"]

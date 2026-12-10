@@ -1,0 +1,6 @@
+# Weather DB for the TEST server: stock PostGIS plus a stand-in extension named "shaktigis" (what Ravi's code creates
+# on ShaktiDB). It holds no code; it only requires postgis + postgis_raster, so the weather code runs unchanged.
+# On production the real ShaktiDB/ShaktiGIS (shaktidb_weather) is used instead and this image is not needed.
+FROM postgis/postgis:17-3.5
+COPY shaktigis.control shaktigis--0.2.0.sql /usr/share/postgresql/17/extension/
+COPY 10-weather-db.sql /docker-entrypoint-initdb.d/

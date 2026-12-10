@@ -1,0 +1,29 @@
+# Imagery forwarder: crawler deliveries (landing_imagery.imagery_in.units, written by the crawler-zone relay) -> OUR GeoInt,
+# and GeoInt's reference documents (watch areas, known pictures/nights/annotations) -> landing control.reference for the relay.
+#   bash make_forwarder_role.sh        # once: DB account + collectors/deploy/secrets-landing/imagery-forward.env
+#   docker compose -p fc-imagery-forward -f forwarder.yml up -d
+# App zone only: GeoInt's private ingest link (internal) + fc-shadow_app-internal (internal; links -> landing DB). No internet.
+# Targets by CONTAINER NAME: on fc-shadow_app-internal the bare name `backend` is Fortress's backend, never GeoInt.
+name: fc-imagery-forward
+services:
+  imagery-forward:
+    image: fortress/appside:dev
+    command: ["importer.imagery_forward", "--interval", "${IMAGERY_FORWARD_INTERVAL:-120}"]
+    env_file: ["../../collectors/deploy/secrets-landing/imagery-forward.env"]
+    environment:
+      APPSIDE_ALLOWED_HOSTS: "links,geoint-v2-backend-mrs,geoint-v2-backend-nl,geoint-v2-backend-osm"
+      OWNER_BASE_URL: "http://geoint-v2-backend-mrs:8765"
+      OWNER_NIGHTLIGHT_BASE_URL: "http://geoint-v2-backend-nl:8766"
+      OWNER_OSM_BASE_URL: "http://geoint-v2-backend-osm:8767"
+    volumes:   # until fortress/appside is rebuilt: the forwarder with per-service routing (appside/importer/imagery_forward.py)
+      - "../../appside/importer/imagery_forward.py:/opt/appside/importer/imagery_forward.py:ro"
+    networks: [geoint-ingest, app-internal]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    restart: unless-stopped
+networks:
+  geoint-ingest: {external: true, name: fc-geoint-ingest-link}
+  app-internal: {external: true, name: fc-shadow_app-internal}

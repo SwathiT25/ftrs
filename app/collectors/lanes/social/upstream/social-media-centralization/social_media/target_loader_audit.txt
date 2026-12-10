@@ -1,0 +1,482 @@
+﻿
+===== BaiduTieba\baidu_tieba_data.py =====
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:681:    # ==========================================
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:682:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:683:    TREND_KEYWORDS = [
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:684:        kw
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:685:        for kw in config["TREND_KEYWORDS"]
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:686:        if kw.get("enabled", True)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:687:    ]
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:688:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:689:    if not TREND_KEYWORDS:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:690:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:691:        raise RuntimeError(
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:692:            "No enabled keywords found "
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:693:            "in TREND_KEYWORDS"
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:694:        )
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:695:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:696:    keyword_lookup = {
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:697:        kw["keyword"]: kw
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:698:        for kw in TREND_KEYWORDS
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:699:    }
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:700:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:701:    search_terms = [
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:702:        kw["keyword"]
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:703:        for kw in TREND_KEYWORDS
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:704:    ]
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:705:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:706:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:755:    logger.info(
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:756:        "[CONFIG] "
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:757:        f"TotalKeywords={len(search_terms)} | "
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:758:        f"DailyGlobalLimit={DAILY_POST_LIMIT} | "
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:759:        f"MaxPostsPerTerm={MAX_POSTS_PER_TERM} | "
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduTieba\baidu_tieba_data.py:760:        f"ApifyMaxItems={APIFY_MAX_ITEMS} | "
+
+===== BaiduVideo\src\baidu_video_data.py =====
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduVideo\src\baidu_video_data.py:391:        call_kwargs["max_total_charge_usd"] = Decimal(str(cfg["max_charge_usd"]))
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduVideo\src\baidu_video_data.py:392:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduVideo\src\baidu_video_data.py:393:    logger.info("[API] Chunk %d/%d | keywords=%d | MaxItems=%d | actor=%s",
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduVideo\src\baidu_video_data.py:394:                index, total_chunks, len(chunk), max_items, actor_id)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduVideo\src\baidu_video_data.py:395:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduVideo\src\baidu_video_data.py:396:    try:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduVideo\src\baidu_video_data.py:528:        actor_id = config["APIFY"]["ACTOR_ID"]
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduVideo\src\baidu_video_data.py:529:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduVideo\src\baidu_video_data.py:530:        keywords_cfg = [kw for kw in config["TREND_KEYWORDS"] if kw.get("enabled", True)]
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduVideo\src\baidu_video_data.py:531:        if not keywords_cfg:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduVideo\src\baidu_video_data.py:532:            raise RuntimeError("No enabled keywords found in TREND_KEYWORDS")
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduVideo\src\baidu_video_data.py:533:        # Trending / important keywords first: higher "priority" runs earlier
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduVideo\src\baidu_video_data.py:534:        # (sorted() is stable, so keywords without a priority keep their order).
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduVideo\src\baidu_video_data.py:535:        keywords_cfg = sorted(keywords_cfg, key=lambda kw: -float(kw.get("priority", 0) or 0))
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduVideo\src\baidu_video_data.py:556:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduVideo\src\baidu_video_data.py:557:        chash = config_hash(effective_config(config, search_terms))
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduVideo\src\baidu_video_data.py:558:        logger.info("[CONFIG] Hash=%s | TotalKeywords=%d | %s", chash, len(search_terms),
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduVideo\src\baidu_video_data.py:559:                    json.dumps(cfg, ensure_ascii=False))
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduVideo\src\baidu_video_data.py:560:        logger.debug("[CONFIG] KeywordsSent=%s", json.dumps(search_terms, ensure_ascii=False))
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\BaiduVideo\src\baidu_video_data.py:561:
+
+===== facebook\src\facebook_data.py =====
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\facebook\src\facebook_data.py:80:    # ==========================================
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\facebook\src\facebook_data.py:81:    
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\facebook\src\facebook_data.py:82:    # TREND_KEYWORDS entries are objects: {"id": int, "keyword": str, "enabled": bool}
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\facebook\src\facebook_data.py:83:    TREND_KEYWORDS = [kw["keyword"] for kw in config["TREND_KEYWORDS"] if kw.get("enabled", True)]
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\facebook\src\facebook_data.py:84:    if not TREND_KEYWORDS:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\facebook\src\facebook_data.py:85:        raise RuntimeError("No enabled keywords found in TREND_KEYWORDS")
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\facebook\src\facebook_data.py:86:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\facebook\src\facebook_data.py:87:    KEYWORDS_PER_RUN = max(1, config["FACEBOOK"].get("KEYWORDS_PER_RUN", 1))
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\facebook\src\facebook_data.py:88:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\facebook\src\facebook_data.py:95:        current_index = 0
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\facebook\src\facebook_data.py:96:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\facebook\src\facebook_data.py:97:    if current_index >= len(TREND_KEYWORDS):
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\facebook\src\facebook_data.py:98:        current_index = 0
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\facebook\src\facebook_data.py:99:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\facebook\src\facebook_data.py:100:    # Pick up to KEYWORDS_PER_RUN keywords starting at current_index, wrapping
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\facebook\src\facebook_data.py:101:    # around the list (and not repeating one twice if the list is shorter).
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\facebook\src\facebook_data.py:102:    n = min(KEYWORDS_PER_RUN, len(TREND_KEYWORDS))
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\facebook\src\facebook_data.py:103:    selected_keywords = [TREND_KEYWORDS[(current_index + i) % len(TREND_KEYWORDS)] for i in range(n)]
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\facebook\src\facebook_data.py:104:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\facebook\src\facebook_data.py:105:    # Save the index for the next execution
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\facebook\src\facebook_data.py:106:    next_index = (current_index + n) % len(TREND_KEYWORDS)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\facebook\src\facebook_data.py:107:    with open(STATE_FILE, "w", encoding="utf-8") as state_f:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\facebook\src\facebook_data.py:108:        json.dump({"last_keyword_index": next_index}, state_f)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\facebook\src\facebook_data.py:109:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\facebook\src\facebook_data.py:110:    logger.info(f"[CONFIG] Keywords={selected_keywords} | KeywordIndex={current_index} | TotalKeywords={len(TREND_KEYWORDS)} | DateRange={yesterday.strftime('%Y-%m-%d')} -> {today.strftime('%Y-%m-%d')} | MaxPosts={config['FACEBOOK']['MAX_POSTS']}")
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\facebook\src\facebook_data.py:111:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\facebook\src\facebook_data.py:112:    pipeline_logger.start()
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\facebook\src\facebook_data.py:113:    pipeline_logger.set_items_loaded(len(selected_keywords))
+
+===== facebook\src\facebook_profile_data.py =====
+
+===== instagram\src\instagram.py =====
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:150:    CONFIG = json.load(f)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:151:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:152:ALL_HASHTAGS = [tag["keyword"] for tag in CONFIG["hashtags"] if tag.get("enabled", True)]
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:153:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:154:STATE_FILE = os.path.join(os.path.dirname(__file__), "..", "data", "states", "instagram_hashtag_state.json")
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:155:try:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:160:    current_index = 0
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:161:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:162:if current_index >= len(ALL_HASHTAGS):
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:163:    current_index = 0
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:164:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:165:SELECTED_HASHTAGS = []
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:166:for i in range(5):
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:167:    idx = (current_index + i) % len(ALL_HASHTAGS)
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:168:    if len(SELECTED_HASHTAGS) < len(ALL_HASHTAGS):
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:169:        SELECTED_HASHTAGS.append(ALL_HASHTAGS[idx])
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:170:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:171:# Save the index for the next execution
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:172:next_index = (current_index + len(SELECTED_HASHTAGS)) % len(ALL_HASHTAGS)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:173:with open(STATE_FILE, "w", encoding="utf-8") as state_f:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:174:    json.dump({"last_keyword_index": next_index}, state_f)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:175:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:176:print(f"Selected Hashtag: {SELECTED_HASHTAGS}")
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:177:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:178:pipeline_logger.start()
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:179:pipeline_logger.set_items_loaded(len(SELECTED_HASHTAGS))
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:180:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:181:OUTPUT_FILE1 = os.path.join(os.path.dirname(__file__), "..", "data", "output", CONFIG["OUTPUT_FILE1"])
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:182:MAX_POSTS1 = CONFIG["MAX_POSTS1"]
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:470:        page.on("response", handle_response)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:471:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:472:        audit.log_config(SELECTED_HASHTAGS, MAX_POSTS1)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:473:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:474:        for HASHTAG in SELECTED_HASHTAGS:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:475:            hashtag_start_time = time.time()
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:476:            audit.log_hashtag_start(HASHTAG)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\instagram\src\instagram.py:477:            print(
+
+===== instagram\src\monitor_profiles.py =====
+
+===== linkedin\linkedin_pipeline.py =====
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_pipeline.py:72:# ── config ─────────────────────────────────────────────────────────────────────
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_pipeline.py:73:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_pipeline.py:74:def _load_keywords() -> list:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_pipeline.py:75:    kw_file = _HERE / "config" / "keywords.json"
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_pipeline.py:76:    with open(kw_file, "r", encoding="utf-8") as f:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_pipeline.py:77:        return json.load(f).get("keywords", [])
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_pipeline.py:420:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_pipeline.py:421:    try:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_pipeline.py:422:        keywords = _load_keywords()
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_pipeline.py:423:    except Exception as exc:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_pipeline.py:424:        logger.error("[LinkedIn] Cannot load keywords.json: %s", exc)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_pipeline.py:425:        raise
+
+===== linkedin\linkedin_cron_runner.py =====
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:49:#     print("=" * 70)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:50:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:51:#     set_key(str(ENV_FILE), "KEYWORDS_FILE", batch_file)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:52:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:53:#     env = os.environ.copy()
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:54:#     env["KEYWORDS_FILE"] = batch_file
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:55:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:56:#     result = subprocess.run(
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:57:#         [sys.executable, str(PIPELINE_FILE)],
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:99:BASE_DIR = Path(__file__).resolve().parent
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:100:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:101:KEYWORDS_FILE = BASE_DIR / "config/keywords.json"
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:102:STATE_FILE = BASE_DIR / "linkedin_keyword_state.txt"
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:103:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:104:PIPELINE_FILE = BASE_DIR / "linkedin_pipeline.py"
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:108:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:109:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:110:def load_keywords():
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:111:    with open(KEYWORDS_FILE, "r", encoding="utf-8") as f:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:112:        data = json.load(f)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:113:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:114:    return data["keywords"]
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:116:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:117:def get_next_batch():
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:118:    keywords = load_keywords()
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:119:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:120:    if not STATE_FILE.exists():
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:121:        STATE_FILE.write_text("0", encoding="utf-8")
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:160:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:161:    env = os.environ.copy()
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:162:    env["KEYWORDS_FILE"] = str(temp_file)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:163:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:164:    print("\n" + "=" * 70)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\linkedin\linkedin_cron_runner.py:165:    print(f"[{datetime.now()}] Running LinkedIn pipeline")
+
+===== Mastodon.Social\src\mastodon.py =====
+
+===== pinterest\pinscraperJsonOp.py =====
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\pinterest\pinscraperJsonOp.py:33:# SETTINGS
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\pinterest\pinscraperJsonOp.py:34:# =========================
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\pinterest\pinscraperJsonOp.py:35:def load_keywords():
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\pinterest\pinscraperJsonOp.py:36:    config_path = BASE_DIR / "config" / "keywords.json"
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\pinterest\pinscraperJsonOp.py:37:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\pinterest\pinscraperJsonOp.py:38:    try:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\pinterest\pinscraperJsonOp.py:40:            data = json.load(f)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\pinterest\pinscraperJsonOp.py:41:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\pinterest\pinscraperJsonOp.py:42:        keywords = data.get("keywords", [])
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\pinterest\pinscraperJsonOp.py:43:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\pinterest\pinscraperJsonOp.py:44:        return [
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\pinterest\pinscraperJsonOp.py:45:            k.strip().lower()
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\pinterest\pinscraperJsonOp.py:53:    
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\pinterest\pinscraperJsonOp.py:54:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\pinterest\pinscraperJsonOp.py:55:KEYWORDS = load_keywords()
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\pinterest\pinscraperJsonOp.py:56:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\pinterest\pinscraperJsonOp.py:57:MAX_PINS_PER_KEYWORD = int(os.getenv("PINTEREST_MAX_PINS_PER_KEYWORD", "3"))
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\pinterest\pinscraperJsonOp.py:58:MAX_PIN_AGE_DAYS = int(os.getenv("PINTEREST_MAX_PIN_AGE_DAYS", "2"))
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\pinterest\pinscraperJsonOp.py:590:def get_keyword_batch():
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\pinterest\pinscraperJsonOp.py:591:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\pinterest\pinscraperJsonOp.py:592:    keywords = [k.strip().lower() for k in KEYWORDS]
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\pinterest\pinscraperJsonOp.py:593:    total = len(keywords)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\pinterest\pinscraperJsonOp.py:594:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\pinterest\pinscraperJsonOp.py:595:    if total == 0:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\pinterest\pinscraperJsonOp.py:1492:            "connection refused",
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\pinterest\pinscraperJsonOp.py:1493:            "database",
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\pinterest\pinscraperJsonOp.py:1494:            "psycopg2",
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\pinterest\pinscraperJsonOp.py:1495:        ]
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\pinterest\pinscraperJsonOp.py:1496:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\pinterest\pinscraperJsonOp.py:1497:        if any(x.lower() in reason.lower() for x in db_error_indicators):
+
+===== reddit\reddit_data.py =====
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:22:from pathlib import Path
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:23:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:24:import psycopg2
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:25:import requests
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:26:from dotenv import load_dotenv
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:27:from psycopg2.extras import execute_values
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:28:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:29:_HERE = Path(__file__).resolve().parent
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:30:load_dotenv(_HERE.parent / ".env")
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:78:    raw = ens.get("keywords")
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:79:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:80:    if raw is None:  # fallback: old config.py with KEYWORDS = {...}
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:81:        try:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:82:            import config as legacy  # noqa: WPS433
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:83:            raw = getattr(legacy, "KEYWORDS", {})
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:208:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:209:# ── DATABASE ──────────────────────────────────────────────────
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:210:def _db_connect():
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:211:    return psycopg2.connect(
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:212:        host=os.environ["DB_HOST"],
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:213:        port=int(os.environ.get("DB_PORT", 5432)),
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:214:        dbname=os.environ["DB_NAME"],
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:215:        user=os.environ["DB_USER"],
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:285:    config = _load_config()
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:286:    cfg = _settings(config)
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:287:    keywords = _keywords(config)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:288:    if not keywords:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:289:        raise RuntimeError("No keywords found (config.json -> ensembledata -> keywords)")
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:290:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:291:    cutoff = datetime.now(timezone.utc) - timedelta(hours=cfg["recency_hours"])
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:292:    limit = int(cfg["max_posts_per_run"])
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:293:    logger.info("Keywords=%d | last %sh | max %d posts/run | sort=%s period=%s",
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:294:                len(keywords), cfg["recency_hours"], limit, cfg["sort"], cfg["period"])
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:295:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:296:    candidates, stale, limit_hit = {}, 0, False
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:341:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:342:    # ── dedupe against the DB, rank by popularity, cap at the limit ──
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:343:    conn = _db_connect()
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:344:    try:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:345:        _ensure_table(conn)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\reddit\reddit_data.py:346:        known = _existing_ids(conn, list(candidates))
+
+===== snapchat\collectors\snap_search_scraper.py =====
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:35:BASE_DIR = Path(__file__).resolve().parent.parent
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:36:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:37:KEYWORDS_FILE = (
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:38:    BASE_DIR
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:39:    / "config"
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:40:    / "snapchat_keywords.json"
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:155:    )
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:156:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:157:    batch_keywords = (
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:158:        keywords[start:end]
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:159:    )
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:160:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:167:        end = KEYWORDS_PER_BATCH
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:168:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:169:        batch_keywords = (
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:170:            keywords[start:end]
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:171:        )
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:172:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:203:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:204:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:205:def load_keywords():
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:206:    
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:207:    try:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:208:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:209:        with open(
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:210:            KEYWORDS_FILE,
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:211:            "r",
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:212:            encoding="utf-8"
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:213:        ) as f:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:215:            data = json.load(f)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:216:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:217:        keywords = []
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:218:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:219:        for item in data.get(
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:220:            "keywords",
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:282:    """
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:283:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:284:    with engine.connect() as conn:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:285:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:286:        rows = conn.execute(
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:287:            text(query)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:544:    try:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:545:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:546:        keywords = load_keywords()
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:547:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:548:        PIPELINE_LOGGER.log_section(
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:549:            "Pipeline Configuration"
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:555:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:556:        PIPELINE_LOGGER.info(
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:557:            f"Keyword file: {KEYWORDS_FILE}"
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:558:        )
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:559:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\snapchat\collectors\snap_search_scraper.py:560:        PIPELINE_LOGGER.info(
+
+===== telegram\telegram_pipeline.py =====
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\telegram\telegram_pipeline.py:95:from typing import Optional
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\telegram\telegram_pipeline.py:96:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\telegram\telegram_pipeline.py:97:import psycopg2
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\telegram\telegram_pipeline.py:98:from psycopg2.extras import execute_values
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\telegram\telegram_pipeline.py:99:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\telegram\telegram_pipeline.py:100:from apscheduler.schedulers.blocking import BlockingScheduler
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\telegram\telegram_pipeline.py:101:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\telegram\telegram_pipeline.py:188:    pass
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\telegram\telegram_pipeline.py:189:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\telegram\telegram_pipeline.py:190:POSTGRES_HOST   = os.environ.get("DB_HOST", "localhost")
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\telegram\telegram_pipeline.py:191:POSTGRES_PORT   = int(os.environ.get("DB_PORT", "5432"))
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\telegram\telegram_pipeline.py:192:POSTGRES_DB     = os.environ.get("DB_NAME", "DemoDB")
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\telegram\telegram_pipeline.py:193:POSTGRES_USER   = os.environ.get("DB_USER", "postgres")
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\telegram\telegram_pipeline.py:838:    finally:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\telegram\telegram_pipeline.py:839:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\telegram\telegram_pipeline.py:840:        await client.disconnect()
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\telegram\telegram_pipeline.py:841:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\telegram\telegram_pipeline.py:842:        log.info(
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\telegram\telegram_pipeline.py:843:            "[Telegram] Client disconnected"
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\telegram\telegram_pipeline.py:1150:    try:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\telegram\telegram_pipeline.py:1151:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\telegram\telegram_pipeline.py:1152:        conn = psycopg2.connect(
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\telegram\telegram_pipeline.py:1153:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\telegram\telegram_pipeline.py:1154:            host=POSTGRES_HOST,
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\telegram\telegram_pipeline.py:1155:
+
+===== Tik Tok\src\main.py =====
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\Tik Tok\src\main.py:22:from filelock import FileLock, Timeout
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\Tik Tok\src\main.py:23:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\Tik Tok\src\main.py:24:from src.config_loader import ConfigError, load_keywords
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\Tik Tok\src\main.py:25:from src.logger_setup import setup_logging
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\Tik Tok\src\main.py:26:from src.progress import load_progress, reset_progress, save_progress
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\Tik Tok\src\main.py:27:from src.scraper import get_posts_path, load_existing_post_ids, scrape_keyword
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\Tik Tok\src\main.py:183:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\Tik Tok\src\main.py:184:        try:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\Tik Tok\src\main.py:185:            keywords = load_keywords(args.config)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\Tik Tok\src\main.py:186:        except ConfigError as exc:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\Tik Tok\src\main.py:187:            logger.error("Failed to load config: %s", exc)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\Tik Tok\src\main.py:188:            pipeline_logger.set_config_invalid()
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\Tik Tok\src\main.py:208:            last_processed_id = None if args.reset_progress else load_progress(progress_path, args.config)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\Tik Tok\src\main.py:209:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\Tik Tok\src\main.py:210:            sorted_keywords = sorted(keywords, key=lambda kw: kw[0])
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\Tik Tok\src\main.py:211:            total = len(sorted_keywords)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\Tik Tok\src\main.py:212:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\Tik Tok\src\main.py:213:            if last_processed_id is None:
+
+===== truthsocial\collector.py =====
+
+===== twitter\src\username_reader.py =====
+
+===== whatsapp\whatsapp_scraper.py =====
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\whatsapp\whatsapp_scraper.py:38:# These additions wire this scraper into the dashboard:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\whatsapp\whatsapp_scraper.py:39:#   - DB credentials come from a .env file (same variable
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\whatsapp\whatsapp_scraper.py:40:#     names the dashboard backend uses: DB_HOST, DB_PORT,
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\whatsapp\whatsapp_scraper.py:41:#     DB_NAME, DB_USER, DB_PASSWORD), so switching from your
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\whatsapp\whatsapp_scraper.py:42:#     local Postgres to the shared server DB is just editing
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\whatsapp\whatsapp_scraper.py:43:#     .env — nothing in this script needs to change.
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\whatsapp\whatsapp_scraper.py:56:# =========================================================
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\whatsapp\whatsapp_scraper.py:57:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\whatsapp\whatsapp_scraper.py:58:import psycopg2
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\whatsapp\whatsapp_scraper.py:59:from dotenv import load_dotenv
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\whatsapp\whatsapp_scraper.py:60:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\whatsapp\whatsapp_scraper.py:61:# Load the .env at the project root (same file backend/database.py
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\whatsapp\whatsapp_scraper.py:69:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\whatsapp\whatsapp_scraper.py:70:DB_CONFIG = {
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\whatsapp\whatsapp_scraper.py:71:    "host": os.getenv("DB_HOST"),
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\whatsapp\whatsapp_scraper.py:72:    "port": os.getenv("DB_PORT"),
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\whatsapp\whatsapp_scraper.py:73:    "dbname": os.getenv("DB_NAME"),
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\whatsapp\whatsapp_scraper.py:74:    "user": os.getenv("DB_USER"),
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\whatsapp\whatsapp_scraper.py:87:def get_db_connection():
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\whatsapp\whatsapp_scraper.py:88:    """
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\whatsapp\whatsapp_scraper.py:89:    Returns a new psycopg2 connection, or None if the DB is
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\whatsapp\whatsapp_scraper.py:90:    unreachable (missing/incomplete .env, DB down, etc). The
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\whatsapp\whatsapp_scraper.py:91:    scraper keeps working in JSON-only mode either way — a DB
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\whatsapp\whatsapp_scraper.py:92:    outage should never stop message collection.
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\whatsapp\whatsapp_scraper.py:97:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\whatsapp\whatsapp_scraper.py:98:    try:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\whatsapp\whatsapp_scraper.py:99:        return psycopg2.connect(**DB_CONFIG)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\whatsapp\whatsapp_scraper.py:100:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\whatsapp\whatsapp_scraper.py:101:    except Exception:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\whatsapp\whatsapp_scraper.py:102:        logger.warning("Could not connect to the database — "
+
+===== youtube\scripts\hybrid_youtube_scraper_v2.py =====
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\youtube\scripts\hybrid_youtube_scraper_v2.py:36:DEBUG = False
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\youtube\scripts\hybrid_youtube_scraper_v2.py:37:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\youtube\scripts\hybrid_youtube_scraper_v2.py:38:KEYWORDS_FILE = BASE_DIR / "config" / "youtube_keywords.json"
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\youtube\scripts\hybrid_youtube_scraper_v2.py:39:STATE_FILE = BASE_DIR / "logs" / "hybrid_youtube_batch_state.json"
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\youtube\scripts\hybrid_youtube_scraper_v2.py:40:OUTPUT_DIR = BASE_DIR / "output"
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\youtube\scripts\hybrid_youtube_scraper_v2.py:41:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\youtube\scripts\hybrid_youtube_scraper_v2.py:102:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\youtube\scripts\hybrid_youtube_scraper_v2.py:103:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\youtube\scripts\hybrid_youtube_scraper_v2.py:104:def load_keywords():
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\youtube\scripts\hybrid_youtube_scraper_v2.py:105:    
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\youtube\scripts\hybrid_youtube_scraper_v2.py:106:    try:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\youtube\scripts\hybrid_youtube_scraper_v2.py:107:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\youtube\scripts\hybrid_youtube_scraper_v2.py:108:        with open(
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\youtube\scripts\hybrid_youtube_scraper_v2.py:109:            KEYWORDS_FILE,
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\youtube\scripts\hybrid_youtube_scraper_v2.py:110:            "r",
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\youtube\scripts\hybrid_youtube_scraper_v2.py:111:            encoding="utf-8"
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\youtube\scripts\hybrid_youtube_scraper_v2.py:112:        ) as f:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\youtube\scripts\hybrid_youtube_scraper_v2.py:196:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\youtube\scripts\hybrid_youtube_scraper_v2.py:197:def get_current_keyword_batch():
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\youtube\scripts\hybrid_youtube_scraper_v2.py:198:    keywords = load_keywords()
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\youtube\scripts\hybrid_youtube_scraper_v2.py:199:    state = load_batch_state()
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\youtube\scripts\hybrid_youtube_scraper_v2.py:200:    start = state.get("start_index", 0)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\youtube\scripts\hybrid_youtube_scraper_v2.py:201:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\youtube\scripts\hybrid_youtube_scraper_v2.py:1322:def main():
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\youtube\scripts\hybrid_youtube_scraper_v2.py:1323:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\youtube\scripts\hybrid_youtube_scraper_v2.py:1324:    start_index, keywords = get_current_keyword_batch()
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\youtube\scripts\hybrid_youtube_scraper_v2.py:1325:    processed_videos = load_processed_videos()
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\youtube\scripts\hybrid_youtube_scraper_v2.py:1326:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\youtube\scripts\hybrid_youtube_scraper_v2.py:1327:    cutoff = utc_now() - timedelta(hours=LOOKBACK_HOURS)
+
+===== YOUTUBE1\scripts\keywordScraper_v2.py =====
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:29:load_dotenv(BASE_DIR.parent / ".env")
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:30:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:31:DB_HOST = os.getenv("YOUTUBE_DB_HOST")
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:32:DB_PORT = os.getenv("YOUTUBE_DB_PORT")
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:33:DB_NAME = os.getenv("YOUTUBE_DB_NAME")
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:34:DB_USER = os.getenv("YOUTUBE_DB_USER")
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:35:DB_PASSWORD = os.getenv("YOUTUBE_DB_PASSWORD")
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:36:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:37:DATABASE_URL = (
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:38:    f"postgresql+psycopg2://{DB_USER}:{DB_PASSWORD}"
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:39:    f"@{DB_HOST}:{DB_PORT}/{DB_NAME}"
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:40:)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:41:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:42:engine = create_engine(
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:43:    DATABASE_URL,
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:44:    pool_pre_ping=True
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:45:)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:46:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:74:COMMENT_SLEEP_RANGE = (1, 3)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:75:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:76:KEYWORDS_FILE = BASE_DIR / "config" / "youtube_keywords.json"
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:77:STATE_FILE = BASE_DIR / "logs" / "hybrid_youtube_batch_state.json"
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:78:OUTPUT_DIR = BASE_DIR / "output"
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:79:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:205:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:206:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:207:def load_keywords():
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:208:    
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:209:    try:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:210:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:211:        with open(
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:212:            KEYWORDS_FILE,
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:213:            "r",
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:214:            encoding="utf-8"
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:215:        ) as f:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:217:            data = json.load(f)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:218:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:219:        keywords = []
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:220:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:221:        for item in data.get("keywords", []):
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:222:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:360:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:361:def get_current_keyword_batch():
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:362:    keywords = load_keywords()
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:363:    state = load_batch_state()
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:364:    start = state.get("start_index", 0)
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:365:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:1932:        logger.start()
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:1933:
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:1934:        start_index, keywords = get_current_keyword_batch()
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:1935:        logger.set_items_loaded(len(keywords))
+> C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:1936:        processed_keywords = 0
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:1937:        processed_videos = load_processed_videos()
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:1938:
+  C:\Users\kabir\Social_Monitoring_targets_table\social_media\YOUTUBE1\scripts\keywordScraper_v2.py:1939:        cutoff = utc_now() - timedelta(hours=LOOKBACK_HOURS)

@@ -1,0 +1,77 @@
+# Control relays (crawler zone), one per lane: do what the app side asked for in control.* of that lane's landing DB.
+# Code: collectors/kit/fortress_collect/control_relay.py (mounted, so a kit change needs no image build). How it works and
+# what each lane accepts: CONTROL_CHANNEL.md. None of them is reachable from the app side; they only talk to landing-pg.
+#   relay        news   ks_api -> KeywordScout (News Monitoring)               no route out
+#   relay-social social control.targets -> public.monitor_targets            no route out (profile split-db, off)
+#   relay-adsb   adsb   aircraft_photo -> Planespotters / Wikimedia           gateway, lane adsb (squid acl lane_adsb .27)
+# Run from the teamrepo root:  docker compose -p fc-control -f collectors/deploy/server/control-relay.yml up -d
+# Secrets: secrets-landing/{news-db,control-relay,social-db,adsb-db}.env (passwords only read from there).
+name: fc-control
+networks:
+  crawler: {external: true}
+x-relay: &relay
+  restart: unless-stopped
+  entrypoint: ["python", "-u", "-m", "fortress_collect.control_relay"]
+  read_only: true
+  tmpfs: [/tmp]
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  mem_limit: 256m
+  cpus: 1
+services:
+  relay:
+    <<: *relay
+    image: ${CONTROL_RELAY_IMAGE:-fortress/collector-news:dev}
+    env_file: [../secrets-landing/news-db.env, ../secrets-landing/control-relay.env]
+    environment:
+      CONTROL_LANE: news
+      PYTHONPATH: /opt/kit
+      PGDATABASE: landing_news
+      PGAPPNAME: control-relay.news
+      KS_API: http://172.30.0.12:8020
+      CONTROL_WORKERS: "4"
+    volumes: ["../../kit:/opt/kit:ro"]
+    networks: {crawler: {ipv4_address: 172.30.0.26}}
+  relay-social:
+    # Off while the app and the crawlers share one landing DB: team Dev's socialmon monitor_targets_service writes the
+    # crawler's table directly. Start it (--profile split-db) when the app gets its own DB or the zones are split.
+    <<: *relay
+    profiles: [split-db]
+    image: ${CONTROL_RELAY_IMAGE:-fortress/collector-news:dev}
+    env_file: [../secrets-landing/social-db.env]
+    environment:
+      CONTROL_LANE: social
+      PYTHONPATH: /opt/kit
+      PGHOST: landing-pg
+      PGUSER: collector_social
+      PGDATABASE: landing_social
+      PGAPPNAME: control-relay.social
+      TARGETS_SYNC_SECONDS: "60"
+    volumes: ["../../kit:/opt/kit:ro"]
+    networks: {crawler: {ipv4_address: 172.30.0.28}}
+  relay-adsb:
+    <<: *relay
+    mem_limit: 1g
+    image: ${CONTROL_RELAY_ADSB_IMAGE:-fortress/collector-adsb:dev}
+    env_file: [../secrets-landing/adsb-db.env, ../secrets-landing/adsb-providers.env]
+    environment:
+      CONTROL_LANE: adsb
+      PYTHONPATH: /opt/kit:/app/backend
+      PGHOST: landing-pg
+      PGUSER: collector_adsb
+      PGDATABASE: landing_flight
+      PGAPPNAME: control-relay.adsb
+      # Planespotters needs a real contact in the User-Agent; leave empty by default so only a real team contact enables airframe lookups
+      PHOTO_CONTACT_EMAIL: ${PHOTO_CONTACT_EMAIL:-}
+      # Paid FR24 API recovery spends credits from FR24_API_TOKEN; keep gated off on shadow until cutover
+      FR24_RECOVERY_ENABLED: ${FR24_RECOVERY_ENABLED:-false}
+      WRITE_MODE: ${WRITE_MODE:-}
+      HTTP_PROXY: http://egress:3128
+      HTTPS_PROXY: http://egress:3128
+      http_proxy: http://egress:3128
+      https_proxy: http://egress:3128
+      NO_PROXY: landing-pg,localhost,127.0.0.1
+      no_proxy: landing-pg,localhost,127.0.0.1
+    dns: [172.30.0.3]
+    volumes: ["../../kit:/opt/kit:ro"]
+    networks: {crawler: {ipv4_address: 172.30.0.27}}

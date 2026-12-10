@@ -1,0 +1,26 @@
+services:
+  landing-pg:
+    image: nginx:1.28-alpine
+    entrypoint: ["nginx", "-g", "daemon off;"]
+    command: !reset []
+    user: root
+    environment: !reset {}
+    secrets: !reset []
+    tmpfs: !reset []
+    mem_limit: 256m
+    volumes: !override
+      - /var/opt/fortress/landing-forward.conf:/etc/nginx/nginx.conf:ro
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z -w3 192.168.200.15 15432"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    networks:
+      crawler:  {ipv4_address: 172.30.0.23, aliases: [landing-pg]}
+      transfer: {ipv4_address: 172.31.0.2,  aliases: [landing-pg]}
+      fwd-proc: {ipv4_address: 172.32.0.2,  aliases: [landing-pg, gemma]}
+      fwd-lan:  {aliases: [landing-pg]}
+    ports: ["127.0.0.1:5432:5432"]
+networks:
+  fwd-proc: {external: true, name: fc-processing}
+  fwd-lan:  {external: true, name: fc-shadow_lan}

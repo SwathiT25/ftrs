@@ -1,0 +1,21 @@
+# Client (pipeline) server: everything run_daily.py and the EVG worker need when MODEL_BACKEND=remote. No torch / transformers / gliner / GPU:
+# every trained model (segmenter, BGE-M3, T2 heads, frames, M2, reranker) runs on the model server.
+numpy==2.5.5
+pandas==3.1.1
+pyarrow==26.0.1
+scipy==1.18.1
+scikit-learn==1.9.1
+requests==2.34.2
+faiss-cpu==1.16.0
+lightgbm==4.7.0
+leidenalg==0.12.0
+python-igraph==1.0.0
+ruptures==1.1.10
+dateparser==1.5.1
+rapidfuzz==3.14.6
+datasketch==2.0.0
+joblib==1.6.0
+tqdm==4.70.1
+pydantic>=2
+psycopg2-binary>=2.9
+httpx>=0.27

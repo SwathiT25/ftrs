@@ -1,0 +1,136 @@
+/* ================================================================
+   Event Summarizer — Theme Tokens & Base Reset
+   Ported from Fotress_SNSF's src/index.css (light/dark tokens + base
+   reset only — this app only ever renders the Summarizer page, so the
+   rest of that stylesheet's page-specific classes aren't needed here).
+   ================================================================ */
+
+/* ---- Reset & Base ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ---- Light Theme Variables (Default) ---- */
+:root, :root[data-theme="light"] {
+  --bg-void: #f8fafc;
+  --bg-deep: #f1f5f9;
+  --bg-base: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f1f5f9;
+  --bg-panel: #ffffff;
+  --bg-card: #ffffff;
+  --bg-hover: #f1f5f9;
+  --bg-active: #e2e8f0;
+  --bg-glass: rgba(255, 255, 255, 0.92);
+
+  --border-dim: #e2e8f0;
+  --border-mid: #cbd5e1;
+  --border-glow: #94a3b8;
+  --border-accent: #3b82f6;
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-dim: #94a3b8;
+
+  --amber: #d97706;
+  --amber-dim: #b45309;
+  --amber-glow: rgba(217,119,6,0.12);
+
+  --blue-electric: #2563eb;
+  --blue-glow: rgba(37,99,235,0.12);
+
+  --cyan: #0891b2;
+  --cyan-glow: rgba(8,145,178,0.12);
+
+  --green-ok: #059669;
+  --green-glow: rgba(5,150,105,0.12);
+
+  --red-alert: #dc2626;
+  --red-glow: rgba(220,38,38,0.12);
+
+  --purple: #7c3aed;
+  --orange: #ea580c;
+
+  --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  --font-display: 'Inter', system-ui, sans-serif;
+
+  --card-shadow: 0 2px 10px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+  --panel-shadow: 0 10px 25px rgba(15, 23, 42, 0.07);
+  --glow-shadow: 0 0 20px rgba(37, 99, 235, 0.1);
+
+  --topbar-h: 56px;
+  --leftmenu-w: 220px;
+  --rightmenu-w: 200px;
+  --bottom-h: 180px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --fast: 150ms;
+  --mid: 280ms;
+}
+
+/* ---- Dark Theme Variables ---- */
+:root[data-theme="dark"] {
+  --bg-void: #04080B;
+  --bg-deep: #060814;
+  --bg-base: #060814;
+  --bg-surface: #0A112B;
+  --bg-elevated: #0F1A2E;
+  --bg-panel: #0A112B;
+  --bg-card: #0F1A2E;
+  --bg-raised: #0F1A2E;
+  --bg-overlay: #16223A;
+  --bg-sunken: #04080B;
+  --bg-hover: #16223A;
+  --bg-active: #2E3979;
+  --bg-glass: rgba(10, 17, 43, 0.92);
+
+  --border-dim: #1a2d45;
+  --border-mid: #1e3554;
+  --border-glow: #2a4a6a;
+  --border-accent: #1e4a7a;
+
+  --text-primary: #EEEEF5;
+  --text-secondary: #A6B0D0;
+  --text-tertiary: #8492D3;
+  --text-muted: #8492D3;
+  --text-disabled: #2E3979;
+  --text-dim: #2E3979;
+
+  --amber: #f59e0b;
+  --amber-dim: #92610a;
+  --amber-glow: rgba(245,158,11,0.12);
+
+  --blue-electric: #3b82f6;
+  --blue-glow: rgba(59,130,246,0.12);
+
+  --cyan: #06b6d4;
+  --cyan-glow: rgba(6,182,212,0.12);
+
+  --green-ok: #10b981;
+  --green-glow: rgba(16,185,129,0.12);
+
+  --red-alert: #ef4444;
+  --red-glow: rgba(239,68,68,0.12);
+
+  --purple: #8b5cf6;
+  --orange: #f97316;
+
+  --card-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  --panel-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --glow-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+}
+
+html, body, #root { height: 100%; width: 100%; overflow: hidden; }
+body {
+  font-family: var(--font-ui);
+  background: var(--bg-void);
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--mid) var(--ease), color var(--mid) var(--ease);
+}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--border-mid); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--blue-electric); }

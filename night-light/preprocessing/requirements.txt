@@ -1,0 +1,21 @@
+# Preprocessing service: the original project's pins, minus the web API, the database and the NASA client (not needed here).
+requests==2.34.2
+PyYAML==6.0.3
+psutil==7.2.2
+# raster / geospatial
+numpy==2.5.1
+scipy==1.17.1
+pandas==3.0.5
+polars==1.43.2
+rasterio==1.5.0
+geopandas==1.2.0
+pyogrio==0.13.0
+pyproj==3.8.0
+shapely==2.2.0
+scikit-image==0.26.0
+pillow==12.3.0
+matplotlib==3.11.1
+ephem==4.2.1
+# NetCDF / HDF5 granules
+netCDF4==1.7.4
+h5py==3.14.0

@@ -1,0 +1,31 @@
+# Fortress, branch dev-crawler: ONE entry point for both hosts (v1.0, "two stacks, one database").
+# The same containers as the per-folder compose files; a profile picks the host. Settings: cp .env.example .env
+#
+#   CRAWLER HOST (internet; crawlers reach it only through the egress gateway)
+#     docker build -f collectors/images/base-http.Dockerfile    -t fortress/collector-base-http:dev    collectors
+#     docker build -f collectors/images/base-browser.Dockerfile -t fortress/collector-base-browser:dev collectors
+#     docker compose --profile crawler build
+#     docker compose --profile crawler up -d landing-pg shadow-mail      # first: crawler network + shared database
+#     (cd infra/egress && docker compose -p fortress-egress up -d)      # the gateway joins the crawler network
+#     docker compose --profile crawler up -d                             # the crawlers
+#     bash collectors/deploy/server/v1_shared_db.sh                      # the app's DB account (app_service), once
+#
+#   APP HOST (no internet: the backend's only exit is `links`, which forwards the database + LAN model/search services)
+#     docker compose --profile app build
+#     docker compose --profile app up -d
+#     bash collectors/deploy/server/check_app_isolation.sh               # PASS lines = no internet, database reachable
+#
+# Details: collectors/deploy/server/V1_TWO_STACKS.md. Never point anything here at the production databases.
+# (The app's older docker-compose.yml stays as it was; `docker compose` picks this compose.yaml first.)
+name: fc-shadow
+include:
+  - path:
+      - collectors/deploy/compose/docker-compose.yml
+      - collectors/deploy/compose/shadow.yml
+      - collectors/deploy/compose/landing.yml
+      - collectors/deploy/server/social-live.yml
+      - collectors/deploy/server/news-live.yml
+      - collectors/deploy/server/crawler.yml
+    env_file: .env
+  - path: collectors/deploy/server/app-host.yml
+    env_file: .env

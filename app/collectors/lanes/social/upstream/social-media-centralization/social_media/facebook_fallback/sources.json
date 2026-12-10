@@ -1,0 +1,280 @@
+{
+  "PROFILES": [
+    {
+      "id": 1,
+      "name": "Bamar People's Liberation Army - BPLA",
+      "url": "https://www.facebook.com/BamarPeoplesLiberation/",
+      "enabled": true
+    },
+    {
+      "id": 2,
+      "name": "ပြည်သူ့လွတ်မြောက်ရေးတပ်မတော် - People's Liberation Army - PLA",
+      "url": "https://www.facebook.com/pla.cpb/",
+      "enabled": true
+    },
+    {
+      "id": 3,
+      "name": "ABSDF",
+      "url": "https://www.facebook.com/theabsdf/",
+      "enabled": true
+    },
+    {
+      "id": 4,
+      "name": "Dr. Shafiqur Rahman",
+      "url": "https://www.facebook.com/Drshafiqurrahman.Official",
+      "enabled": true
+    },
+    {
+      "id": 5,
+      "name": "InFormative Bangla",
+      "url": "https://www.facebook.com/informativebangla24/",
+      "enabled": true
+    },
+    {
+      "id": 6,
+      "name": "The Bangladesh Today",
+      "url": "https://www.facebook.com/thebangladesh.today/",
+      "enabled": true
+    },
+    {
+      "id": 7,
+      "name": "Bangladesh Military News",
+      "url": "https://www.facebook.com/bdmilitarynews/",
+      "enabled": true
+    },
+    {
+      "id": 8,
+      "name": "Arakan National Council-ANC",
+      "url": "https://www.facebook.com/anc.hq1",
+      "enabled": true
+    },
+    {
+      "id": 9,
+      "name": "Progressive Karenni People Force - PKPF",
+      "url": "https://www.facebook.com/profile.php?id=100072426157317",
+      "enabled": true
+    },
+    {
+      "id": 10,
+      "name": "Zokhan Khual",
+      "url": "https://www.facebook.com/profile.php?id=61560330879673",
+      "enabled": true
+    },
+    {
+      "id": 11,
+      "name": "Kachin National Organization",
+      "url": "https://www.facebook.com/KachinNationalOrganization",
+      "enabled": true
+    },
+    {
+      "id": 12,
+      "name": "ချင်းပြည်သူ့အစည်းအရုံး/ချင်းပြည်သူ့တပ်မတော်",
+      "url": "https://www.facebook.com/profile.php?id=61555996666939",
+      "enabled": true
+    },
+    {
+      "id": 13,
+      "name": "Spring Revolution News",
+      "url": "https://www.facebook.com/profile.php?id=100064780148162",
+      "enabled": true
+    },
+    {
+      "id": 14,
+      "name": "Pakistan Narrative",
+      "url": "https://www.facebook.com/narrativedotpk",
+      "enabled": true
+    },
+    {
+      "id": 15,
+      "name": "Scramble Magazine",
+      "url": "https://www.facebook.com/Scramblemagazine/",
+      "enabled": true
+    },
+    {
+      "id": 16,
+      "name": "Malaysia Maritime",
+      "url": "https://www.facebook.com/people/Malaysia-Maritime/61576154112205/",
+      "enabled": true
+    },
+    {
+      "id": 17,
+      "name": "Lianhe Zaobao 联合早报",
+      "url": "https://www.facebook.com/zaobaosg/",
+      "enabled": true
+    },
+    {
+      "id": 18,
+      "name": "Manohar Parrikar Institute for Defence Studies and Analyses",
+      "url": "https://www.facebook.com/InstituteforDefenceStudiesAnalyses",
+      "enabled": true
+    },
+    {
+      "id": 19,
+      "name": "UNODC - United Nations Office on Drugs and Crime",
+      "url": "https://www.facebook.com/unodc/",
+      "enabled": true
+    },
+    {
+      "id": 20,
+      "name": "Science & Technology Journal - Mizoram University",
+      "url": "https://www.facebook.com/people/Science-Technology-Journal-Mizoram-University/61580361052158/",
+      "enabled": true
+    },
+    {
+      "id": 21,
+      "name": "Australian Strategic Policy Institute",
+      "url": "https://www.facebook.com/ASPI.org/",
+      "enabled": true
+    },
+    {
+      "id": 22,
+      "name": "Western Indian Ocean Marine Science Association (WIOMSA)",
+      "url": "https://www.facebook.com/wiomsa",
+      "enabled": true
+    },
+    {
+      "id": 23,
+      "name": "Taylor & Francis",
+      "url": "https://www.facebook.com/TaylorandFrancisGroup",
+      "enabled": true
+    },
+    {
+      "id": 24,
+      "name": "Bangladesh Institute of Peace & Security Studies - BIPSS",
+      "url": "https://www.facebook.com/bipss",
+      "enabled": true
+    },
+    {
+      "id": 25,
+      "name": "Chatham House",
+      "url": "https://www.facebook.com/ChathamHouse",
+      "enabled": true
+    },
+    {
+      "id": 26,
+      "name": "Tillotoma Foundation",
+      "url": "https://www.facebook.com/tillotomafoundation",
+      "enabled": true
+    },
+    {
+      "id": 27,
+      "name": "Bangladesh Nationalist Party-BNP",
+      "url": "https://www.facebook.com/bnpbd.org",
+      "enabled": true
+    },
+    {
+      "id": 28,
+      "name": "Kanglei Miyamgi Thawai",
+      "url": "https://www.facebook.com/profile.php?id=61581962678737",
+      "enabled": true
+    },
+    {
+      "id": 29,
+      "name": "Arambai Tenggol",
+      "url": "https://www.facebook.com/arambaitenggol",
+      "enabled": true
+    },
+    {
+      "id": 30,
+      "name": "Cocomi MEDIA",
+      "url": "https://www.facebook.com/profile.php?id=61551432241785",
+      "enabled": true
+    },
+    {
+      "id": 31,
+      "name": "Meitei Leepun",
+      "url": "https://www.facebook.com/MeiteiLeepun",
+      "enabled": true
+    },
+    {
+      "id": 32,
+      "name": "防衛省（Japan Ministry of Defense）",
+      "url": "https://www.facebook.com/mod.japn",
+      "enabled": true
+    },
+    {
+      "id": 33,
+      "name": "Rice University's Baker Institute for Public Policy",
+      "url": "https://www.facebook.com/BakerInstitute",
+      "enabled": true
+    },
+    {
+      "id": 34,
+      "name": "ChinaFile",
+      "url": "https://www.facebook.com/ChinaFile/",
+      "enabled": true
+    },
+    {
+      "id": 35,
+      "name": "Air University",
+      "url": "https://www.facebook.com/TheAirUniversity",
+      "enabled": true
+    },
+    {
+      "id": 36,
+      "name": "SIPRI",
+      "url": "https://www.facebook.com/sipri.org",
+      "enabled": true
+    },
+    {
+      "id": 37,
+      "name": "Usanas Foundation",
+      "url": "https://www.facebook.com/UsanasFoundation/",
+      "enabled": true
+    },
+    {
+      "id": 38,
+      "name": "U.S. Naval Institute",
+      "url": "https://www.facebook.com/NavalInstitute",
+      "enabled": true
+    },
+    {
+      "id": 39,
+      "name": "Sri Lanka Navy",
+      "url": "https://www.facebook.com/SriLankaNavyOfficial/",
+      "enabled": true
+    },
+    {
+      "id": 40,
+      "name": "Bangladesh Institute of International and Strategic Studies",
+      "url": "https://www.facebook.com/onBIISS",
+      "enabled": true
+    },
+    {
+      "id": 41,
+      "name": "IMPRI Impact and Policy Research Institute",
+      "url": "https://www.facebook.com/impriindia/",
+      "enabled": true
+    },
+    {
+      "id": 42,
+      "name": "Institute of Strategic Studies Islamabad",
+      "url": "https://www.facebook.com/Institute.of.Strategic.Studies.Islamabad",
+      "enabled": true
+    },
+    {
+      "id": 43,
+      "name": "Centre for Policy Dialogue (CPD)",
+      "url": "https://www.facebook.com/cpd.org.bd",
+      "enabled": true
+    },
+    {
+      "id": 44,
+      "name": "BRAC Institute of Governance and Development - BIGD",
+      "url": "https://www.facebook.com/BIGDBRACUniversity",
+      "enabled": true
+    },
+    {
+      "id": 45,
+      "name": "Bangladesh Enterprise Institute (BEI)",
+      "url": "https://www.facebook.com/beiorg",
+      "enabled": true
+    },
+    {
+      "id": 46,
+      "name": "Bangladesh Jamaat-e-Islami",
+      "url": "https://www.facebook.com/BJI.Official",
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+/* Alert settings panel. Works inside the platform pages (uses their CSS variables) and inside the ADS-B app (explicit dark/light). */
+.acp { --acp-bg: var(--bg-panel, #ffffff); --acp-fg: var(--text-primary, #0f172a); --acp-muted: var(--text-muted, #64748b);
+  --acp-line: var(--border-dim, #e2e8f0); --acp-soft: var(--bg-input, #f1f5f9); --acp-accent: #3b82f6; color: var(--acp-fg); font-size: 13px; }
+.acp[data-theme="dark"] { --acp-bg: #0a112b; --acp-fg: #e2e8f0; --acp-muted: #94a3b8; --acp-line: #1e293b; --acp-soft: #0f1a2e; }
+.acp[data-theme="light"] { --acp-bg: #ffffff; --acp-fg: #0f172a; --acp-muted: #64748b; --acp-line: #e2e8f0; --acp-soft: #f1f5f9; }
+.acp * { box-sizing: border-box; }
+.acp h3 { margin: 0 0 4px; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; }
+.acp h4 { margin: 18px 0 8px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--acp-muted); }
+.acp p.sub { margin: 0 0 12px; color: var(--acp-muted); }
+.acp .tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+.acp .tab { padding: 6px 12px; border: 1px solid var(--acp-line); background: transparent; color: var(--acp-fg); border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 12px; }
+.acp .tab.on { background: var(--acp-accent); border-color: var(--acp-accent); color: #fff; }
+.acp .bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+.acp input[type=text], .acp input[type=search], .acp input[type=email] { padding: 6px 9px; border: 1px solid var(--acp-line); background: var(--acp-soft); color: var(--acp-fg); border-radius: 7px; min-width: 200px; }
+.acp button.btn { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--acp-line); background: transparent; color: var(--acp-fg); cursor: pointer; font-weight: 600; font-size: 12px; }
+.acp button.btn.primary { background: var(--acp-accent); border-color: var(--acp-accent); color: #fff; }
+.acp button.btn.danger { color: #ef4444; }
+.acp button.btn:disabled { opacity: .5; cursor: default; }
+.acp .rule { display: flex; gap: 10px; padding: 9px 12px; border: 1px solid var(--acp-line); border-radius: 8px; margin-bottom: 6px; background: var(--acp-bg); }
+.acp .rule.off { opacity: .75; }
+.acp .rule input[type=checkbox] { width: 16px; height: 16px; margin-top: 2px; cursor: pointer; flex: none; }
+.acp .rule .nm { font-weight: 600; }
+.acp .rule .ds { color: var(--acp-muted); font-size: 12px; margin-top: 2px; }
+.acp .chip { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: .04em; border: 1px solid var(--acp-line); color: var(--acp-muted); margin-left: 6px; text-transform: uppercase; }
+.acp .chip.admin { color: #a855f7; border-color: #a855f7; }
+.acp .chip.mine { color: #10b981; border-color: #10b981; }
+.acp .chip.pending { color: #f59e0b; border-color: #f59e0b; }
+.acp .chip.sev-critical, .acp .chip.sev-high { color: #ef4444; border-color: #ef4444; }
+.acp .chip.sev-medium { color: #f59e0b; border-color: #f59e0b; }
+.acp .chip.sev-low { color: #10b981; border-color: #10b981; }
+.acp .row { display: flex; gap: 12px; align-items: center; padding: 8px 10px; border: 1px solid var(--acp-line); border-radius: 8px; margin-bottom: 6px; flex-wrap: wrap; background: var(--acp-bg); }
+.acp .grow { flex: 1; min-width: 180px; }
+.acp .muted { color: var(--acp-muted); }
+.acp .msg { padding: 8px 10px; border-radius: 8px; margin: 8px 0; border: 1px solid var(--acp-line); background: var(--acp-soft); }
+.acp .msg.err { border-color: #ef4444; color: #ef4444; }
+.acp .msg.ok { border-color: #10b981; }
+.acp table { border-collapse: collapse; width: 100%; }
+.acp th, .acp td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--acp-line); }
+.acp th { color: var(--acp-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+.acp tr.click { cursor: pointer; }
+.acp tr.click:hover { background: var(--acp-soft); }

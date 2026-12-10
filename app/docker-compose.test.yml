@@ -1,0 +1,35 @@
+# Explicit project name, NOT derived from the directory: both this file and
+# docker-compose.yml live in the same directory, so without this Compose would
+# default both to the same project name ("social-media") - and since it tracks
+# resources by project+service name rather than by which yml file defined them,
+# `docker compose -f docker-compose.test.yml up` could try to recreate/replace
+# the *production* backend container instead of creating a separate one.
+name: social-media-test
+
+services:
+  backend:
+    build: ./backend
+    container_name: social-media-backend-test
+    env_file:
+      - ./backend/.env
+    environment:
+      PHOENIX_ENDPOINT: http://host.docker.internal:6018/v1/traces
+      # Separate Phoenix project so test-run traces don't mix with production's
+      # "social-media-rag" project in the same Phoenix instance.
+      PHOENIX_PROJECT_NAME: social-media-rag-test
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./backend/data:/app/data
+    networks:
+      - social-media-test-net
+    restart: unless-stopped
+
+networks:
+  social-media-test-net:
+    driver: bridge
+    ipam:
+      config:
+        # Separate from production's 10.90.0.0/24 so both stacks can run
+        # side by side without a subnet clash.
+        - subnet: 10.91.0.0/24

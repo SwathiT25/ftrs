@@ -1,0 +1,53 @@
+{
+ "format": 1,
+ "models": [
+  {
+   "name": "bit",
+   "path": "bit/best_model.pt",
+   "size": 14086122,
+   "sha256": "9efc33bdd4e90d7e9ef52186f32ee379afbe2b8d608a7e1148b96ca3434af900",
+   "role": "change detection: alternative (off)",
+   "required": false
+  },
+  {
+   "name": "cloud",
+   "path": "cloud/best_model.pt",
+   "size": 293620491,
+   "sha256": "47e1d954902c7704e3833e495cb16bf4d385c000d59d37f0a24b0b894c35c92e",
+   "role": "cloud segmenter (removes cloudy pixels from a result)",
+   "required": true
+  },
+  {
+   "name": "mccanet",
+   "path": "mccanet/best_model.pt",
+   "size": 304904957,
+   "sha256": "d3b464f1687c90648745d2def6e73a73f209d67430a5d35fbdb508feda74da29",
+   "role": "change detection: production model (MCCA-Net)",
+   "required": true
+  },
+  {
+   "name": "siamese_resnet",
+   "path": "siamese_resnet/best_model.pt",
+   "size": 456982537,
+   "sha256": "649c9621d2ede3c6bfdbe78c0b5c84399faeca8d9b836bb94fbdb00c2fc67799",
+   "role": "change detection: alternative (off)",
+   "required": false
+  },
+  {
+   "name": "snow",
+   "path": "snow/best_model.pt",
+   "size": 134927945,
+   "sha256": "7332e9244b5a6518bddf3a7e0ab1d0996eab4e6c6b9f9aca89248f034f74ac4b",
+   "role": "snow segmenter, ED-CNN (removes snow-covered pixels from a result)",
+   "required": true
+  },
+  {
+   "name": "snunet",
+   "path": "snunet/best_model.pt",
+   "size": 43206305,
+   "sha256": "39ee24b783aa7cfab99fe8be47f75ab72eb9c8082e9639360db5741ff687de85",
+   "role": "change detection: alternative (off)",
+   "required": false
+  }
+ ]
+}

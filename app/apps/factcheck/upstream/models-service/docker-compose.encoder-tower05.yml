@@ -1,0 +1,29 @@
+# Propaganda span encoder (prop_span_v1) as a service. Runs on tower-05 (10.10.180.241), CPU only, port 8771.
+#
+#   cd evidence-desk/models-service
+#   docker compose -f docker-compose.encoder-tower05.yml up -d --build
+#
+# The models folder is mounted read-only. It needs:
+#   laya/multilingual/{encoder/config.json,tokenizer/*}   and   prop_span_v1/model.pt   (see models.lock; fetch_models.py downloads the
+#   first and checks the SHA-256 of the second, which is our own checkpoint and must be copied in).
+# Tower-05 is shared: the container is capped and runs at a low CPU weight so it yields to the other services there.
+services:
+  evidence-desk-models:
+    build: .
+    image: evidence-desk-models:1
+    container_name: evidence-desk-models
+    restart: unless-stopped
+    network_mode: bridge        # a single container: use the default bridge, no project network to create
+    ports:
+      - "8771:8771"
+    environment:
+      EDUI_MODELS_PORT: "8771"
+      EDUI_MODELS_THREADS: "8"
+      EDUI_RERANK: "0"          # the re-ranker runs on T2 (tower-05's CPU has no bf16 acceleration: too slow)
+      EDUI_PROP: "1"
+    volumes:
+      - ${EDUI_MODELS_DIR:-/data/shreya/evidence-desk-models}:/models:ro
+    cpus: 8
+    cpu_shares: 256
+    mem_limit: 5g
+    memswap_limit: 5g

@@ -1,0 +1,4 @@
+<html><head><title>Fortress egress: request refused</title></head><body>
+<p>FORTRESS_EGRESS_DENIED reason=maxconn class=capacity</p>
+<p>too many open connections from this lane (news_maxconn). Requested: %U. Gateway: %h, %T.</p>
+</body></html>

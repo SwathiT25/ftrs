@@ -1,0 +1,122 @@
+# Processing zone on the GPU server: everything that turns the crawler lanes' rows (landing DB) into what the Fortress app reads.
+# One scheduler, one file:   FC_SECRETS_DIR=processing/secrets FC_LEDGER=processing/state/ledger.sqlite  python -m fortress_collect run processing/feeds.yaml
+# Order matters for `run-once` (file order, stops at the first failure): fix publication dates, then index, translate, then the long-running services.
+# Secrets: processing/secrets/*.env, built by processing/tools/make_processing_env.py from collectors/deploy/secrets-landing/. Target: Chaisvr landing DB only
+# (jobs/_common.sh refuses any host not in PROC_ALLOWED_DB_HOSTS and the production hosts).
+lane: processing
+write_mode: direct
+feeds:
+  - name: trusted-pubmeta        # scraper published_date -> raw.article_publication_metadata (needs the news grants, infra/db/processing_grants.sql)
+    kind: job
+    class: compute
+    cmd: ["bash", "jobs/trusted_pubmeta.sh"]
+    cwd: processing
+    schedule: "every:3600"
+    timeout_s: 900
+    secrets: [processing.env]
+    enabled: false               # flip on after the DBA runs processing_grants.sql -v part=news on landing_news
+  - name: index-news-gdelt       # bge-m3 embed + OpenSearch full-articles
+    kind: job
+    class: compute
+    cmd: ["bash", "jobs/index_news.sh", "scraped_articles"]
+    cwd: processing
+    schedule: "every:300"
+    timeout_s: 3000
+    secrets: [processing.env]
+  - name: index-news-trusted
+    kind: job
+    class: compute
+    cmd: ["bash", "jobs/index_news.sh", "scraped_articles_trusted"]
+    cwd: processing
+    schedule: "every:900"
+    timeout_s: 3000
+    secrets: [processing.env]
+  - name: translate-news         # raw.gdelt_translated / raw.trustedsource_translated (needs the news grants; translate-svc up)
+    kind: job
+    class: compute
+    cmd: ["bash", "jobs/translate_news.sh"]
+    cwd: processing
+    schedule: "every:3600"
+    timeout_s: 3300
+    secrets: [processing.env]
+    enabled: false               # flip on after the DBA runs processing_grants.sql -v part=news on landing_news
+  - name: translate-social       # landing_social translated_* / detected_language (needs the social pg_hba + grants)
+    kind: job
+    class: compute
+    cmd: ["bash", "jobs/translate_social.sh"]
+    cwd: processing
+    schedule: "every:1800"
+    timeout_s: 1700
+    secrets: [processing.env]
+  - name: ner-social             # landing_social entities (named entities, ModernBERT NER v6, CPU): feeds Entity Tracking. Forward-only from NER_SINCE (default last 24 h)
+    kind: job
+    class: compute
+    cmd: ["bash", "jobs/ner_social.sh"]
+    cwd: processing
+    schedule: "every:1800"
+    timeout_s: 1700
+    secrets: [processing.env]
+  - name: social-embed           # landing_social embedding vector(1024)
+    kind: job
+    class: compute
+    cmd: ["bash", "jobs/social_embed.sh"]
+    cwd: processing
+    schedule: "every:1800"
+    timeout_s: 1700
+    secrets: [processing.env]
+  - name: social-topics          # landing_social topic & subtopic via hosted Gemma (gemma-4-26b-a4b-it)
+    kind: job
+    class: compute
+    cmd: ["bash", "jobs/social_topics.sh"]
+    cwd: processing
+    schedule: "every:3600"
+    timeout_s: 3300
+    secrets: [processing.env]
+    enabled: false               # flip on after GEMMA_URL is set in processing.env and DBA runs processing_grants.sql -v part=social
+  - name: social-analytics       # landing_social offline analytics (sentiment, metrics_daily/bursts, cross-platform, entity rollup, UN Rabat risk)
+    kind: job
+    class: compute
+    cmd: ["bash", "jobs/social_analytics.sh", "--all"]
+    cwd: processing
+    schedule: "every:300"
+    timeout_s: 280
+    secrets: [processing.env]
+  - name: index-social-satp      # social-posts + satp-v1: adds every row missing from the index (no date window: the first full run is the backfill)
+    kind: job
+    class: compute
+    cmd: ["bash", "jobs/index_social_satp.sh"]
+    cwd: processing
+    schedule: "every:1800"
+    timeout_s: 3300
+    secrets: [processing.env]
+    enabled: false               # flip on for the full backfill, after the sample validation (baidu_images alone is ~270k rows)
+  - name: satp-run-bridge        # SATP crawler log lines -> raw.pipeline_runs (negative run_id) so News Monitoring shows SATP; stopgap until infra/db/satp_pipeline_runs_grants.sql is applied
+    kind: job
+    class: compute
+    cmd: ["bash", "jobs/satp_run_bridge.sh"]
+    cwd: processing
+    schedule: "every:1800"
+    timeout_s: 300
+    secrets: [satp_bridge.env]
+  - name: evg-live               # event grouping, All-sources instability. ONE tick per database: stop the old Complete_pipeline_test supervisor first
+    kind: service
+    class: compute
+    cmd: ["bash", "jobs/evg_live.sh"]
+    cwd: processing
+    secrets: [processing.env, evg.env]
+    max_restarts_per_hour: 4
+  - name: gtm                    # topic metrics -> tmc.*, Classic instability. ONE supervisor per database: stop the old one first (fortress.sh cutover gtm)
+    kind: service
+    class: compute
+    cmd: ["bash", "jobs/gtm_service.sh"]
+    cwd: processing
+    secrets: [processing.env]
+    enabled: false               # flip on at cutover, after the old GTM supervisor has been stopped on its host
+    max_restarts_per_hour: 4
+  - name: trending               # News Engine ingest -> news_engine.* (own scheduler inside)
+    kind: service
+    class: compute
+    cmd: ["bash", "jobs/trending_service.sh"]
+    cwd: processing
+    secrets: [processing.env]
+    max_restarts_per_hour: 4

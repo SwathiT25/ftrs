@@ -1,0 +1,16 @@
+[
+  {
+    "domain": "mac.gov.tw",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://www.mac.gov.tw/en/News.aspx?n=2BA075368216AE04&sms=E407281D237A8C35",
+      "article_link_selector": "a[href*='News_Content.aspx']",
+      "title_selector": "h2.title, h2, h1",
+      "content_selector": "div.content, div.text"
+    },
+    "note": "Taiwan Mainland Affairs Council official portal. Bypasses Taiwan Government WAF via curl_cffi Chrome TLS impersonation transport.",
+    "language": "en",
+    "request_delay_seconds": 2.0,
+    "max_articles_per_run": 30
+  }
+]

@@ -1,0 +1,16 @@
+# Imagery lane (172.30.0.14). Source: doc 14 C10 + A6.
+overpass-api.de
+api.openstreetmap.org
+planet.openstreetmap.org
+.earthdata.nasa.gov
+api.planet.com
+tiles.planet.com
+# Night Light (nightlight.yml): NASA VIIRS downloads (LAADS / CMR / Earthdata login), Global Fishing Watch, AISStream
+.modaps.eosdis.nasa.gov
+.earthdatacloud.nasa.gov
+# LAADS cloud downloads redirect to this CloudFront distribution (signed URL); only this one host, not all of cloudfront.net
+d13j1jds5ybppo.cloudfront.net
+.globalfishingwatch.org
+.aisstream.io
+# LP DAAC cloud downloads (VIIRS active fire VJ114IMG / VNP14IMG) redirect to this CloudFront distribution; only this host
+d1nklfio7vscoe.cloudfront.net

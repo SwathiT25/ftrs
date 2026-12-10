@@ -1,0 +1,61 @@
+# News crawlers found only on the live crawler server, run from COPIES of their folders (NEWS_LIVE_COPY), behind the
+# gateway on the news lane's open-web port (3131; addresses .19 (acled) / .18 (factcheck) are news-lane members in squid.conf; .15/.16 are the KeywordScout sidecars):
+#   acled      -> landing_news.raw.acled_* (collector_news; ACLED API account from the copy's .env)
+#   factcheck  -> landing_factcheck (own DB: collectors/deploy/server/create_lane_db.py + the copy's schema.sql)
+# Every DB setting in the copies' .env files is repointed to landing by repoint_env.py. Schedules follow the live crontab.
+# Image: collectors/deploy/server/news-live/Dockerfile. Settings (root .env): NEWS_LIVE_COPY, SOCIAL_LIVE_UID/GID.
+x-news-live: &news-live
+  profiles: [crawler]
+  image: fortress/news-live:dev
+  user: "${SOCIAL_LIVE_UID:-1001}:${SOCIAL_LIVE_GID:-1001}"
+  restart: unless-stopped
+  dns: [172.30.0.3]
+  shm_size: 1gb
+  mem_limit: 8g
+  environment: &news-live-env
+    HOME: /tmp
+    PYTHON: python
+    HTTP_PROXY: http://egress:3131
+    HTTPS_PROXY: http://egress:3131
+    http_proxy: http://egress:3131
+    https_proxy: http://egress:3131
+    NO_PROXY: landing-pg,localhost,127.0.0.1
+    no_proxy: landing-pg,localhost,127.0.0.1
+    FC_TELEGRAM_SOCKS: "egress:1080"
+services:
+  acled:
+    <<: *news-live
+    networks: {crawler: {ipv4_address: 172.30.0.19}}
+    working_dir: /work
+    volumes: ["${NEWS_LIVE_COPY:?set NEWS_LIVE_COPY}/acled_scraper:/work"]
+    # live crontab: sync daily 06:30, imports watch daily 08:00, aggregated weekly; here: every 6 h, weekly agg every 7 days
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        n=0
+        while true; do
+          bash scripts/run_hourly_sync.sh; tail -3 logs/hourly_sync_cron.log
+          python scripts/watch_imports.py || true
+          if [ $$((n % 28)) -eq 0 ]; then python scripts/download_aggregated.py --preset month && python scripts/watch_imports.py || true; fi
+          n=$$((n+1)); sleep 21600
+        done
+  factcheck:
+    <<: *news-live
+    networks: {crawler: {ipv4_address: 172.30.0.18}}
+    working_dir: /work
+    volumes: ["${NEWS_LIVE_COPY:?set NEWS_LIVE_COPY}/factcheck_scrape:/work"]
+    # live crontab: articles hourly at :20, social (telegram/instagram/whatsapp) every 2 h
+    # 08/12/2026 (handoff): the social half is OFF (FC_SOCIAL_ENABLED unset): the copied Telegram/WhatsApp/Instagram sessions are
+    # Pazil's LIVE logins and a second user can log his out. Turn it on only with V.2's own logins or at cutover (move, not copy).
+    # Enrichment is app-side (FC_ENRICH_INLINE=0): the crawler zone cannot reach the LLM.
+    environment: {<<: *news-live-env, FC_ENRICH_INLINE: "0"}
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        n=0
+        mkdir -p logs
+        while true; do
+          python -u articles/incremental_articles.py >> logs/articles_cron.log 2>&1; tail -3 logs/articles_cron.log
+          if [ "$${FC_SOCIAL_ENABLED:-0}" = 1 ] && [ $$((n % 2)) -eq 0 ]; then python -u social_incremental.py >> logs/social_cron.log 2>&1; tail -3 logs/social_cron.log; fi
+          n=$$((n+1)); sleep 3600
+        done

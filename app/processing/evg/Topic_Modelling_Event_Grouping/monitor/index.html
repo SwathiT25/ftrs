@@ -1,0 +1,126 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>News Intel POC Monitor</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b2330;--mu:#677084;--bd:#e1e5ec;--ac:#2f6fed;--ok:#1a9a5b;--wa:#d98a00;--er:#d33c3c;--pe:#b9c0cd;--code:#7c9cf5;--mach:#2f6fed}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1319;--card:#171d26;--tx:#e6eaf1;--mu:#8e98ab;--bd:#272f3c;--ac:#6b9bff;--ok:#3ccf8e;--wa:#f0b13c;--er:#ff6b6b;--pe:#3a4455;--code:#5b78c8;--mach:#6b9bff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,sans-serif}
+header{padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;border-bottom:1px solid var(--bd);background:var(--card)}
+h1{font-size:18px;margin:0}h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);margin:0 0 10px}
+.kpi b{display:block;font-size:20px}.kpi span{color:var(--mu);font-size:12px}
+main{padding:16px 20px;display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;min-width:0}
+.c12{grid-column:span 12}.c8{grid-column:span 8}.c6{grid-column:span 6}.c4{grid-column:span 4}
+@media(max-width:1000px){.c8,.c6,.c4{grid-column:span 12}}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:5px 6px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:middle}th{color:var(--mu);font-weight:500;font-size:12px}
+.pill{padding:1px 8px;border-radius:99px;font-size:11px;color:#fff;white-space:nowrap}
+.done{background:var(--ok)}.running{background:var(--ac)}.next{background:var(--wa)}.partial{background:var(--wa)}.pending{background:var(--pe);color:var(--tx)}
+.bar{height:8px;background:var(--bd);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.mu{color:var(--mu)}.num{font-variant-numeric:tabular-nums}.ok{color:var(--ok)}.er{color:var(--er)}
+#gantt{position:relative;overflow-x:auto}#gantt svg{display:block}
+select,button{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:4px 8px}
+pre{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:10px;max-height:260px;overflow:auto;font-size:12px;margin:8px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:5px;margin-right:14px;font-size:12px;color:var(--mu)}.legend i{width:12px;height:8px;border-radius:2px;display:inline-block}
+tr.sel{background:color-mix(in srgb,var(--ac) 12%,transparent)}tr[data-id]{cursor:pointer}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+.path{font-family:ui-monospace,monospace;font-size:11px;color:var(--mu);word-break:break-all}.role{font-size:10px;padding:0 6px;border-radius:4px;border:1px solid var(--bd);color:var(--mu)}
+.chart text{fill:var(--mu);font-size:10px}.big{font-size:22px;font-weight:600}
+</style></head><body>
+<header>
+ <div><h1>News Intelligence POC &mdash; run monitor</h1><span class="mu" id="sub"></span></div>
+ <div class="kpi"><b id="k_done">–</b><span>tasks done</span></div>
+ <div class="kpi"><b id="k_eta">–</b><span>full pipeline ETA</span></div>
+ <div class="kpi"><b id="k_left">–</b><span>time remaining</span></div>
+ <div class="kpi"><b id="k_cur">–</b><span>current task</span></div>
+ <div class="kpi"><b id="k_gemma">–</b><span>Gemma server</span></div>
+ <div class="kpi"><b id="k_disk">–</b><span>disk free</span></div>
+ <div style="margin-left:auto" class="mu">pace&nbsp;<select id="pace"><option value="0.7">fast 0.7×</option><option value="1" selected>plan 1×</option><option value="1.5">slow 1.5×</option><option value="2.5">human 2.5×</option></select></div>
+</header>
+<main>
+ <section class="card c12"><h2>Timeline (IST) — predicted start / finish of every task</h2>
+  <div class="legend"><span><i style="background:var(--code)"></i>coding &amp; debugging</span><span><i style="background:var(--mach)"></i>machine run (GPU / Gemma / CPU, overlaps next coding)</span><span><i style="background:var(--ok)"></i>done</span><span>│ now</span></div>
+  <div id="gantt"></div></section>
+ <section class="card c12" id="detail"><h2>Task detail <span class="mu">— click any task row below to inspect</span></h2><div id="detailbody"></div></section>
+ <section class="card c8"><h2>Tasks &amp; ETA</h2><table id="tasks"></table></section>
+ <section class="card c4"><h2>GPU (RTX 5000 Ada)</h2><div id="gpu"></div><div class="mu" id="gpuproc" style="margin-top:6px"></div>
+  <h2 style="margin-top:16px">Gemma labelling jobs</h2><div id="gj"></div>
+  <h2 style="margin-top:16px">Downloads (external/)</h2><div id="ext"></div></section>
+ <section class="card c12"><h2>Data inventory — path · samples (actual / planned) · size</h2><table id="inv"></table></section>
+ <section class="card c8"><h2>Training &amp; job runs <span class="mu">(scripts write <code>progress.json</code> via monitor/progress.py)</span></h2><div id="runs" class="mu">No run has started yet.</div></section>
+ <section class="card c4"><h2>Accuracy gates</h2><table id="gates"></table></section>
+ <section class="card c6"><h2>Active processes</h2><table id="procs"></table></section>
+ <section class="card c6"><h2>Logs</h2><select id="logsel"></select> <button onclick="loadLog()">refresh</button><pre id="log">no logs yet</pre></section>
+</main>
+<script>
+const $=s=>document.querySelector(s), fmt=d=>d?new Date(d).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:false}):'–';
+const dur=s=>{if(s==null)return'–';s=Math.max(0,s);const h=Math.floor(s/3600),m=Math.round(s%3600/60);return h?`${h}h ${m}m`:`${m}m`};
+const gb=b=>b>1e9?(b/1e9).toFixed(2)+' GB':(b/1e6).toFixed(0)+' MB';
+let S=null,SEL=null;
+async function tick(){
+ try{S=await (await fetch('/api/status?pace='+$('#pace').value)).json()}catch(e){$('#sub').textContent='server unreachable';return}
+ const now=new Date(S.now),eta=new Date(S.eta_all);
+ $('#sub').textContent='started '+fmt(S.t0)+' · updated '+now.toLocaleTimeString('en-GB')+' · refreshes every 5 s';
+ $('#k_done').textContent=S.done+' / '+S.total;$('#k_eta').textContent=fmt(S.eta_all);$('#k_left').textContent=dur((eta-now)/1000);
+ const cur=S.tasks.find(t=>t.state==='running')||S.tasks.find(t=>t.state==='next')||S.tasks.find(t=>t.state==='partial');
+ $('#k_cur').textContent=cur?('#'+cur.id):'–';
+ $('#k_gemma').innerHTML=S.gemma_up?'<span class="ok">up</span>':'<span class="er">down</span>';
+ $('#k_disk').textContent=S.disk.free_gb+' GB';
+ tasks();gantt();side();runs();gates();procs();detail();inv();
+}
+function tasks(){
+ $('#tasks').innerHTML='<tr><th>#</th><th>Task</th><th>Status</th><th>Code h</th><th>Run h</th><th>Code done</th><th>All done (ETA)</th></tr>'+S.tasks.map(t=>`<tr data-id="${t.id}" class="${SEL===t.id?'sel':''}" onclick="SEL='${t.id}';tasks();detail()" title="${t.art.map(a=>(a[1]?'✓ ':'· ')+a[0]).join('\n')}"><td>${t.id}</td><td>${t.name}<div class="bar" style="margin-top:3px"><i style="width:${t.frac*100}%"></i></div></td><td><span class="pill ${t.state}">${t.state}</span></td><td class="num">${t.code_h}</td><td class="num">${t.mach_h}<span class="mu"> ${t.res}</span></td><td class="num">${t.state==='done'?'':fmt(t.code_end)}</td><td class="num">${t.state==='done'?'<span class="ok">'+fmt(t.finished)+'</span>':'<b>'+fmt(t.mach_end)+'</b>'}</td></tr>`).join('');
+}
+function gantt(){
+ const rows=S.tasks.filter(t=>t.state!=='done'),t0=new Date(S.now).getTime(),end=new Date(S.eta_all).getTime(),span=Math.max(end-t0,36e5),W=Math.max(900,span/36e5*70),L=190,rh=22,H=rows.length*rh+34;
+ const x=ms=>L+(ms-t0)/span*(W-L-10);let s=`<svg width="${W}" height="${H}" font-size="11" fill="currentColor">`;
+ for(let h=0;h<=span/36e5+1;h+=Math.ceil(span/36e5/16)){const xx=x(t0+h*36e5);s+=`<line x1="${xx}" x2="${xx}" y1="16" y2="${H}" stroke="var(--bd)"/><text x="${xx+2}" y="11" fill="var(--mu)">${new Date(t0+h*36e5).toLocaleString('en-GB',{day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})}</text>`}
+ rows.forEach((t,i)=>{const y=24+i*rh,cs=new Date(t.code_start).getTime(),ce=new Date(t.code_end).getTime(),me=new Date(t.mach_end).getTime(),ms=new Date(t.mach_start).getTime();
+  s+=`<text x="4" y="${y+11}">#${t.id} ${t.name.slice(0,26)}</text><rect x="${x(cs)}" y="${y}" width="${Math.max(2,x(ce)-x(cs))}" height="7" rx="2" fill="var(--code)"/><rect x="${x(ms)}" y="${y+8}" width="${Math.max(2,x(me)-x(ms))}" height="7" rx="2" fill="var(--mach)" opacity=".85"/><text x="${x(me)+4}" y="${y+14}" fill="var(--mu)">${new Date(me).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</text>`});
+ s+=`<line x1="${L}" x2="${L}" y1="14" y2="${H}" stroke="var(--er)" stroke-width="2"/></svg>`;$('#gantt').innerHTML=s;
+}
+function spark(vals,max,color){const w=300,h=50,p=vals.map((v,i)=>`${i/(Math.max(vals.length-1,1))*w},${h-v/max*h}`).join(' ');return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="50" preserveAspectRatio="none"><polyline fill="none" stroke="${color}" stroke-width="1.6" points="${p}"/></svg>`}
+function chart(hist,label,color,fmtv){
+ if(!hist||hist.length<2)return `<div class="mu" style="height:120px;display:flex;align-items:center;justify-content:center;border:1px dashed var(--bd);border-radius:8px">${label}: no data yet</div>`;
+ const w=420,h=130,l=44,b=18,xs=hist.map(p=>p[0]),ys=hist.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),dy=(y1-y0)||1;
+ const X=v=>l+(v-x0)/((x1-x0)||1)*(w-l-6),Y=v=>6+(1-(v-y0)/dy)*(h-b-10),best=label==='loss'?y0:y1,f=fmtv||(v=>(+v).toFixed(4));
+ return `<div><div class="mu" style="font-size:12px">${label} <b style="color:var(--tx)">${f(ys[ys.length-1])}</b> · best ${f(best)}</div><svg class="chart" viewBox="0 0 ${w} ${h}" width="100%"><line x1="${l}" x2="${w-6}" y1="${h-b}" y2="${h-b}" stroke="var(--bd)"/><line x1="${l}" x2="${l}" y1="6" y2="${h-b}" stroke="var(--bd)"/>
+ <text x="2" y="14">${f(y1)}</text><text x="2" y="${h-b}">${f(y0)}</text><text x="${l}" y="${h-4}">step ${x0}</text><text x="${w-6}" y="${h-4}" text-anchor="end">${x1}</text>
+ <polyline fill="none" stroke="${color}" stroke-width="1.8" points="${hist.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/></svg></div>`}
+function detail(){
+ const t=S.tasks.find(x=>x.id===SEL)||S.tasks.find(x=>x.state==='running')||S.tasks.find(x=>x.state==='next')||S.tasks.find(x=>x.state==='partial')||S.tasks[0];SEL=t.id;
+ const run=S.runs.find(r=>String(r.task)===t.id),p=run?Math.min(100,run.step/run.total*100):t.frac*100,eta=run?(run.status==='done'?'done':dur(run.eta_s)):(t.state==='done'?'done':fmt(t.mach_end));
+ const rows=t.data.map(d=>`<tr><td>${d.label} <span class="role">${d.role}</span><div class="path">${d.path}</div></td><td class="num">${d.n==null?'<span class="mu">not created yet</span>':d.n.toLocaleString()}${d.exp?` <span class="mu">/ ${d.exp.toLocaleString()}</span>`:''}</td><td class="num mu">${d.size?gb(d.size):''}</td></tr>`).join('')||'<tr><td class="mu">no data</td></tr>';
+ const m=run?Object.entries(run.metric||{}).map(([k,v])=>`<span class="pill pending" style="margin-right:4px">${k} ${(+v).toFixed(3)}</span>`).join(''):'';
+ $('#detailbody').innerHTML=`<div style="display:flex;flex-wrap:wrap;gap:6px 28px;align-items:end;margin-bottom:10px"><div><b style="font-size:16px">#${t.id} ${t.name}</b><div class="mu">Model: <span style="color:var(--tx)">${(run&&run.model)||t.model}</span></div></div>
+  <div><span class="pill ${t.state}">${t.state}</span></div><div class="kpi"><b>${p.toFixed(0)}%</b><span>progress</span></div><div class="kpi"><b>${run?run.loss!=null?(+run.loss).toFixed(4):'–':'–'}</b><span>loss</span></div>
+  <div class="kpi"><b>${run&&run.acc!=null?(+run.acc).toFixed(4):'–'}</b><span>accuracy / F1</span></div><div class="kpi"><b>${eta}</b><span>ETA ${run&&run.status!=='done'?'(from step rate)':'(finish time)'}</span></div></div>
+  <div class="bar" style="margin-bottom:10px"><i style="width:${p}%"></i></div>${m?`<div style="margin-bottom:8px">${m}</div>`:''}
+  <div class="grid2"><div><table><tr><th>Data (path)</th><th>Samples</th><th>Size</th></tr>${rows}</table></div>
+  <div class="grid2">${chart(run&&run.history,'loss','var(--wa)')}${chart(run&&run.acc_history,'accuracy / F1','var(--ok)',v=>(+v).toFixed(3))}</div></div>`;
+}
+function inv(){
+ const seen={},rows=[];S.tasks.forEach(t=>t.data.forEach(d=>{const k=d.path;if(seen[k])seen[k].tasks.push(t.id);else{seen[k]={...d,tasks:[t.id]};rows.push(seen[k])}}));
+ $('#inv').innerHTML='<tr><th>Dataset</th><th>Path</th><th>Samples now</th><th>Planned</th><th>Used by task</th></tr>'+rows.map(d=>`<tr><td>${d.label}</td><td class="path">${d.path}</td><td class="num">${d.n==null?'<span class="mu">–</span>':d.n.toLocaleString()}</td><td class="num mu">${d.exp?d.exp.toLocaleString():''}</td><td class="mu">${d.tasks.join(', ')}</td></tr>`).join('');
+}
+function side(){
+ const g=S.gpu,l=g[g.length-1];
+ $('#gpu').innerHTML=l?`<div class="num"><b>${l[1]}%</b> util · <b>${(l[2]/1024).toFixed(1)}</b>/${(l[3]/1024).toFixed(0)} GB · ${l[4]}°C · ${l[5]} W</div>${spark(g.map(r=>r[1]),100,'var(--ac)')}<div class="mu">last ~15 min · util</div>`:'<span class="mu">sampling…</span>';
+ $('#gpuproc').textContent=S.gpu_procs.length?'GPU processes: '+S.gpu_procs.join(' | '):'';
+ $('#gj').innerHTML=Object.entries(S.gemma_jobs).map(([k,v])=>`<div style="margin:6px 0"><div style="display:flex;justify-content:space-between"><span>${k.toUpperCase()}</span><span class="num mu">${v.n}/${v.total} · ${v.n>=v.total?'done':'ETA '+dur(v.eta_s)}</span></div><div class="bar"><i style="width:${Math.min(100,v.n/v.total*100)}%"></i></div></div>`).join('');
+ $('#ext').innerHTML=Object.entries(S.external).map(([k,v])=>`<div style="display:flex;justify-content:space-between"><span>${k}</span><span class="num ${v?'ok':'mu'}">${gb(v)}</span></div>`).join('')||'<span class="mu">none</span>';
+}
+function runs(){
+ if(!S.runs.length)return;
+ $('#runs').innerHTML=S.runs.map(r=>{const p=Math.min(100,r.step/r.total*100),h=(r.history||[]).map(x=>x[1]);
+  return `<div style="border-bottom:1px solid var(--bd);padding:8px 0;color:var(--tx)"><div style="display:flex;justify-content:space-between"><b>${r.name}</b><span class="pill ${r.stale?'pending':r.status}">${r.stale?'stale':r.status}</span></div>
+  <div class="bar" style="margin:6px 0"><i style="width:${p}%"></i></div><div class="num mu">model ${r.model||'–'} · step ${r.step}/${r.total} (${p.toFixed(1)}%)${r.epoch!=null?' · epoch '+r.epoch:''} · loss ${r.loss!=null?(+r.loss).toFixed(4):'–'} · acc ${r.acc!=null?(+r.acc).toFixed(4):'–'} · ETA ${r.status==='done'?'done':dur(r.eta_s)}</div><div class="grid2" style="margin-top:6px">${chart(r.history,'loss','var(--wa)')}${chart(r.acc_history,'accuracy / F1','var(--ok)',v=>(+v).toFixed(3))}</div></div>`}).join('');
+}
+function gates(){
+ $('#gates').innerHTML=S.gates.map(g=>`<tr><td>${g.label}<div class="mu">task ${g.task}</div></td><td class="num mu">${g.op==='ge'?'≥':'≤'} ${g.target}</td><td class="num">${g.value==null?'<span class="mu">–</span>':`<b class="${g.ok?'ok':'er'}">${g.value}</b>`}</td></tr>`).join('');
+}
+function procs(){
+ $('#procs').innerHTML=S.procs.length?'<tr><th>PID</th><th>up</th><th>CPU%</th><th>command</th></tr>'+S.procs.map(p=>`<tr><td>${p.pid}</td><td class="num">${dur(p.up)}</td><td class="num">${p.cpu}</td><td class="mu" style="word-break:break-all">${p.cmd}</td></tr>`).join(''):'<tr><td class="mu">No pipeline processes running right now.</td></tr>';
+ const sel=$('#logsel');if(sel.options.length!==S.logs.length){sel.innerHTML=S.logs.map(l=>`<option>${l}</option>`).join('');if(S.logs.length)loadLog()}
+}
+async function loadLog(){const n=$('#logsel').value;if(!n)return;$('#log').textContent=await (await fetch('/api/log?name='+encodeURIComponent(n))).text()}
+$('#pace').onchange=tick;tick();setInterval(tick,5000);setInterval(()=>{if($('#logsel').value)loadLog()},10000);
+</script></body></html>

@@ -1,0 +1,65 @@
+/* Mostly ported verbatim from the standalone Summarizer-Dashboard's src/App.module.css
+   -- its own top tab bar (Report Generator / Daily Digest), not the platform's
+   LeftSubMenu. Most class names and rules here are unchanged from that file; only
+   the selectors' names were kept identical on purpose so a future diff against
+   the source is trivial. .tabGroup and the SourceSwitch slot (2026-10-21) are the one
+   addition, for the News Media / Social Media switch pinned to the bar's right edge. */
+
+.shell {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-void);
+}
+
+.tabBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 32px;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border-dim);
+  flex-shrink: 0;
+}
+
+.tabGroup {
+  display: flex;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tabBtn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 14px 18px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color var(--fast, 0.15s) ease, border-color var(--fast, 0.15s) ease;
+}
+.tabBtn:hover { color: var(--text-primary); }
+.tabBtnActive {
+  color: var(--blue-electric);
+  border-bottom-color: var(--blue-electric);
+}
+
+.tabContent {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Every tab stays mounted (so switching keeps its state); each pane must fill
+   tabContent so the tab's own `height: 100%; overflow-y: auto` root can scroll.
+   Height only -- a display rule here would override the `hidden` attribute. */
+.tabPane {
+  height: 100%;
+}

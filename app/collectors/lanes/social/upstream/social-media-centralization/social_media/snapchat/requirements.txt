@@ -1,0 +1,13 @@
+playwright
+pandas
+requests
+beautifulsoup4
+lxml
+python-dotenv
+celery
+redis
+apscheduler
+lxml
+lingua-language-detector
+langdetect
+python-dotenv

@@ -1,0 +1,1 @@
+{"tau": 0.55, "basis": "rule score; conservative default. 162 Gemma-labelled candidate pairs contain only 6 positives, so the data-chosen 0.51 is overfit to one pair; uncertain band [band_low, tau) is verified by Gemma (--verify-band)", "band_low": 0.02}

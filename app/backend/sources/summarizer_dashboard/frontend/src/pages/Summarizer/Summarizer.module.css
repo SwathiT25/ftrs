@@ -1,0 +1,309 @@
+/* This app shell is fixed-height with overflow:hidden on html/body/#root and
+   .app-main-content (see index.css) -- every page owns its own scroll region
+   instead of relying on document-level scroll. Without height:100% +
+   overflow-y:auto here, content past the viewport was silently clipped by
+   the parent, not just "not scrolling". */
+.root {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  background: var(--bg-void);
+  color: var(--text-primary);
+  padding: 24px 32px 64px;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+}
+
+.subtitle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.controls {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  border-radius: 8px;
+  padding: 18px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.controlGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 220px;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.input {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-dim);
+  border-radius: 4px;
+  padding: 8px 10px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color var(--fast, 0.15s) ease;
+}
+.input:focus { border-color: var(--blue-electric); }
+
+.dateModeToggle {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 2px;
+}
+
+.modeBtn {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 5px 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-dim);
+  border-radius: 3px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.modeBtn:hover { color: var(--text-primary); }
+.modeBtnActive {
+  background: var(--blue-glow, rgba(37,99,235,0.15));
+  border-color: rgba(59,130,246,0.4);
+  color: var(--blue-electric);
+}
+
+.dateRangeRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rangeSep {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.hint {
+  font-size: 10px;
+  color: var(--text-muted);
+  line-height: 1.4;
+  max-width: 280px;
+}
+
+.generateBtn {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 10px 20px;
+  background: var(--blue-electric);
+  border: none;
+  border-radius: 5px;
+  color: #fff;
+  cursor: pointer;
+  transition: filter var(--fast, 0.15s) ease;
+}
+.generateBtn:hover:not(:disabled) { filter: brightness(1.1); }
+.generateBtn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.error {
+  background: var(--red-glow, rgba(220,38,38,0.1));
+  border: 1px solid rgba(220,38,38,0.3);
+  color: var(--red-alert);
+  border-radius: 5px;
+  padding: 10px 14px;
+  font-size: 12px;
+  margin-bottom: 16px;
+}
+
+.loading {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: 30px 0;
+  text-align: center;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.reportCard {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.reportHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border-dim);
+  background: var(--bg-elevated);
+}
+
+.reportTitle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.downloadBtn {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 6px 12px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-mid);
+  border-radius: 4px;
+  color: var(--green-ok);
+  cursor: pointer;
+}
+.downloadBtn:hover { border-color: var(--green-ok); }
+
+.reportBody {
+  padding: 18px 22px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+.reportBody :global(h1),
+.reportBody :global(h2),
+.reportBody :global(h3) {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  margin: 16px 0 8px;
+}
+.reportBody :global(p) { margin: 0 0 10px; }
+.reportBody :global(strong) { color: var(--text-primary); }
+.reportBody :global(a) {
+  color: var(--blue-electric);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.reportBody :global(a:hover) { text-decoration: underline; }
+
+.eventsHeader {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.eventsList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
+}
+
+.eventCard {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  border-radius: 6px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  scroll-margin: 20px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.eventNumber {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* Toggled via plain classList (not a CSS-module import) from the report's
+   "#N" jump links, so it has to be a real global class name, not scoped. */
+:global(.summarizer-source-flash) {
+  border-color: var(--blue-electric) !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.35);
+}
+
+.eventDate {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+/* Shown only when no real dateline could be extracted from the article
+   itself -- distinct styling so "Scraped Jul 26" never reads as the actual
+   article date. */
+.eventDateScraped {
+  font-style: italic;
+  opacity: 0.75;
+}
+
+.eventTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.eventSnippet {
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.eventLink {
+  margin-top: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--blue-electric);
+  text-decoration: none;
+}
+.eventLink:hover { text-decoration: underline; }
+
+.empty {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 20px 0;
+}

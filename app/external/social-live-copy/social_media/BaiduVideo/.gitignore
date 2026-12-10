@@ -1,0 +1,21 @@
+# Secrets
+.env
+config/config.local.json
+
+# Collected data (large, regenerated at runtime)
+data/*.json
+data/*.jsonl
+
+# Logs
+logs/*.log
+logs/*.log.*
+logs/run_*_keywords.json
+logs/archive/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/

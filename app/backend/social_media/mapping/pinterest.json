@@ -1,0 +1,153 @@
+{
+  "platform": "pinterest",
+  "source_format": "flat",
+  "id_strategy": {
+    "type": "field",
+    "field": "pin_id"
+  },
+  "field_map": {
+    "platform": {
+      "source": null,
+      "default": "pinterest"
+    },
+    "post_id": {
+      "source": "pin_id",
+      "type": "string",
+      "default": ""
+    },
+    "post_url": {
+      "source": "pin_url",
+      "type": "string",
+      "default": ""
+    },
+    "author_username": {
+      "source": "creator_username",
+      "type": "string",
+      "default": ""
+    },
+    "author_display_name": {
+      "source": "creator_name",
+      "type": "string",
+      "default": ""
+    },
+    "author_profile_url": {
+      "source": null,
+      "type": "string",
+      "default": ""
+    },
+    "author_is_verified": {
+      "source": null,
+      "type": "bool",
+      "default": false
+    },
+    "page_name": {
+      "source": null,
+      "type": "string",
+      "default": ""
+    },
+    "page_url": {
+      "source": null,
+      "type": "string",
+      "default": ""
+    },
+    "title": {
+      "source": "title",
+      "type": "string",
+      "default": ""
+    },
+    "text": {
+      "source": "description",
+      "type": "string",
+      "default": ""
+    },
+    "language": {
+      "source": null,
+      "type": "string",
+      "default": ""
+    },
+    "hashtags": {
+      "source": "hashtags",
+      "type": "list",
+      "default": []
+    },
+    "external_links": {
+      "source": null,
+      "type": "list",
+      "default": []
+    },
+    "keyword_used": {
+      "source": "keyword",
+      "type": "string",
+      "default": ""
+    },
+    "image_urls": {
+      "source": "media_url",
+      "type": "list_from_scalar",
+      "default": []
+    },
+    "video_urls": {
+      "source": null,
+      "type": "list",
+      "default": []
+    },
+    "likes": {
+      "source": null,
+      "type": "int",
+      "default": 0
+    },
+    "comments": {
+      "source": "comment_count",
+      "type": "int",
+      "default": 0
+    },
+    "shares": {
+      "source": null,
+      "type": "int",
+      "default": 0
+    },
+    "views": {
+      "source": null,
+      "type": "int",
+      "default": 0
+    },
+    "reactions": {
+      "source": null,
+      "type": "int",
+      "default": 0
+    },
+    "published_at": {
+      "source": "published_date",
+      "type": "datetime",
+      "default": null,
+      "format": "iso8601"
+    },
+    "collected_at": {
+      "source": "scraped_at",
+      "type": "datetime",
+      "default": null,
+      "format": "iso8601"
+    },
+    "category": {
+      "source": null,
+      "type": "string",
+      "default": ""
+    },
+    "relevance_score": {
+      "source": null,
+      "type": "float",
+      "default": null
+    },
+    "raw": {
+      "source": "__whole_record"
+    }
+  },
+  "platform_metadata": {
+    "description": "Extra platform-specific fields that have no home in the unified schema. Preserved verbatim for downstream use.",
+    "fields": {
+      "search_url": "search_url",
+      "comment_text": "comment_text",
+      "error": "error"
+    }
+  },
+  "data_quality_notes": "creator_name and creator_username are always empty string in current scraper output due to the Pinterest login overlay. published_date is null for the same reason. Check platform_metadata.error for 'success_with_login_overlay'."
+}

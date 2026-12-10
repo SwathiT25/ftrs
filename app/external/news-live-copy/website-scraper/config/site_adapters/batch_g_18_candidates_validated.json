@@ -1,0 +1,40 @@
+[
+  {
+    "domain": "taipeitimes.com",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://www.taipeitimes.com/xml/index.rss"
+    ],
+    "_note": "18-candidate integration: Taipei Times daily news RSS feed"
+  },
+  {
+    "domain": "arynews.tv",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://arynews.tv/feed"
+    ],
+    "_note": "18-candidate integration: ARY News Pakistan RSS feed"
+  },
+  {
+    "domain": "cier.edu.tw",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://www.cier.edu.tw/en/feed/"
+    ],
+    "_note": "18-candidate integration: Chung-Hua Institution for Economic Research English feed"
+  },
+  {
+    "domain": "rieti.go.jp",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://www.rieti.go.jp/en/rss/index.rdf"
+    ],
+    "_note": "18-candidate integration: RIETI Japan English policy and research RSS feed"
+  },
+  {
+    "domain": "khybernews.tv",
+    "adapter": "wordpress",
+    "_note": "18-candidate integration: Khyber News Pakistan WordPress REST API"
+  }
+]
+

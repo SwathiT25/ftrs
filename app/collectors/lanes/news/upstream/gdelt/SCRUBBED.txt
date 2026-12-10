@@ -1,0 +1,11 @@
+# Credentials blanked at import (file:line:rule). Values are never recorded.
+opensearch_ingestion.py:1074:known-value
+gdelt_scraper/PUBLISHED_AT_BACKFILL.md:28:literal
+gdelt_scraper/gdelt_daily_pipeline/.env.example:8:known-value
+gdelt_scraper/gdelt_daily_pipeline/gdelt_ingest_daily.py:53:known-value
+gdelt_scraper/gdelt_daily_pipeline/pipeline_db_logger.py:32:known-value
+gdelt_scraper/gdelt_daily_pipeline/published_at_backfill.py:53:known-value
+gdelt_scraper/gdelt_daily_pipeline/published_at_opensearch_update.py:37:known-value
+gdelt_scraper/gdelt_daily_pipeline/run_daily_pipeline.sh:214:literal
+gdelt_scraper/gdelt_daily_pipeline/run_trusted_pipeline.sh:120:literal
+gdelt_scraper/gdelt_daily_pipeline/scrape_daily_urls.py:54:known-value

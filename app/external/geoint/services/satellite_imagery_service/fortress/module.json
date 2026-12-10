@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "fortress_sicd",
+  "display_name": "Fortress_SICD",
+  "version": "1.0.0",
+  "requires_sdk": ">=1.0,<2",
+  "backend": {
+    "package": "fortress",
+    "entry_point": "fortress.module:build_manifest",
+    "path": "."
+  },
+  "frontend": {
+    "package": "@customer/fortress-sicd",
+    "path": "../../frontend/fortress"
+  },
+  "owns_tables": [
+    "catalog_locations",
+    "catalog_mosaics",
+    "catalog_changes",
+    "locations",
+    "mosaics",
+    "change_detection",
+    "feature_shapes"
+  ],
+  "notes": "Customer-owned module: backend here (services/satellite_imagery_service/fortress), UI in frontend/fortress. Config and assets ship inside the backend package (src/fortress_sicd/config, src/fortress_sicd/assets)."
+}

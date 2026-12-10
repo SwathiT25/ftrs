@@ -1,0 +1,61 @@
+{
+  "authMe": {
+    "id": 70001,
+    "username": "offline-analyst",
+    "role": "analyst",
+    "allowed_modules": []
+  },
+  "authLogin": {
+    "access_token": "offline-fixture-token",
+    "user": {
+      "id": 70001,
+      "username": "offline-analyst",
+      "role": "analyst",
+      "allowed_modules": []
+    }
+  },
+  "adminMe": {
+    "id": 70002,
+    "username": "offline-admin",
+    "role": "admin",
+    "allowed_modules": []
+  },
+  "adminLogin": {
+    "access_token": "offline-admin-token",
+    "user": {
+      "id": 70002,
+      "username": "offline-admin",
+      "role": "admin",
+      "allowed_modules": []
+    }
+  },
+  "newsOnlyMe": { "id": 70003, "username": "offline-news-only", "role": "analyst", "allowed_modules": ["news-media"] },
+  "reportOtherMe": { "id": 70004, "username": "offline-report", "role": "analyst", "allowed_modules": ["summarizer"] },
+  "reportOtherLogin": { "access_token": "offline-report-token", "user": { "id": 70004, "username": "offline-report", "role": "analyst", "allowed_modules": ["summarizer"] } },
+  "adsbMe": { "id": 70005, "username": "offline-adsb", "role": "analyst", "allowed_modules": ["adsb-data"] },
+  "dateBounds": { "min_date": "2026-01-01", "max_date": "2026-10-03" },
+  "analystRoster": { "users": [{ "id": 1, "name": "Offline Analyst", "email": "analyst@example.invalid" }] },
+  "digestSettings": { "keyword": "fixture", "to_emails": ["analyst@example.invalid"], "send_time": "07:00", "timezone": "Asia/Kolkata", "enabled": true, "mode": "current", "countries": ["IN"], "root_codes": ["14"], "event_codes": ["140", "141"] },
+  "digestFilters": { "countries": [{ "code": "IN", "name": "India" }], "roots": [{ "code": "14", "label": "Protest" }], "events": [{ "code": "140", "root_code": "14", "label": "Demonstrate" }, { "code": "141", "root_code": "14", "label": "Strike" }] },
+  "s2Meta": { "date_min": "2026-10-01", "date_max": "2026-10-03", "n_events": 2, "tiers": { "yellow": 0.4, "red": 0.7 }, "goldstein_defaults": { "red": -2, "green": 2 } },
+  "s2Map": { "level": 6, "cell_km": 150, "n_events": 2, "n_locations": 1, "ms": 1, "points": [], "cells": [{ "token": "3f7", "poly": [[18, 76], [22, 76], [22, 80], [18, 80]], "n": 2, "n_loc": 1, "sev": 0.8, "tier": "red", "growth": 0.5, "growing": true, "critical_count": 2 }] },
+  "s2Series": { "buckets": [], "summary": { "n": 2 }, "cell_locs": [], "days": 30, "bucket": "day", "bucket_hours": 24 },
+  "s2Events": { "total_events": 2, "distinct_url_count": 0, "events": [{ "globaleventid": 101, "fullname": "Fixture place", "description": "Demonstrate", "eventcode": "140", "dateadded_ts": "2026-10-03T10:00:00Z", "n_mentions": 1 }, { "globaleventid": 102, "fullname": "Fixture place", "description": "Demonstrate", "eventcode": "140", "dateadded_ts": "2026-10-03T11:00:00Z", "n_mentions": 1 }] },
+  "users": { "users": [{ "id": 70001, "username": "offline-analyst", "full_name": "Offline Analyst", "email": "analyst@example.invalid", "role": "analyst", "is_active": true }] },
+  "liveFlights": [{ "hex": "800001", "callsign": "XSS <img src=x onerror=window.__adsbXss=1>", "lat": 28.6139, "lon": 77.2090, "alt_baro": 12000, "gs": 220, "track": 90, "aircraft_type": "military", "aircraft_category": "military", "aircraft_model": "Fixture Jet", "timestamp": "2026-10-04T04:00:00Z", "db_flags": 0 }],
+  "adsbAnomalies": [{ "hex": "800001", "callsign": "FIXTURE-ALERT-800001", "anomaly_type": "unexpected_route", "severity_level": "high", "description": "Offline notification fixture", "detected_at": "2026-10-03T10:00:00Z", "lat": 28.6139, "lon": 77.2090 }],
+  "adsbSearchOld": { "results": [{ "icao_hex": "80000A", "callsign": "STALE-SEARCH-RESULT", "country": "Fixtureland", "source": "Master DB" }] },
+  "adsbSearchNew": { "results": [{ "icao_hex": "80000B", "callsign": "LATEST-SEARCH-RESULT", "country": "Fixtureland", "source": "Master DB" }] },
+  "chat": { "success": true, "session_id": "fixture-chat-session-1", "response": "Offline chat reply." },
+  "chatHistory": { "turns": [{ "turn_id": "fixture-turn-1", "submitted_query": "Earlier question", "answer_markdown": "Earlier answer" }] },
+  "report": {
+    "summary": "## Offline report\n\nनमस्ते — שלום — مرحباً — こんにちは. Citation #3. Fragment [section](#3) and code `#3` remain unchanged.\n\n| Date | Finding |\n|---|---|\n| 2026-10-03 | Fixture |",
+    "count": 3,
+    "events": [
+      { "id": "fixture-1", "headline": "Fixture source one", "snippet": "Offline fixture", "url": "https://fixture.invalid/1", "source": "Fixture", "published_time": "2026-10-03T10:00:00Z", "matched_keywords": ["fixture"] },
+      { "id": "fixture-2", "headline": "Fixture source two", "snippet": "Offline fixture", "url": "https://fixture.invalid/2", "source": "Fixture", "published_time": "2026-10-03T11:00:00Z", "matched_keywords": ["fixture"] },
+      { "id": "fixture-3", "headline": "Fixture source three", "snippet": "Offline fixture", "url": "https://fixture.invalid/3", "source": "Fixture", "published_time": "2026-10-03T12:00:00Z", "matched_keywords": ["fixture"] }
+    ],
+    "all_sources": []
+  }
+}

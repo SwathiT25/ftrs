@@ -1,0 +1,35 @@
+{
+  "_note": "Domains routed through the botasaurus_service container (docker-compose.yml, port 8802) as a last-resort fetch fallback when a plain-requests/curl_cffi/WARP fetch still comes back 403 or as a Cloudflare challenge page. Confirmed live 2026-08-25: mizzima.com and bdnews24.com serve a genuine interactive Cloudflare Turnstile challenge that curl_cffi (6+ TLS profiles), 4 ExpressVPN exit regions, CloakBrowser (Playwright-based stealth Chromium), and SeleniumBase UC Mode all failed to get past -- but botasaurus-driver running headful against a manually-managed Xvfb virtual display (so no visible window / fully container-safe) got through cleanly 9/10 attempts across both a direct connection and routed through WARP. See CLAUDE.md's 'botasaurus_service' section and the turnstile_bypass_research memory for the full investigation. 2026-11-30: botasaurus container re-verified from this server's IP (published on host port 8812 because 8802 is used by another project): mizzima.com, dailynews.lk, bangladesh.un.org, vifindia.org, mndf.gov.mv, tourism.gov.mv, en.sun.mv all returned real un-challenged content (8-19s each). en.sun.mv added to this list. foreign.gov.mv returns Cloudflare 526 (origin SSL cert invalid) -- a site-side fault no transport fixes. | 2026-12-01: added ajouronline.com (403 on /publisher/ for plain client; botasaurus renders it) and worldsikh.org (429 + Cloudflare challenge for plain client; botasaurus renders /press_releases).",
+  "domains": [
+    "mizzima.com",
+    "bdnews24.com",
+    "banglatribune.com",
+    "dailynews.lk",
+    "news.lk",
+    "island.lk",
+    "bangladesh.un.org",
+    "scramble.nl",
+    "tandfonline.com",
+    "vifindia.org",
+    "mndf.gov.mv",
+    "foreign.gov.mv",
+    "stimson.org",
+    "wionews.com",
+    "usni.org",
+    "tourism.gov.mv",
+    "freepresskashmir.news",
+    "jugantor.com",
+    "en.sun.mv",
+    "ajouronline.com",
+    "worldsikh.org",
+    "dailyinqilab.com",
+    "newagebd.net"
+  ],
+  "skip_discovery_guesses": [
+    "ajouronline.com",
+    "dailyinqilab.com",
+    "newagebd.net",
+    "tandfonline.com"
+  ],
+  "_skip_discovery_guesses_note": "2026-12-02: domains where sitemap/feed discovery must NOT fall back to the (slow, ~7s, single-slot) browser. ajouronline.com answers 403 to every guessed path (sitemap.xml, feed, ...) from this server; ~18 browser calls per run burst its WAF and the real seed page then came back as a 403 error page (run #797/#798 FAILED). Page fetches still use the browser."
+}

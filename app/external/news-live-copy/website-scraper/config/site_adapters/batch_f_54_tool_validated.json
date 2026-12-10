@@ -1,0 +1,163 @@
+[
+  {
+    "domain": "defencesecurityasia.com",
+    "adapter": "wordpress",
+    "_note": "54-tool integration (S.No 12): Defense Security Asia WordPress REST API"
+  },
+  {
+    "domain": "spaceflightnow.com",
+    "adapter": "wordpress",
+    "_note": "54-tool integration (S.No 9): Spaceflight Now WordPress REST API"
+  },
+  {
+    "domain": "theasialive.com",
+    "adapter": "wordpress",
+    "_note": "54-tool integration (S.No 16): The Asia Live WordPress REST API"
+  },
+  {
+    "domain": "spacenews.com",
+    "adapter": "wordpress",
+    "_note": "54-tool integration (S.No 7): SpaceNews WordPress REST API"
+  },
+  {
+    "domain": "mima.gov.my",
+    "adapter": "wordpress",
+    "_note": "54-tool integration (S.No 43): Maritime Institute of Malaysia WordPress REST API"
+  },
+  {
+    "domain": "maritimeindia.org",
+    "adapter": "wordpress",
+    "_note": "54-tool integration (S.No 47): National Maritime Foundation WordPress REST API"
+  },
+  {
+    "domain": "andrewerickson.com",
+    "adapter": "wordpress",
+    "_note": "54-tool integration (S.No 49): Andrew S. Erickson China Maritime WordPress REST API"
+  },
+  {
+    "domain": "spacelaunchschedule.com",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://spacelaunchschedule.com/feed/"
+    ],
+    "_note": "54-tool integration (S.No 1): Space Launch Schedule verified RSS feed"
+  },
+  {
+    "domain": "un-spider.org",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://www.un-spider.org/rss.xml"
+    ],
+    "_note": "54-tool integration (S.No 6): UN-SPIDER space-based disaster management RSS feed"
+  },
+  {
+    "domain": "armscontrol.org",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://www.armscontrol.org/rss.xml",
+      "https://www.armscontrol.org/feed"
+    ],
+    "_note": "54-tool integration (S.Nos 21 & 22): Arms Control Association RSS/Atom feeds"
+  },
+  {
+    "domain": "iobm.edu.pk",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://iobm.edu.pk/feed/"
+    ],
+    "_note": "54-tool integration (S.No 27): Institute of Business Management Pakistan RSS feed"
+  },
+  {
+    "domain": "isp.edu.pk",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://www.isp.edu.pk/feed/"
+    ],
+    "_note": "54-tool integration (S.No 28): Institute of Southern Punjab SJET RSS feed"
+  },
+  {
+    "domain": "agj.uobasrah.edu.iq",
+    "adapter": "feed",
+    "feed_urls": [
+      "http://agj.uobasrah.edu.iq/index.php/agj/gateway/plugin/WebFeedGatewayPlugin/rss2"
+    ],
+    "_note": "54-tool integration (S.No 38): Arab Gulf Journal University of Basrah OJS WebFeed"
+  },
+  {
+    "domain": "maritimejournal.id",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://maritimejournal.id/index.php/jmi/gateway/plugin/WebFeedGatewayPlugin/rss2"
+    ],
+    "_note": "54-tool integration (S.No 41): Indonesian Maritime Journal OJS WebFeed"
+  },
+  {
+    "domain": "scientiamilitaria.journals.ac.za",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://scientiamilitaria.journals.ac.za/pub/gateway/plugin/WebFeedGatewayPlugin/rss2"
+    ],
+    "_note": "54-tool integration (S.No 46): Scientia Militaria South African Military Studies OJS WebFeed"
+  },
+  {
+    "domain": "ojs.mul.edu.pk",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://ojs.mul.edu.pk/index.php/jmr/gateway/plugin/WebFeedGatewayPlugin/rss2"
+    ],
+    "_note": "54-tool integration (S.No 53): Minhaj University Lahore OJS WebFeed"
+  },
+  {
+    "domain": "tci-thaijo.org",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://ph01.tci-thaijo.org/index.php/rtna/gateway/plugin/WebFeedGatewayPlugin/rss2"
+    ],
+    "_note": "54-tool integration (S.No 44): Royal Thai Naval Academy OJS WebFeed RSS2"
+  },
+  {
+    "domain": "nextspaceflight.com",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://nextspaceflight.com/launches/",
+      "page_start": 1,
+      "max_pages": 1,
+      "article_link_selector": "a[href*='/launches/details/']"
+    },
+    "_note": "54-tool integration (S.No 3): Next Spaceflight launch details listing"
+  },
+  {
+    "domain": "cmemo.org.cn",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://www.cmemo.org.cn/CN/article/showNewArticle.do",
+      "page_start": 1,
+      "max_pages": 1,
+      "article_link_selector": "a[href*='/abstract/']"
+    },
+    "_note": "54-tool integration (S.No 31): China Mechanical Engineering showNewArticle listing"
+  },
+  {
+    "domain": "dergipark.org.tr",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://dergipark.org.tr/en/pub/jnse",
+      "page_start": 1,
+      "max_pages": 1,
+      "article_link_selector": "a[href*='/article/']"
+    },
+    "_note": "54-tool integration (S.No 40): DergiPark Journal of Naval Science and Engineering"
+  },
+  {
+    "domain": "academicjournals.org",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://academicjournals.org/journal/JETR/articles",
+      "page_start": 1,
+      "max_pages": 1,
+      "article_link_selector": "a[href*='/article-full-text-pdf/'], a[href*='/article/']"
+    },
+    "_note": "54-tool integration (S.No 34): Academic Journals Journal of Engineering and Technology Research"
+  }
+]
+

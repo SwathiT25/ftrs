@@ -1,0 +1,15 @@
+[
+  {
+    "domain": "narinjara.com",
+    "adapter": "html_discovery",
+    "discovery": "homepage_links",
+    "homepage_url": "https://www.narinjara.com/",
+    "article_url_pattern": "/news/|/article/|/story/|/narinjara.com/202",
+    "content_strategy": "trafilatura",
+    "title_selector": "h1",
+    "note": "Next.js SSR site BUT sitemap.xml and news-sitemap.xml return HTML (Cloudflare intercepts XML requests). Article pages are server-rendered — use homepage link discovery + trafilatura. Sitemap approach failed: Cloudflare serves HTML wrapper for /sitemap.xml path.",
+    "language": "my",
+    "request_delay_seconds": 2.0,
+    "max_articles_per_run": 30
+  }
+]

@@ -1,0 +1,191 @@
+{
+    "profiles": [
+        {
+            "id": 2,
+            "profile": "all_source_news",
+            "enabled": true
+        },
+        {
+            "id": 24,
+            "profile": "aspi_org",
+            "enabled": true
+        },
+        {
+            "id": 23,
+            "profile": "bakerinstitute",
+            "enabled": true
+        },
+        {
+            "id": 31,
+            "profile": "bipss.org.bd",
+            "enabled": true
+        },
+        {
+            "id": 18,
+            "profile": "bji.official",
+            "enabled": true
+        },
+        {
+            "id": 19,
+            "profile": "bnpbd",
+            "enabled": true
+        },
+        {
+            "id": 28,
+            "profile": "cenjowsindia",
+            "enabled": true
+        },
+        {
+            "id": 32,
+            "profile": "chathamhouse_org",
+            "enabled": true
+        },
+        {
+            "id": 25,
+            "profile": "chinafile",
+            "enabled": true
+        },
+        {
+            "id": 14,
+            "profile": "chopsyturvey",
+            "enabled": true
+        },
+        {
+            "id": 35,
+            "profile": "cpd_bangladesh",
+            "enabled": true
+        },
+        {
+            "id": 16,
+            "profile": "defense_talks",
+            "enabled": true
+        },
+        {
+            "id": 34,
+            "profile": "impriindia",
+            "enabled": true
+        },
+        {
+            "id": 11,
+            "profile": "indopacificreport",
+            "enabled": true
+        },
+        {
+            "id": 15,
+            "profile": "joseph.wen___",
+            "enabled": true
+        },
+        {
+            "id": 7,
+            "profile": "mfa_china",
+            "enabled": true
+        },
+        {
+            "id": 3,
+            "profile": "mima_malaysia",
+            "enabled": true
+        },
+        {
+            "id": 17,
+            "profile": "mndf_official",
+            "enabled": true
+        },
+        {
+            "id": 37,
+            "profile": "modefencemv",
+            "enabled": true
+        },
+        {
+            "id": 22,
+            "profile": "modjapan_en",
+            "enabled": true
+        },
+        {
+            "id": 27,
+            "profile": "mpidsa_india",
+            "enabled": true
+        },
+        {
+            "id": 5,
+            "profile": "navalinstitute",
+            "enabled": true
+        },
+        {
+            "id": 20,
+            "profile": "ncp_bd",
+            "enabled": true
+        },
+        {
+            "id": 10,
+            "profile": "pakinsrilanka",
+            "enabled": true
+        },
+        {
+            "id": 8,
+            "profile": "pakistan_navy",
+            "enabled": true
+        },
+        {
+            "id": 9,
+            "profile": "pakistanairforce.paf",
+            "enabled": true
+        },
+        {
+            "id": 1,
+            "profile": "randcorporation",
+            "enabled": true
+        },
+        {
+            "id": 36,
+            "profile": "robbanassafina",
+            "enabled": true
+        },
+        {
+            "id": 4,
+            "profile": "scramble_nl",
+            "enabled": true
+        },
+        {
+            "id": 26,
+            "profile": "sipriorg",
+            "enabled": true
+        },
+        {
+            "id": 6,
+            "profile": "srilankanavy",
+            "enabled": true
+        },
+        {
+            "id": 33,
+            "profile": "tillotomafoundation",
+            "enabled": true
+        },
+        {
+            "id": 21,
+            "profile": "unodc_hq",
+            "enabled": true
+        },
+        {
+            "id": 29,
+            "profile": "usanasfoundation",
+            "enabled": true
+        },
+        {
+            "id": 12,
+            "profile": "vermilion_china",
+            "enabled": true
+        },
+        {
+            "id": 30,
+            "profile": "wiomsa",
+            "enabled": true
+        },
+        {
+            "id": 13,
+            "profile": "zaobaosg",
+            "enabled": true
+        }
+    ],
+    "OUTPUT_FILE2": "profile_posts.json",
+    "MAX_POSTS2": 30
+}

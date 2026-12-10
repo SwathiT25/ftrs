@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortress target design</title>
+<style>
+:root{--bg:#f6f6f3;--surface:#fff;--ink:#1c1e22;--ink2:#545a65;--ink3:#8a909b;--line:#e3e3de;--chip:#efefea;
+ --crawl:#2f6fdb;--crawl-bg:#e8effc;--app:#1f7a4d;--app-bg:#e3f3ea;--violet:#6a3fb5;--violet-bg:#eee7fa;--amber:#a15c00;--amber-bg:#fcefd9;--red:#b42318;--gray-bg:#eceff2;
+ --shadow:0 1px 2px rgba(0,0,0,.05),0 6px 20px rgba(0,0,0,.06)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#111316;--surface:#1a1d22;--ink:#eceef1;--ink2:#b3b9c3;--ink3:#7d8591;--line:#2b2f37;--chip:#23272e;
+ --crawl:#6fa0ff;--crawl-bg:#1a2742;--app:#4cc38a;--app-bg:#173326;--violet:#b394f2;--violet-bg:#2a2240;--amber:#f0a64a;--amber-bg:#3a2a12;--red:#f2786b;--gray-bg:#262b33;--shadow:0 1px 2px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#111316;--surface:#1a1d22;--ink:#eceef1;--ink2:#b3b9c3;--ink3:#7d8591;--line:#2b2f37;--chip:#23272e;
+ --crawl:#6fa0ff;--crawl-bg:#1a2742;--app:#4cc38a;--app-bg:#173326;--violet:#b394f2;--violet-bg:#2a2240;--amber:#f0a64a;--amber-bg:#3a2a12;--red:#f2786b;--gray-bg:#262b33;--shadow:0 1px 2px rgba(0,0,0,.4)}
+*{box-sizing:border-box}body{margin:0;font:14.5px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1180px;margin:auto;padding:26px 32px 70px}@media(max-width:640px){.wrap{padding:16px 16px 50px}}
+.top{display:flex;justify-content:space-between;gap:16px}h1{font-size:26px;margin:0 0 6px;font-weight:680;letter-spacing:-.015em}.lede{color:var(--ink2);margin:0;max-width:800px;font-size:15.5px}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 11px;cursor:pointer;font:inherit;font-size:13px}
+nav.toc{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;z-index:3;background:var(--bg);padding:10px 0;margin:16px 0 0;border-bottom:1px solid var(--line)}
+nav.toc a{color:var(--ink2);text-decoration:none;font-size:13px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 12px}
+h2{font-size:19px;margin:36px 0 4px;font-weight:660;scroll-margin-top:60px}.sub{color:var(--ink2);margin:0 0 12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px 18px}
+.pr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:800px){.pr{grid-template-columns:1fr}}
+.pr .card{padding:12px 14px;border-top:4px solid var(--c)}.pr b{display:block;font-size:14.5px}.pr span{color:var(--ink2);font-size:13px}
+svg{width:100%;height:auto;display:block}svg text{font-family:inherit}.hit{cursor:pointer}.hit:hover rect.b{stroke-width:3}.hit.sel rect.b{stroke-width:3.5}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px}@media(max-width:980px){.two{grid-template-columns:1fr}}
+.side h3{margin:0 0 6px;font-size:15px}.side p{margin:6px 0;color:var(--ink2)}.hint{color:var(--ink3);font-size:12.5px}
+.tree{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;line-height:1.75}
+.tree .n{cursor:pointer;border-radius:6px;padding:1px 6px}.tree .n:hover,.tree .n.sel{background:var(--chip)}
+.tree .d{color:var(--ink3);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:12.5px;margin-left:8px}
+.flow{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch}
+.fs{flex:1 1 120px;border-radius:12px;padding:10px;border:1px solid var(--line);background:var(--surface);border-top:4px solid var(--c);min-width:120px}
+.fs .z{font-size:10.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}.fs b{display:block;font-size:13.5px;margin:2px 0}.fs span{font-size:12px;color:var(--ink2)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13.2px}th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink3);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+.y{color:var(--app);font-weight:700}.p{color:var(--amber);font-weight:700}.no{color:var(--ink3)}
+.bar{height:10px;border-radius:5px;background:var(--chip);overflow:hidden;min-width:120px}.bar i{display:block;height:100%;background:var(--app);border-radius:5px}
+.prog td:nth-child(2){width:200px}
+a{color:var(--crawl)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><div>
+<h1>If I were designing Fortress from scratch</h1>
+<p class="lede">A senior architect's design for this platform: internet collection kept apart from the analysts' application, data that can always be traced, and every piece deployable on its own. At the end: how far today's build is from it.</p>
+</div><button class="btn" id="theme" aria-label="Toggle dark mode">◐ Theme</button></div>
+<nav class="toc"><a href="#principles">Principles</a><a href="#system">System</a><a href="#repo">Project structure</a><a href="#flow">Data flow</a><a href="#db">Database</a><a href="#run">How it runs</a><a href="#gap">Where we are</a></nav>
+
+<h2 id="principles">Six principles</h2>
+<div class="pr">
+ <div class="card" style="--c:var(--crawl)"><b>Two zones, one direction</b><span>Internet-facing collection never holds a route or credential into the application zone. The app zone pulls.</span></div>
+ <div class="card" style="--c:var(--app)"><b>Contracts, not shared code</b><span>Zones agree on table schemas and an envelope, versioned in one place. Each side deploys alone.</span></div>
+ <div class="card" style="--c:var(--violet)"><b>Every row traceable</b><span>Each row carries the run, feed and content hash that produced it. Any number can be explained.</span></div>
+ <div class="card" style="--c:var(--amber)"><b>Least privilege by default</b><span>One role per component, per database; no superusers in running code; secrets per zone.</span></div>
+ <div class="card" style="--c:var(--crawl)"><b>Untrusted until cleaned</b><span>Web content is hostile input: sanitized and quarantined before an analyst or an LLM sees it.</span></div>
+ <div class="card" style="--c:var(--app)"><b>Everything reversible</b><span>Infrastructure as code, migrations with rollbacks, staging before production, tested backups.</span></div>
+</div>
+
+<h2 id="system">The system</h2>
+<p class="sub">Five planes. Click a box.</p>
+<div class="two">
+ <div class="card" style="padding:10px"><svg id="sys" viewBox="0 0 1100 560" role="img" aria-label="System design diagram"></svg></div>
+ <div class="card side" id="side"><p class="hint">Click a box in the diagram.</p></div>
+</div>
+
+<h2 id="repo">Project structure</h2>
+<p class="sub">One repository, one owner per top folder, one image per deployable. Click a folder.</p>
+<div class="two">
+ <div class="card tree" id="tree"></div>
+ <div class="card side" id="tside"><p class="hint">Click a folder.</p></div>
+</div>
+
+<h2 id="flow">Data flow</h2>
+<p class="sub">One article, end to end. Every arrow is a table or an index, never a direct call between zones.</p>
+<div class="card"><div class="flow" id="flowS"></div></div>
+
+<h2 id="db">Database architecture</h2>
+<p class="sub">Per domain (news, social, flight, imagery) the same four layers; who may touch each.</p>
+<div class="card tw"><table id="dbt"></table></div>
+<div class="card" style="margin-top:12px"><ul style="margin:0;padding-left:18px;color:var(--ink2)">
+ <li><b style="color:var(--ink)">Migrations:</b> versioned per module (Alembic), applied by a migrator role in CI; landing first, then the app copy. No start-up DDL.</li>
+ <li><b style="color:var(--ink)">Size:</b> time-series tables (flight history, GDELT mentions) partitioned by month; retention per layer (landing 14 days, raw by policy, derived rebuildable).</li>
+ <li><b style="color:var(--ink)">Search and files:</b> OpenSearch and object storage are derived stores, rebuildable from clean tables; never a source of truth.</li>
+ <li><b style="color:var(--ink)">Resilience:</b> pgBackRest with point-in-time recovery, monthly restore test; a read replica for heavy analytics.</li>
+</ul></div>
+
+<h2 id="run">How it runs</h2>
+<div class="card"><div class="flow" id="runS"></div></div>
+
+<h2 id="gap">Where we are against this design</h2>
+<p class="sub">Measured against the design above, not against the plan. Percentages are judgement, from what is built and verified.</p>
+<div class="card tw"><table class="prog" id="gapT"></table></div>
+<p class="hint">Related: <a href="arch-journey.html">architecture journey</a> · <a href="blockers.html">major blockers</a> · <a href="db-future.html">database plan</a> · <a href="build-status.html">build status</a></p>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+function esc(x){return String(x).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+var MK='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker></defs>';
+function band(y,h,l,c){return '<rect x="20" y="'+y+'" width="1060" height="'+h+'" rx="14" fill="'+c+'" fill-opacity=".05" stroke="'+c+'" stroke-opacity=".3"/><text x="34" y="'+(y+20)+'" font-size="11.5" font-weight="750" letter-spacing=".06em" fill="'+c+'">'+l+'</text>'}
+function box(k,x,y,w,h,t,s,c,f){return '<g class="hit" data-k="'+k+'" tabindex="0" role="button" aria-label="'+t+'"><rect class="b" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10" fill="'+(f||'var(--surface)')+'" stroke="'+c+'" stroke-width="2"/><text x="'+(x+w/2)+'" y="'+(y+h/2-3)+'" text-anchor="middle" font-size="13.5" font-weight="680" fill="var(--ink)">'+t+'</text><text x="'+(x+w/2)+'" y="'+(y+h/2+14)+'" text-anchor="middle" font-size="11.3" fill="var(--ink2)">'+s+'</text></g>'}
+function ar(x1,y1,x2,y2,c,l){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="2.2" marker-end="url(#ah)"/>'+(l?'<text x="'+(x2+8)+'" y="'+((y1+y2)/2+4)+'" font-size="11" fill="'+c+'">'+l+'</text>':'')}
+var sv=MK+band(20,105,"COLLECTION PLANE · crawler zone (internet via one gateway)","var(--crawl)")+band(140,85,"TRANSFER · one rule: app zone → landing","var(--ink3)")+band(240,110,"DATA PLANE · app zone","var(--app)")+band(365,95,"SERVICE PLANE · app zone","var(--violet)")+band(472,80,"OPS PLANE · both zones, managed separately","var(--amber)");
+sv+=box("s_lanes",60,45,250,62,"Lane runners","one per source, plugins on one kit","var(--crawl)")+box("s_gw",340,45,230,62,"Egress gateway","allow-lists, reasons, logs","var(--crawl)")+box("s_land",600,45,250,62,"Landing DB","contract tables + envelope","var(--crawl)","var(--crawl-bg)")+box("s_ctl",880,45,180,62,"Control tables","what to collect","var(--crawl)");
+sv+=box("s_rep",380,158,340,52,"Logical replication (pull)","per table, restartable, seconds","var(--ink3)");
+sv+=box("s_raw",60,265,220,66,"raw","replicated, read-only","var(--app)","var(--app-bg)")+box("s_clean",300,265,220,66,"clean + quarantine","sanitized input","var(--app)","var(--app-bg)")+box("s_der",540,265,220,66,"derived","index, embeddings, alerts","var(--app)","var(--app-bg)")+box("s_jobs",780,265,280,66,"Pipelines (jobs)","sanitize · enrich · index · rules","var(--app)");
+sv+=box("s_api",60,385,300,62,"API (modular monolith)","auth · news · social · adsb · s2 · alerts","var(--violet)","var(--violet-bg)")+box("s_web",390,385,250,62,"Web app","React, one build","var(--violet)")+box("s_llm",670,385,390,62,"Model services","LLM · embedder · reranker (app zone)","var(--violet)");
+sv+=box("s_ops",60,500,1000,42,"CI/CD · registry · IaC · secrets per zone · metrics + logs + traces · backups","","var(--amber)");
+sv+=ar(310,76,338,76,"var(--crawl)")+ar(570,76,598,76,"var(--crawl)")+ar(550,158,725,109,"var(--app)","pull")+ar(550,210,170,263,"var(--app)")+ar(280,298,298,298,"var(--app)")+ar(520,298,538,298,"var(--app)")+ar(210,331,210,383,"var(--violet)");
+$("sys").innerHTML=sv;
+var INFO={s_lanes:["Lane runners","Each source is a plugin on one runtime (schedule, ledger, metrics, secrets, egress). Team code stays theirs; the kit only runs it. One image per lane, one replica each."],
+ s_gw:["Egress gateway","The only route to the internet: per-lane allow-lists, refusal reasons, rate limits, DNS. Nothing else in the zone has a default route."],
+ s_land:["Landing DB","Small, disposable buffer (14 days) holding contract tables with the envelope (run, feed, time, hash). Publishes them."],
+ s_ctl:["Control tables","The app zone writes what to collect (targets, requests); crawlers read them. Same connection direction as the pull."],
+ s_rep:["Transfer","Postgres logical replication opened from the app zone. If a hardware diode were mandated: batch files with manifests instead, same contracts."],
+ s_raw:["raw layer","Exactly what was collected, replicated, read-only to everything but replication."],
+ s_clean:["clean layer","Sanitized rows; hostile ones quarantined with their run id. The only input to the app and to LLM prompts."],
+ s_der:["derived layer","Search index, embeddings, translations, alerts, summaries. Rebuildable from clean."],
+ s_jobs:["Pipelines","Idempotent jobs with watermarks, scheduled (CronJobs). One package, one image, many entry points."],
+ s_api:["API","A modular monolith: one deployable, strict module boundaries, each module owning its schema and migrations. Split into services only where load or teams demand it."],
+ s_web:["Web app","One React build; feature folders per module; talks only to the API."],
+ s_llm:["Model services","In the app zone: the LLM, embedder and reranker; no model call crosses zones."],
+ s_ops:["Ops plane","Per zone: CI/CD with tests and secret scans, an image registry, infrastructure as code, SOPS/Vault secrets, Prometheus + Loki + traces, pgBackRest backups, staging."]};
+function bind(svgId,sideId,info){var s=$(svgId);s.addEventListener("click",function(e){var g=e.target.closest(".hit");if(!g)return;s.querySelectorAll(".hit").forEach(function(x){x.classList.toggle("sel",x===g)});var i=info[g.dataset.k];$(sideId).innerHTML='<h3>'+i[0]+'</h3><p>'+i[1]+'</p>'});
+ s.addEventListener("keydown",function(e){if(e.key==="Enter"){var g=e.target.closest(".hit");if(g){g.dispatchEvent(new MouseEvent("click",{bubbles:true}))}}})}
+bind("sys","side",INFO);
+
+var TREE=[
+ ["fortress/",0,"The whole platform, one repository"],
+ ["contracts/",1,"Table schemas + envelope + versioned migrations for landing and app copy. The only thing both zones share."],
+ ["collectors/",1,"Collection plane"],
+ ["kit/",2,"The lane runtime: schedules, ledger, egress, secrets, metrics, start-up checks"],
+ ["lanes/<source>/",2,"One folder per source: adapter, feeds.yaml, Dockerfile, tests; team code pinned"],
+ ["gateway/",2,"Egress proxy, DNS, allow-lists per lane"],
+ ["pipelines/",1,"App-zone jobs: sanitize, import, enrich (translate, embed), index, rules; one package, many entry points"],
+ ["services/api/",1,"Modular monolith"],
+ ["modules/<domain>/",2,"auth, news, social, adsb, s2, summarizer, alerts, feedback; each: routes, logic, store, migrations, tests"],
+ ["shared/",2,"Config, DB pools, auth middleware, logging; no business logic"],
+ ["web/",1,"React app, features/<domain>/ mirrors the API modules"],
+ ["deploy/",1,"How it runs"],
+ ["compose/",2,"Laptop and CI: both zones on one machine"],
+ ["k8s/",2,"Per zone: Kustomize/Helm overlays for staging and production"],
+ ["terraform/",2,"Hosts, networks, firewall rules, DNS"],
+ ["ops/",1,"Dashboards, alert rules, runbooks, backup and restore scripts"],
+ ["docs/",1,"ADRs (one per decision), architecture, onboarding"],
+ [".github/workflows/",1,"Tests, lint, secret scans, image scans, SBOM, deploy"],
+];
+$("tree").innerHTML=TREE.map(function(t,i){return '<div style="padding-left:'+(t[1]*22)+'px"><span class="n" data-i="'+i+'" tabindex="0" role="button">'+(t[1]?'├─ ':'')+esc(t[0])+'</span></div>'}).join("");
+$("tree").addEventListener("click",function(e){var n=e.target.closest(".n");if(!n)return;document.querySelectorAll("#tree .n").forEach(function(x){x.classList.toggle("sel",x===n)});var t=TREE[+n.dataset.i];$("tside").innerHTML='<h3 style="font-family:ui-monospace,Consolas,monospace">'+esc(t[0])+'</h3><p>'+t[2]+'</p>'});
+
+function strip(id,items){$(id).innerHTML=items.map(function(s){return '<div class="fs" style="--c:'+s[0]+'"><div class="z">'+s[1]+'</div><b>'+s[2]+'</b><span>'+s[3]+'</span></div>'}).join("")}
+strip("flowS",[["var(--crawl)","crawler","Fetch","through the gateway, allow-listed"],["var(--crawl)","crawler","Validate + envelope","contract check; run, feed, hash"],["var(--crawl)","crawler","Land","landing table, 14 days"],["var(--ink3)","transfer","Replicate","app zone pulls, seconds"],["var(--app)","app","Sanitize","clean or quarantine"],["var(--app)","app","Enrich","translate, embed, rules"],["var(--app)","app","Index","search + derived tables"],["var(--violet)","app","Serve","API → web; LLM only on clean data"]]);
+strip("runS",[["var(--crawl)","1","Laptop","compose: both zones, fake model services"],["var(--ink3)","2","CI","tests, lint, secret + image scans, SBOM"],["var(--amber)","3","Registry","signed images per commit"],["var(--app)","4","Staging","same overlays, copy of structure, smoke tests"],["var(--violet)","5","Production","per zone, lane by lane, with rollback"],["var(--amber)","6","Operate","metrics, logs, alerts, restore tests"]]);
+
+var DB=[["Layer","What","Written by","Read by","Retention"],
+ ["landing (crawler zone)","Contract tables + envelope","each lane's role (its tables only)","replication","14 days"],
+ ["raw","Replicated crawl tables","replication only","pipelines","policy (e.g. 1-2 years)"],
+ ["clean / quarantine","Sanitized rows; hostile rows held","pipelines (sanitize)","API, pipelines, LLM prompts","as raw"],
+ ["derived","Index, embeddings, translations, alerts, summaries","pipelines (one role each)","API","rebuildable"],
+ ["app","Accounts, sessions, rules, reports, feedback","API modules (one schema each)","API","per module policy"]];
+$("dbt").innerHTML=DB.map(function(r,i){return '<tr>'+r.map(function(c){return i?'<td>'+c+'</td>':'<th>'+c+'</th>'}).join("")+'</tr>'}).join("");
+
+var GAP=[
+ ["Zones + egress gateway",90,"Built and proven (11 isolation checks).","Linux crawler host; firewall rules on real servers."],
+ ["Collection runtime + lanes",80,"Kit, 6 images, team code byte-identical + fixes; v1.0 handed over.","Social logins (cutover), CloakBrowser key, ADS-B alert switch."],
+ ["Contracts (schemas + envelope)",45,"Envelope on every landing row; structure exported from production; real keys on some tables.","A versioned contracts/ folder with migrations; no start-up DDL."],
+ ["Landing + transfer",75,"Built, replicated, verified on the laptop (lag < 1 s).","A landing server with logical replication on ShaktiDB."],
+ ["Data layers (raw/clean/derived/app)",45,"clean + quarantine + derived enrichment on the app side.","App tables split out (S5), partitions, retention."],
+ ["Pipelines",70,"All moved app-side and runnable as scheduled loops.","ADS-B delivery switch; real embedder/translator wiring; CronJobs."],
+ ["Service plane (API + web)",20,"Unchanged app, deployable as its own stack (v1.0).","App on the copy; module schemas; split of the unified backend."],
+ ["Security (least privilege, secrets)",60,"Per-lane roles, SOPS per zone, scans in CI.","Superusers in production, credentials in app history, rotation."],
+ ["Ops (CI/CD, registry, staging, monitoring, backups)",45,"CI + monitoring with alert rules built.","Registry, staging, backups with restore tests, IaC."],
+];
+$("gapT").innerHTML='<tr><th>Area</th><th>Progress</th><th>Done</th><th>Remaining for the target</th></tr>'+GAP.map(function(g){return '<tr><td><b>'+g[0]+'</b></td><td><div style="display:flex;gap:8px;align-items:center"><div class="bar" style="flex:1"><i style="width:'+g[1]+'%"></i></div><span class="hint">'+g[1]+'%</span></div></td><td style="color:var(--ink2)">'+g[2]+'</td><td>'+g[3]+'</td></tr>'}).join("");
+$("theme").onclick=function(){var d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;d.dataset.theme=dark?"light":"dark"};
+</script>
+</body>
+</html>

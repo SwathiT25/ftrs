@@ -1,0 +1,30 @@
+# Our own map tile server (app side: only on the internal app network, no route out), replacing the .241:8091 TileServer GL for the app's /adsb-tiles/.
+# Data: the OpenMapTiles vector files the team already built on the NAS (Common_Team/OSM Tiles/mbtiles; asia.mbtiles covers
+# India and neighbours), mounted READ-ONLY through the docker CIFS volume fc-nas-medsat-ro (make_nas_volume.py).
+# Styles: basic-preview (TileServer GL's bundled one) and dark-preview (made from it by make_tiles_config.py) - the two
+# style ids the app already asks for. The .241 styles' extra india_boundary layer is not reproduced.
+#   python3 collectors/deploy/server/make_nas_volume.py <nas.env> fc-nas-medsat-ro      (once; creds file chmod 600)
+#   python3 collectors/deploy/server/make_tiles_config.py <TILES_DIR>                     (once; TILES_DIR has styles/basic-preview)
+#   TILES_DIR=... docker compose -p fc-tiles -f collectors/deploy/server/tiles.yml up -d
+# The app uses it with APP_TILES_UPSTREAM=http://tiles:8080 (root .env), then recreate the frontend.
+name: fc-tiles
+networks:
+  app-internal: {external: true, name: fc-shadow_app-internal}
+volumes:
+  nas: {external: true, name: fc-nas-medsat-ro}
+services:
+  tiles:
+    image: maptiler/tileserver-gl:v5.3.1
+    restart: unless-stopped
+    command: ["--config", "/cfg/config.json", "--port", "8080"]
+    user: "${TILES_UID:-1001}:${TILES_GID:-1001}"
+    volumes:
+      - nas:/nas:ro
+      - ${TILES_DIR:?set TILES_DIR}:/cfg:ro
+    networks:
+      app-internal: {aliases: [tiles]}
+    mem_limit: 4g
+    cpus: 4
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]

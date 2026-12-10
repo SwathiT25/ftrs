@@ -1,0 +1,108 @@
+.panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border-dim);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-dim);
+  flex-shrink: 0;
+  background: var(--bg-surface);
+}
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.title {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 4px 0;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+  transition: background var(--fast) var(--ease);
+  position: relative;
+  border-left: 2px solid transparent;
+}
+.item:hover { background: var(--bg-hover); }
+.itemSelected {
+  background: var(--bg-card);
+  border-left-color: var(--amber);
+}
+
+.itemLeft { flex-shrink: 0; padding-top: 1px; }
+.sourceBadge {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: var(--amber-glow);
+  color: var(--amber);
+  border: 1px solid rgba(245,158,11,0.2);
+}
+
+.itemContent { flex: 1; min-width: 0; }
+.itemHeadline {
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.itemSelected .itemHeadline {
+  white-space: normal;
+  color: var(--text-primary);
+}
+.itemExpanded {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-muted);
+}
+.itemTime { color: var(--text-dim); }
+
+.severityBar {
+  width: 2px;
+  align-self: stretch;
+  border-radius: 1px;
+  flex-shrink: 0;
+  opacity: 0.5;
+  min-height: 16px;
+}

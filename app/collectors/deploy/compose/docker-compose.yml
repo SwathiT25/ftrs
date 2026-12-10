@@ -1,0 +1,126 @@
+# Crawler host (crawler VLAN). Every lane is a container; none publishes a port except the control/metrics
+# port to the management network and KeywordScout's UI (exception E5). Outbound traffic only via the egress
+# gateway (`egress` host on the crawler network; the firewall drops anything else).
+name: fortress-collectors
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  user: "10001:10001"
+  restart: unless-stopped
+  tmpfs: ["/tmp:size=512m,mode=1777"]
+  logging: {driver: json-file, options: {max-size: "50m", max-file: "5"}}
+
+x-common-env: &common-env
+  FC_EGRESS_HOST: egress
+  FC_NO_PROXY: ${FC_NO_PROXY:-10.10.180.241,192.168.200.22,10.10.180.68,relay,shadow-pg}   # E1/E2/E4 dated exceptions
+  FC_API_TOKEN_FILE: /run/secrets/fc-api-token
+  TZ: Asia/Kolkata
+
+services:
+  social:
+    <<: *hardening
+    image: fortress/collector-social:${TAG:-dev}
+    build: {context: ../.., dockerfile: lanes/social/Dockerfile}
+    environment: {<<: *common-env, FC_LEDGER: /data/ledger/social.sqlite}
+    secrets: [fc-api-token, social-db.env, social-providers.env]
+    volumes:
+      - ledger:/data/ledger
+      - social-sessions:/data/sessions          # Instagram/WhatsApp/Telegram/X sessions: encrypted volume on the host
+      - social-work:/app/social_media/output    # scraper output between stages
+      - social-state:/data/state                # logins, browser profiles, logs kept inside the code tree today (G-66)
+    read_only: false                            # exception E3: the scrapers write all over their tree; v1.1 removes it
+    shm_size: 2gb
+    mem_limit: 24g
+    pids_limit: 2048
+    ports: ["${MGMT_BIND:-127.0.0.1}:8781:8780"]
+    networks: {crawler: {ipv4_address: 172.30.0.11}}
+    dns: [172.30.0.3]
+
+  news:
+    <<: *hardening
+    image: fortress/collector-news:${TAG:-dev}
+    build: {context: ../.., dockerfile: lanes/news/Dockerfile}
+    environment: {<<: *common-env, FC_LEDGER: /data/ledger/news.sqlite}
+    secrets: [fc-api-token, news-db.env, opensearch-writer.env, gdelt.env, satp.env, website-scraper.env]
+    volumes: [ledger:/data/ledger, news-work:/app/news/work]
+    shm_size: 1gb
+    mem_limit: 24g
+    pids_limit: 2048
+    ports: ["${MGMT_BIND:-127.0.0.1}:8782:8780", "${KS_UI_BIND:-127.0.0.1}:${KS_UI_PORT:-8020}:8020"]
+    networks: {crawler: {ipv4_address: 172.30.0.12}}
+    dns: [172.30.0.3]
+
+  botasaurus:   # anti-bot browser sidecar for KeywordScout (built from its own Dockerfile)
+    <<: *hardening
+    environment: {BOTASAURUS_PROXY: "http://egress:3131"}   # news-only gateway port
+    build: {context: ../../lanes/news/upstream/trusted, dockerfile: botasaurus_service/Dockerfile}   # its COPY paths are relative to trusted/
+    user: "0:0"            # TODO: upstream image runs as root; fix upstream, then drop this
+    read_only: false
+    mem_limit: 6g
+    networks: {crawler: {ipv4_address: 172.30.0.15}}
+    dns: [172.30.0.3]
+
+  cloakbrowser:
+    <<: *hardening
+    # the browser gets the gateway explicitly (sidecars/proxy_shim.py); Python-side calls (licence check) use the env
+    environment: {FC_BROWSER_PROXY: "http://egress:3131", HTTPS_PROXY: "http://egress:3131", HTTP_PROXY: "http://egress:3131", https_proxy: "http://egress:3131", http_proxy: "http://egress:3131", NO_PROXY: "localhost,127.0.0.1"}
+    env_file: [{path: ../secrets/cloakbrowser.env, required: false}]   # CLOAKBROWSER_LICENSE_KEY (G-74)
+    build: {context: ../../lanes/news, dockerfile: sidecars/cloakbrowser.Dockerfile}
+    user: "0:0"            # TODO as above
+    read_only: false
+    mem_limit: 6g
+    networks: {crawler: {ipv4_address: 172.30.0.16}}
+    dns: [172.30.0.3]
+
+  adsb:
+    <<: *hardening
+    image: fortress/collector-adsb:${TAG:-dev}
+    build: {context: ../.., dockerfile: lanes/adsb/Dockerfile}
+    environment: {<<: *common-env, FC_LEDGER: /data/ledger/adsb.sqlite, ADSB_REGISTRY_SYNC_IN_API: "false"}
+    secrets: [fc-api-token, adsb-db.env, adsb-providers.env]
+    volumes: [ledger:/data/ledger]
+    mem_limit: 6g
+    pids_limit: 512
+    ports: ["${MGMT_BIND:-127.0.0.1}:8783:8780"]
+    networks: {crawler: {ipv4_address: 172.30.0.13}}
+    dns: [172.30.0.3]
+
+  imagery:      # SICD ingestion_service, its own image and supervisor
+    <<: *hardening
+    build: {context: ../../lanes/imagery/upstream/sicd-ingestion/services/ingestion_service}
+    user: "1000:1000"      # the SICD image's own user `ingest`; health is /health/live (no /metrics: watched via freshness + ledger)
+    environment:
+      HTTPS_PROXY: http://egress:3128
+      HTTP_PROXY: http://egress:3128
+      NO_PROXY: ${IMAGERY_NO_PROXY:-localhost}
+      # Night Light stays available but never runs on its own: only an operator/API trigger starts it
+      # (the default schedule would run hourly 21:00-07:00 IST and a full-domain night needs ~10 GB,
+      # over this service's 4g limit). Set a "times:..." value here to bring the schedule back.
+      INGEST_NIGHTLIGHT_RUN_AT: manual
+    env_file: ["${FC_SECRETS_PATH:-../secrets}/imagery.env"]            # INGEST_DELIVERY_* (until v1.1)
+    volumes: ["imagery-ledger:/data/ingest"]
+    mem_limit: 4g
+    ports: ["${MGMT_BIND:-127.0.0.1}:8784:8780"]
+    networks: {crawler: {ipv4_address: 172.30.0.14}}
+    dns: [172.30.0.3]
+
+networks:
+  crawler:
+    name: crawler   # the egress gateway joins as `egress` (172.30.0.2), Unbound DNS at 172.30.0.3
+    ipam: {config: [{subnet: 172.30.0.0/24}]}
+
+volumes: {ledger: {}, social-sessions: {}, social-work: {}, social-state: {}, news-work: {}, imagery-ledger: {}}
+
+secrets:   # decrypted at deploy time from SOPS files into deploy/secrets/ (tmpfs on the host); never committed
+  fc-api-token:          {file: "${FC_SECRETS_PATH:-../secrets}/fc-api-token"}
+  social-db.env:         {file: "${FC_SECRETS_PATH:-../secrets}/social-db.env"}
+  social-providers.env:  {file: "${FC_SECRETS_PATH:-../secrets}/social-providers.env"}
+  news-db.env:           {file: "${FC_SECRETS_PATH:-../secrets}/news-db.env"}
+  opensearch-writer.env: {file: "${FC_SECRETS_PATH:-../secrets}/opensearch-writer.env"}
+  gdelt.env:             {file: "${FC_SECRETS_PATH:-../secrets}/gdelt.env"}
+  satp.env:              {file: "${FC_SECRETS_PATH:-../secrets}/satp.env"}
+  website-scraper.env:   {file: "${FC_SECRETS_PATH:-../secrets}/website-scraper.env"}
+  adsb-db.env:           {file: "${FC_SECRETS_PATH:-../secrets}/adsb-db.env"}
+  adsb-providers.env:    {file: "${FC_SECRETS_PATH:-../secrets}/adsb-providers.env"}

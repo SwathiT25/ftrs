@@ -1,0 +1,58 @@
+#economicBoomWindow .eb-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+#economicBoomWindow .eb-head h2,#economicBoomWindow .eb-head h3{margin:0;font-size:13px;color:var(--text-primary)}
+#economicBoomWindow .eb-note{font-size:12px;line-height:1.5;color:var(--text-secondary);background:color-mix(in srgb, var(--amber) 8%, transparent);border:1px solid color-mix(in srgb, var(--amber) 30%, transparent);border-radius:6px;padding:8px 10px}
+#economicBoomWindow .eb-note code,#economicBoomWindow .eb-method code{background:color-mix(in srgb, var(--text-primary) 15%, transparent);padding:1px 4px;border-radius:3px;font-size:11px;user-select:all}
+#economicBoomWindow .eb-mono{font-family:var(--font-mono);font-size:10px;color:var(--text-secondary)}
+#economicBoomWindow .eb-seg{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+#economicBoomWindow .eb-seg button{flex:1;min-width:70px;font-size:11px;padding:5px 6px;border-radius:5px;border:1px solid var(--border-mid);background:var(--bg-elevated);color:var(--text-secondary);cursor:pointer}
+#economicBoomWindow .eb-seg button.on{background:var(--bg-active);color:var(--text-primary);border-color:var(--cyan)}
+#economicBoomWindow .eb-seg button:disabled{opacity:.4;cursor:not-allowed}
+#economicBoomWindow .eb-seg.small button{font-size:10px;padding:3px 6px;min-width:0}
+#economicBoomWindow .eb-row{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--text-secondary);margin-bottom:8px}
+#economicBoomWindow .eb-row input{flex:1}
+#economicBoomWindow .eb-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--text-secondary);margin-bottom:8px}
+#economicBoomWindow .eb-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+#economicBoomWindow .eb-ramp{height:8px;width:160px;border-radius:3px}
+#economicBoomWindow .eb-sub{font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);margin:4px 0}
+#economicBoomWindow .eb-chips{display:flex;flex-wrap:wrap;gap:5px}
+#economicBoomWindow .eb-chart{font-size:11px}
+#economicBoomWindow .eb-bar{display:grid;grid-template-columns:118px 1fr 58px 24px;align-items:center;gap:6px;margin:2px 0;cursor:pointer;border-radius:3px}
+#economicBoomWindow .eb-bar:hover{background:var(--bg-hover)}
+#economicBoomWindow .eb-bar .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text-primary)}
+#economicBoomWindow .eb-bar .nm small{color:var(--text-muted)}
+#economicBoomWindow .eb-bar .tr{background:color-mix(in srgb, var(--text-primary) 12%, transparent);height:10px;border-radius:2px}
+#economicBoomWindow .eb-bar .tr span{display:block;height:100%;border-radius:2px;background:var(--amber)}
+#economicBoomWindow .eb-bar .v{text-align:right;font-family:var(--font-mono);color:var(--text-secondary)}
+#economicBoomWindow .eb-foot{font-size:11px;color:var(--text-muted);margin:6px 0 0}
+#economicBoomWindow .eb-method{font-size:12px;line-height:1.5;color:var(--text-secondary)}
+#economicBoomWindow .eb-method summary{cursor:pointer;font-weight:600;color:var(--text-primary)}
+#economicBoomWindow .eb-method ol{padding-left:18px;margin:8px 0 0}
+
+#economicBoomWindow .eb-foot{font-size:11px;line-height:1.45;color:var(--text-muted);margin:6px 0 0}
+#economicBoomWindow .eb-check input{flex:0 0 auto}
+#economicBoomWindow .eb-leg-grid{display:flex;flex-direction:column;gap:3px;width:100%}
+#economicBoomWindow .eb-leg-row{display:grid;grid-template-columns:1fr 62px 62px;align-items:center;gap:6px;font-size:11px;color:var(--text-secondary)}
+#economicBoomWindow .eb-leg-row i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+#economicBoomWindow #ebRankSeg{margin-bottom:6px}
+#economicBoomWindow label.eb-check{display:flex;flex-direction:row;align-items:flex-start;gap:8px;line-height:1.4}
+#economicBoomWindow label.eb-check input[type="checkbox"]{display:inline-block;width:14px;height:14px;min-width:14px;flex:0 0 14px;margin:2px 0 0;padding:0}
+
+#economicBoomWindow select{background:var(--bg-elevated);color:var(--text-primary);border:1px solid var(--border-mid);border-radius:5px;font-size:11px;padding:4px 6px;min-width:0;max-width:100%}
+#economicBoomWindow .eb-focus{flex-wrap:wrap;gap:8px}
+#economicBoomWindow .eb-focus label{display:flex;align-items:center;gap:5px}
+#economicBoomWindow #ebSwipeBox{justify-content:space-between}
+#economicBoomWindow #ebSwipeBox select{flex:0 0 auto;width:78px}
+#economicBoomWindow .eb-pin{background:none;border:0;color:var(--cyan);cursor:pointer;padding:2px;display:flex;align-items:center;justify-content:center;border-radius:4px}
+#economicBoomWindow .eb-pin:hover{background:color-mix(in srgb, var(--cyan) 15%, transparent)}
+/* swipe divider lives inside the Leaflet map container, so it is not scoped to the panel */
+.eb-swipe{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--text-primary);box-shadow:0 0 8px rgba(0,0,0,.7);z-index:900;cursor:ew-resize;touch-action:none}
+.eb-swipe-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--text-primary);color:var(--bg-void);font-size:11px;font-weight:700;padding:7px 8px;border-radius:14px;box-shadow:0 1px 6px rgba(0,0,0,.6);white-space:nowrap;user-select:none}
+.eb-swipe-lbl{position:absolute;top:12px;background:color-mix(in srgb, var(--bg-card) 88%, transparent);color:var(--text-primary);font-size:13px;font-weight:700;padding:3px 9px;border-radius:5px;border:1px solid color-mix(in srgb, var(--text-muted) 50%, transparent);user-select:none;pointer-events:none}
+.eb-swipe-lbl.l{right:12px}.eb-swipe-lbl.r{left:12px}
+.eb-pin-icon{color:var(--cyan);filter:drop-shadow(0 1px 3px rgba(0,0,0,.8));background:none;border:0}
+.eb-pin-icon svg{fill:color-mix(in srgb, var(--cyan) 35%, transparent)}
+#economicBoomWindow .eb-head{flex-wrap:wrap}
+#economicBoomWindow .eb-head h3{flex:1 1 100%;line-height:1.35}
+#economicBoomWindow #ebLevelSeg{flex:1 1 auto;margin-top:2px}
+#economicBoomWindow #ebLevelSeg button{white-space:nowrap}
+#economicBoomWindow [hidden]{display:none !important}

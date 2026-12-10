@@ -1,0 +1,19 @@
+# The map tiles on the LAN (overlay on tiles.yml): the Night Light page asks the browser for tiles at <page host>:8091
+# (nightlight frontend tile_config.js), like the team's .241:8091. The tile server itself stays on the internal app network;
+# this small nginx is its only door: GET/HEAD of /styles/, /data/, /fonts/ and the index files, nothing else, read-only.
+#   TILES_DIR=... docker compose -p fc-tiles -f collectors/deploy/server/tiles.yml -f collectors/deploy/server/tiles.lan.yml up -d
+name: fc-tiles
+networks:
+  tiles-edge: {name: fc-tiles-edge}          # normal bridge: only to publish the port (the tile server is not on it)
+services:
+  tiles-lan:
+    image: nginx:1.28-alpine
+    restart: unless-stopped
+    depends_on: [tiles]
+    ports: ["${TILES_LAN_PORT:-8091}:8080"]
+    networks: [app-internal, tiles-edge]
+    volumes: ["./tiles-lan.conf:/etc/nginx/conf.d/default.conf:ro"]
+    read_only: true
+    tmpfs: [/var/cache/nginx, /var/run, /tmp]
+    mem_limit: 128m
+    security_opt: ["no-new-privileges:true"]

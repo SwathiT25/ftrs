@@ -1,0 +1,7 @@
+{
+  "_note": "Domains confirmed live/reachable/extractable -- the pipeline works fine on them -- but with genuinely no new content inside the recency window on repeated, independently-verified checks. Not a pipeline bug: a site with an EMPTY outcome (crawled>0, matched=0) is relabeled STALE instead when its domain is in this list, so the site table says so explicitly rather than looking like an unexplained failure. mmbiztoday.com: most recent WordPress post confirmed 2022-08-15. freebalochistan.com: most recent real post confirmed 2026-03-22 (a newer-looking post is a 2023 article pinned 'Sticky'), double-confirmed via both its WP REST API and its own /news/ listing page. See CLAUDE.md's 2026-08-20 session checkpoints for the investigation trail. Add a domain here only after independently confirming staleness, not on a single empty run.",
+  "domains": [
+    "mmbiztoday.com",
+    "freebalochistan.com"
+  ]
+}

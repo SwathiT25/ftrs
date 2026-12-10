@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoInt Fortress structure map</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mut:#64707f;--line:#d9dee5;
+--now:#2563eb;--new:#d97706;--move:#7c3aed;--ok:#16a34a;--sel:#0f172a}
+@media (prefers-color-scheme:dark){:root{--bg:#10141a;--card:#181e27;--ink:#e6eaf0;--mut:#93a0b0;--line:#2b3441;--now:#60a5fa;--new:#fbbf24;--move:#a78bfa;--ok:#4ade80;--sel:#e6eaf0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+header{padding:20px 16px 8px;max-width:1100px;margin:auto}
+h1{font-size:22px;margin:0 0 4px}
+header p{margin:0;color:var(--mut)}
+main{max-width:1100px;margin:auto;padding:8px 16px 40px;display:grid;grid-template-columns:1fr 340px;gap:16px}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit}
+.chip[aria-pressed=true]{background:var(--sel);color:var(--bg);border-color:var(--sel)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:13px;margin-left:auto}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.layer{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.layer h2{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:0 0 8px;font-weight:600}
+.layer h2 span{text-transform:none;letter-spacing:0;font-weight:400}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.arrow{text-align:center;color:var(--mut);font-size:12px;margin:-4px 0 8px}
+.box{border:1.5px solid var(--line);border-left-width:5px;border-radius:8px;background:var(--card);color:var(--ink);padding:8px 10px;cursor:pointer;text-align:left;font:inherit;min-width:150px;flex:1 1 150px}
+.box small{display:block;color:var(--mut);font-size:12px}
+.box.now{border-left-color:var(--now)}.box.new{border-left-color:var(--new);border-style:dashed;border-left-style:solid}
+.box.move{border-left-color:var(--move)}
+.box:hover{border-color:var(--sel)}
+.box.active{outline:2px solid var(--sel);outline-offset:1px}
+.box.dim{opacity:.25}
+.box.hide{display:none}
+aside{position:sticky;top:12px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+aside h3{margin:0 0 2px;font-size:17px}
+aside .tag{font-size:12px;color:var(--mut);margin-bottom:8px}
+aside dl{margin:0}aside dt{font-weight:600;font-size:12px;color:var(--mut);margin-top:10px;text-transform:uppercase;letter-spacing:.04em}
+aside dd{margin:2px 0 0}
+aside ul{margin:2px 0 0;padding-left:18px}
+.flow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.flow h2{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:0 0 8px;font-weight:600}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.step{border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:13px}
+.step.mon{border-color:var(--new)}
+.steps i{color:var(--mut);font-style:normal}
+.hint{color:var(--mut);font-size:13px}
+#tq{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;min-width:180px}
+.tree{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:13.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}
+.tree details{margin-left:18px;border-left:1px solid var(--line);padding-left:10px}
+.tree>details{margin-left:0;border-left:0;padding-left:0}
+.tree summary{cursor:pointer;list-style:none;white-space:nowrap}
+.tree summary::-webkit-details-marker{display:none}
+.tree summary::before{content:"▸";display:inline-block;width:14px;color:var(--mut)}
+.tree details[open]>summary::before{content:"▾"}
+.tree .leaf{margin-left:18px;padding-left:10px;border-left:1px solid var(--line);white-space:nowrap}
+.tree .leaf::before{content:"";display:inline-block;width:14px}
+.tree .nm{font-weight:600}
+.tree .s{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
+.tree .s.now{background:var(--now)}.tree .s.move{background:var(--move)}.tree .s.new{background:var(--new)}
+.tree .nt{color:var(--mut);font-family:system-ui,sans-serif;font-size:12.5px;margin-left:8px}
+.tree .sec{margin:10px 0 2px;font:600 12px system-ui,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.tree .hid{display:none}
+.tree mark{background:var(--new);color:#000;border-radius:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:10px 0 12px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.card:hover{border-color:var(--sel)}
+.card h3{margin:0;font-size:17px}.card .sub{color:var(--mut);font-size:13px;margin-bottom:6px}
+.card ul{margin:6px 0;padding-left:18px}.card li{font-size:13.5px}
+.card .why{font-size:13px;color:var(--mut);border-top:1px solid var(--line);margin-top:8px;padding-top:6px}
+.dec{margin:0 0 8px;font-size:14px}.dec b{display:block}
+main.treeview{grid-template-columns:1fr}
+main.treeview aside{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>GeoInt and Fortress: structure map</h1>
+<p>Click any box for what it is, where it lives today, and where it goes. FINAL plan. Work has not started; no code was changed.</p>
+</header>
+<main id="main">
+<div>
+<div class="bar" role="tablist" aria-label="View">
+<button class="chip" id="tabMap" aria-pressed="true">Layer map</button>
+<button class="chip" id="tabTree" aria-pressed="false">Folder tree</button>
+<button class="chip" id="tabCont" aria-pressed="false">3 containers</button>
+</div>
+<div id="viewMap">
+<div class="bar" role="group" aria-label="Filter">
+<button class="chip" data-f="all" aria-pressed="true">Everything</button>
+<button class="chip" data-f="now" aria-pressed="false">Exists today</button>
+<button class="chip" data-f="move" aria-pressed="false">Moves</button>
+<button class="chip" data-f="new" aria-pressed="false">To be added</button>
+<span class="legend">
+<span><i class="dot" style="background:var(--now)"></i>exists</span>
+<span><i class="dot" style="background:var(--move)"></i>moves / splits</span>
+<span><i class="dot" style="background:var(--new)"></i>new</span>
+</span>
+</div>
+
+<section class="layer"><h2>Fortress add-ons <span>— thin: which places, which rules, what to show. Next to geoint, not under it</span></h2><div class="row" id="L4"></div></section>
+<div class="arrow">▲ uses (one-way, nothing below knows about the layer above)</div>
+<section class="layer"><h2>Geoint main package <span>— platform, store, alerts, trend, chat, SDK (customer-neutral)</span></h2><div class="row" id="L3"></div></section>
+<div class="arrow">▲ built on</div>
+<section class="layer"><h2>Geoint engines <span>— ALL the heavy work: rastering, GPU models, OSM, night-light rasters</span></h2><div class="row" id="L2"></div></section>
+<div class="arrow">▲ delivers data to the owners above (never into their databases)</div>
+<section class="layer"><h2>Ingestion service <span>— separate service, own image</span></h2><div class="row" id="LI"></div></section>
+<section class="layer"><h2>Platform <span>— shared</span></h2><div class="row" id="LP"></div></section>
+
+<section class="flow">
+<h2>OSM: update and monitor are one run (<span id="osmname">osm_sync</span>)</h2>
+<div class="steps" id="osmsteps"></div>
+<p class="hint">Click a stage. Orange stages are the monitor, which reuses the diff the update already fetched.</p>
+</section>
+</div>
+<div id="viewCont" hidden>
+<p class="hint">One image, one codebase, three commands. web and worker are two commands of one image (satellite_imagery_service); every package there has <b>api/</b> (web) and <b>jobs/</b> (worker). ingest is a separate service. Click a card to list its folders in the tree.</p>
+<div class="cards" id="cards"></div>
+<div class="flow"><h2>Decisions behind it</h2><div id="decisions"></div></div>
+</div>
+<div id="viewTree" hidden>
+<div class="bar">
+<button class="chip" id="tAll">Expand all</button>
+<button class="chip" id="tNone">Collapse all</button>
+<button class="chip" data-t="all" aria-pressed="true">All</button>
+<button class="chip" data-t="now" aria-pressed="false">Exists</button>
+<button class="chip" data-t="move" aria-pressed="false">Moves</button>
+<button class="chip" data-t="new" aria-pressed="false">New</button>
+<input id="tq" type="search" placeholder="Search folders…" aria-label="Search folders">
+<span class="legend"><span id="tcount"></span></span>
+</div>
+<div class="tree" id="tree"></div>
+<p class="hint">Folders marked <b>new</b> do not exist yet. Folders marked <b>moves</b> exist today and are relocated or split. The text after a name says what it holds and where it comes from.</p>
+</div>
+</div>
+
+<aside id="info" aria-live="polite">
+<h3>Pick a box</h3>
+<div class="tag">Details appear here</div>
+<p class="hint">Related boxes stay bright; the rest fade, so you can see what talks to what.</p>
+</aside>
+</main>
+
+<script>
+// status: now = exists today, move = exists but moves/splits, new = to be added
+const N=[
+// Fortress add-ons
+{id:"f_cd",l:"L4",s:"move",t:"change_detection add-on",d:"Per place and per scan: which places, when, thresholds, review, results into the store, trend and alerts, shapefile/ZIP for download. Calls geoint's change-detection engine.",from:"analysis, analysis_area, analysis_review, review, CD steps of pipeline.py",to:"fortress/src/fortress/modules/change_detection",uses:["i_cd","i_img","g_store","g_alerts","g_trend"]},
+{id:"f_fd",l:"L4",s:"new",t:"flight_detection add-on",d:"Aircraft in watched places: which airfields, per-place rules, results, alerts, screens. Calls geoint's flight-detection engine. Not ADS-B.",from:"no code today",to:"fortress/.../modules/flight_detection",uses:["i_fd","i_img","g_store","g_alerts"]},
+{id:"f_osm",l:"L4",s:"new",t:"osm add-on",d:"OSM changes inside watched places: change events delivered by osm_sync, alerts, screens. Calls geoint's OSM engine.",from:"no monitor code found",to:"fortress/.../modules/osm",uses:["i_osm","g_store","g_alerts"]},
+{id:"f_night",l:"L4",s:"new",t:"nightlight add-on",d:"Per-place night-light stats, screens, alerts. The raster processing is geoint's nightlight engine.",from:"Night_light/ (docs only)",to:"fortress/.../modules/nightlight",uses:["i_night","g_store","g_alerts"]},
+{id:"f_scan",l:"L4",s:"move",t:"daily_scan",d:"Weekly/daily schedule, manual scan, preflight, resume, scan history, missing report. Orders change_detection and flight_detection per place.",from:"orchestration of pipeline.py (3,088 lines), schedule, scan_history, ingest",to:"fortress/.../modules/daily_scan",uses:["f_cd","f_fd","g_sched"]},
+{id:"f_places",l:"L4",s:"move",t:"places",d:"Add, import (Excel), polygon places, overlap confirm, adder gets alerts, admin assigns regions.",from:"areas_api, aoi_shapes, overlap, places_sync",to:"fortress/.../modules/places",uses:["g_store","g_alerts","g_sdk"]},
+{id:"f_ops",l:"L4",s:"move",t:"uploads, retention, maintenance, border_blocks",d:"Upload a picture and compare without position; scan files temporary and DB is the record; regrid, reprocess, restructure; border grid scans.",from:"imagery_upload, uploads_api, retention, purge, roots, data_overview, regrid, reprocess, restructure, fortress_sicd borders",to:"fortress/.../modules/{uploads, retention, maintenance, border_blocks}",uses:["g_store","i_cd"]},
+{id:"f_pol",l:"L4",s:"now",t:"policy (roles, scope)",d:"One role per user, scoped visibility, regions, access config; handed to geoint's access.",from:"fortress_sicd/access, config/access.json",to:"fortress/.../modules/policy",uses:["p_acc"]},
+{id:"f_tools",l:"L4",s:"now",t:"assistant_tools",d:"What Fortress users may ask the chatbot, vocabulary, role scope.",from:"fortress_sicd/assistant/vocabulary.py",to:"fortress/.../modules/assistant_tools",uses:["f_pol","g_chat"]},
+// Geoint main package
+{id:"g_store",l:"L3",s:"move",t:"Canonical store (neutral)",d:"Place base, change_runs/change_features, mosaics. One store that chat, trend and alerts all read. Each Fortress module keeps its own tables.",from:"platform/master_db.py, change_store.py, neutral part of modules/fortress/schema.py",to:"geoint/src/geoint/modules/store (DuckDB now, PostGIS later)",uses:[]},
+{id:"g_alerts",l:"L3",s:"now",t:"Alerts",d:"Alert list, unread, exports, adder and assigned users.",from:"modules/alerts",to:"geoint/.../modules/alerts",uses:["g_store"]},
+{id:"g_trend",l:"L3",s:"now",t:"Trend analysis",d:"Time series and changepoints from the canonical store.",from:"modules/trend_analysis",to:"geoint/.../modules/trend_analysis",uses:["g_store"]},
+{id:"g_gis",l:"L3",s:"now",t:"GIS processing",d:"Geoprocessing, photogrammetry, SQL, PostGIS, the GeoInt map back end.",from:"modules/geoprocessing, photogrammetry",to:"geoint/.../modules/{geoprocessing, photogrammetry}",uses:[]},
+{id:"g_chat",l:"L3",s:"now",t:"Satellite chatbot",d:"Per-user chats, background answering (workers/answers), LLM, tools. Never writes other modules' data. satellite_query lets SNSF's unified assistant call it later.",from:"modules/assistant",to:"geoint/.../modules/assistant + workers/answers + capabilities/satellite_query",uses:["g_store","i_cd","i_fd","g_sdk"]},
+{id:"g_sdk",l:"L3",s:"now",t:"SDK: module contract + facade",d:"How a Fortress module adds routes, jobs and schedules, tables and migrations, assistant tools, roles and UI panels, and how it calls geoint's engines. Geoint never imports Fortress.",from:"sdk/",to:"geoint/src/geoint/sdk",uses:[]},
+{id:"g_sched",l:"L3",s:"new",t:"Scheduler engine + workers",d:"Today threads inside the web process. They become workers run by the worker container: scheduler, gpu_runner, imagery_download, alerts, answers, sso_sync, repair.",from:"main.py lifespan threads, workers/ stubs",to:"geoint/.../workers/",uses:["g_store"]},
+// Geoint engines
+{id:"i_img",l:"L2",s:"move",t:"imagery: rastering",d:"Mosaics, tile download (Planet / public), clip, stitching, raster, vector, cloud store, bundles. All raster work, for any area.",from:"modules/mosaics, capabilities/{raster,stitching,vector,mosaics}, fortress planet_adapter, clip, cloud_store, bundle",to:"geoint/.../modules/imagery + workers/imagery_download",uses:[]},
+{id:"i_cd",l:"L2",s:"move",t:"change_detection engine (GPU)",d:"MCCA-Net and other models, pre/post-processing, cloud masks, outputs. Area and two dates in, change out; knows nothing about places.",from:"modules/medium_resolution/change_detection, capabilities/change_detection, weights/",to:"geoint/.../modules/change_detection + workers/gpu_runner",uses:["i_img"]},
+{id:"i_fd",l:"L2",s:"new",t:"flight_detection engine (GPU)",d:"Finds aircraft in satellite pictures, same shape as change detection. Area and date in, detections out. Built new: needs a model and annotated aircraft data.",from:"no code today",to:"geoint/.../modules/flight_detection + workers/gpu_runner",uses:["i_img"]},
+{id:"i_osm",l:"L2",s:"move",t:"osm engine",d:"Basemap tiles, geocode proxy, update status, applying a diff, the change store. The tile server and geocoder stay the existing OSM Live Server containers for now.",from:"OSM_liveserver (tileserver, geocoding, nginx cache)",to:"geoint/.../modules/osm",uses:[]},
+{id:"i_night",l:"L2",s:"new",t:"nightlight engine",d:"VIIRS / JPSS raster processing, intensity change, anomaly. Built from the method document.",from:"Night_light/ (docs only)",to:"geoint/.../modules/nightlight",uses:["i_img"]},
+// Ingestion service
+{id:"x_osm",l:"LI",s:"move",t:"osm_sync worker (update + monitor)",d:"One run: fetch diff, apply, rebuild tiles, extract changes, match watched places, deliver events. Update status goes to geoint osm; events go to the Fortress osm add-on.",from:"OSM_liveserver/updater + daily_diff script; monitor is new",to:"ingestion_service/.../workers/osm_sync.py",uses:["i_osm","f_osm"]},
+{id:"x_night",l:"LI",s:"new",t:"nightlight worker",d:"NASA LAADS / JPSS download and preprocessing, delivered to geoint's nightlight engine.",from:"not found as code",to:"ingestion_service/.../workers/nightlight.py",uses:["i_night"]},
+{id:"x_kit",l:"LI",s:"new",t:"Ingestion runner (kit)",d:"Schedule, run ledger, idempotent keys, retries, back-fill, health, rate limits. Keeps no business tables.",from:"Auto_crawler/ucrawl (crawler part)",to:"ingestion_service/.../runner",uses:["x_osm","x_night"]},
+// Platform and outside services
+{id:"p_acc",l:"LP",s:"move",t:"geoint platform/access (users, roles, SSO)",d:"GeoInt's own users, roles, place scope, audit and the SSO client (people sign in through SNSF's login). Fortress policy hooks into it.",from:"geoint access/* (admin routes, SSO, policy, audit, sakthi)",to:"geoint/src/geoint/platform/access",uses:[]},
+{id:"p_obs",l:"LP",s:"now",t:"Backups, logging, prod guard",d:"One daily backup, capped logs, production safety guard.",from:"platform/{backup,logging,prod_guard}",to:"geoint/.../platform/",uses:[]}
+];
+const byId=Object.fromEntries(N.map(n=>[n.id,n]));
+const label={now:"Exists today",move:"Exists, moves or splits",new:"To be added"};
+function related(id){const s=new Set([id]);N.forEach(n=>{if(n.id===id)n.uses.forEach(u=>s.add(u));if(n.uses.includes(id))s.add(n.id)});return s}
+let filter="all",current=null;
+function render(){
+ for(const l of ["L4","L3","L2","LI","LP"]){
+  const el=document.getElementById(l);el.innerHTML="";
+  N.filter(n=>n.l===l).forEach(n=>{
+   const b=document.createElement("button");b.className="box "+n.s;b.dataset.id=n.id;
+   b.innerHTML=n.t+"<small>"+label[n.s]+"</small>";
+   if(filter!=="all"&&n.s!==filter)b.classList.add("hide");
+   if(current){const r=related(current);if(!r.has(n.id))b.classList.add("dim");if(n.id===current)b.classList.add("active")}
+   b.onclick=()=>{current=current===n.id?null:n.id;render();show(current)};
+   el.appendChild(b)});
+ }
+}
+function show(id){
+ const a=document.getElementById("info");
+ if(!id){a.innerHTML='<h3>Pick a box</h3><div class="tag">Details appear here</div><p class="hint">Related boxes stay bright; the rest fade.</p>';return}
+ const n=byId[id];
+ const uses=n.uses.map(u=>byId[u].t),usedBy=N.filter(x=>x.uses.includes(id)).map(x=>x.t);
+ const li=a=>a.length?"<ul>"+a.map(x=>"<li>"+x+"</li>").join("")+"</ul>":"<dd>none</dd>";
+ a.innerHTML="<h3>"+n.t+"</h3><div class='tag'>"+label[n.s]+"</div><p>"+n.d+"</p><dl>"
+ +"<dt>Where it is now</dt><dd>"+n.from+"</dd><dt>Where it goes</dt><dd>"+n.to+"</dd>"
+ +"<dt>Uses</dt>"+li(uses)+"<dt>Used by</dt>"+li(usedBy)+"</dl>";
+}
+document.querySelectorAll(".chip[data-f]").forEach(c=>c.onclick=()=>{
+ filter=c.dataset.f;document.querySelectorAll(".chip[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===c));render()});
+const OS=[
+{t:"1 Fetch diff",d:"Download the daily OSM change files for each region.",m:0},
+{t:"2 Apply",d:"Apply the diff to the region files (pyosmium).",m:0},
+{t:"3 Rebuild tiles",d:"Rebuild only the changed tiles (Planetiler), publish through the cache proxy.",m:0},
+{t:"4 Extract changes",d:"List added, removed and edited features from the same diff.",m:1},
+{t:"5 Match to areas",d:"Compare with watched areas. The list is read from GeoInt through the capability API; never from its database.",m:1},
+{t:"6 Write events",d:"Store change events in the osm package, one ledger row per run.",m:1},
+{t:"7 Alert",d:"Tell GeoInt/Fortress 'OSM changed in this place' so it raises an alert like any other.",m:1}];
+const st=document.getElementById("osmsteps");
+OS.forEach((s,i)=>{const e=document.createElement("button");e.className="step chip"+(s.m?" mon":"");e.textContent=s.t;
+ e.onclick=()=>{const a=document.getElementById("info");a.innerHTML="<h3>"+s.t+"</h3><div class='tag'>"+(s.m?"Monitor stage (new)":"Update stage (exists in OSM_liveserver)")+"</div><p>"+s.d+"</p>";};
+ st.appendChild(e);if(i<OS.length-1){const x=document.createElement("i");x.textContent="→";st.appendChild(x)}});
+render();
+
+// ---------- Folder tree ----------
+// [name, status, note, children?]  status: now | move | new
+const T=[
+["Fotress_SNSF/","now","the SNSF monorepo (the zip); GeoInt is inserted into it",[
+ ["services/","now","",[
+  ["satellite_imagery_service/","move","BIG SERVICE = containers web + worker (one image, two commands)",[
+    ["README.md Dockerfile compose.yml migrations/ tests/","move","tests: unit, integration, contract, end_to_end"],
+    ["entrypoints/","new","web.py, worker.py: each loads geoint and, if present, fortress"],
+    ["geoint/","move","MAIN: ALL the heavy work. Customer-neutral. SNSF layout",[
+      ["src/geoint/","move","",[
+        ["platform/","move","auth, config, database, errors, observability, prod_guard, backup",[
+          ["access/","move","GeoInt's users, roles, place scope, audit, SSO client (SNSF is the identity source)"]]],
+        ["api/","now","health, router, SDK mount points"],
+        ["capabilities/","new","satellite_query.py: the endpoint SNSF's unified assistant calls"],
+        ["workers/","new","[worker] scheduler, gpu_runner, imagery_download, alerts, answers, sso_sync, repair"],
+        ["infrastructure/","move","database, nas, storage, ml, llm, embeddings, email"],
+        ["models/","now",""],
+        ["sdk/","now","module contract + loader + the facade a Fortress module calls geoint through"],
+        ["modules/","move","each: api/ application/ domain/ infrastructure/",[
+          ["imagery/","move","RASTERING: mosaics, tile download (Planet / public), clip, stitching, raster, vector, cloud store, bundles"],
+          ["change_detection/","move","ENGINE: MCCA-Net and other models, pre/post-processing, GPU runner, outputs"],
+          ["flight_detection/","new","ENGINE: aircraft in pictures (not ADS-B), same shape as change_detection"],
+          ["osm/","move","ENGINE: basemap tiles, geocode proxy, update status, change store (OSM Live Server stack stays shared infrastructure)"],
+          ["nightlight/","new","ENGINE: VIIRS / JPSS raster processing, intensity change, anomaly"],
+          ["store/","move","canonical place base, change_runs/features, mosaics (neutral tables)"],
+          ["alerts/ trend_analysis/ geoprocessing/ photogrammetry/","now",""],
+          ["assistant/","now","the satellite chatbot: chat store, LLM client, tools"]]]]]]],
+    ["fortress/","move","ADD-ONS, next to geoint (not under it). Thin: rules, places, screens. SNSF layout",[
+      ["src/fortress/","move","",[
+        ["module.json hooks.py config/ reference/ assets/","now","from fortress_sicd"],
+        ["platform/","new","policy hooks given to geoint's access"],
+        ["api/","new","router for the Fortress modules"],
+        ["capabilities/","new","what Fortress adds to satellite-query (places, scans, alerts in place terms)"],
+        ["workers/","new","[worker] daily-scan and monitor jobs, registered with geoint's scheduler"],
+        ["models/","new",""],
+        ["modules/","move","each: api/ application/ domain/ infrastructure/ migrations/ tools/",[
+          ["change_detection/","move","per place and scan: which places, when, thresholds, review, results, shapefile/ZIP"],
+          ["flight_detection/","new","aircraft in watched places: rules, results, alerts"],
+          ["osm/","new","OSM changes in watched places: events, alerts"],
+          ["nightlight/","new","per-place night-light stats, screens, alerts"],
+          ["daily_scan/","move","schedule, manual scan, preflight, resume, scan history, missing report"],
+          ["places/","move","add, import Excel, polygons, overlap confirm, adder gets alerts, admin assigns"],
+          ["uploads/","move","upload a picture, compare without position"],
+          ["retention/","move","files temporary, DB is the record; purge, roots, data overview"],
+          ["maintenance/","move","regrid, reprocess, restructure"],
+          ["border_blocks/","now","border grid scans"],
+          ["policy/","now","roles, scoped visibility, regions"],
+          ["assistant_tools/","now","what its users may ask the chatbot"]]]]],
+      ["tests/","now",""]]]]],
+  ["ingestion_service/","new","SEPARATE SERVICE = container ingest (own image), same SNSF layout",[
+    ["README.md Dockerfile compose.yml migrations/ tests/","new","migrations: run ledger only"],
+    ["src/ingestion_service/","new","",[
+      ["main.py platform/ api/","new","config, health, run ledger, run-now / pause / resume"],
+      ["runner/","new","the kit: schedule, run ledger, idempotent keys, retries, back-fill (from Auto_crawler/ucrawl)"],
+      ["workers/","new","osm_sync.py (fetch diff → apply → rebuild tiles → extract changes → match places → events), nightlight.py (NASA LAADS / JPSS; source script still needed)"],
+      ["infrastructure/delivery/","new","typed clients that hand data to the owners; no business tables"]]]]]]],
+ ["infra/","now","compose, observability, deployment, backup (one daily backup)"],
+ ["docs/","now","architecture, operations, adr, benchmark (DB_GIS_LATENCY_BENCHMARK.md and results)"],
+ ["tests/","now","contract/, end_to_end/"]]]
+];
+let tf="all",tq="";
+function nodeMatch(n){
+ const own=(tf==="all"||n[1]===tf)&&(!tq||(n[0]+" "+n[2]).toLowerCase().includes(tq));
+ return own||(n[3]||[]).some(nodeMatch);
+}
+function hl(s){
+ if(!tq)return s;const i=s.toLowerCase().indexOf(tq);
+ return i<0?s:s.slice(0,i)+"<mark>"+s.slice(i,i+tq.length)+"</mark>"+s.slice(i+tq.length);
+}
+function build(n,depth){
+ if(!nodeMatch(n))return"";
+ const line="<span class='s "+n[1]+"'></span><span class='nm'>"+hl(n[0])+"</span>"+(n[2]?"<span class='nt'>"+hl(n[2])+"</span>":"");
+ if(!n[3]||!n[3].length)return"<div class='leaf'>"+line+"</div>";
+ const open=(tq||tf!=="all"||depth<2)?" open":"";
+ return"<details"+open+"><summary>"+line+"</summary>"+n[3].map(c=>build(c,depth+1)).join("")+"</details>";
+}
+function count(n,o){o[n[1]]++;(n[3]||[]).forEach(c=>count(c,o));return o}
+function drawTree(){
+ document.getElementById("tree").innerHTML=T.map(n=>build(n,0)).join("")||"<p class='hint'>Nothing matches.</p>";
+ const c=count(T[0],{now:0,move:0,new:0});
+ document.getElementById("tcount").textContent=c.now+" exist · "+c.move+" move · "+c.new+" new";
+}
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{
+ tf=b.dataset.t;document.querySelectorAll("[data-t]").forEach(x=>x.setAttribute("aria-pressed",x===b));drawTree()});
+document.getElementById("tq").oninput=e=>{tq=e.target.value.trim().toLowerCase();drawTree()};
+document.getElementById("tAll").onclick=()=>document.querySelectorAll("#tree details").forEach(d=>d.open=true);
+document.getElementById("tNone").onclick=()=>document.querySelectorAll("#tree details").forEach(d=>d.open=false);
+const CONT=[
+{id:"web",t:"web",sub:"serves people (API only)",items:["entrypoints/web.py: every api/ of geoint and Fortress","chat routes and capabilities/satellite_query","internal ingest endpoints for ingest",],why:"Latency-first, CPU only. Never runs a long job, so 200 users are not slowed by a scan.",f:"[web]"},
+{id:"worker",t:"worker",sub:"does the heavy work",items:["GPU: change and flight detection engines (gpu_runner)","imagery download (Planet / public)","scheduler and the Fortress daily scan","alerts, chatbot answers (keeps going when minimised)","SSO user sync, store repair"],why:"Owns the GPU. A slow scan stays here; the map stays fast.",f:"[worker]"},
+{id:"ingest",t:"ingest",sub:"its own service and image: ingestion_service",items:["osm_sync (update + monitor in one run)","nightlight (NASA LAADS / JPSS)"],why:"A separate service with the same SNSF layout: own codebase, image and release. Each scraper is its own process with its own ledger and restart. A dead feed or bad release touches neither web nor worker.",f:"ingestion_service"}];
+const DEC=[["The database cannot stay one DuckDB file","Three containers means three processes, and DuckDB allows one writer. Recommended: move the GeoInt store to PostGIS first (the benchmark verdict). Interim: only web opens the file; worker and ingest write through private endpoints on web."],["How ingest hands data over","Ingestion keeps no business tables, only its run ledger. It delivers through the owner's internal ingest endpoint: OSM update status and night-light products to the geoint osm and nightlight engines, OSM change events to the Fortress osm add-on. One exception the owner approves: file volumes for tile archives and night-light rasters."],["OSM tile server and geocoder are third-party images","Keep the existing OSM Live Server stack as shared infrastructure for now (not one of your three). Later, serve merged PMTiles from web and drop those containers."],["GPU placement","worker is the only container with the GPU. If detection grows, run two worker replicas (GPU jobs and CPU jobs); jobs are picked by name."]];
+const cards=document.getElementById("cards");
+CONT.forEach(c=>{const b=document.createElement("button");b.className="card";
+ b.innerHTML="<h3>"+c.t+"</h3><div class='sub'>"+c.sub+"</div><ul>"+c.items.map(i=>"<li>"+i+"</li>").join("")+"</ul><div class='why'>"+c.why+"</div>";
+ b.onclick=()=>{tab("tree");tq=c.f.toLowerCase();document.getElementById("tq").value=c.f;drawTree()};cards.appendChild(b)});
+document.getElementById("decisions").innerHTML=DEC.map(d=>"<p class='dec'><b>"+d[0]+"</b>"+d[1]+"</p>").join("");
+function tab(t){
+ for(const v of ["Map","Tree","Cont"]){const on=t===v.toLowerCase().replace("map","map");
+  document.getElementById("view"+v).hidden=!(t===({Map:"map",Tree:"tree",Cont:"cont"})[v]);
+  document.getElementById("tab"+v).setAttribute("aria-pressed",t===({Map:"map",Tree:"tree",Cont:"cont"})[v]);}
+ document.getElementById("main").classList.toggle("treeview",t!=="map");
+}
+document.getElementById("tabCont").onclick=()=>tab("cont");
+document.getElementById("tabMap").onclick=()=>tab("map");
+document.getElementById("tabTree").onclick=()=>tab("tree");
+drawTree();
+</script>
+</body>
+</html>

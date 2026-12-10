@@ -1,0 +1,55 @@
+# Egress gateway containers (on the gateway VM, or on the crawler host for a single-VM install).
+name: fortress-egress
+services:
+  squid:
+    image: ubuntu/squid:6.6-24.04_edge
+    volumes: [./squid.conf:/etc/squid/squid.conf:ro, ./allowlists:/etc/squid/allowlists:ro, squid-logs:/var/log/squid,
+              ./errors:/usr/share/squid/errors/fortress:ro]
+    # deny pages: Squid only reads error_directory or its language dirs, so the ERR_FC_* pages are linked into templates/ at start
+    entrypoint: ["sh", "-c", "for f in /usr/share/squid/errors/fortress/ERR_FC_*; do ln -sf $$f /usr/share/squid/errors/templates/; for d in /usr/share/squid/errors/*/; do [ -d $$d ] && ln -sf $$f $$d 2>/dev/null; done; done; exec /usr/local/bin/entrypoint.sh -f /etc/squid/squid.conf --foreground -YC"]
+    networks: {crawler: {ipv4_address: 172.30.0.2, aliases: [egress]}, outside: {}}
+    ulimits: {nofile: {soft: 65536, hard: 65536}}   # matches max_filedescriptors (news runs ~1024 tunnels)
+    restart: unless-stopped
+  dante:
+    image: vimagick/dante:latest
+    volumes: [./dante.conf:/etc/sockd.conf:ro]
+    network_mode: "service:squid"   # same address as the proxy: egress:1080/1081
+    restart: unless-stopped
+  unbound:
+    image: mvance/unbound:latest
+    volumes: [./unbound.conf.template:/etc/unbound.conf.template:ro]
+    environment: {UPSTREAM_DNS: "${UPSTREAM_DNS:-1.1.1.1}", UPSTREAM_DNS2: "${UPSTREAM_DNS2:-8.8.8.8}"}   # the site's resolver; unbound itself cannot read env vars
+    entrypoint: ["sh", "-c", "sed \"s|[$]{UPSTREAM_DNS}|$$UPSTREAM_DNS|;s|[$]{UPSTREAM_DNS2}|$$UPSTREAM_DNS2|\" /etc/unbound.conf.template > /tmp/unbound.conf && /opt/unbound/sbin/unbound-checkconf /tmp/unbound.conf && exec /opt/unbound/sbin/unbound -d -c /tmp/unbound.conf"]
+    networks: {crawler: {ipv4_address: 172.30.0.3}, outside: {}}
+    restart: unless-stopped
+  warp:   # Cloudflare WARP for Baidu (the live social server uses the same image): SOCKS5 on warp:1080 (crawler net only)
+    image: caomingjun/warp:latest
+    cap_add: [NET_ADMIN]
+    sysctls: {net.ipv6.conf.all.disable_ipv6: "0", net.ipv4.conf.all.src_valid_mark: "1"}
+    environment: {WARP_SLEEP: "5", GOST_ARGS: "-L :1080"}
+    volumes: [warp-data:/var/lib/cloudflare-warp]
+    # Watchdog (08/12/2026): on 07/12 warp-svc died while the container stayed "up" (only gost kept running), so
+    # restart: unless-stopped never fired and every Baidu crawl failed for a day. The wrapper starts the image's own
+    # entrypoint, checks `warp-cli status` every 30 s after a 120 s grace, and exits after 3 failed checks in a row so
+    # Docker restarts the container (the registration lives in the warp-data volume).
+    entrypoint:
+      - bash
+      - -c
+      - |
+        /entrypoint.sh & p=$$!
+        trap 'kill $$p 2>/dev/null; wait $$p; exit 0' TERM INT
+        f=0; sleep 120
+        while kill -0 $$p 2>/dev/null; do
+          if timeout 20 warp-cli --accept-tos status 2>&1 | grep -q 'Status update: Connected'; then f=0
+          else f=$$((f+1)); echo "warp watchdog: status check failed $$f/3"
+            if [ $$f -ge 3 ]; then kill $$p 2>/dev/null; exit 1; fi
+          fi
+          sleep 30 & wait $$!
+        done
+        wait $$p
+    networks: {crawler: {ipv4_address: 172.30.0.6, aliases: [warp]}, outside: {}}
+    restart: unless-stopped
+networks:
+  crawler: {external: true, name: crawler}
+  outside: {}
+volumes: {squid-logs: {}, warp-data: {}}

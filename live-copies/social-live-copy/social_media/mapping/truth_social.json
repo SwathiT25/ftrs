@@ -1,0 +1,26 @@
+{
+  "platform": "truth_social",
+  "source_format": "flat",
+  "output_filename": "truthsocial_posts.json",
+  "dedup_key": "post_id",
+  "_note": "normalize() in ingest.py hardcodes Truth Social field extraction directly (see _truthsocial_row() and the 'elif platform == \"truth_social\":' branches) rather than driving it from field_map below — field_map is kept here for documentation/consistency with the other mapping files and so this file satisfies mapping['platform'] / mapping['field_map'], which normalize() reads unconditionally for every platform. Without this file existing at all, ingest.py logs '[SKIP] No mapping file' and Truth Social is skipped entirely every run. The raw records are common.make_post_record()-shaped rows produced by truth_social/collector.py and merged into output/truth_social/truthsocial_posts.json by main.py's _truth_social_worker() (deduped by post_id).",
+  "field_map": {
+    "post_id":              { "source": "post_id",              "type": "string" },
+    "url":                  { "source": "url",                  "type": "string" },
+    "created_at":           { "source": "created_at",           "type": "datetime", "format": "iso8601" },
+    "text_html":            { "source": "text_html",            "type": "string" },
+    "text_plain":           { "source": "text_plain",           "type": "string" },
+    "author_id":            { "source": "author_id",            "type": "string" },
+    "author_handle":        { "source": "author_handle",        "type": "string" },
+    "author_display_name":  { "source": "author_display_name",  "type": "string" },
+    "topic":                { "source": "topic",                "type": "string" },
+    "matched_variant":      { "source": "matched_variant",      "type": "string" },
+    "topic_score":          { "source": "topic_score",          "type": "float" },
+    "media":                { "source": "media",                "type": "list", "default": [] },
+    "replies_count":        { "source": "engagement.replies",   "type": "int", "default": 0 },
+    "reblogs_count":        { "source": "engagement.reblogs",   "type": "int", "default": 0 },
+    "favourites_count":     { "source": "engagement.favourites", "type": "int", "default": 0 },
+    "source":               { "source": "source",               "type": "string" },
+    "collected_at":         { "source": "collected_at",          "type": "datetime", "format": "iso8601" }
+  }
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "domain": "erd.gov.lk",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://www.erd.gov.lk/index.php?option=com_content&view=category&id=29&Itemid=226&lang=en",
+      "article_link_selector": "a[href*='view=article']",
+      "title_selector": "h2.item-title, h1",
+      "content_selector": "div.item-page, div.com-content-article"
+    },
+    "note": "Sri Lanka Ministry of Finance External Resources Department. Publishes foreign aid agreements, bilateral loans, and press releases on Joomla CMS.",
+    "language": "en",
+    "request_delay_seconds": 2.0,
+    "max_articles_per_run": 30
+  }
+]

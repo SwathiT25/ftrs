@@ -1,0 +1,76 @@
+# News lane: GDELT (repo of record News_Media@GDELT, D7), SATP, trusted sites (KeywordScout). ACLED: no code yet (Q-X17).
+lane: news
+write_mode: direct
+feeds:
+  - name: gdelt-hourly
+    kind: job
+    class: bulk               # GDELT 15-min files + article fetch (async, Playwright fallback)
+    egress_profile: open-web
+    cmd: ["bash", "gdelt_scraper/gdelt_daily_pipeline/run_hourly_pipeline.sh"]
+    cwd: /app/news/gdelt
+    schedule: "every:3600~120"
+    timeout_s: 3300
+    secrets: [news-db.env, opensearch-writer.env]
+    env: {GDELT_PIPELINE_ENV: /run/secrets/gdelt.env}
+    env_file_overlay: [GDELT_PIPELINE_ENV]   # Q-X21/G-61: the pipeline sources this file AFTER our env; the kit hands it a copy where our values win
+    mode_env:
+      # run_hourly_pipeline.sh SOURCES $GDELT_PIPELINE_ENV after these overrides, so in shadow it must be the shadow copy
+      # (PG*/OPENSEARCH_* -> shadow-pg/shadow-os, LOG_ARCHIVE_ENABLED=0). The kit refuses the run if any target leaks.
+      shadow: {GDELT_PIPELINE_ENV: /run/secrets/gdelt.shadow.env, PGHOST: shadow-pg, PGPORT: "5432", PGDATABASE: shadow_news, OPENSEARCH_URL: "http://shadow-os:9200"}
+      landing: {GDELT_OPENSEARCH_STAGE: "0"}   # v2: embedding/indexing happens on the app side from the pulled tables
+    owner: anjali/vinayaka
+  - name: gdelt-trusted
+    kind: job
+    class: http
+    egress_profile: open-web
+    cmd: ["bash", "gdelt_scraper/gdelt_daily_pipeline/run_trusted_pipeline.sh"]
+    cwd: /app/news/gdelt
+    schedule: "every:21600~300"   # TODO confirm today's cadence with the owner (doc 14 C4)
+    timeout_s: 20000
+    secrets: [news-db.env]
+    env: {GDELT_PIPELINE_ENV: /run/secrets/gdelt.env}
+    env_file_overlay: [GDELT_PIPELINE_ENV]   # Q-X21/G-61: the pipeline sources this file AFTER our env; the kit hands it a copy where our values win
+    mode_env:
+      shadow: {GDELT_PIPELINE_ENV: /run/secrets/gdelt.shadow.env, PGHOST: shadow-pg, PGDATABASE: shadow_news}
+      landing: {GDELT_OPENSEARCH_STAGE: "0"}   # v2: embedding/indexing happens on the app side from the pulled tables
+    owner: anjali/vinayaka
+  - name: opensearch-sync      # app work, exception E4 (ends v1.1): embeds + indexes social/SATP into OpenSearch
+    kind: service
+    class: http
+    cmd: ["python", "sync_social_satp_opensearch.py"]
+    cwd: /app/news/gdelt
+    modes: [direct]            # never in shadow: it ignores the environment (see notes) so it cannot be pointed at shadow
+    notes: >-
+      BLOCKER for green: reads config only from fixed files (/home/pazil/Social Media/social_media/.env and
+      gdelt_scraper/gdelt_daily_pipeline/.env), defaults OPENSEARCH_URL to production with TLS verify off, and takes the
+      SATP DSN from another process's environment. Needs an env-driven adapter (owner) before it can run in the container.
+    secrets: [news-db.env, opensearch-writer.env]
+    egress_profile: open-web
+    owner: anjali/vinayaka
+  - name: satp
+    kind: service             # has its own scheduler (raw.satp_scheduler_state)
+    class: http
+    egress_profile: open-web
+    cmd: ["python", "run_satp_tracked.py"]
+    cwd: /app/news/satp
+    secrets: [satp.env]
+    mode_env:
+      # keep the search_path: SATP uses unqualified table names and prod's DSN carries options=-csearch_path=raw,public
+      shadow: {SATP_DB_DSN: "postgresql://collector_news@shadow-pg:5432/shadow_news?options=-csearch_path%3Draw,public",
+               AUDIT_DB_DSN: "postgresql://collector_news@shadow-pg:5432/shadow_news?options=-csearch_path%3Draw,public"}
+    owner: anjali/vinayaka
+  - name: trusted-sites        # KeywordScout: FastAPI :8020 + 8-hour scheduler; UI exposed under exception E5
+    kind: service
+    class: browser
+    cmd: ["python", "-m", "uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8020"]
+    cwd: /app/news/trusted
+    secrets: [website-scraper.env]
+    requires_tcp: ["POSTGRES_HOST:POSTGRES_PORT=5432"]   # G-63: without Postgres KeywordScout silently writes a local SQLite file
+    egress_profile: open-web  # news-only gateway port 3131 (separate rules + log). ExpressVPN only as the gateway's vpn-commercial profile after approval; never in-container
+    env:
+      KS_DISABLE_VPN: "1"
+      BOTASAURUS_SERVICE_URL: "http://botasaurus:8802"
+      CLOAKBROWSER_SERVICE_URL: "http://cloakbrowser:8801"
+    mode_env:
+      shadow: {POSTGRES_HOST: shadow-pg, POSTGRES_DB: shadow_news}
+    owner: pazil

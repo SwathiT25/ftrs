@@ -1,0 +1,10 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "1) Login check",                "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/main.py", "args": ["login-check", "--headed"], "console": "integratedTerminal", "cwd": "${workspaceFolder}" },
+    { "name": "2) Profiles - test (3 posts, profile 21)", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/main.py", "args": ["profiles", "--only", "21", "--max-posts", "3", "-v"], "console": "integratedTerminal", "cwd": "${workspaceFolder}" },
+    { "name": "3) Profiles - ALL posts of ALL urls", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/main.py", "args": ["profiles"], "console": "integratedTerminal", "cwd": "${workspaceFolder}" },
+    { "name": "4) Keyword search - test (3 keywords)", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/main.py", "args": ["search", "--limit", "3", "-v"], "console": "integratedTerminal", "cwd": "${workspaceFolder}" },
+    { "name": "5) Keyword search - ALL keywords", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/main.py", "args": ["search"], "console": "integratedTerminal", "cwd": "${workspaceFolder}" }
+  ]
+}

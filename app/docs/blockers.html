@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Major blockers</title>
+<style>
+:root{--bg:#f6f6f3;--surface:#fff;--ink:#1c1e22;--ink2:#545a65;--ink3:#8a909b;--line:#e3e3de;--chip:#efefea;
+ --red:#b42318;--red-bg:#fde7e4;--amber:#a15c00;--amber-bg:#fcefd9;--blue:#2f6fdb;--blue-bg:#e8effc;--green:#1f7a4d;--green-bg:#e3f3ea;--shadow:0 1px 2px rgba(0,0,0,.05),0 6px 20px rgba(0,0,0,.06)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#111316;--surface:#1a1d22;--ink:#eceef1;--ink2:#b3b9c3;--ink3:#7d8591;--line:#2b2f37;--chip:#23272e;
+ --red:#f2786b;--red-bg:#3d1c19;--amber:#f0a64a;--amber-bg:#3a2a12;--blue:#6fa0ff;--blue-bg:#1a2742;--green:#4cc38a;--green-bg:#173326;--shadow:0 1px 2px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#111316;--surface:#1a1d22;--ink:#eceef1;--ink2:#b3b9c3;--ink3:#7d8591;--line:#2b2f37;--chip:#23272e;
+ --red:#f2786b;--red-bg:#3d1c19;--amber:#f0a64a;--amber-bg:#3a2a12;--blue:#6fa0ff;--blue-bg:#1a2742;--green:#4cc38a;--green-bg:#173326;--shadow:0 1px 2px rgba(0,0,0,.4)}
+*{box-sizing:border-box}body{margin:0;font:14.5px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1100px;margin:auto;padding:26px 32px 70px}@media(max-width:640px){.wrap{padding:16px 16px 50px}}
+.top{display:flex;justify-content:space-between;gap:16px}h1{font-size:26px;margin:0 0 6px;font-weight:680}.lede{color:var(--ink2);margin:0;max-width:760px}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 11px;cursor:pointer;font:inherit;font-size:13px}
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}@media(max-width:860px){.lanes{grid-template-columns:1fr}}
+.lane{border-radius:14px;padding:12px;background:var(--chip)}.lane h2{font-size:13px;margin:2px 4px 10px;text-transform:uppercase;letter-spacing:.05em;color:var(--c)}
+.b{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:11px 12px;margin-bottom:9px;cursor:pointer;box-shadow:var(--shadow)}
+.b .t{font-weight:650;font-size:14px;line-height:1.35}.b .m{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.pill{font-size:11.5px;border-radius:999px;padding:1px 8px;background:var(--chip);color:var(--ink2);font-weight:600}
+.det{display:none;margin-top:8px;font-size:13px;color:var(--ink2)}.b.open .det{display:block}.det b{color:var(--ink)}
+.det .ask{margin-top:6px;padding:7px 9px;border-radius:8px;background:var(--chip);color:var(--ink)}
+.hint{color:var(--ink3);font-size:12.5px}a{color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><div><h1>Major blockers</h1>
+<p class="lede">Only what stops a whole stage. Each card says what it blocks, who can clear it, and the exact ask. Click a card. Smaller items (password rotation, single settings) are in the gap report.</p></div>
+<button class="btn" id="theme" aria-label="Toggle dark mode">◐ Theme</button></div>
+<div class="lanes" id="lanes"></div>
+<p class="hint">State on 03/12/2026. Related: <a href="arch-journey.html">architecture journey</a> · <a href="build-status.html">build status</a> · <a href="db-future.html">database plan</a></p>
+</div>
+<script>
+var L=[
+ {k:"today",h:"Today's demo",c:"var(--red)"},
+ {k:"prod",h:"Before production (v1.0 live)",c:"var(--amber)"},
+ {k:"v2",h:"Before v2 / target",c:"var(--blue)"},
+];
+var B=[
+ {l:"today",t:"Two servers for Swathy (crawler host with internet, app host) + one firewall rule",who:"Swathy / DevOps",blocks:"The v1.0 two-stack demo on servers.",why:"Everything else is packaged and checked from a fresh clone; it needs hosts to run on.",ask:"Two hosts with Docker; app host → crawler host port 5432 only."},
+ {l:"today",t:"Build access for the real app: a token that can read the Yukta repo + the live model/search addresses",who:"App team",blocks:"Building and starting the real Fortress app on the app host.",why:"The backend image clones Yukta at build time; chat/summarizer need the LLM, embedder and OpenSearch addresses.",ask:"Give Swathy a read token for Yukta and the LLM / embedding / OpenSearch settings of the live app."},
+ {l:"prod",t:"Cutover approval: hand table ownership to the crawler roles, then switch crawlers to production one by one (G-65)",who:"You (after the demo)",blocks:"v1.0 in production: crawlers still run the old way, as superusers.",why:"Changes production table owners; rehearsed 8/8 on a copy with rollback. Your rule: nothing changes in production before the demo.",ask:"A yes, and a window, lane by lane (SATP first)."},
+ {l:"prod",t:"Social logins can only move at cutover (G-66)",who:"pazil",blocks:"17 of 18 social platforms in the new stack (only Mastodon, which is public, runs now).",why:"Using the same logged-in sessions from two places can log the accounts out.",ask:"At cutover: stop the server's cron, copy the sessions into the new stack."},
+ {l:"prod",t:"ADS-B sends alerts from inside the crawler",who:"ADS-B owner",blocks:"Taking SMTP/SMS credentials out of the crawler zone.",why:"The ingestor collects and alerts in one loop; the app-side rules are built and run in parity, but only the owner can switch the ingestor's alerting off.",ask:"Add the rules on/off switch and the alert_outbox table (design steps 1-2)."},
+ {l:"prod",t:"Live system failures found on the way",who:"KeywordScout owner, social owner",blocks:"Parity with what production should do (not our build).",why:"CloakBrowser fails every fetch without a licence key (G-74); live social embedding has failed since October (G-77).",ask:"Claim the CloakBrowser key; check the social server's embedding job."},
+ {l:"v2",t:"A landing database server with logical replication (Q-V1)",who:"DBA / DevOps",blocks:"v2 anywhere but the laptop.",why:"The one technical unknown: can ShaktiDB 18.4 run wal_level=logical with publications.",ask:"A small crawler-zone VM (local SSD), wal_level=logical confirmed, firewall app → landing :5432."},
+ {l:"v2",t:"Crawler hosts on Docker Desktop / Windows",who:"DevOps",blocks:"Full GDELT article collection; reliable networking for the database.",why:"Docker Desktop's network loses ~30% of GDELT articles at high concurrency (71% vs live) and hides client addresses from Postgres.",ask:"Run the crawler host on Linux (or a Linux VM with Docker Engine)."},
+ {l:"v2",t:"The app on its own copy needs its app tables and the S2 derived tables",who:"App team + us",blocks:"The real app reading the app-zone copy (v2 step S5).",why:"The copy holds crawl tables; app tables and the S2 taxonomy tables (tmc.*) are built elsewhere today.",ask:"Agree the app-table split (S5) and where the S2 pipeline runs in the app zone."},
+ {l:"v2",t:"fortress-app history contains credentials",who:"App team",blocks:"Sharing or pushing the app repository; clean CI on it.",why:"Old commits hold real DSNs; our fixes travel as final files (app-patches/).",ask:"Rotate the exposed credentials and rewrite the history (or start a clean repo)."},
+ {l:"v2",t:"Servers for staging, NAS share, image registry (G-48)",who:"DevOps",blocks:"Proving changes before production; large imagery files; repeatable deploys.",why:"Today the laptop is the only place changes are proven.",ask:"A staging pair, a NAS /landing share, a registry (Harbor)."},
+];
+var h='';L.forEach(function(l){h+='<div class="lane" style="--c:'+l.c+'"><h2>'+l.h+'</h2>'+B.filter(function(b){return b.l===l.k}).map(function(b,i){return '<div class="b" tabindex="0" role="button"><div class="t">'+b.t+'</div><div class="m"><span class="pill">'+b.who+'</span></div><div class="det"><p><b>Blocks:</b> '+b.blocks+'</p><p><b>Why:</b> '+b.why+'</p><div class="ask"><b>Ask:</b> '+b.ask+'</div></div></div>'}).join("")+'</div>'});
+var el=document.getElementById("lanes");el.innerHTML=h;
+el.addEventListener("click",function(e){var b=e.target.closest(".b");if(b)b.classList.toggle("open")});
+el.addEventListener("keydown",function(e){if(e.key==="Enter"){var b=e.target.closest(".b");if(b)b.classList.toggle("open")}});
+document.getElementById("theme").onclick=function(){var d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;d.dataset.theme=dark?"light":"dark"};
+</script>
+</body>
+</html>

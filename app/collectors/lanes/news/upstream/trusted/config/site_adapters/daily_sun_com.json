@@ -1,0 +1,18 @@
+[
+  {
+    "domain": "daily-sun.com",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://www.daily-sun.com/",
+      "page_start": 1,
+      "max_pages": 5,
+      "article_link_selector": "a[href*='/bangladesh/'], a[href*='/world/'], a[href*='/business/'], a[href*='/national/']",
+      "title_selector": "h1",
+      "content_selector": "div.desktopDetailBody, div.detailBody"
+    },
+    "note": "Custom HTML5 news portal with JSON-LD NewsArticle structured data. Active news desk in Dhaka, Bangladesh.",
+    "language": "en",
+    "request_delay_seconds": 1.5,
+    "max_articles_per_run": 50
+  }
+]

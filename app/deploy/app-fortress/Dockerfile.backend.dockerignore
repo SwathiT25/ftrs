@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.template
+.venv
+**/__pycache__
+**/*.pyc
+*.xlsx
+*.json.gz
+*.zip
+data/faiss_index
+logs

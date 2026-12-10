@@ -1,0 +1,26 @@
+{
+ "engine": "duck_spatial",
+ "phase": "users",
+ "mix": "gis",
+ "wall_s": 60.0,
+ "data": {
+  "200": {
+   "n": 3001,
+   "mean": 75.6191190411931,
+   "p50": 19.203521020244807,
+   "p95": 315.9728649770841,
+   "p99": 857.1229940280318,
+   "min": 0.7800989551469684,
+   "max": 1560.8572260243818,
+   "users": 200,
+   "seconds": 59.9,
+   "throughput_rps": 50.1,
+   "offered_rps": 66.7,
+   "errors": 0,
+   "first_error": "",
+   "pool": null,
+   "pool_wait_p95_ms": null,
+   "slo_ok": true
+  }
+ }
+}

@@ -1,0 +1,115 @@
+[
+  {
+    "domain": "kachinnews.com",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "irrawaddy.com",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "mmbiztoday.com",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "rfa.org",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://www.rfa.org/burmese/rss2.xml"
+    ]
+  },
+  {
+    "domain": "bbc.com",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://feeds.bbci.co.uk/burmese/rss.xml"
+    ]
+  },
+  {
+    "domain": "burmese.dvb.no",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://burmese.dvb.no/feed"
+    ]
+  },
+  {
+    "domain": "burmese.voanews.com",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://burmese.voanews.com/api/epiqq"
+    ]
+  },
+  {
+    "domain": "newslivetv.com",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "nenow.in",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "nagalandpost.com",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "ukhrultimes.com",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "eastmojo.com",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "theshillongtimes.com",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "northeastlivetv.com",
+    "adapter": "wordpress"
+  },
+  {
+    "domain": "assamtribune.com",
+    "adapter": "feed",
+    "feed_urls": ["https://assamtribune.com/feed"]
+  },
+  {
+    "domain": "hornbilltv.com",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://www.hornbilltv.com/",
+      "article_link_selector": "h1.binduz-er-title a, h2.binduz-er-title a, h4.binduz-er-title a",
+      "max_pages": 1,
+      "native_search": true,
+      "sitemap_fallback": true
+    }
+  },
+  {
+    "domain": "thesangaiexpress.com",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://www.thesangaiexpress.com/",
+      "article_link_selector": "a[href*=\"/Encyc/\"]",
+      "max_pages": 1,
+      "native_search": true,
+      "sitemap_fallback": true
+    }
+  },
+  {
+    "domain": "ifa.gov.np",
+    "adapter": "bespoke",
+    "module": "backend.adapters.sites.ifa_gov_np",
+    "class": "IfaGovNpAdapter"
+  },
+  {
+    "domain": "elevenmyanmar.com",
+    "adapter": "declarative",
+    "_note": "Drupal (not WordPress -- an earlier wordpress registration was wrong and has been removed). No RSS/sitemap (/feed and /sitemap.xml both 404). Real content lives at clean Drupal taxonomy listing pages (/news, /politics, /business, ...); confirmed live: /news and /news?page=1 both return real article links fast. /news?page=0 was slow once (~28s, likely a cold Drupal view cache) but fast on retry -- not registering native_search/sitemap_fallback here since both returned junk (bare homepage) on a similarly-structured site (turdef.com) and caused a costly fallback to the generic pipeline.",
+    "spec": {
+      "listing_url_template": "https://elevenmyanmar.com/news?page={page}",
+      "page_start": 0,
+      "article_link_selector": "div.view-content a[href*=\"/news/\"]",
+      "max_pages": 6,
+      "listing_newest_first": false
+    }
+  }
+]

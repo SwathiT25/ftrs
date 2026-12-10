@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Separation demo run sheet</title>
+<style>
+:root{
+  --bg:#f7f7f5;--surface:#ffffff;--ink:#1d1f23;--ink2:#555b66;--ink3:#8a909b;--line:#e4e4e0;--chip:#f0f0ec;--code:#f3f3ef;
+  --done:#1f7a4d;--done-bg:#e3f3ea;--part:#a15c00;--part-bg:#fcefd9;--wait:#6a3fb5;--wait-bg:#eee7fa;
+  --block:#b42318;--block-bg:#fde7e4;--crawl:#2f6fdb;--app:#1f7a4d;--prod:#b42318;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 16px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121417;--surface:#1b1e23;--ink:#eceef1;--ink2:#b3b9c3;--ink3:#7d8591;--line:#2c3038;--chip:#242830;--code:#15181c;
+  --done:#4cc38a;--done-bg:#173326;--part:#f0a64a;--part-bg:#3a2a12;--wait:#b394f2;--wait-bg:#2a2240;
+  --block:#f2786b;--block-bg:#3d1c19;--crawl:#6fa0ff;--app:#4cc38a;--prod:#f2786b;--shadow:0 1px 2px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{
+  --bg:#121417;--surface:#1b1e23;--ink:#eceef1;--ink2:#b3b9c3;--ink3:#7d8591;--line:#2c3038;--chip:#242830;--code:#15181c;
+  --done:#4cc38a;--done-bg:#173326;--part:#f0a64a;--part-bg:#3a2a12;--wait:#b394f2;--wait-bg:#2a2240;
+  --block:#f2786b;--block-bg:#3d1c19;--crawl:#6fa0ff;--app:#4cc38a;--prod:#f2786b;--shadow:0 1px 2px rgba(0,0,0,.4)}
+*{box-sizing:border-box}
+body{margin:0;font:14.5px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1040px;margin:auto;padding:24px 32px 64px}
+@media(max-width:640px){.wrap{padding:16px 16px 48px}}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+h1{font-size:23px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.sub{color:var(--ink2);margin:0}
+button.theme{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px}
+nav.toc{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:3;border-bottom:1px solid var(--line)}
+nav.toc a{color:var(--ink2);text-decoration:none;font-size:13px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 11px}
+nav.toc a:hover{color:var(--ink);border-color:var(--ink3)}
+h2{font-size:17px;margin:30px 0 10px;font-weight:650;scroll-margin-top:56px}
+h3{font-size:14.5px;margin:0;font-weight:650}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:16px 18px;margin:0 0 12px}
+.callout{border-left:4px solid var(--prod);background:var(--surface);border-radius:8px;padding:12px 16px;margin:16px 0;box-shadow:var(--shadow)}
+.callout b{color:var(--prod)}
+.muted{color:var(--ink2)}.small{font-size:12.5px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink3);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+.tw{overflow-x:auto}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px}
+p code,li code,td code{background:var(--chip);border-radius:4px;padding:0 4px}
+.cmd{position:relative;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:10px 70px 10px 12px;margin:8px 0;overflow-x:auto;white-space:pre;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px}
+.cmd button{position:absolute;top:6px;right:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:6px;padding:2px 8px;font:inherit;font-size:11.5px;cursor:pointer}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px}
+.num{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:var(--chip);color:var(--ink)}
+.step.crawl .num{background:var(--crawl);color:#fff}.step.app .num{background:var(--app);color:#fff}
+.hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{font-size:11.5px;color:var(--ink2);background:var(--chip);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.see,.say{margin:6px 0 0;padding-left:18px}
+.see li,.say li{margin:2px 0}
+.lbl{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink3);font-weight:600;margin-top:8px}
+.check{list-style:none;padding:0;margin:0}
+.check li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line)}
+.check li:last-child{border-bottom:0}
+.check input{margin-top:4px;width:16px;height:16px;flex:none}
+.check label{flex:1}
+.check input:checked+label{color:var(--ink3);text-decoration:line-through}
+details{border-bottom:1px solid var(--line);padding:9px 0}
+details:last-child{border-bottom:0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 2px;color:var(--ink2)}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.s-done{color:var(--done);background:var(--done-bg)}.s-part{color:var(--part);background:var(--part-bg)}
+.s-wait{color:var(--wait);background:var(--wait-bg)}.s-block{color:var(--block);background:var(--block-bg)}
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+.zone{border-radius:12px;padding:14px 16px;border:1px solid var(--line);background:var(--surface)}
+.zone.c{border-top:4px solid var(--crawl)}.zone.a{border-top:4px solid var(--app)}
+.zone h3{margin-bottom:6px}
+.zone ul{margin:0;padding-left:18px}
+.bridge{text-align:center;color:var(--ink2);font-size:13px;margin:8px 0 0}
+.total{font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+  <div>
+    <h1>Demo run sheet · crawler / app separation</h1>
+    <p class="sub">Demo on <b>03/12/2026</b> · about 35 min · updated 03/12/2026 12:00 IST · <b>Part A</b> on the servers (v1.0, deployed by Swathy) · <b>Part B</b> on the laptop (v2, the next step) · production is never touched</p>
+  </div>
+  <button class="theme" id="themeBtn" aria-label="Toggle dark mode">◐ Theme</button>
+</div>
+
+<nav class="toc">
+  <a href="#picture">The picture</a><a href="#before">Before (10 min)</a><a href="#partA">Part A · servers (8 min)</a><a href="#during">Part B · laptop (28 min)</a>
+  <a href="#broken">If something breaks</a><a href="#asked">If asked</a><a href="#notdone">Not done, and why</a><a href="#after">Afterwards</a>
+</nav>
+
+<div class="callout"><b>Production is never touched.</b> Nothing in this demo reads or writes the production databases. One of the
+isolation proofs (step 3) shows that the crawler side <i>cannot</i> reach production even if it tried.</div>
+
+<h2 id="picture">The picture in one sentence</h2>
+<p>Two sides with a one-way bridge: the internet-facing side only collects; the air-gapped side does everything else with the data.</p>
+<div class="zones">
+  <div class="zone c"><h3 style="color:var(--crawl)">Crawler zone · internet-facing</h3><ul>
+    <li><b>Egress gateway</b>: the only way out. Every request is checked against an allow-list; every refusal is logged with a reason.</li>
+    <li><b>One container per crawler</b>: news (GDELT, SATP, trusted sites), ADS-B, social, imagery (SICD) and the browser sidecars (Botasaurus, CloakBrowser), all on one kit.</li>
+    <li><b>Landing DB</b>: crawl tables only; every row says which crawler run wrote it.</li>
+    <li>Holds only provider tokens and its own DB role.</li></ul></div>
+  <div class="zone a"><h3 style="color:var(--app)">App zone · air-gapped</h3><ul>
+    <li><b>App DB copy</b>: receives the crawl tables by replication; app tables live only here.</li>
+    <li><b>App-side workers</b>: sanitize + quarantine, import, OpenSearch indexing, social translation + embedding, ADS-B MIL rules (parity), imagery forwarder.</li>
+    <li><b>The existing app</b>: one backend image (<code>unified_api</code>) + frontend.</li>
+    <li>No internet at all. Holds app DB, OpenSearch, LLM, SMTP/SMS secrets.</li></ul></div>
+</div>
+<p class="bridge">⟵ <b>the app side connects out</b> and pulls new rows (Postgres logical replication) over a separate transfer network · nothing in the crawler zone can open a connection into the app zone ⟵</p>
+<p class="muted small">"One image for the backend, one for all crawlers" is close: the backend <i>is</i> one image already. The crawlers are one
+<b>stack</b> (one compose project, one kit, one gateway) but one image <b>per crawler</b>, because their dependencies conflict (news and social
+are ~6 GB each) and a broken scraper must not take the others down.</p>
+
+<h2 id="before">Before the demo (10 min before)</h2>
+<div class="card">
+<ul class="check" id="checklist">
+  <li><input type="checkbox" id="c1"><label for="c1"><b>Docker answers.</b> <code>docker ps</code> lists containers. If it answers
+    "500 Internal Server Error", see <a href="#broken">If something breaks</a> first.</label></li>
+  <li><input type="checkbox" id="c2"><label for="c2"><b>Start both zones</b> (idempotent; ends with the status screen):
+    <div class="cmd">cd D:/FORTRESS-BUILD/fortress-collectors
+bash deploy/demo/demo.sh up</div></label></li>
+  <li><input type="checkbox" id="c3"><label for="c3"><b>Start the containers <code>up</code> does not start</b>: the imagery relay, the app's imagery
+    service stand-in and the translator stand-in (the last two are test-only):
+    <div class="cmd">docker start fc-shadow-imagery-relay-1 fc-appside-imagery-owner fc-appside-translate-svc</div></label></li>
+  <li><input type="checkbox" id="c4"><label for="c4"><b>Monitoring</b> (once; it keeps running). Grafana on <a href="http://127.0.0.1:3001">127.0.0.1:3001</a>,
+    login in <code>fortress-deploy/monitoring/.env</code>:
+    <div class="cmd">cd D:/FORTRESS-BUILD/fortress-deploy/monitoring
+bash local/setup.sh && docker compose -f docker-compose.yml -f local.yml up -d</div></label></li>
+  <li><input type="checkbox" id="c5"><label for="c5"><b>Status is green</b>: <code>bash deploy/demo/demo.sh status</code>: landing and app counts say
+    <i>same</i>, every subscription says <i>running</i>.</label></li>
+  <li><input type="checkbox" id="c6"><label for="c6"><b>Open the tabs</b>: the status page
+    (<code>docs/build-status.html</code>, Architecture tab), Grafana, and this sheet.</label></li>
+</ul>
+<p class="muted small" style="margin:10px 0 0">The ticks stay in this browser only. <button class="theme" id="resetChecks" style="padding:2px 8px;font-size:12px">Clear ticks</button></p>
+</div>
+
+<h2 id="partA">Part A · on the servers: v1.0, two stacks <span class="chip total">about 8 min</span></h2>
+<div class="callout" style="border-left-color:var(--crawl)"><b style="color:var(--crawl)">What Swathy deployed:</b> the crawler stack on one host
+(gateway + crawler containers + a database we create, each crawler with its own limited login) and the real Fortress app
+on another host, sharing that database as <code>app_service</code>. Both come from <b style="color:inherit">one branch</b> (<code>dev-crawler</code> of the team repo: the app at the root + the crawler stack) and
+<b style="color:inherit">one compose file</b> at the root: <code>docker compose --profile crawler up -d</code> on one host, <code>--profile app</code> on the other.
+The app host has no internet: its backend reaches only the database and the model/search services through one relay
+(<code>check_app_isolation.sh</code> proves it). Production is not involved: switching the crawlers to it is the
+cutover, after the demo. Picture: <code>docs/arch-journey.html</code> → "Now · v1.0". If her servers are not up, skip to Part B.</div>
+<div class="card step crawl"><div class="num">A1</div><div><div class="hd"><h3>Two separate stacks</h3><span class="chip">2 min</span></div>
+ <ul class="say"><li>Show each host's containers (Portainer, or <code>docker ps</code> on each): crawler host = gateway + crawlers + database; app host = the app only.</li>
+ <li>Say: the crawlers can reach the internet only through the gateway; the app host reaches the crawler host only on port 5432.</li>
+ <li>On the app host run <code>bash collectors/deploy/server/check_app_isolation.sh</code>: PASS lines for "cannot reach the internet" and "database reachable" (the lead's question).</li></ul></div></div>
+<div class="card step app"><div class="num">A2</div><div><div class="hd"><h3>The real app, on its own</h3><span class="chip">3 min</span></div>
+ <ul class="say"><li>Open the app on the app host (port 8301), sign in with the new admin.</li>
+ <li>Open ADS-B: live flights, collected by the crawler stack on the other host.</li>
+ <li>The S2 home map is empty on purpose: its tables come from a separate pipeline, not a crawler.</li></ul></div></div>
+<div class="card step crawl"><div class="num">A3</div><div><div class="hd"><h3>The crawlers are live and traceable</h3><span class="chip">3 min</span></div>
+ <div class="cmd">docker exec fc-shadow-landing-pg-1 psql -U landing -d landing_flight -Atc "select count(*), max(_collected_at) from flight_tracking_adsb.tactical_flight_history"</div>
+ <ul class="say"><li>Run it twice: the count and the time grow (live collection through the gateway).</li>
+ <li>Every row says which crawler and which run wrote it (<code>_lane</code>, <code>_feed</code>, <code>_run_id</code>).</li>
+ <li>Grafana (if Swathy set it up): crawler health and gateway refusals with reasons.</li></ul></div></div>
+
+<h2 id="during">Part B · on the laptop: v2, the next step <span class="chip total">about 28 min</span></h2>
+<p class="muted small">The same crawlers, but the app side gets its own copy by a one-way pull and does all enrichment. Run every command from <code>D:/FORTRESS-BUILD/fortress-collectors</code>. Blue = crawler zone, green = app zone.</p>
+<div id="steps"></div>
+
+<h2 id="broken">If something breaks</h2>
+<div class="card">
+<details open><summary>Docker answers "500 Internal Server Error"</summary>
+  <p>Docker Desktop on the laptop has a 4 GB VM and wedges under load. Wait a minute and repeat. If it still fails: quit and restart
+  Docker Desktop, then run the <a href="#before">Before</a> list again from the top (<code>demo.sh up</code>, the three <code>docker start</code>s,
+  monitoring). The monitoring containers have fixed addresses (.40–.42) since 02/12, so start order no longer matters.</p></details>
+<details><summary>Status says "catching up" on a table</summary>
+  <p>The app side is a second behind a fresh crawl. Run <code>status</code> again; lag is under 1 s on the laptop.</p></details>
+<details><summary>A subscription says STOPPED</summary>
+  <p>Usually app-pg came up before landing-pg. <code>bash deploy/demo/demo.sh up</code> again; it re-checks health and the subscription
+  reconnects by itself.</p></details>
+<details><summary>An isolation line says FAIL</summary>
+  <p>Do not explain it away live. Say which proof failed, show the others, and note it; every proof passed 11/11 on 02/12 after the restart.
+  The most likely cause is a container that did not start (the line names it).</p></details>
+<details><summary>imagery or enrich prints "connection refused"</summary>
+  <p>The containers from the second checklist item are not running: <code>docker start fc-shadow-imagery-relay-1 fc-appside-imagery-owner fc-appside-translate-svc</code>.</p></details>
+<details><summary>A step is slow</summary>
+  <p>The worker image is large and the laptop is small. The commands time out by themselves; move on to the next step and come back.</p></details>
+</div>
+
+<h2 id="asked">If asked</h2>
+<div class="card" id="qa"></div>
+
+<h2 id="notdone">What is not done, and why</h2>
+<p class="muted">The status page counts <b>33 done, 4 partial, 4 waiting, 4 blocked, 0 not started</b>. Everything that can be built on our
+side is built and running in this demo. Each item below is missing something only a person or a server can supply. The big ones,
+grouped by what they hold up: <code>docs/blockers.html</code>. How a senior architect would shape the whole platform, and how far
+we are from it: <code>docs/target-design.html</code>.</p>
+<div class="card tw"><table id="nd"></table></div>
+
+<h2 id="after">Afterwards</h2>
+<div class="card">
+<p style="margin-top:0">Run <code>bash deploy/demo/demo.sh status</code> once more. Then leave it running, or stop the stack:</p>
+<div class="cmd">cd D:/FORTRESS-BUILD/fortress-collectors/deploy/compose
+docker compose -p fc-shadow -f docker-compose.yml -f shadow.yml -f landing.yml -f local-4g.yml stop
+docker compose -p fc-appside -f ../../../fortress-appside/deploy/appside.local.yml stop
+docker stop fc-shadow-imagery-relay-1 fc-appside-imagery-owner fc-appside-translate-svc</div>
+<p class="muted small" style="margin-bottom:0">The gateway and monitoring can stay up. After the demo, the production hand-over and cutover (lane by lane) start only on your explicit yes.</p>
+</div>
+</div>
+
+<script>
+var STEPS=[
+ {n:1,z:"",t:"The picture",min:2,cmd:"",
+  say:["Open the status page, Architecture tab: Before → v1.0 → v2.","Before: crawlers on app servers, as superusers, writing straight into production, internet everywhere.","v2: crawlers write only to landing; the air-gapped side pulls, cleans and does all the heavy work."],see:[]},
+ {n:2,z:"crawl",t:"Live state of both sides",min:3,cmd:"bash deploy/demo/demo.sh status",
+  say:["Left is what the crawlers wrote into landing, right is what arrived on the app side."],
+  see:["Same counts on both sides; every subscription <i>running</i>, lag under 1 s.","“newest crawl”: the ADS-B time moves between two runs, so crawling is live, through the gateway.","Quarantine and index counts on the app side."]},
+ {n:3,z:"crawl",t:"Isolation: who can reach what",min:3,cmd:"bash deploy/demo/demo.sh isolation",
+  say:["Eleven proofs, each PASS or FAIL."],
+  see:["App side has no internet; app workers cannot reach landing directly.","Crawlers cannot reach the app DB or <b>production</b>, and cannot bypass the gateway.","Allowed sites work; refusals carry a reason: <code>ERR_FC_NOTALLOWED</code>, <code>ERR_FC_BLOCKLIST</code>, <code>ERR_FC_PRIVATE</code>."]},
+ {n:4,z:"app",t:"A hostile page",min:3,cmd:"bash deploy/demo/demo.sh hostile",
+  say:["A crawler stores an article with a hidden script and “ignore all previous instructions” text."],
+  see:["It replicates to the app side raw.","The importer flags it (<code>prompt_injection</code>, <code>script_removed</code>) and quarantines it.","It never reaches the clean table the app and its LLM prompts read."]},
+ {n:5,z:"app",t:"The app side does the heavy work",min:3,cmd:"bash deploy/demo/demo.sh flow",
+  say:["Import → embeddings → search index, all on the app side, with the team's own indexer unchanged.","The crawler side no longer holds OpenSearch or embedding credentials.","On the laptop the embedder is a stand-in; on the server it is the real BGE-M3."],
+  see:["Clean rows = indexed documents (5,068 = 5,068 on 02/12); quarantined rows are never indexed."]},
+ {n:6,z:"app",t:"Imagery through the bridge",min:3,cmd:"bash deploy/demo/demo.sh imagery",
+  say:["The app side publishes “what to watch” INTO landing (same direction as the pull).","SICD, its code unchanged, reads it from a relay in the crawler zone, asks Overpass through the gateway, delivers to the relay.","The unit replicates and the app-side forwarder hands it to the app's imagery service."],
+  see:["Run it twice: the second run sends nothing (tracked by content hash)."]},
+ {n:7,z:"app",t:"Enrichment moved to the app side",min:4,cmd:"bash deploy/demo/demo.sh enrich",
+  say:["A Hindi post lands. On the app side the social team's own language detector + translator (the server's version) translate it.","Then the social pipeline's own embedding + FAISS scripts embed it (they existed only on the social server, in no repository).","The crawler side updates the same post: the translation is still there, because the bridge never carries those columns.","Then the ADS-B military rules (MIL-001/002/003), the team's own code, run on the app copy in parity mode: they send nothing."],
+  see:["Language <code>hi</code> and an English translation, unchanged after the update.","“N of M telegram posts have an embedding”.","MIL parity report per rule and hour."]},
+ {n:8,z:"",t:"Watching both sides",min:2,cmd:"bash deploy/demo/demo.sh monitor",
+  say:["Then Grafana (127.0.0.1:3001): lane health, how far the app side is behind (seconds), the alert rules, and every gateway refusal with its reason (Loki)."],
+  see:["Prometheus targets up; air-gap lag in seconds; alert rules: lane down, feed stale, a table stopped moving, bridge stopped or late."]},
+ {n:9,z:"crawl",t:"Nothing lost silently",min:2,cmd:"cd D:/FORTRESS-BUILD/fortress-deploy/egress/tools\nL=D:/FORTRESS-PROD-READY/docs/prod/_local/gdelt_compare\npython fetch_gap_report.py --results $L/jsonl $L/jsonl2 --original $L/live_only.txt \\\n  --deny ../allowlists/news-deny.txt --out D:/FORTRESS-PROD-READY/docs/prod/_local/fetch_gap_0212",
+  say:["Every URL we did not fetch has a reason and a next step (retry queue, allow-list review).","Against the URLs the original crawler fetched and we did not, <b>0</b> were refused by our allow-list rules."],
+  see:["<code>report.md</code> in the output folder: outcome table, top reasons, top hosts, retry commands."]},
+ {n:10,z:"",t:"Proof that nothing the teams built was lost",min:3,cmd:"bash deploy/demo/demo.sh verify\nFC_VAULT_VALUES=\"$(ls D:/FORTRESS-PROD-READY/docs/prod/_local/env-vault/*.env | tr '\\n' ' ')\" bash tools/verify_preserved.sh",
+  say:["Code: every crawler runs the team's frozen commit byte for byte, plus only our listed fixes (GDELT on pazil's tested version).","Data: every table and column reaches the app copy, row counts are identical, every crawler is writing, and landing has every crawl table of the production structure."],
+  see:["verify: 11 PASS, 0 FAIL.","verify_preserved: 6 of 6 lanes ✓ identical (takes ~3 min: run it before the demo and show the table)."]},
+];
+var QA=[
+ ["What exactly runs on the servers, and why not on production?","v1.0: the crawler stack and the real app as two separate stacks on two hosts, sharing one database we created from the production structure. Pointing the crawlers at production is the cutover: rehearsed 8/8 on a copy with rollback, done lane by lane after the demo with approval, so nothing in production changed before this demo."],
+ ["Is the crawler code still the teams' code?","Yes, byte for byte: a script re-imports each crawler from the team's frozen commit and compares (6/6 identical), plus only our listed fixes (proxy support, limited logins, start-up checks). GDELT is pazil's tested version."],
+ ["What changed in the teams' code?","Nothing in their repos. Fixes live on our fork branches and in our kit: proxy support, env-over-file, start-up checks (Q-X19–21). Team code that moved to the app side (indexer, translation, embedding, MIL rules) is vendored <b>unchanged</b>; only hard-coded production defaults are scrubbed, and each worker refuses to start unless its targets come from the environment and are on its allow-list."],
+ ["What is still needed for production?","A crawler-zone server with Postgres <code>wal_level=logical</code> (DBA), the social logins at cutover (pazil, G-66), the password rotation (DB owner, G-69), then the ownership hand-over and cutover, which we have rehearsed end to end on a copy (<code>deploy/rehearsal/</code>, 8/8 PASS)."],
+ ["Where are the secrets?","Encrypted at rest with SOPS + age, one key per side: the crawler server's key cannot open an app-side secret (<code>infra/secrets-sops</code>, verified). On the laptop they are plain files in gitignored folders."],
+ ["Is it tested on every change?","CI runs the tests, lint, two secret scans, Trivy and an SBOM on every push (<code>.github/workflows/ci.yml</code>). Kit 50 tests, app side 48, relay 10."],
+ ["What did you find on the way?","CloakBrowser fails every fetch on the live server: it needs a licence key since 0.7.x (G-74). Live social embedding has been failing since October (G-77). The live translation code has a hard-coded DB password default (G-76). Social inserts into a DB copy failed because a helper function was not exported (G-75, fixed). The embedding scripts existed only on the social server, in no repository. 77 gaps in all (14 P0, 48 P1, 15 P2)."],
+ ["Do the browser crawlers go through the gateway?","Yes. Botasaurus was built from the team's Dockerfile and its browser fetched pages through the gateway's news port (verified 02/12). CloakBrowser's sidecar is pinned and handed the gateway; its licence check already goes through it. The browser fetch itself waits for the owner's licence key."],
+ ["How fast is the bridge?","Under 1 s on the laptop; the target is p99 under 30 s for ADS-B and 5 min for the rest."],
+ ["Why 71 % of GDELT articles, not 100 %?","Events, mentions and GKG are identical to live, file by file. The article gap is the laptop: Docker Desktop's network on Windows drops connections at high concurrency (container 51 % vs host 75 % at 1,000 parallel). The fair verdict needs the Linux crawler host (G-71). Of the gap, 0 URLs were refused by our rules; 286 (4 %) hit the gateway while it was overloaded, which the DNS fix addresses (burst 15 % → 82 %, host 83 %)."],
+ ["Why not one big image for all crawlers?","Their dependencies conflict (news and social are ~6 GB each), and a broken scraper must not take the others down. One stack, one kit, one gateway, one image per crawler."],
+];
+var ND=[
+ ["part","News · GDELT articles","Built on pazil's tested version (02/12). Code done; events/mentions/GKG identical to live. The article rate needs a fair test on a Linux host (the laptop's Docker network is the limit).","DevOps: Linux crawler host (parked by you)"],
+ ["part","ADS-B ingestor + rules","Collection runs through the gateway into landing; the MIL rules run on the app side in parity. Moving alert <i>delivery</i> out of the ingestor needs a switch inside the team's 6,332-line ingestor; FR24 website scraping is a legal call.","ADS-B owner (switch + alert_outbox); owner shreya (FR24, G-70)"],
+ ["part","ADS-B MIL parity worker","Built and running; sends nothing. It becomes the real sender only after the switch above.","ADS-B owner"],
+ ["wait","CloakBrowser through the gateway","Sidecar built, pinned and proxied; its browser will not fetch without a licence key (free, but an account has to be claimed by the owner). The live server is broken the same way.","KeywordScout owner (G-74)"],
+ ["wait","Ownership hand-over on production (G-65)","Rehearsed 8/8 on a copy. Changes production table owners, so it needs your yes, after the demo (your rule: nothing changes in production).","You, after the demo"],
+ ["wait","Crawlers switch to the new roles","Rehearsed with rollback. Same reason as above, lane by lane.","You, after the demo"],
+ ["wait","Rotate the news/social DB passwords (G-69)","The passwords equal the account names and are superusers. Only the DB owner can rotate them.","DB owner (parked by you)"],
+ ["part","Social collection (18 platforms)","Mastodon (public) runs now: 437 posts through the gateway into landing and the app copy. The logged-in platforms need their sessions, copied only at cutover, because using them from a second place can log the accounts out.","pazil, at cutover (G-66)"],
+ ["block","Landing DB on a real crawler-zone server","Everything is scripted and runs on the laptop; there is no server yet.","DBA (parked by you)"],
+ ["block","NAS /landing share for large files","Imagery metadata already goes through landing; the files need storage.","DevOps"],
+ ["block","Pre-prod / staging (G-48)","The laptop stack is where every change is proven until servers exist.","DevOps"],
+ ["block","Linux crawler host","For the GDELT verdict and the shadow week.","DevOps (parked by you)"],
+];
+var BL={done:"✓ Done",part:"◐ Partial",wait:"⏸ Waiting",block:"✕ Blocked"};
+function el(id){return document.getElementById(id)}
+el("steps").innerHTML=STEPS.map(function(s){
+ return '<div class="card step '+s.z+'"><div class="num">'+s.n+'</div><div><div class="hd"><h3>'+s.t+'</h3><span class="chip">'+s.min+' min</span>'+
+  (s.z?'<span class="chip">'+(s.z==="crawl"?"crawler zone":"app zone")+'</span>':'')+'</div>'+
+  (s.cmd?'<div class="cmd"></div>':'')+
+  (s.say.length?'<div class="lbl">Say</div><ul class="say">'+s.say.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul>':'')+
+  (s.see.length?'<div class="lbl">They should see</div><ul class="see">'+s.see.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul>':'')+'</div></div>'}).join("");
+var cmdBoxes=el("steps").querySelectorAll(".cmd"),k=0;
+STEPS.forEach(function(s){if(s.cmd){cmdBoxes[k++].textContent=s.cmd}});
+el("qa").innerHTML=QA.map(function(q,i){return '<details'+(i?'':' open')+'><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join("");
+el("nd").innerHTML='<tr><th>State</th><th>Item</th><th>Why it is not done</th><th>Who unblocks it</th></tr>'+ND.map(function(r){return '<tr><td><span class="badge s-'+r[0]+'">'+BL[r[0]]+'</span></td><td><b>'+r[1]+'</b></td><td class="muted">'+r[2]+'</td><td>'+r[3]+'</td></tr>'}).join("");
+document.querySelectorAll(".cmd").forEach(function(b){var btn=document.createElement("button");btn.textContent="Copy";btn.type="button";
+ btn.onclick=function(){var t=b.firstChild.nodeType===3?b.firstChild.nodeValue:b.textContent.replace(/Copy$/,"");
+  function ok(){btn.textContent="Copied";setTimeout(function(){btn.textContent="Copy"},1200)}
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){fallback(t);ok()})}else{fallback(t);ok()}};b.appendChild(btn)});
+function fallback(t){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove()}
+var KEY="demo-runbook-checks";
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return {}}}
+function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+var st=load();
+document.querySelectorAll("#checklist input").forEach(function(c){c.checked=!!st[c.id];c.onchange=function(){st[c.id]=c.checked;save(st)}});
+el("resetChecks").onclick=function(){st={};save(st);document.querySelectorAll("#checklist input").forEach(function(c){c.checked=false})};
+el("themeBtn").onclick=function(){var d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;d.dataset.theme=dark?"light":"dark"};
+</script>
+</body>
+</html>

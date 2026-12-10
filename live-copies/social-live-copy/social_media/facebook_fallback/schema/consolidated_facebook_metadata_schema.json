@@ -1,0 +1,692 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Consolidated Facebook post metadata",
+  "type": "object",
+  "description": "Pasted list is primary. Equivalent uploaded fields merged; schema_version omitted. Parallel attachment arrays align by index with media_items. Nullable fields represent unavailable values.",
+  "properties": {
+    "id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Pasted record ID; distinct from post_id"
+    },
+    "url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "post_url"
+    },
+    "timestamp": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "published_at / posted_time"
+    },
+    "post_text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reactions_count": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "reactions": {
+      "type": "object",
+      "properties": {
+        "like": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "love": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "care": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "haha": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "wow": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "sad": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "angry": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "Reaction breakdown: like, love, care, haha, wow, sad, angry"
+    },
+    "comments_count": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "shares_count": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "post_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "author_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "author_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "author_profile_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "attachments_type": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "image",
+          "video",
+          "gif",
+          "sticker",
+          null
+        ]
+      },
+      "description": "media.items[].type; multiple attachments"
+    },
+    "attachments_url": {
+      "type": "array",
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "media.items[].url"
+    },
+    "attachments_captions": {
+      "type": "array",
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Captions from pasted list; not explicitly defined in uploaded schema"
+    },
+    "scraped_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "collected_at"
+    },
+    "ingested_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Pasted field; separate ingestion timestamp"
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "matched_keywords"
+    },
+    "is_verified": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "followers_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Pasted field; not in uploaded schema"
+    },
+    "following_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Pasted field; not in uploaded schema"
+    },
+    "followers_list": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Pasted field; not in uploaded schema"
+    },
+    "following_list": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Pasted field; not in uploaded schema"
+    },
+    "platform": {
+      "const": "Facebook"
+    },
+    "post_type": {
+      "enum": [
+        "reel",
+        "video",
+        "photo",
+        "link",
+        "share",
+        "status",
+        "post",
+        null
+      ]
+    },
+    "source_id": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "source_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "page_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "author_profile_picture_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hashtags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "mentions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "links_in_text": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "video_views_count": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "images_count": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "videos_count": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "media_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "thumbnail_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "alt_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "video_files": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "sd": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "hd": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "external_link": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "domain": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "shared_post": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "post_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "author_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "event": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "group": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "comments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "comment_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "parent_comment_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_reply": {
+            "type": "boolean"
+          },
+          "depth": {
+            "type": "integer"
+          },
+          "comment_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "published_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "published_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "author": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "profile_picture_url": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "is_verified": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "reactions_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "replies_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "media": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "enum": [
+                    "image",
+                    "video",
+                    "gif",
+                    "sticker",
+                    null
+                  ]
+                },
+                "url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "thumbnail_url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "alt_text": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "video_files": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "sd": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "hd": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "mentions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "matched_keyword_ids": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "category": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "extraction": {
+      "type": "object",
+      "properties": {
+        "detail_page_visited": {
+          "type": "boolean"
+        },
+        "logged_in": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "comments_status": {
+          "enum": [
+            "not_requested",
+            "none",
+            "complete",
+            "partial",
+            "unavailable"
+          ]
+        },
+        "comments_extracted_count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "counts_abbreviated": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "updated_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

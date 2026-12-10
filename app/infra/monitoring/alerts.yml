@@ -1,0 +1,51 @@
+groups:
+  - name: collectors
+    rules:
+      - alert: CollectorDown
+        expr: up{job="collectors"} == 0
+        for: 5m
+        labels: {severity: critical}
+        annotations: {summary: "Lane {{ $labels.lane }} control endpoint is down"}
+      - alert: FeedStale
+        # jobs: no success for 3 intervals (hourly feeds -> 3 h). Tune per feed after the T1 baseline.
+        expr: time() - fc_last_success_timestamp_seconds > 3 * 3600
+        for: 10m
+        labels: {severity: warning}
+        annotations: {summary: "{{ $labels.feed }} has not succeeded for {{ $value | humanizeDuration }}"}
+      - alert: FeedFailing
+        expr: increase(fc_runs_total{status=~"failed|timeout"}[2h]) >= 2
+        labels: {severity: warning}
+        annotations: {summary: "{{ $labels.feed }}: {{ $value }} failed runs in 2 h"}
+      - alert: ServiceCrashLoop
+        expr: increase(fc_service_restarts_total[1h]) > 5
+        labels: {severity: critical}
+        annotations: {summary: "{{ $labels.feed }} restarted {{ $value }} times in 1 h"}
+      - alert: FeedPaused
+        expr: fc_paused == 1
+        for: 6h
+        labels: {severity: info}
+        annotations: {summary: "{{ $labels.feed }} paused for over 6 h"}
+  - name: freshness
+    # writes = inserts + updates from pg_stat_user_tables (sql/writes.collector.yml). Windows = 3x the normal interval
+    # (doc 14 baseline): GDELT/SATP hourly -> 3 h, ADS-B every few seconds -> 15 min.
+    rules:
+      - alert: TableStale
+        expr: |
+          (increase(fortress_table_writes_total{table=~`raw\.gdelt_(events|mentions|gkg)|raw\.satp_.*|raw\.scraped_articles(_trusted)?`}[3h]) == 0)
+          or
+          (increase(fortress_table_writes_total{table=~`flight_tracking_adsb\.tactical_flight(s|_history)`}[15m]) == 0)
+        for: 10m
+        labels: {severity: warning}
+        annotations: {summary: "{{ $labels.target }} {{ $labels.table }}: no new or updated rows in its window"}
+  - name: air-gap
+    rules:
+      - alert: ReplicationStopped
+        expr: fortress_replication_worker_up == 0
+        for: 2m
+        labels: {severity: critical}
+        annotations: {summary: "App side is not pulling {{ $labels.subscription }} from the landing DB"}
+      - alert: ReplicationLagging
+        expr: fortress_replication_lag_seconds > 300
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "{{ $labels.subscription }} is {{ $value | humanizeDuration }} behind the landing DB"}

@@ -1,0 +1,94 @@
+# APP SERVER: the app-side workers as scheduled loops + the app's OpenSearch, next to app-pg (deploy/server/app.yml in
+# collectors). Each worker is the same command the demo runs (collectors deploy/demo/demo.sh), repeated every N seconds.
+#   export FC_SECRETS_DIR=<path to collectors/deploy/secrets-landing> LANDING_HOST_IP=<crawler server IP>
+#   docker compose -p fc-appside -f deploy/appside.server.yml up -d
+# STAND-INS (test only, marked below): embed (fake embedder), imagery-web (the app's imagery service), translate. On the
+# production app host point EMBEDDING_URL / OWNER_BASE_URL / TRANSLATE_SERVICE_URL at the real services instead.
+name: fc-appside
+networks:
+  secure:   {external: true, name: fc-shadow_secure}
+  transfer: {external: true, name: fc-shadow_transfer}
+volumes: {app-os: {}, appside-state: {}}
+x-loop: &loop
+  image: fortress/appside:dev
+  networks: [secure]
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+  mem_limit: 1g
+  entrypoint: ["sh", "-c"]
+services:
+  app-os:
+    image: opensearchproject/opensearch:2.19.1
+    networks: [secure]
+    mem_limit: 3g
+    restart: unless-stopped
+    environment: {discovery.type: single-node, OPENSEARCH_JAVA_OPTS: -Xms1g -Xmx1g, DISABLE_INSTALL_DEMO_CONFIG: "false"}
+    env_file: ["${FC_SECRETS_DIR:?set FC_SECRETS_DIR}/app-os.env"]
+    volumes: [app-os:/usr/share/opensearch/data]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -ks -o /dev/null -w '%{http_code}' -u admin:$$OPENSEARCH_INITIAL_ADMIN_PASSWORD https://localhost:9200/_cluster/health | grep -q 200"]
+      interval: 10s
+      retries: 30
+  embed:        # STAND-IN: fake embedder (production: the BGE-M3 server)
+    image: python:3.12-slim
+    networks: [secure]
+    restart: unless-stopped
+    command: ["python", "/fake_embed.py"]
+    volumes: [./fake_embed.py:/fake_embed.py:ro]
+  imagery-web:  # STAND-IN: the app's imagery service
+    image: python:3.12-slim
+    networks: [secure]
+    restart: unless-stopped
+    env_file: ["${FC_SECRETS_DIR}/imagery-owner.env"]
+    command: ["python", "/o.py"]
+    volumes: [./fake_imagery_owner.py:/o.py:ro]
+  translate:    # STAND-IN: the translation service
+    image: python:3.12-slim
+    networks: [secure]
+    restart: unless-stopped
+    command: ["python", "/t.py"]
+    volumes: [./fake_translate.py:/t.py:ro]
+
+  importer:     # landing rows -> sanitize -> clean / quarantine
+    <<: *loop
+    env_file: ["${FC_SECRETS_DIR}/appside.env"]
+    command: ["while true; do python -m importer.news --once; sleep 120; done"]
+  indexer:      # the team's GDELT indexer on clean rows -> app OpenSearch
+    <<: *loop
+    env_file: ["${FC_SECRETS_DIR}/indexer.env"]
+    environment: {APPSIDE_ALLOWED_HOSTS: "app-pg,app-os,embed", PGHOST: app-pg, PGPORT: "5432", PGDATABASE: app_news, PGUSER: appside_indexer,
+                  OPENSEARCH_URL: "https://app-os:9200", OPENSEARCH_INDEX: full-articles, EMBEDDING_URL: "http://embed:8080/v1/embeddings"}
+    volumes: [appside-state:/state]
+    command: ["while true; do python -m indexer.gdelt --source-table scraped_articles --limit 1000000000 --checkpoint-file /state/gdelt-scraped_articles.json --resume; sleep 600; done"]
+    depends_on: {app-os: {condition: service_healthy}}
+  indexer-social-satp:
+    <<: *loop
+    env_file: ["${FC_SECRETS_DIR}/indexer-social-satp.env"]
+    environment: {APPSIDE_ALLOWED_HOSTS: "app-pg,app-os,embed", SOCIAL_PGHOST: app-pg, SOCIAL_PGPORT: "5432", SOCIAL_PGDATABASE: app_social,
+                  SOCIAL_PGUSER: appside_indexer, OPENSEARCH_URL: "https://app-os:9200", EMBEDDING_URL: "http://embed:8080/v1/embeddings"}
+    volumes: [appside-state:/state]
+    command: ["while true; do python -m indexer.social_satp; sleep 900; done"]
+    depends_on: {app-os: {condition: service_healthy}}
+  social-translate:
+    <<: *loop
+    env_file: ["${FC_SECRETS_DIR}/appside-translate.env"]
+    command: ["while true; do python -m enrich.social_translate; sleep 600; done"]
+  social-embed:
+    <<: *loop
+    env_file: ["${FC_SECRETS_DIR}/appside-embed.env"]
+    environment: {APPSIDE_STATE: /state/social}
+    volumes: [appside-state:/state]
+    command: ["while true; do python -m enrich.social_embed; sleep 900; done"]
+  adsb-mil-parity:
+    <<: *loop
+    env_file: ["${FC_SECRETS_DIR}/appside-adsb.env"]
+    command: ["while true; do python -m enrich.adsb_mil_parity --once; sleep 300; done"]
+  imagery-forward:   # also writes control rows INTO landing (transfer network)
+    <<: *loop
+    networks: [secure, transfer]
+    extra_hosts: ["landing-pg:${LANDING_HOST_IP:?set LANDING_HOST_IP}"]
+    env_file: ["${FC_SECRETS_DIR}/appside-imagery.env"]
+    command: ["while true; do python -m importer.imagery_forward --once; sleep 300; done"]

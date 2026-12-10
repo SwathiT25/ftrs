@@ -1,0 +1,20 @@
+# systemd USER unit. Install:  mkdir -p ~/.config/systemd/user && cp serving/model-server.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now model-server
+#   loginctl enable-linger $USER      # keeps it running after logout / starts it at boot (may need sudo)
+[Unit]
+Description=News pipeline GPU model server
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/sherya/Sharan/Topic_Modelling_Event_Grouping
+ExecStart=/home/sherya/Sharan/Topic_Modelling_Event_Grouping/serving/run_server.sh
+Environment=MODEL_SERVER_PRELOAD=seg,embed,frames,dyn,rerank
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=300
+StandardOutput=append:/home/sherya/Sharan/Topic_Modelling_Event_Grouping/logs/model_server.log
+StandardError=append:/home/sherya/Sharan/Topic_Modelling_Event_Grouping/logs/model_server.log
+
+[Install]
+WantedBy=default.target

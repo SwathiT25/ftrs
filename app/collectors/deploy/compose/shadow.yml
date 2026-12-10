@@ -1,0 +1,39 @@
+# Thursday's shadow run: every lane collects for real through the gateway, but writes into a scratch Postgres
+# on the crawler host while the old jobs keep writing production. Compare counts per feed for the same hours.
+# usage: python tools/make_shadow_secrets.py deploy/secrets deploy/secrets-shadow
+#        FC_SECRETS_PATH=../secrets-shadow WRITE_MODE=shadow docker compose -f docker-compose.yml -f shadow.yml up -d
+# The kit refuses any shadow feed whose DB/OpenSearch/mail target is not shadow-pg/shadow-os/shadow-mail.
+services:
+  shadow-pg:
+    image: pgvector/pgvector:pg18   # prod is ShaktiDB 18 with pgvector/pg_trgm/pgcrypto
+    environment: {POSTGRES_USER: shadow, POSTGRES_HOST_AUTH_METHOD: trust, POSTGRES_DB: shadow_news}
+    command: ["postgres", "-c", "shared_buffers=1GB", "-c", "fsync=off"]   # scratch data, speed over durability
+    tmpfs: ["/var/run/postgresql"]
+    volumes: [shadow-pg:/var/lib/postgresql, ./shadow-init.sh:/docker-entrypoint-initdb.d/00-init.sh:ro, ./lane_roles.sql:/docker-entrypoint-initdb.d/lane_roles.sql.inc:ro, ./social_tables.regex:/docker-entrypoint-initdb.d/social_tables.regex.inc:ro, ./social_exclude.regex:/docker-entrypoint-initdb.d/social_exclude.regex.inc:ro, ../shadow-schema:/shadow-schema:ro]
+    networks: {crawler: {ipv4_address: 172.30.0.20}}   # fixed: .2/.3 belong to the gateway
+  shadow-os:      # scratch OpenSearch for the GDELT feed's indexing step (security off: scratch, crawler network only)
+    image: opensearchproject/opensearch:2.19.1
+    environment: {discovery.type: single-node, DISABLE_SECURITY_PLUGIN: "true", DISABLE_INSTALL_DEMO_CONFIG: "true",
+                  OPENSEARCH_JAVA_OPTS: "-Xms1g -Xmx1g"}
+    mem_limit: 3g
+    volumes: [shadow-os:/usr/share/opensearch/data]
+    networks: {crawler: {ipv4_address: 172.30.0.21}}
+  social: {environment: {WRITE_MODE: shadow, FC_NO_PROXY: "shadow-pg,shadow-os,shadow-mail"}}
+  news:
+    environment: {WRITE_MODE: shadow, FC_NO_PROXY: "shadow-pg,shadow-os,shadow-mail"}
+    secrets: [gdelt.shadow.env]   # the GDELT scripts source their env file; in shadow it is this copy (kit refuses leaks)
+  adsb:   {environment: {WRITE_MODE: shadow, FC_NO_PROXY: "shadow-pg,shadow-os,shadow-mail"}}
+  imagery: {profiles: [live-only]}   # not shadowed: it delivers to the app (would duplicate) and has its own ledger
+  shadow-mail:    # Mailpit: catches every alert mail of the shadow run (UI :8025) so alert counts can be compared
+    image: axllent/mailpit:v1.21
+    environment: {MP_SMTP_AUTH_ACCEPT_ANY: "1", MP_SMTP_AUTH_ALLOW_INSECURE: "1"}
+    # UI: docker exec (published ports do not work on the internal shadow network)
+    networks: {crawler: {ipv4_address: 172.30.0.22}}
+volumes: {shadow-pg: {}, shadow-os: {}}
+networks:
+  # Shadow: no direct route anywhere. Lanes reach only the shadow sinks and the egress gateway (which has its own
+  # outside network), so even a hardcoded production address cannot be reached. (The v1.0 live deploy cannot be
+  # internal yet: exceptions E1/E2/E4 write the DBs directly; nftables fences it there.)
+  crawler: {internal: true}
+secrets:
+  gdelt.shadow.env: {file: "${FC_SECRETS_PATH:-../secrets}/gdelt.shadow.env"}   # gdelt.env with PG*/OPENSEARCH_* -> shadow-pg/shadow-os, LOG_ARCHIVE_ENABLED=0

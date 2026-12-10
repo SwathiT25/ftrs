@@ -1,0 +1,100 @@
+{
+  "platform": "reddit",
+  "_description": "Source: reddit/reddit_data.py (EnsembleData keyword search; top posts of the last 24h per run). main.py's _reddit_worker() runs it in-process and it appends NEW posts to a single accumulated file, output/reddit/reddit_posts.json, which ingest.py reads (PLATFORM_FILENAMES['reddit']). The old per-keyword output/reddit/_yars_raw/*.json files are no longer read. Record shape (flat): id ('t3_<id>'), platform ('reddit_ensembledata'), title, body (selftext, PLAIN TEXT, max 5000 chars, empty for link/image posts), url (the post's external/media link when it has one, e.g. i.redd.it or a news site; the reddit.com permalink otherwise), author ('/u/<name>'), source ('reddit_search_ensembledata'), keyword, published (ISO-8601 UTC, always present), collected_at (ISO-8601 UTC). Records written by the older RSS-based scraper in the same file use a nested shape ({author:{username}, content:{title,text,post_url}, platform_metadata:{published}}); ingest.py's _flatten_reddit_record() converts those to the flat shape on load, so the field_map below applies to both. Destination table reddit_posts is keyed by UNIQUE (url, keyword); ingest uses ON CONFLICT DO NOTHING. NOTE: reddit_data.py's own dedupe table is NOT reddit_posts but reddit_ensembledata_seen (REDDIT_TABLE, set by main.py), because reddit_posts has a different schema (bigint id, scraped_at, posted_at).",
+  "field_map": {
+    "post_id": {
+      "source": "id",
+      "type": "string",
+      "_note": "Reddit fullname 't3_<id>' from reddit_data.py. Falls back to the /comments/<id>/ segment of url, or a hash of (url, title, published), for records without an id."
+    },
+    "title": {
+      "source": "title",
+      "type": "string"
+    },
+    "text": {
+      "source": "body",
+      "type": "string",
+      "default": "",
+      "_note": "selftext as plain text (the HTML-strip/RSS-footer cleanup in ingest.py is a harmless no-op for it; it only matters for old RSS-era records). Empty for link/image posts."
+    },
+    "post_url": {
+      "source": "url",
+      "type": "string",
+      "_note": "'url' as written by reddit_data.py: external/media link for link posts, reddit.com permalink for self posts."
+    },
+    "author_name": {
+      "source": "author",
+      "type": "string",
+      "default": null,
+      "_note": "Leading '/u/' stripped (reddit_data.py always writes '/u/<name>'). Empty string -> null."
+    },
+    "keyword": {
+      "source": "keyword",
+      "type": "string",
+      "default": null,
+      "_note": "The search keyword that surfaced the post (always set by reddit_data.py)."
+    },
+    "created_at_utc": {
+      "source": "published",
+      "type": "datetime",
+      "format": "mixed_iso8601_rfc2822",
+      "_note": "Post creation time, ISO-8601 UTC (from Reddit created_utc). Always present for ensembledata records; old RSS-era subreddit-listing records could have an empty value -> null."
+    },
+    "scraped_at": {
+      "source": "collected_at",
+      "type": "datetime",
+      "format": "iso8601",
+      "_note": "ISO-8601 UTC time reddit_data.py collected the post."
+    },
+    "platform_channel": {
+      "source": "url",
+      "type": "string",
+      "default": null,
+      "_note": "Subreddit name from /r/<name>/ in url; null when url is an external link (i.redd.it, news sites) — the permalink is not stored by reddit_data.py."
+    },
+    "content_type": {
+      "source": "__derived",
+      "type": "string",
+      "default": "post",
+      "_note": "'post' for reddit.com/.../comments/ URLs, 'subreddit' for bare /r/<name>/ URLs (old RSS-era only), 'external_link' for every other domain (link/image/video posts)."
+    },
+    "media_url": {
+      "source": "body",
+      "type": "string",
+      "default": null,
+      "_note": "First <img src=...> in body — only possible for old RSS-era HTML bodies; null for ensembledata plain-text bodies."
+    },
+    "external_links": {
+      "source": "__derived",
+      "type": "list",
+      "default": null,
+      "_note": "[url] when content_type == 'external_link' (i.e. the record is a non-reddit news mention), otherwise null."
+    },
+    "hashtags": {
+      "source": "__derived",
+      "type": "list",
+      "default": [],
+      "_note": "#hashtag scan over the cleaned text field (reddit RSS rarely contains hashtags, kept for schema consistency)."
+    },
+    "platform_metadata.raw_fullname_id": {
+      "source": "id",
+      "type": "string"
+    },
+    "platform_metadata.rss_platform_tag": {
+      "source": "platform",
+      "type": "string"
+    },
+    "platform_metadata.source_feed": {
+      "source": "source",
+      "type": "string"
+    },
+    "platform_metadata.is_reddit_domain": {
+      "source": "__derived",
+      "type": "bool"
+    },
+    "platform_metadata.has_body": {
+      "source": "__derived",
+      "type": "bool"
+    }
+  }
+}

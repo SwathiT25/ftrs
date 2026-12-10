@@ -1,0 +1,12 @@
+[
+  {
+    "domain": "burmese.shannews.org",
+    "adapter": "feed",
+    "feed_url": "https://burmese.shannews.org/feed",
+    "content_strategy": "trafilatura",
+    "note": "WordPress site Burmese edition. Live RSS feed confirmed. Standard FeedAdapter applies.",
+    "language": "my",
+    "request_delay_seconds": 1.5,
+    "max_articles_per_run": 50
+  }
+]

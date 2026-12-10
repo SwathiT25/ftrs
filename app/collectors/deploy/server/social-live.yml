@@ -1,0 +1,23 @@
+# Social lane = the LIVE social pipeline (main12.py, all 24 workers) run from a COPY of the live server folder
+# (code + configs + mappings + session state, made with rsync; outputs/logs/media/FAISS/translation/ner/app left out).
+# The crawler still sits behind the egress gateway and writes OUR landing DB: the lane env + env_alias override every DB
+# name, and every DB setting in the copy's .env files is repointed to landing (see V1_TWO_STACKS.md, "social from the
+# live copy"). Replaces social-public.yml (Mastodon only) in the root compose.yaml include list.
+# Image: collectors/deploy/server/social-live/Dockerfile = the git image + the live tree's requirements + a
+# sitecustomize that routes Telegram (MTProto) through the gateway SOCKS port.
+# Settings (root .env): SOCIAL_LIVE_COPY=<absolute path to the copy>, SOCIAL_LIVE_UID/GID = owner of the copy.
+services:
+  social:
+    profiles: [crawler]
+    image: fortress/collector-social-live:dev
+    # Same entrypoint as the image, plus: remove Chromium "profile in use" locks left by the previous container
+    # (the profiles live in the bind-mounted copy, so a recreate leaves Singleton* files that make Chrome refuse to start).
+    entrypoint: ["tini", "--", "sh", "-c", "find /app/social_media -name 'Singleton*' -path '*rofile*' -delete 2>/dev/null; Xvfb :99 -screen 0 1920x1080x24 -nolisten tcp & exec python -m fortress_collect run \"$@\"", "--"]
+    command: ["/etc/fortress/feeds.live.yaml"]
+    user: "${SOCIAL_LIVE_UID:-1001}:${SOCIAL_LIVE_GID:-1001}"
+    environment: {HOME: /tmp, ALLOW_CONTAINER_RUN: "1"}
+    volumes:
+      - ${SOCIAL_LIVE_COPY:?set SOCIAL_LIVE_COPY}/social_media:/app/social_media
+      - ../server/social-live.feeds.yaml:/etc/fortress/feeds.live.yaml:ro
+    mem_limit: 24g
+    shm_size: 2gb

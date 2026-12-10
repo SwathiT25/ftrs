@@ -1,0 +1,31 @@
+{
+  "rooms": [
+    {
+      "room_id": 1,
+      "enabled": true,
+      "room_name": "KashmirFight",
+      "room_alias": "#KashmirFight:matrix.org",
+      "matrix_room_id": "!XHpkhIqkeZsSYhLRvY:matrix.org"
+    },
+    {
+      "room_id": 2,
+      "enabled": true,
+      "room_name": "Language Exchange",
+      "room_alias": "#rfe-languages:matrix.org",
+      "matrix_room_id": "!LOkTdxSMDWCPBoUgZM:matrix.org"
+    },
+    {
+      "room_id": 3,
+      "enabled": false,
+      "room_name": "matrix news",
+      "matrix_room_id": "!L58ME6ufiP49v97UIOBIpvWKEgj4912JmECPuDzlvCI:matrix.org"
+    },
+    {
+      "room_id": 4,
+      "enabled": false,
+      "room_name": "Matrix HQ",
+      "matrix_room_id": "!L58ME6ufiP49v97UIOBIpvWKEgj4912JmECPuDzlvCI",
+      "room_alias": "#matrix:matrix.org"
+    }
+  ]
+}

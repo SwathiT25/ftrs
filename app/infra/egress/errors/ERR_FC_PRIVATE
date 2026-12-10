@@ -1,0 +1,4 @@
+<html><head><title>Fortress egress: request refused</title></head><body>
+<p>FORTRESS_EGRESS_DENIED reason=private class=policy</p>
+<p>internal or link-local address. Requested: %U. Gateway: %h, %T.</p>
+</body></html>

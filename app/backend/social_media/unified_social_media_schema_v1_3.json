@@ -1,0 +1,1600 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "unified_social_media_schema_v1.5",
+  "title": "Unified Social Media Post Schema v1.5",
+  "description": "Single unified record format for social media content collected from 9 platforms: Instagram, Facebook, YouTube, Reddit, LinkedIn, Telegram, Snapchat, Pinterest, Twitter/X. v1.3 corrects the source_mapping for Facebook, Instagram, LinkedIn, and Reddit after their scraper outputs were found to have drifted from the field shapes assumed in v1.2 (verified against a fresh 4-platform sample on 2026-06-20). YouTube and Pinterest mappings are re-verified in v1.4 against fresh scraper output (2026-06-25). Telegram is re-verified in v1.5 against a fresh 21-message sample (2026-07-16); Snapchat, Twitter, and WhatsApp mappings remain unchanged and not re-verified since v1.2.",
+  "version": "1.5",
+  "changelog": {
+    "1.3": "Re-mapped facebook, instagram, linkedin, reddit source_mapping fields against real scraper output (output.zip, 2026-06-20). facebook: scraper now emits a flat record with no native post ID (post_id derived from post_url), no reactions breakdown, no attachments array -- fields are post_url, author_name, author_url, page_name, page_url, is_verified, keyword_used, text, posted_time, collected_time, likes, comments, shares, image_url. instagram: scraper now emits a nested record (id, author{}, content{}, media{images[]/videos[]/audios[]/documents[]}, engagement{}, metadata{}, platform_metadata{}) instead of the previously-documented flat shape. reddit: scraper now emits a nested record (id [content-hash, NOT the Reddit post id], author{}, content{}, engagement{}, platform_metadata{}); the true Reddit post id and subreddit name must be parsed out of content.post_url; only RSS-sourced post-level records were observed (no comment-level dataType). linkedin: confirmed mapping is largely accurate; added 'article' to content_type enum (LinkedIn Pulse articles, identified by /pulse/ in the url, where activity_urn and author_or_page are null), and documented the post_id fallback to a url-derived id when activity_urn is null.",
+    "1.4": "Re-mapped youtube and pinterest source_mapping fields against real scraper output (output.zip, 2026-06-25). youtube: scraper emits only comment-level records (every row is a comment with video metadata embedded in the same flat record — no separate pure video-level records observed in either JSONL file). Key field corrections: comments_count maps to video_comment_count_est (not video_comment_count); like_count is the comment-level like count; video_like_count is the video-level count (moved to platform_metadata); scraped_at maps to extraction_time; created_at_utc for comments maps to published_date_est (a UTC ISO-8601 timestamp); video published date maps to video_published_at (timezone-aware ISO-8601, typically PDT offset). New youtube fields captured in platform_metadata: reply_count, reply_token (optional), published_time_text, is_edited, is_creator. pinterest: creator_name and creator_username are both present but always empty string in current scraper output; comment_count field name confirmed (maps directly to comments_count unified field); published_date is null in current sample (scraper does not reliably capture pin publish date); external_link is empty string (not null) when absent; new error field (e.g. 'success_with_login_overlay') added to platform_metadata.",
+    "1.5": "Re-verified telegram source_mapping against a fresh 21-message sample from the 'disclosetv' channel (2026-07-16). Confirms most existing field mappings (post_id←message_id, post_url←telegram_post_url, text, language, forwards→shares_count, views→views_count, created_at_utc, created_at_ist, display_time, scraped_at, channel→author_id/author_name/platform_channel, urls→external_links, aggression_detected). Corrections/additions: (1) content_language_confidence is a NEW field present on every record and previously undocumented — added to platform_metadata as a 0.0–1.0 confidence score for the detected `language` value. (2) media.image_post_url / media.video_post_url do NOT contain direct CDN/asset URLs as their names imply — in every sampled record the populated one is identical to telegram_post_url (the post's own permalink), so media_url and the media{} object should be treated as an 'image/video attached, view at this link' signal rather than a hotlinkable asset URL; flagged with a CAUTION note on both fields. (3) message_id in raw output is an integer (e.g. 21489), confirming the existing 'cast to string' instruction for post_id is required, not optional. (4) aggression_score, violence_score, and credibility_score are always null in the current sample — including on the 4/21 records where aggression_detected is true — indicating those scorers are not yet wired into this scraper; documented as a known gap rather than a mapping error. (5) entities is always [] in the current sample. (6) No likes/comments_count field exists for telegram channel posts (Telegram does not expose a public reaction count on channel messages) and no author_url/author_profile_picture/is_author_verified fields are captured — these were already correctly null in v1.4 and are now annotated with the reason. content_type remains hardcoded to 'message' (no per-record type field exists in scraper output)."
+  },
+  "platforms": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "reddit",
+    "linkedin",
+    "telegram",
+    "snapchat",
+    "pinterest",
+    "twitter",
+    "whatsapp"
+  ],
+  "type": "object",
+  "required": [
+    "platform",
+    "post_id",
+    "post_url",
+    "content_type",
+    "text",
+    "created_at_utc",
+    "scraped_at"
+  ],
+  "properties": {
+    "_identity": {
+      "type": "string",
+      "const": "── IDENTITY FIELDS ──"
+    },
+    "platform": {
+      "type": "string",
+      "enum": [
+        "instagram",
+        "facebook",
+        "youtube",
+        "reddit",
+        "linkedin",
+        "telegram",
+        "snapchat",
+        "pinterest",
+        "twitter",
+        "whatsapp"
+      ],
+      "description": "Platform identifier",
+      "source_mapping": {
+        "instagram": "platform",
+        "facebook": "platform",
+        "youtube": "source",
+        "reddit": "hardcoded: reddit",
+        "linkedin": "platform",
+        "telegram": "platform",
+        "snapchat": "platform",
+        "pinterest": "platform",
+        "twitter": "hardcoded: twitter"
+      }
+    },
+    "post_id": {
+      "type": "string",
+      "description": "Unique identifier for the post/message on its origin platform",
+      "source_mapping": {
+        "instagram": "id (top-level content-hash, NOT IG's native id) — prefer deriving from content.post_url shortcode for cross-run stability if reproducibility matters",
+        "facebook": "no native post id in scraper output — derive from post_url: capture the pfbid/story_fbid token after '/posts/', or the numeric id after '/reel/', or the 'id' query param for permalink.php, or the numeric id after '/groups/{gid}/permalink/'",
+        "youtube": "comment_id (comments) / video_id (videos)",
+        "reddit": "id field is an MD5 content-hash, NOT Reddit's native post id — derive the real id from content.post_url (the alphanumeric segment after /comments/, e.g. '1u72xq0')",
+        "linkedin": "activity_urn; when null (seen on content_type='article' / LinkedIn Pulse posts, ~48% of sample), derive an id from the trailing URL slug in url instead",
+        "telegram": "message_id (cast to string)",
+        "snapchat": "id",
+        "pinterest": "pin_id",
+        "twitter": "id"
+      }
+    },
+    "post_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "description": "Canonical URL of the post / pin / message",
+      "source_mapping": {
+        "instagram": "content.post_url",
+        "facebook": "post_url",
+        "youtube": "video_url",
+        "reddit": "content.post_url",
+        "linkedin": "url",
+        "telegram": "telegram_post_url",
+        "snapchat": "spotlight_url",
+        "pinterest": "pin_url",
+        "twitter": "_meta.post_url with '/analytics' suffix stripped → https://x.com/{author.username}/status/{id}"
+      }
+    },
+    "content_type": {
+      "type": "string",
+      "enum": [
+        "post",
+        "comment",
+        "reply",
+        "reel",
+        "video",
+        "pin",
+        "message",
+        "story",
+        "spotlight",
+        "article"
+      ],
+      "description": "Type of content record — derived per platform",
+      "source_mapping": {
+        "instagram": "post (always, in current sample — no reel/story records observed; if needed, re-derive from content.post_url pattern: /reel/ → reel)",
+        "facebook": "derived from post_url pattern: '/reel/' → reel, otherwise → post (no attachments array is present to type-check against in current scraper output)",
+        "youtube": "comment (is_reply=false) / reply (is_reply=true) — NOTE: both JSONL files in current scraper output contain only comment-level records with video metadata embedded; no standalone video-level records observed. content_type is therefore always 'comment' or 'reply'.",
+        "reddit": "post (always, in current sample — RSS source only; no comment-level records observed)",
+        "linkedin": "content_type field (values seen: 'post', 'article' — 'article' = LinkedIn Pulse content, also identifiable by '/pulse/' in url)",
+        "telegram": "hardcoded: message",
+        "snapchat": "spotlight",
+        "pinterest": "pin",
+        "twitter": "derived: post (tweet or retweet) / reply (if referenced_tweets contains type=replied_to)"
+      }
+    },
+    "_author": {
+      "type": "string",
+      "const": "── AUTHOR / CREATOR FIELDS ──"
+    },
+    "author_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Platform-native user / channel / page identifier",
+      "source_mapping": {
+        "instagram": "author.id (currently always empty string in scraper output — fall back to author.username)",
+        "facebook": "no native id field — null (only author_name is captured)",
+        "youtube": "author_channel_id",
+        "reddit": "author.username (empty string in current sample — RSS source does not expose a user id)",
+        "linkedin": "null (not available)",
+        "telegram": "channel",
+        "snapchat": "derived from creator URL",
+        "pinterest": "creator_username (always empty string in current scraper output — login overlay prevents creator data retrieval)",
+        "twitter": "author.id (same as top-level author_id field)"
+      }
+    },
+    "author_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Display name of the author / page / channel",
+      "source_mapping": {
+        "instagram": "author.username",
+        "facebook": "author_name",
+        "youtube": "author_display_name (comments) / channel_name (videos)",
+        "reddit": "author.username (empty string in current sample — RSS source does not expose a display name; consider parsing /u/{username} out of content.text as a fallback)",
+        "linkedin": "author_or_page (null for content_type='article')",
+        "telegram": "channel",
+        "snapchat": "derived from creator URL",
+        "pinterest": "creator_name (always empty string in current scraper output — login overlay prevents creator data retrieval)",
+        "twitter": "author.name"
+      }
+    },
+    "author_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "description": "Profile / channel URL of the author",
+      "source_mapping": {
+        "instagram": "author.profile_url",
+        "facebook": "author_url (currently always empty string in scraper output)",
+        "youtube": "derived from author_channel_id",
+        "reddit": "null (not captured)",
+        "linkedin": "null",
+        "telegram": "null (not captured in current scraper output)",
+        "snapchat": "creator",
+        "pinterest": "null",
+        "twitter": "derived: https://x.com/{author.username}"
+      }
+    },
+    "author_profile_picture": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "description": "Profile picture URL of the author",
+      "source_mapping": {
+        "instagram": "null (not captured)",
+        "facebook": "null (not captured)",
+        "youtube": "null",
+        "reddit": "null",
+        "linkedin": "null",
+        "telegram": "null",
+        "snapchat": "null",
+        "pinterest": "null",
+        "twitter": "author.profile_image_url"
+      }
+    },
+    "is_author_verified": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "NEW in v1.3: whether the author/page has a platform verification badge. Added because facebook, instagram, and reddit scrapers all now emit an is_verified flag that had no home in v1.2 — instagram and facebook always populate true/false; reddit's RSS source cannot determine verification and always reports false (treat reddit's false as 'unknown', not a confirmed non-verified signal).",
+      "source_mapping": {
+        "instagram": "author.is_verified",
+        "facebook": "is_verified",
+        "reddit": "author.is_verified (always false in current RSS-sourced sample — RSS does not expose verification status, so this is not a reliable signal for reddit)",
+        "linkedin": "null (not captured)",
+        "youtube": "null",
+        "telegram": "null (not captured — Telegram scraper output has no verification flag)",
+        "snapchat": "null",
+        "pinterest": "null",
+        "twitter": "platform_metadata.verified (currently surfaced only inside the extensibility bag, not top-level)"
+      }
+    },
+    "_content": {
+      "type": "string",
+      "const": "── CONTENT FIELDS ──"
+    },
+    "title": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Post title, video title, pin title, or article headline",
+      "source_mapping": {
+        "instagram": "content.title (currently always empty string in scraper output)",
+        "facebook": "null",
+        "youtube": "video_title",
+        "reddit": "content.title",
+        "linkedin": "title",
+        "telegram": "null",
+        "snapchat": "title",
+        "pinterest": "title",
+        "twitter": "null"
+      }
+    },
+    "text": {
+      "type": "string",
+      "description": "Primary text content of the post / comment / caption / message. Empty string if no text.",
+      "source_mapping": {
+        "instagram": "content.text (mirrors content.caption in current scraper output)",
+        "facebook": "text",
+        "youtube": "comment_text (comments) / video_description (videos)",
+        "reddit": "content.text — note: raw HTML-escaped RSS body, e.g. contains '&#32;' and embedded <a>/<span> tags; needs HTML-stripping downstream",
+        "linkedin": "main_text",
+        "telegram": "text",
+        "snapchat": "caption",
+        "pinterest": "description",
+        "twitter": "text"
+      }
+    },
+    "language": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "BCP-47 language code detected for the content (e.g. en, hi, bn, ta)",
+      "source_mapping": {
+        "instagram": "content.language (currently always empty string in scraper output)",
+        "facebook": "null",
+        "youtube": "null",
+        "reddit": "content.language",
+        "linkedin": "null",
+        "telegram": "language",
+        "snapchat": "language",
+        "pinterest": "null",
+        "twitter": "lang"
+      }
+    },
+    "hashtags": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      },
+      "description": "Extracted hashtag list without the # symbol. Already a clean array on Instagram, Reddit, and LinkedIn in current scraper output; extracted from text on other platforms.",
+      "source_mapping": {
+        "instagram": "content.hashtags (already an array, no # symbol)",
+        "facebook": "extracted from text (no dedicated field in scraper output)",
+        "youtube": "extracted from video_description",
+        "reddit": "content.hashtags (currently always [] — RSS source does not surface hashtags)",
+        "linkedin": "hashtags (array; null on ~67% of sample records — most LinkedIn posts in this dataset carry no hashtags field)",
+        "telegram": "extracted from text (no dedicated field in scraper output)",
+        "snapchat": "hashtags",
+        "pinterest": "hashtags",
+        "twitter": "entities.hashtags[].tag"
+      }
+    },
+    "category": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Content category label applied by the scraper pipeline (e.g. army_defence, politics_election, fraud_corruption)",
+      "source_mapping": {
+        "instagram": "platform_metadata.category",
+        "facebook": "null",
+        "youtube": "null",
+        "reddit": "null",
+        "linkedin": "null",
+        "telegram": "null",
+        "snapchat": "null",
+        "pinterest": "null",
+        "twitter": "null"
+      }
+    },
+    "keyword": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Search keyword or query used to discover this content",
+      "source_mapping": {
+        "instagram": "content.keywords[0] (now a list — current sample always has exactly one element; consider widening this unified field to an array if multi-keyword records appear)",
+        "facebook": "keyword_used",
+        "youtube": "keyword_group",
+        "reddit": "null (not captured by RSS source)",
+        "linkedin": "keyword",
+        "telegram": "null (not captured — Telegram channels are scraped by channel, not by keyword)",
+        "snapchat": "search_term",
+        "pinterest": "keyword",
+        "twitter": "extracted from _meta.page_url query param 'q' (strip leading #)"
+      }
+    },
+    "_engagement": {
+      "type": "string",
+      "const": "── ENGAGEMENT METRICS ──"
+    },
+    "likes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "Like / upvote / reaction count",
+      "source_mapping": {
+        "instagram": "engagement.likes",
+        "facebook": "likes",
+        "youtube": "like_count (comment-level like count; for video-level likes use platform_metadata.video_like_count)",
+        "reddit": "engagement.upvotes",
+        "linkedin": "reaction_count_hint",
+        "telegram": "null (not exposed by scraper output — Telegram does not have a public like count for channel posts)",
+        "snapchat": "likes",
+        "pinterest": "null",
+        "twitter": "public_metrics.like_count"
+      }
+    },
+    "comments_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "Comment / reply count on the post",
+      "source_mapping": {
+        "instagram": "engagement.comments",
+        "facebook": "comments",
+        "youtube": "video_comment_count_est (estimated comment count on the video — field is named 'video_comment_count_est' in scraper output, not 'video_comment_count')",
+        "reddit": "engagement.comments",
+        "linkedin": "comment_count_hint",
+        "telegram": "null (not exposed by scraper output)",
+        "snapchat": "comments",
+        "pinterest": "comment_count (field is named 'comment_count' in scraper output, integer)",
+        "twitter": "public_metrics.reply_count"
+      }
+    },
+    "shares_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "Share / repost / retweet / forward count",
+      "source_mapping": {
+        "instagram": "engagement.shares",
+        "facebook": "shares",
+        "youtube": "null",
+        "reddit": "null (not exposed by engagement object)",
+        "linkedin": "null",
+        "telegram": "forwards",
+        "snapchat": "shares",
+        "pinterest": "null",
+        "twitter": "public_metrics.retweet_count"
+      }
+    },
+    "views_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "View / impression count",
+      "source_mapping": {
+        "instagram": "engagement.views (currently always 0 in scraper output)",
+        "facebook": "null",
+        "youtube": "video_view_count",
+        "reddit": "null",
+        "linkedin": "null",
+        "telegram": "views",
+        "snapchat": "view_count",
+        "pinterest": "null",
+        "twitter": "public_metrics.impression_count"
+      }
+    },
+    "reactions": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Breakdown of reaction types. Not present in current scraper output for any of the 4 re-verified platforms (Facebook scraper now only returns an aggregate likes count, no like/love/haha/wow/anger/support/sorry breakdown). Retained in schema for forward-compatibility in case a future Facebook scraper version restores it.",
+      "properties": {
+        "like": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "love": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "haha": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "wow": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "anger": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "support": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "sorry": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "source_mapping": {
+        "instagram": "null",
+        "facebook": "null (no reaction breakdown in current scraper output — see likes for aggregate count)",
+        "youtube": "null",
+        "reddit": "null",
+        "linkedin": "null",
+        "telegram": "null",
+        "snapchat": "null",
+        "pinterest": "null",
+        "twitter": "null"
+      }
+    },
+    "vote_ratio": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Upvote ratio (0.0–1.0). Reddit only — not present in current RSS-sourced scraper output (only raw upvote/comment counts are exposed).",
+      "source_mapping": {
+        "reddit": "null in current RSS-sourced sample (field not exposed)",
+        "others": "null"
+      }
+    },
+    "relevance_score": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "Scraper-assigned relevance score based on keyword matching",
+      "source_mapping": {
+        "instagram": "platform_metadata.relevance_score",
+        "others": "null"
+      }
+    },
+    "matched_keywords": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      },
+      "description": "List of keywords matched to discover this content",
+      "source_mapping": {
+        "instagram": "platform_metadata.matched_keywords",
+        "others": "null"
+      }
+    },
+    "_media": {
+      "type": "string",
+      "const": "── MEDIA & ATTACHMENTS ──"
+    },
+    "media_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "description": "Primary image or thumbnail URL for the post",
+      "source_mapping": {
+        "instagram": "media.images[0] (first element of array; falls back to null if no images)",
+        "facebook": "image_url (currently always empty string in scraper output)",
+        "youtube": "null (use video_url)",
+        "reddit": "null (not exposed by current RSS source — no thumbnailUrl field)",
+        "linkedin": "media_url",
+        "telegram": "media.image_post_url — CAUTION: in current scraper output this is NOT a direct CDN/asset URL, it is the same t.me post permalink as telegram_post_url/post_url (Telegram's scraper cannot resolve a direct media asset link, only confirm that an image is attached). Treat as an 'image attached, view at this post URL' signal, not a hotlinkable image URL.",
+        "snapchat": "null",
+        "pinterest": "media_url",
+        "twitter": "null (media_keys present but direct URLs not included in raw data)"
+      }
+    },
+    "media": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Structured media attachment object (single URL per media type). Populated for Telegram. NOTE: Instagram's scraper output also has a structured media object, but it is array-based (media.images[], media.videos[], media.audios[], media.documents[] — supports multiple assets per post) rather than single-URL-per-type, so it does not fit this shape; Instagram media is instead mapped into the attachments field below.",
+      "properties": {
+        "image_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "video_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "audio_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "document_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        }
+      },
+      "source_mapping": {
+        "telegram": "media {image_post_url → image_url, video_post_url → video_url, audio_post_url → audio_url, document_post_url → document_url} — CAUTION: whichever of these is non-null currently holds the t.me post permalink (identical to telegram_post_url), not a direct media asset URL; exactly one of image_post_url/video_post_url is populated per record in the current sample, audio_post_url and document_post_url have not been observed populated",
+        "others": "null"
+      }
+    },
+    "attachments": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "photo",
+              "video",
+              "link",
+              "document"
+            ]
+          },
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "accessibilityCaption": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "description": "Raw platform attachment array. Facebook (currently always empty — see note below), Reddit, Instagram, and Twitter.",
+      "source_mapping": {
+        "facebook": "null — scraper output has no attachments array; image_url field is present but always empty string in current sample",
+        "reddit": "null in current RSS-sourced sample (no imageUrls[]/thumbnailUrl/link fields present)",
+        "instagram": "derived from media.images[]/videos[]/audios[]/documents[] — one entry per asset, type set from the source array name, url = the asset URL, id = null, accessibilityCaption = null",
+        "telegram": "null (Telegram uses the media object above instead)",
+        "twitter": "derived from attachments.media_keys — type inferred from key prefix (photo_ → photo, video_ → video); url is null (not in raw data); id = media_key value",
+        "others": "null"
+      }
+    },
+    "external_links": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "description": "Outbound URLs embedded in the content",
+      "source_mapping": {
+        "instagram": "content.external_links (currently always [] in scraper output)",
+        "facebook": "null",
+        "youtube": "null",
+        "reddit": "null",
+        "linkedin": "external_links",
+        "telegram": "urls",
+        "snapchat": "null",
+        "pinterest": "external_link (string → single-element array; empty string when absent — coerce empty string to null/[] rather than wrapping)",
+        "twitter": "entities.urls[].expanded_url"
+      }
+    },
+    "_timestamps": {
+      "type": "string",
+      "const": "── TIMESTAMPS ──"
+    },
+    "created_at_utc": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Content creation timestamp in UTC (ISO-8601)",
+      "source_mapping": {
+        "instagram": "metadata.created_at",
+        "facebook": "posted_time (string, 'YYYY-MM-DD HH:MM:SS', naive — timezone not specified in current scraper output, assume as collected)",
+        "youtube": "published_date_est (comment-level UTC publication timestamp, ISO-8601 with microseconds, e.g. '2026-06-24T14:56:17.624172+00:00') — note: video_published_at is also present in the record (timezone-aware ISO-8601, typically PDT offset like '2026-06-24T03:45:27-07:00') and should be mapped to platform_metadata",
+        "reddit": "platform_metadata.published",
+        "linkedin": "published_date (date only, no time component, e.g. '2026-05-11')",
+        "telegram": "created_at_utc",
+        "snapchat": "posted_at",
+        "pinterest": "published_date (null in current scraper sample — scraper does not reliably capture pin publish date due to login overlay; treat as null)",
+        "twitter": "created_at"
+      }
+    },
+    "created_at_ist": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Content creation timestamp converted to IST (UTC+5:30)",
+      "source_mapping": {
+        "telegram": "created_at_ist",
+        "others": "derived from created_at_utc + 5:30 offset"
+      }
+    },
+    "display_time": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Human-readable display time string (e.g. Jun 02 at 03:59 AM)",
+      "source_mapping": {
+        "telegram": "display_time",
+        "others": "null"
+      }
+    },
+    "scraped_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the record was collected by the scraper (UTC)",
+      "source_mapping": {
+        "instagram": "metadata.collected_at",
+        "facebook": "collected_time",
+        "youtube": "extraction_time",
+        "reddit": "collected_at",
+        "linkedin": "collected_at",
+        "telegram": "scraped_at",
+        "snapchat": "scraped_at_utc",
+        "pinterest": "scraped_at",
+        "twitter": "_meta.scraped_at (savedAt used as fallback if absent)"
+      }
+    },
+    "updated_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Last-updated timestamp of the original content",
+      "source_mapping": {
+        "instagram": "metadata.updated_at (currently always empty string in scraper output)",
+        "youtube": "null (no updated_at field in scraper output; published_date_est is the comment publication UTC timestamp and maps to created_at_utc)",
+        "linkedin": "created_at (record update time)",
+        "telegram": "null",
+        "others": "null"
+      }
+    },
+    "_platform_meta": {
+      "type": "string",
+      "const": "── PLATFORM-SPECIFIC METADATA ──"
+    },
+    "platform_channel": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Channel, subreddit, community, group, or page name on the platform",
+      "source_mapping": {
+        "instagram": "null",
+        "facebook": "page_name (currently always empty string in scraper output) — for /groups/ URLs, consider deriving the group id from post_url instead",
+        "youtube": "channel_name",
+        "reddit": "derived from content.post_url path segment after '/r/' (e.g. 'worldnews') — no dedicated field in current scraper output",
+        "linkedin": "null",
+        "telegram": "channel",
+        "snapchat": "null",
+        "pinterest": "null",
+        "twitter": "null"
+      }
+    },
+    "platform_channel_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Platform-native channel / subreddit / page identifier",
+      "source_mapping": {
+        "youtube": "channel_id",
+        "reddit": "null in current RSS-sourced sample (no parsedCommunityName field present)",
+        "telegram": "null",
+        "others": "null"
+      }
+    },
+    "parent_post_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "ID of the parent post or comment (for replies and nested comments)",
+      "source_mapping": {
+        "youtube": "parent_id",
+        "twitter": "referenced_tweets[0].id where type is 'replied_to' or 'quoted'",
+        "telegram": "null",
+        "others": "null"
+      }
+    },
+    "is_reply": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "True if this record is a reply to another comment or tweet",
+      "source_mapping": {
+        "youtube": "is_reply",
+        "twitter": "derived: true if referenced_tweets contains an entry with type='replied_to'",
+        "telegram": "null",
+        "others": "null"
+      }
+    },
+    "is_video": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "True if the primary attachment is a video",
+      "source_mapping": {
+        "facebook": "derived: true if post_url path contains '/reel/'",
+        "instagram": "derived: true if media.videos[] is non-empty",
+        "reddit": "null in current RSS-sourced sample (no isVideo field present)",
+        "telegram": "derived: true if media.video_post_url is non-null",
+        "twitter": "derived: true if any entry in attachments.media_keys starts with 'video_'",
+        "others": "null"
+      }
+    },
+    "is_ad": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "True if the content is identified as a paid advertisement",
+      "source_mapping": {
+        "reddit": "null in current RSS-sourced sample (no isAd field present)",
+        "telegram": "null",
+        "twitter": "_meta.is_ad",
+        "others": "null"
+      }
+    },
+    "flair": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Post flair, tag, or content-type label on the platform",
+      "source_mapping": {
+        "reddit": "null in current RSS-sourced sample (no flair field present)",
+        "linkedin": "content_type",
+        "telegram": "null",
+        "others": "null"
+      }
+    },
+    "location": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Location tag or geographic label on the post",
+      "source_mapping": {
+        "instagram": "platform_metadata.location (currently always empty string in scraper output)",
+        "twitter": "geo.place_id (if populated; empty object in current data)",
+        "pinterest": "null",
+        "telegram": "null",
+        "others": "null"
+      }
+    },
+    "date_confidence": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "exact",
+        "approximate",
+        "inferred",
+        null
+      ],
+      "description": "Confidence level of the date extraction",
+      "source_mapping": {
+        "linkedin": "date_confidence",
+        "telegram": "null",
+        "others": "null"
+      }
+    },
+    "crawler_run_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Internal ID of the crawler run that collected this record",
+      "source_mapping": {
+        "snapchat": "crawler_run_id",
+        "telegram": "null",
+        "others": "null"
+      }
+    },
+    "_extensibility": {
+      "type": "string",
+      "const": "── EXTENSIBILITY ──"
+    },
+    "platform_metadata": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Flexible JSON bag for platform-specific fields that do not map to the unified schema. Structure varies per platform.",
+      "source_mapping": {
+        "instagram": "{ shortcode: string, hashtag_used: string }  — note: relevance_score, matched_keywords, category, and location are pulled out of platform_metadata into their own top-level unified fields above, so do not duplicate them here",
+        "facebook": "{ page_name: string, page_url: string } — both currently always empty strings in scraper output; included for forward-compatibility",
+        "youtube": "{ video_published_at: string (ISO-8601 with PDT/timezone offset, e.g. '2026-06-24T03:45:27-07:00'), video_like_count: integer, video_comment_count_est: integer, reply_count: integer (number of replies to this comment), reply_token: string|null (pagination token for fetching replies; only present on top-level comments with replies), published_time_text: string (human-readable relative time, e.g. '15 hours ago'), is_edited: boolean, is_creator: boolean }",
+        "reddit": "{} in current RSS-sourced sample — 'published' is the only key and it duplicates created_at_utc, so it is dropped here rather than carried into the bag",
+        "linkedin": "{ content_type: string, date_confidence: string }",
+        "telegram": "{ display_time: string, created_at_ist: string, content_language_confidence: number (0.0–1.0 — confidence score for the detected `language` value; NEW field observed in every record of the 2026-07-16 sample, previously undocumented) }",
+        "snapchat": "{ crawler_run_id: string, collected_at_utc: string }",
+        "pinterest": "{ search_url: string, comment_text: string (empty string when absent), error: string (scraper status code, e.g. 'success_with_login_overlay' — indicates partial data due to login wall) }",
+        "twitter": "{ conversation_id: string, reply_settings: string, possibly_sensitive: boolean, bookmark_count: integer, quote_count: integer, mentions: [{username, id}], verified: boolean, source_app: string, edit_history_tweet_ids: [string], page_url: string, relative_time: string }"
+      },
+      "examples": {
+        "instagram": {
+          "shortcode": "DZmMxYriVah",
+          "hashtag_used": "election"
+        },
+        "facebook": {
+          "page_name": "",
+          "page_url": ""
+        },
+        "youtube": {
+          "video_published_at": "2026-06-24T03:45:27-07:00",
+          "video_like_count": 16,
+          "video_comment_count_est": 4,
+          "reply_count": 1,
+          "reply_token": "Eg0SC0hJRUN3N0NVS1M0GAYy...",
+          "published_time_text": "15 hours ago",
+          "is_edited": false,
+          "is_creator": false
+        },
+        "reddit": {},
+        "linkedin": {
+          "content_type": "feed_activity",
+          "date_confidence": "exact"
+        },
+        "telegram": {
+          "display_time": "Jul 16 at 02:35 AM",
+          "created_at_ist": "2026-07-16T02:35:32+05:30",
+          "content_language_confidence": 1.0
+        },
+        "snapchat": {
+          "crawler_run_id": "20260519_135119",
+          "collected_at_utc": "2026-05-19 19:21:21.353027"
+        },
+        "pinterest": {
+          "search_url": "https://www.pinterest.com/search/pins/?q=security+alert+india",
+          "comment_text": "",
+          "error": "success_with_login_overlay"
+        },
+        "twitter": {
+          "conversation_id": "2063884209786437840",
+          "reply_settings": "everyone",
+          "possibly_sensitive": false,
+          "bookmark_count": 0,
+          "quote_count": 0,
+          "mentions": [
+            {
+              "username": "PMOIndia",
+              "id": ""
+            }
+          ],
+          "verified": true,
+          "source_app": "Twitter Web App",
+          "edit_history_tweet_ids": [
+            "2063884209786437840"
+          ],
+          "page_url": "https://x.com/search?q=%23cjp&src=recent_search_click&f=live",
+          "relative_time": "1m"
+        }
+      }
+    },
+    "_ai_analysis": {
+      "type": "string",
+      "const": "── AI ANALYSIS FIELDS ──"
+    },
+    "aggression_detected": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Whether aggressive language was detected in the content",
+      "source_mapping": {
+        "telegram": "aggression_detected",
+        "others": "null"
+      }
+    },
+    "aggression_score": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Aggression confidence score (0.0–1.0)",
+      "source_mapping": {
+        "telegram": "aggression_score (currently always null in scraper output, even on records where aggression_detected is true — the scorer that would populate this appears not to be wired up yet)",
+        "others": "null"
+      }
+    },
+    "violence_score": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Violence confidence score (0.0–1.0)",
+      "source_mapping": {
+        "telegram": "violence_score (currently always null in scraper output)",
+        "others": "null"
+      }
+    },
+    "credibility_score": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Content credibility / misinformation risk score (0.0–1.0)",
+      "source_mapping": {
+        "telegram": "credibility_score (currently always null in scraper output)",
+        "others": "null"
+      }
+    },
+    "entities": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "description": "NER extracted entities from the content",
+      "items": {
+        "type": "object",
+        "properties": {
+          "entity_text": {
+            "type": "string"
+          },
+          "entity_type": {
+            "type": "string",
+            "description": "e.g. Person, Location, Organization, Event"
+          },
+          "confidence": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "entity_text",
+          "entity_type"
+        ]
+      },
+      "source_mapping": {
+        "telegram": "entities (currently always [] in scraper output)",
+        "others": "null"
+      }
+    }
+  },
+  "example_records": {
+    "instagram": {
+      "platform": "instagram",
+      "post_id": "DZmMxYriVah",
+      "post_url": "https://www.instagram.com/p/DZmMxYriVah/",
+      "content_type": "post",
+      "author_id": "cmotamilnadu",
+      "author_name": "cmotamilnadu",
+      "author_url": "https://www.instagram.com/cmotamilnadu/",
+      "author_profile_picture": null,
+      "is_author_verified": true,
+      "title": null,
+      "text": "மாண்புமிகு தமிழ்நாடு முதலமைச்சர் திரு.ச.ஜோசப் விஜய் அவர்கள் இன்று (15.6.2026) தலைமைச் செயலகத்தில்... #CMJosephVijay",
+      "language": null,
+      "hashtags": [
+        "CMJosephVijay"
+      ],
+      "category": "politics_election",
+      "keyword": "election",
+      "likes": 32159,
+      "comments_count": 94,
+      "shares_count": 0,
+      "views_count": 0,
+      "reactions": null,
+      "vote_ratio": null,
+      "relevance_score": 1,
+      "matched_keywords": [
+        "election"
+      ],
+      "media_url": "https://scontent-maa3-2.cdninstagram.com/v/t51.82787-15/723238978_....jpg",
+      "media": null,
+      "attachments": [
+        {
+          "type": "image",
+          "id": null,
+          "url": "https://scontent-maa3-2.cdninstagram.com/v/t51.82787-15/723238978_....jpg",
+          "accessibilityCaption": null
+        }
+      ],
+      "external_links": [],
+      "created_at_utc": "2026-06-15T06:42:17+00:00",
+      "created_at_ist": "2026-06-15T12:12:17+05:30",
+      "display_time": null,
+      "scraped_at": "2026-06-16T05:13:54.017798",
+      "updated_at": null,
+      "platform_channel": null,
+      "platform_channel_id": null,
+      "parent_post_id": null,
+      "is_reply": null,
+      "is_video": false,
+      "is_ad": null,
+      "flair": null,
+      "location": null,
+      "date_confidence": null,
+      "crawler_run_id": null,
+      "platform_metadata": {
+        "shortcode": "DZmMxYriVah",
+        "hashtag_used": "election"
+      },
+      "aggression_detected": null,
+      "aggression_score": null,
+      "violence_score": null,
+      "credibility_score": null,
+      "entities": null
+    },
+    "facebook": {
+      "platform": "facebook",
+      "post_id": "pfbid0qVj9BEHL3cyeRdsnKwEfyjZCKPx7eaa8s2CvDSo6ZEPR8ftAFrqd6dCjYcHiXSuAl",
+      "post_url": "https://www.facebook.com/khaleelurrehman.inayathullah/posts/pfbid0qVj9BEHL3cyeRdsnKwEfyjZCKPx7eaa8s2CvDSo6ZEPR8ftAFrqd6dCjYcHiXSuAl",
+      "content_type": "post",
+      "author_id": null,
+      "author_name": "Khaleelur Rehman Inayathullah",
+      "author_url": null,
+      "author_profile_picture": null,
+      "is_author_verified": false,
+      "title": null,
+      "text": "Petrol price hiked by 7%\nWater tax increased by 200%\nNEET exam cancelled as question paper leaked\nCBSE Secondary exam paper correction messed up high time...",
+      "language": null,
+      "hashtags": [],
+      "category": null,
+      "keyword": "neet exam cancel",
+      "likes": 0,
+      "comments_count": 0,
+      "shares_count": 0,
+      "views_count": null,
+      "reactions": null,
+      "vote_ratio": null,
+      "relevance_score": null,
+      "matched_keywords": null,
+      "media_url": null,
+      "media": null,
+      "attachments": null,
+      "external_links": null,
+      "created_at_utc": "2026-06-15T10:32:00",
+      "created_at_ist": "2026-06-15T16:02:00+05:30",
+      "display_time": null,
+      "scraped_at": "2026-06-16T10:00:36",
+      "updated_at": null,
+      "platform_channel": null,
+      "platform_channel_id": null,
+      "parent_post_id": null,
+      "is_reply": null,
+      "is_video": false,
+      "is_ad": null,
+      "flair": null,
+      "location": null,
+      "date_confidence": null,
+      "crawler_run_id": null,
+      "platform_metadata": {
+        "page_name": "",
+        "page_url": ""
+      },
+      "aggression_detected": null,
+      "aggression_score": null,
+      "violence_score": null,
+      "credibility_score": null,
+      "entities": null
+    },
+    "reddit": {
+      "platform": "reddit",
+      "post_id": "1u72xq0",
+      "post_url": "https://www.reddit.com/r/worldnews/comments/1u72xq0/rworldnews_live_thread_russian_invasion_of/",
+      "content_type": "post",
+      "author_id": null,
+      "author_name": null,
+      "author_url": null,
+      "author_profile_picture": null,
+      "is_author_verified": false,
+      "title": "/r/WorldNews Live Thread: Russian Invasion of Ukraine Day 1573, Part 1 (Thread #1720)",
+      "text": "submitted by /u/WorldNewsMods [link] [comments]",
+      "language": "en",
+      "hashtags": [],
+      "category": null,
+      "keyword": null,
+      "likes": 0,
+      "comments_count": 0,
+      "shares_count": null,
+      "views_count": null,
+      "reactions": null,
+      "vote_ratio": null,
+      "relevance_score": null,
+      "matched_keywords": null,
+      "media_url": null,
+      "media": null,
+      "attachments": null,
+      "external_links": null,
+      "created_at_utc": "2026-06-16T04:03:39+00:00",
+      "created_at_ist": "2026-06-16T09:33:39+05:30",
+      "display_time": null,
+      "scraped_at": "2026-06-16T04:11:41.340631",
+      "updated_at": null,
+      "platform_channel": "worldnews",
+      "platform_channel_id": null,
+      "parent_post_id": null,
+      "is_reply": null,
+      "is_video": null,
+      "is_ad": null,
+      "flair": null,
+      "location": null,
+      "date_confidence": null,
+      "crawler_run_id": null,
+      "platform_metadata": {},
+      "aggression_detected": null,
+      "aggression_score": null,
+      "violence_score": null,
+      "credibility_score": null,
+      "entities": null
+    },
+    "linkedin": {
+      "platform": "linkedin",
+      "post_id": "urn:li:activity:7459591179618353152",
+      "post_url": "https://www.linkedin.com/posts/markbatesyny_on-10-june-2026-the-yorkshire-regional-defence-activity-7459591179618353152-zRY3",
+      "content_type": "post",
+      "author_id": null,
+      "author_name": "Mark Bates",
+      "author_url": null,
+      "author_profile_picture": null,
+      "is_author_verified": null,
+      "title": "On 10 June 2026 The Yorkshire Regional Defence & Security Cluster (YRDSC) is launching.",
+      "text": "On 10 June 2026 The Yorkshire Regional Defence & Security Cluster (YRDSC) is launching. The YRDSC is a collaboration between industry, academia, local government and the Ministry of Defence...",
+      "language": null,
+      "hashtags": null,
+      "category": null,
+      "keyword": "India defence",
+      "likes": 117,
+      "comments_count": 18,
+      "shares_count": null,
+      "views_count": null,
+      "reactions": null,
+      "vote_ratio": null,
+      "relevance_score": null,
+      "matched_keywords": null,
+      "media_url": "https://media.licdn.com/dms/image/v2/D4E22AQE6gV8DTfviZw/feedshare-shrink_1280/....jpg",
+      "media": null,
+      "attachments": null,
+      "external_links": null,
+      "created_at_utc": "2026-05-11",
+      "created_at_ist": "2026-05-11T05:30:00+05:30",
+      "display_time": null,
+      "scraped_at": "2026-06-16T05:13:07.721026+00:00",
+      "updated_at": null,
+      "platform_channel": null,
+      "platform_channel_id": null,
+      "parent_post_id": null,
+      "is_reply": null,
+      "is_video": null,
+      "is_ad": null,
+      "flair": "post",
+      "location": null,
+      "date_confidence": "exact",
+      "crawler_run_id": null,
+      "platform_metadata": {
+        "content_type": "post",
+        "date_confidence": "exact"
+      },
+      "aggression_detected": null,
+      "aggression_score": null,
+      "violence_score": null,
+      "credibility_score": null,
+      "entities": null
+    },
+    "linkedin_article_variant": {
+      "platform": "linkedin",
+      "post_id": "derived-from-url:pulse-market-dynamics-trends-in-depth-look-deployable-military-ipysf",
+      "post_url": "https://www.linkedin.com/pulse/market-dynamics-trends-in-depth-look-deployable-military-ipysf",
+      "content_type": "article",
+      "author_id": null,
+      "author_name": null,
+      "title": "Top Content on LinkedIn",
+      "text": "Top Content on LinkedIn Skip to main content LinkedIn Top Content People Learning Jobs Games Get the app We can't find the page you're looking for...",
+      "_note": "This example illustrates a data-quality issue, not a schema field: this 'article' is a LinkedIn 404/generic content page captured by the scraper rather than real article content. Worth filtering out or flagging downstream when activity_urn is null AND author_or_page is null AND title == 'Top Content on LinkedIn'."
+    },
+    "twitter": {
+      "platform": "twitter",
+      "post_id": "2063884209786437840",
+      "post_url": "https://x.com/loverfact/status/2063884209786437840",
+      "content_type": "post",
+      "author_id": "",
+      "author_name": "Cockroach",
+      "author_url": "https://x.com/loverfact",
+      "author_profile_picture": "https://pbs.twimg.com/profile_images/2058835864978071552/gy6mwoPk_normal.jpg",
+      "is_author_verified": true,
+      "title": null,
+      "text": "भारत की CJP कॉकरोच 🪳 जनता पार्टी की चर्चा विदेशों में भी हो रही है लेकिन भारत की गोदी मीडिया ने नहीं दिखाया CJP को।\n#सीजेपी #cjp #coockroachjantaparty #cockroach #yuth #news #peris #Paris #france",
+      "language": "hi",
+      "hashtags": [
+        "सीजेपी",
+        "cjp",
+        "coockroachjantaparty",
+        "cockroach",
+        "yuth",
+        "news",
+        "peris",
+        "Paris",
+        "france"
+      ],
+      "category": null,
+      "keyword": "cjp",
+      "likes": 0,
+      "comments_count": 0,
+      "shares_count": 0,
+      "views_count": 0,
+      "reactions": null,
+      "vote_ratio": null,
+      "relevance_score": null,
+      "matched_keywords": null,
+      "media_url": null,
+      "media": null,
+      "attachments": [
+        {
+          "type": "photo",
+          "id": "photo_2063884209786437840_0",
+          "url": null,
+          "accessibilityCaption": null
+        },
+        {
+          "type": "video",
+          "id": "video_2063884209786437840_0",
+          "url": null,
+          "accessibilityCaption": null
+        }
+      ],
+      "external_links": null,
+      "created_at_utc": "2026-06-08T07:21:55.000Z",
+      "created_at_ist": "2026-06-08T12:51:55+05:30",
+      "display_time": null,
+      "scraped_at": "2026-06-08T07:23:40.733Z",
+      "updated_at": null,
+      "platform_channel": null,
+      "platform_channel_id": null,
+      "parent_post_id": null,
+      "is_reply": false,
+      "is_video": true,
+      "is_ad": true,
+      "flair": null,
+      "location": null,
+      "date_confidence": null,
+      "crawler_run_id": null,
+      "platform_metadata": {
+        "conversation_id": "2063884209786437840",
+        "reply_settings": "everyone",
+        "possibly_sensitive": false,
+        "bookmark_count": 0,
+        "quote_count": 0,
+        "mentions": [],
+        "verified": true,
+        "source_app": "Twitter Web App",
+        "edit_history_tweet_ids": [
+          "2063884209786437840"
+        ],
+        "page_url": "https://x.com/search?q=%23cjp&src=recent_search_click&f=live",
+        "relative_time": "1m"
+      },
+      "aggression_detected": null,
+      "aggression_score": null,
+      "violence_score": null,
+      "credibility_score": null,
+      "entities": null
+    },
+    "whatsapp": {
+      "platform": "whatsapp",
+      "post_id": "af617fcf15571c0f5f2a3854804d5307",
+      "post_url": null,
+      "content_type": "message",
+      "author_id": "Ministry of Defense, Government of India",
+      "author_name": "Ministry of Defense, Government of India",
+      "author_url": null,
+      "author_profile_picture": null,
+      "is_author_verified": null,
+      "title": null,
+      "text": "India's defence story is changing under the regime of Prime Minister Shri Narendra Modi. Over the last 12 years, the defence exports have grown from Rs 700 crore in 2014 to ₹38,424 crore in 2026, reflecting greater self-reliance and growing global confidence in Indian capabilities.",
+      "language": "en",
+      "hashtags": [],
+      "category": null,
+      "keyword": null,
+      "likes": null,
+      "comments_count": null,
+      "shares_count": null,
+      "views_count": null,
+      "reactions": null,
+      "vote_ratio": null,
+      "relevance_score": null,
+      "matched_keywords": null,
+      "media_url": null,
+      "media": null,
+      "attachments": null,
+      "external_links": [],
+      "created_at_utc": null,
+      "created_at_ist": null,
+      "display_time": null,
+      "scraped_at": "2026-06-10T06:06:55.355295",
+      "updated_at": null,
+      "platform_channel": "Ministry of Defense, Government of India",
+      "platform_channel_id": null,
+      "parent_post_id": null,
+      "is_reply": null,
+      "is_video": false,
+      "is_ad": null,
+      "flair": null,
+      "location": null,
+      "date_confidence": null,
+      "crawler_run_id": null,
+      "platform_metadata": {
+        "message_id": "af617fcf15571c0f5f2a3854804d5307",
+        "channel": "Ministry of Defense, Government of India",
+        "timestamp": null,
+        "message_datetime": "None",
+        "content_language_confidence": 1.0,
+        "caption": "India's defence story is changing...",
+        "external_links": [],
+        "media": {
+          "image_url": null,
+          "video_url": null,
+          "audio_url": null,
+          "document_url": null
+        }
+      },
+      "aggression_detected": null,
+      "aggression_score": null,
+      "violence_score": null,
+      "credibility_score": 1.0,
+      "entities": null
+    },
+    "youtube": {
+      "platform": "youtube",
+      "post_id": "Ugxf99t6KZ6rJoN9CuB4AaABAg",
+      "post_url": "https://www.youtube.com/watch?v=om3RSpWH1dw",
+      "content_type": "comment",
+      "author_id": "UCmeDpPWuhvupu6f9y3w6XRg",
+      "author_name": "@allenito8259",
+      "author_url": "https://www.youtube.com/channel/UCmeDpPWuhvupu6f9y3w6XRg",
+      "author_profile_picture": null,
+      "is_author_verified": false,
+      "title": "AI能写好小说吗？首届全球华文小说创作大赛  5万篇小说角逐七项大奖",
+      "text": "今日播报，河埠经济学，在我们江西有绵延不断的河埠...",
+      "language": null,
+      "hashtags": null,
+      "category": null,
+      "keyword": "Zaobao SG",
+      "likes": 0,
+      "comments_count": 4,
+      "shares_count": null,
+      "views_count": 484,
+      "reactions": null,
+      "vote_ratio": null,
+      "relevance_score": null,
+      "matched_keywords": null,
+      "media_url": null,
+      "media": null,
+      "attachments": null,
+      "external_links": null,
+      "created_at_utc": "2026-06-24T14:56:17.624172+00:00",
+      "created_at_ist": "2026-06-24T20:26:17+05:30",
+      "display_time": null,
+      "scraped_at": "2026-06-25T05:56:17.625166+00:00",
+      "updated_at": null,
+      "platform_channel": "zaobaosg",
+      "platform_channel_id": "UCrbQxu0YkoVWu2dw5b1MzNg",
+      "parent_post_id": null,
+      "is_reply": false,
+      "is_video": null,
+      "is_ad": null,
+      "flair": null,
+      "location": null,
+      "date_confidence": null,
+      "crawler_run_id": null,
+      "platform_metadata": {
+        "video_published_at": "2026-06-24T03:45:27-07:00",
+        "video_like_count": 16,
+        "video_comment_count_est": 4,
+        "reply_count": 1,
+        "reply_token": null,
+        "published_time_text": "15 hours ago",
+        "is_edited": false,
+        "is_creator": false
+      },
+      "aggression_detected": null,
+      "aggression_score": null,
+      "violence_score": null,
+      "credibility_score": null,
+      "entities": null
+    },
+    "pinterest": {
+      "platform": "pinterest",
+      "post_id": "1128433250352933191",
+      "post_url": "https://www.pinterest.com/pin/1128433250352933191/",
+      "content_type": "pin",
+      "author_id": null,
+      "author_name": null,
+      "author_url": null,
+      "author_profile_picture": null,
+      "is_author_verified": null,
+      "title": "Creating Alert System Graphics",
+      "text": "A digital interface with a prominent red \"X\" and the word \"ALERT!\" in bold white letters. The background features various data displays, including a world map, satellite imagery, and technical readouts. Alert red, High alert, Hacking tools",
+      "language": null,
+      "hashtags": [],
+      "category": null,
+      "keyword": "security alert india",
+      "likes": null,
+      "comments_count": 0,
+      "shares_count": null,
+      "views_count": null,
+      "reactions": null,
+      "vote_ratio": null,
+      "relevance_score": null,
+      "matched_keywords": null,
+      "media_url": "https://i.pinimg.com/736x/f0/90/01/f0900186d3d1e8703396ab7b5848e4bf.jpg",
+      "media": null,
+      "attachments": null,
+      "external_links": null,
+      "created_at_utc": null,
+      "created_at_ist": null,
+      "display_time": null,
+      "scraped_at": "2026-06-25T09:36:01.726381",
+      "updated_at": null,
+      "platform_channel": null,
+      "platform_channel_id": null,
+      "parent_post_id": null,
+      "is_reply": null,
+      "is_video": null,
+      "is_ad": null,
+      "flair": null,
+      "location": null,
+      "date_confidence": null,
+      "crawler_run_id": null,
+      "platform_metadata": {
+        "search_url": "https://www.pinterest.com/search/pins/?q=security+alert+india",
+        "comment_text": "",
+        "error": "success_with_login_overlay"
+      },
+      "aggression_detected": null,
+      "aggression_score": null,
+      "violence_score": null,
+      "credibility_score": null,
+      "entities": null
+    },
+    "telegram": {
+      "platform": "telegram",
+      "post_id": "21489",
+      "post_url": "https://t.me/disclosetv/21489",
+      "content_type": "message",
+      "author_id": "disclosetv",
+      "author_name": "disclosetv",
+      "author_url": null,
+      "author_profile_picture": null,
+      "is_author_verified": null,
+      "title": null,
+      "text": "JUST IN - Argentina eliminates England 2-1, to reach the World Cup Final.\n\n@disclosetv",
+      "language": "en",
+      "hashtags": [],
+      "category": null,
+      "keyword": null,
+      "likes": null,
+      "comments_count": null,
+      "shares_count": 275,
+      "views_count": 42414,
+      "reactions": null,
+      "vote_ratio": null,
+      "relevance_score": null,
+      "matched_keywords": null,
+      "media_url": "https://t.me/disclosetv/21489",
+      "media": {
+        "image_url": "https://t.me/disclosetv/21489",
+        "video_url": null,
+        "audio_url": null,
+        "document_url": null
+      },
+      "attachments": null,
+      "external_links": [],
+      "created_at_utc": "2026-07-15T21:05:32+00:00",
+      "created_at_ist": "2026-07-16T02:35:32+05:30",
+      "display_time": "Jul 16 at 02:35 AM",
+      "scraped_at": "2026-07-16T07:17:36.287648",
+      "updated_at": null,
+      "platform_channel": "disclosetv",
+      "platform_channel_id": null,
+      "parent_post_id": null,
+      "is_reply": null,
+      "is_video": false,
+      "is_ad": null,
+      "flair": null,
+      "location": null,
+      "date_confidence": null,
+      "crawler_run_id": null,
+      "platform_metadata": {
+        "display_time": "Jul 16 at 02:35 AM",
+        "created_at_ist": "2026-07-16T02:35:32+05:30",
+        "content_language_confidence": 1.0
+      },
+      "aggression_detected": false,
+      "aggression_score": null,
+      "violence_score": null,
+      "credibility_score": null,
+      "entities": []
+    }
+  }
+}

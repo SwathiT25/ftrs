@@ -1,0 +1,15 @@
+services:
+  backend:
+    environment:
+      JPSS_NO_SCHEDULER: "1"
+    volumes: !override
+      - /mnt/satellite_nets_2:/mnt/satellite_nets_2:ro
+      - /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/data:/home/keerthana/thrisha/NightLight_Live/data:ro
+      - /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/outputs:/home/keerthana/thrisha/NightLight_Live/outputs:ro
+      - /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/raw/composites:/home/keerthana/thrisha/NightLight_Live/outputs/composites:ro
+      - /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/raw/nightly:/home/keerthana/thrisha/NightLight_Live/outputs/nightly:ro
+      - /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/raw/pngs_raw:/home/keerthana/thrisha/NightLight_Live/outputs/pngs_raw:ro
+      - /mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/raw/pngs_raw_full:/home/keerthana/thrisha/NightLight_Live/outputs/pngs_raw_full:ro
+      - /var/opt/fotrss/night-light/backend/docs:/home/keerthana/thrisha/NightLight_Live/docs
+      - /var/opt/fotrss/night-light/local-rw/_handoff:/mnt/satellite_nets_2/Medium_Satellite_Image/Common_Team/Night_Light_data/_handoff
+      - /var/opt/fotrss/night-light/local-rw/logs:/home/keerthana/thrisha/NightLight_Live/data/logs

@@ -1,0 +1,5 @@
+# Credentials blanked at import (file:line:rule). Values are never recorded.
+language_detector.py:56:known-value
+language_detector.py:57:getenv-default
+language_detector.py:1286:known-value
+language_detector.py:1287:known-value

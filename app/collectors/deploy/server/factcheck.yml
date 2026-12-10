@@ -1,0 +1,95 @@
+# Fake News & Propaganda engine ("Evidence Desk": github.com/EuphoricDas/fnpEngine @ fe81ff2, copied unchanged into
+# apps/factcheck/upstream). APP ZONE: both containers sit on app-internal only, with no route out. Their exits are the
+# backend's exits:
+#   links:5432   landing DB as app_factcheck: SELECT fact_checks (landing_factcheck), raw.scraped_articles_trusted
+#                (landing_news), the social *_posts tables (landing_social); writes ONLY its own schema human_labels
+#   links:11450  shared bge-m3 (.22)            links:8772  re-ranker on T2 (.23)
+#   links:8771   propaganda encoder (tower-05)  links:30004 shared Gemma
+#   backend:8300 sign-in: every token is checked with /api/auth/me
+# Add 8772, 8771 and 30004 to LINKS in the root .env (11450 is usually there already). The internet-facing part, the
+# fact-check scraper, is NOT here: it is the factcheck lane in the crawler zone and writes landing_factcheck.
+#
+# Settings: collectors/deploy/secrets-landing/factcheck.env (mode 600), written by apps/factcheck/make_factcheck_role.sh.
+# Never put production database values in it: the engine reads OUR landing DBs only.
+#
+# ONE WRITER OF LABELS: review labels go to human_labels in landing_factcheck. Two engines writing it (Chaisvr and the
+# GPU server read the same DB) would collide on label ids, so FACTCHECK_LABELS_PG defaults to 0. Set it to 1 in the root
+# .env of exactly ONE server.
+#
+#   bash deploy/stack.sh up factcheck        (or: docker compose -p fc-factcheck -f collectors/deploy/server/factcheck.yml up -d)
+# Then point the frontend at it: APP_FACTCHECK_UPSTREAM=http://evidence-desk:8767 in the root .env, and recreate the frontend.
+name: fc-factcheck
+networks:
+  app-internal: {external: true, name: fc-shadow_app-internal}
+x-models: &models
+  EDUI_EMBED_URL: http://links:11450/v1
+  EDUI_RERANK_URL: http://links:8772
+  EDUI_PROP_URL: http://links:8771
+services:
+  evidence-desk:
+    image: fortress/factcheck-api:v1
+    build: {context: ../../../apps/factcheck/upstream, dockerfile: Dockerfile.app}
+    env_file: [{path: ../secrets-landing/factcheck.env, required: true}]
+    environment:
+      <<: *models
+      EDUI_HOST: 0.0.0.0
+      EDUI_PORT: "8767"
+      EDUI_SEMANTIC_URL: http://evidence-desk-semantic:8768
+      EDUI_AUTH: fortress
+      EDUI_FORTRESS_URL: http://backend:8300
+      EDUI_BRIEF_URL: http://links:30004/v1
+      EDUI_BRIEF_MODEL: gemma-4-26b-a4b-it
+      EDUI_SYNC: "1"
+      EDUI_LABELS_PG: "${FACTCHECK_LABELS_PG:-0}"
+    volumes: [data:/app/data]
+    networks: {app-internal: {aliases: [evidence-desk]}}
+    depends_on: {evidence-desk-semantic: {condition: service_healthy}}
+    mem_limit: 2g
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+  evidence-desk-semantic:
+    image: fortress/factcheck-semantic:v1
+    build: {context: ../../../apps/factcheck/upstream, dockerfile: Dockerfile.semantic}
+    environment:
+      <<: *models
+      EDUI_SEM_HOST: 0.0.0.0
+      EDUI_REMOTE_FALLBACK: "0"
+      EDUI_SEM_THREADS: "4"
+    volumes: [data:/app/data]
+    networks: {app-internal: {aliases: [evidence-desk-semantic]}}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8768/status', timeout=5)"]
+      interval: 15s
+      timeout: 8s
+      retries: 6
+      start_period: 20s
+    mem_limit: 3g
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+  # APP-SIDE enrichment (08/12/2026): the LLM pass over fact-check articles (claim / verdict / claimant / English title) that the crawler cannot do
+  # (its egress blocks the LLM port). Same code as the crawler's copy, but only 3 files are mounted: the crawler folder also holds copies of live
+  # social logins and must never enter the app zone. Writes landing_factcheck through links as app_fc_enrich: UPDATE of the enrichment columns of
+  # fact_checks only (apps/factcheck/make_enrich_role.sh). The crawler runs with FC_ENRICH_INLINE=0 (news-live.yml). One-off sample:
+  #   docker compose -p fc-factcheck -f collectors/deploy/server/factcheck.yml --profile enrich run --rm --no-deps factcheck-enrich "python -u web_enrich.py --limit 20"   # one string: the entrypoint is sh -c
+  factcheck-enrich:
+    image: fortress/news-live:dev
+    profiles: [enrich]          # started on purpose: `--profile enrich up -d factcheck-enrich` (after the sample run looks right)
+    env_file: [{path: ../secrets-landing/factcheck-enrich.env, required: true}]
+    environment: {FC_RUN_LOG: "0"}
+    working_dir: /work
+    volumes:
+      - ${NEWS_LIVE_COPY:?set NEWS_LIVE_COPY}/factcheck_scrape/db.py:/work/db.py:ro
+      - ${NEWS_LIVE_COPY:?set NEWS_LIVE_COPY}/factcheck_scrape/web_enrich.py:/work/web_enrich.py:ro
+      - ${NEWS_LIVE_COPY:?set NEWS_LIVE_COPY}/factcheck_scrape/llm_enrich.py:/work/llm_enrich.py:ro
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        while true; do python -u web_enrich.py --limit 400; sleep 1800; done
+    networks: {app-internal: {aliases: [factcheck-enrich]}}
+    mem_limit: 1g
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    restart: unless-stopped
+volumes:
+  data: {name: fc-factcheck-data}

@@ -1,0 +1,62 @@
+# Social lane (172.30.0.11): one domain per line, a leading dot allows subdomains. Source: doc 14 §1.1 C1a-r.
+.x.com
+.twitter.com
+.twimg.com
+.youtube.com
+.ytimg.com
+.googlevideo.com
+.instagram.com
+.cdninstagram.com
+.facebook.com
+.fbcdn.net
+.apify.com
+.ensembledata.com
+.reddit.com
+.redd.it
+.redditmedia.com
+.linkedin.com
+.licdn.com
+.duckduckgo.com
+.pinterest.com
+.pinimg.com
+.snapchat.com
+.sc-cdn.net
+.whatsapp.com
+.whatsapp.net
+.mastodon.social
+.trumpstruth.org
+.truthsocial.com
+.tiktok.com
+.tiktokcdn.com
+.tiktokv.com
+.weibo.com
+.weibo.cn
+.sinaimg.cn
+.chirpwire.net
+.discord.com
+.discordapp.com
+.discord.gg
+.element.io
+.matrix.org
+.rocket.chat
+# fastText language model download: temporary, until the model is baked into the image
+dl.fbaipublicfiles.com
+# added 04/12 on Chaisvr (seen refused in the live-copy run): Discord image CDN, Element/Matrix home server, X Grok
+.discordapp.net
+.vector.im
+.grok.com
+# Telegram web fallback (t.me/s/<channel>) when the MTProto session cannot connect
+.t.me
+.telegram.org
+.baidu.com
+.bdimg.com
+.bdstatic.com
+.baidustatic.com
+# ddgs metasearch backends (LinkedIn keyword search falls back to these; DuckDuckGo itself is unreachable from Chaisvr)
+.mojeek.com
+.startpage.com
+search.yahoo.com
+search.brave.com
+en.wikipedia.org
+grokipedia.com
+.bing.com

@@ -1,0 +1,21 @@
+# Generic, column-free freshness: cumulative inserts+updates per table from pg_stat_user_tables (statistics only, no
+# table data read, no per-table column to confirm with owners). Works on the production DBs (v1.0) and on landing (v2).
+# Prometheus alerts when a table that normally moves has had no writes for its window (alerts.yml, group freshness).
+collector_name: writes
+metrics:
+  - metric_name: fortress_table_writes_total
+    type: counter
+    help: "Rows inserted + updated since the statistics were reset"
+    key_labels: [table]
+    values: [writes]
+    query: |
+      SELECT schemaname || '.' || relname AS table, (n_tup_ins + n_tup_upd)::float8 AS writes
+      FROM pg_stat_user_tables WHERE schemaname NOT IN ('pg_catalog', 'information_schema', 'landing')
+  - metric_name: fortress_table_live_rows
+    type: gauge
+    help: "Estimated live rows"
+    key_labels: [table]
+    values: [rows]
+    query: |
+      SELECT schemaname || '.' || relname AS table, n_live_tup::float8 AS rows
+      FROM pg_stat_user_tables WHERE schemaname NOT IN ('pg_catalog', 'information_schema', 'landing')

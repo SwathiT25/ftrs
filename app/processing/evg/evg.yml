@@ -1,0 +1,49 @@
+# EVG (event intelligence over the news lanes) in the PROCESSING zone. Reads landing_news.raw.* (GDELT, Trusted, SATP) and
+# writes ONLY schema evg_implementation_testing in the same landing DB (the lead's call, 05/12: one landing DB, processed
+# data written back into it). The app's /evg page reads that schema (backend/evg_backend, EVG_SCHEMA).
+# Network: "processing" = internal (no route out). It reaches landing-pg (joined to this network) and, through a relay,
+# only the LLM (Gemma) and nothing else. On the GPU server the LLM/embedder are local.
+#   evg-migrate : creates/upgrades the schema (CPU, safe to run anywhere, idempotent)
+#   evg-worker  : the pipeline (GPU, needs the models) - profile gpu, never started by default
+# Run from the teamrepo root:
+#   docker compose -p fc-evg -f processing/evg/evg.yml run --rm evg-migrate
+#   EVG_MODELS=/srv/evg-models docker compose -p fc-evg -f processing/evg/evg.yml --profile gpu up -d evg-worker
+# Secrets: processing/evg/evg.env (chmod 600, not in git): NEWS_PG_HOST/PORT/USER/PASSWORD/DBNAME (role proc_evg),
+#          GEMMA_ENDPOINTS / GEMMA_API_KEYS / GEMMA_MODEL. Template: evg.env.example.
+name: fc-evg
+networks:
+  processing: {external: true, name: "${PROCESSING_NETWORK:-fc-processing}"}
+services:
+  evg-migrate:
+    image: ${EVG_MIGRATE_IMAGE:-fortress/collector-news:dev}     # any python + psycopg2; migrate.py needs nothing else
+    working_dir: /opt/evg/evg_worker
+    entrypoint: ["python", "-u", "migrate.py"]
+    env_file: [evg.env]
+    environment: {EVG_ENV_FILE: /nonexistent}
+    volumes: ["./evg_worker:/opt/evg/evg_worker:ro"]
+    networks: [processing]
+    read_only: true
+    profiles: [migrate]
+  evg-worker:
+    image: ${EVG_IMAGE:-fortress/evg-worker:dev}
+    build: {context: ., dockerfile: Dockerfile}
+    profiles: [gpu]
+    restart: unless-stopped
+    env_file: [evg.env]
+    environment:
+      EVG_ENV_FILE: /nonexistent
+      EVG_TEACHER_CONC: "${EVG_TEACHER_CONC:-8}"
+      NVIDIA_VISIBLE_DEVICES: "${EVG_GPU:-all}"
+    volumes:
+      - ${EVG_MODELS:-/srv/evg-models}:/models:ro
+      - evg-state:/opt/evg/evg_worker/state
+    networks: [processing]
+    deploy:
+      resources:
+        reservations:
+          devices: [{driver: nvidia, count: 1, capabilities: [gpu]}]
+    mem_limit: 48g
+    cpus: 8
+    stop_grace_period: 120s
+volumes:
+  evg-state: {}

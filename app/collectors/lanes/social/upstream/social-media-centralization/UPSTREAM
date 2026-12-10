@@ -1,0 +1,8 @@
+repo: https://github.com/Paz123git/Social-Media-Centralization
+ref: refs/remotes/origin/main
+commit: cc8a3aed24852afe458e11d534ed3a844d19eb56
+commit_date: 2026-11-19 12:32:04 +0530
+paths: social_media requirements.txt backend/log_pipeline_step.py
+imported: 2026-12-01T02:25:34Z
+scrubbed: see SCRUBBED.txt (credentials blanked at import)
+rule: do not edit here; change upstream (or our fork) and re-import. After cutover the upstream becomes read-only.

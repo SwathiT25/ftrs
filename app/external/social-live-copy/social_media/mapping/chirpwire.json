@@ -1,0 +1,22 @@
+{
+  "platform": "chirpwire",
+  "source_format": "flat",
+  "output_filename": "chirpwire_posts.json",
+  "dedup_key": "post_id",
+  "_note": "normalize() in ingest.py hardcodes ChirpWire field extraction directly (see _chirpwire_row() and the 'elif platform == \"chirpwire\":' branches) rather than driving it from field_map below — field_map is kept here for documentation/consistency with the other mapping files and so this file satisfies mapping['platform'] / mapping['field_map'], which normalize() reads unconditionally for every platform. Without this file existing at all, ingest.py logs '[SKIP] No mapping file' and ChirpWire is skipped entirely every run. The raw records are the lines of ChirpWire/output/output.jsonl (ChirpWire's own ParsedPost + hashtag_queried + fetched_at; one line per (post_id, hashtag_queried), so a post matching two tracked hashtags has two lines), merged by main.py's _chirpwire_worker() into output/ChirpWire/chirpwire_posts.json with ONE record per post_id — the hashtag that found the post first wins, exactly like chirpwire_posts' UNIQUE post_id (first cycle: the whole archive; afterwards the posts fetched in the last 3 days) — REPLACED every cycle. The scraper never writes chirpwire_posts itself (only its own chirpwire_pipeline_runs row), so ingest.py is the loader: the insert is ON CONFLICT DO NOTHING, so a post is stored once and its translated_post_text / embedding are never overwritten. Same mapping as ChirpWire/scripts/backfill_posts_to_db.py _to_row() / the table in ChirpWire/README.md. posted_at is only APPROXIMATE: ChirpWire exposes relative text only ('3 hours ago'), anchored to fetch time (UTC). author_profile_url is not a field of output.jsonl: it is the first link in the post-username block of raw_html. comments_count / likes_count / reposts_count exist on the table but the site never exposes them (always NULL, not inserted). The full post fragment is kept in raw_html.",
+  "field_map": {
+    "post_id":            { "source": "post_id",            "type": "string" },
+    "thread_url":         { "source": "thread_url",         "type": "string" },
+    "author_handle":      { "source": "author_handle",      "type": "string" },
+    "author_name":        { "source": "author_name",        "type": "string" },
+    "author_profile_url": { "source": null,                 "type": "string", "note": "derived: first link of the .post-username block in raw_html" },
+    "post_text":          { "source": "text",               "type": "string" },
+    "hashtags":           { "source": "hashtags",           "type": "list", "default": [] },
+    "media":              { "source": "media",              "type": "list", "default": [] },
+    "relative_time_text": { "source": "relative_time_text", "type": "string" },
+    "posted_at":          { "source": "estimated_time_utc", "type": "datetime", "format": "iso8601", "note": "approximate (relative time anchored to fetch time)" },
+    "fetched_at":         { "source": "fetched_at",         "type": "datetime", "format": "iso8601" },
+    "hashtag_queried":    { "source": "hashtag_queried",    "type": "string" },
+    "raw_html":           { "source": "raw_html",           "type": "string" }
+  }
+}

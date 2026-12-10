@@ -1,0 +1,3 @@
+# requirements.txt says sqlalchemy>=2.0.0; 2.1 switched the default postgresql:// driver to psycopg 3 (not installed),
+# so KeywordScout failed at import. Keep 2.0.x (psycopg2) until the owner's pip freeze is known.
+sqlalchemy<2.1

@@ -1,0 +1,54 @@
+services:
+  # Cloudflare WARP as a dockerized SOCKS5 proxy -- only used by the
+  # live/truthbrush leg (scoped in-process in collector.py, not container-wide).
+  warp:
+    image: caomingjun/warp:latest
+    container_name: warp
+    restart: unless-stopped
+    cap_add:
+      - MKNOD
+      - AUDIT_WRITE
+      - NET_ADMIN
+    sysctls:
+      - net.ipv6.conf.all.disable_ipv6=0
+      - net.ipv4.conf.all.src_valid_mark=1
+    environment:
+      - WARP_SLEEP=5
+      - WARP_LICENSE_KEY=          # leave blank for free tier
+      - BETA_FIX_HOST_CONNECTIVITY=true
+    volumes:
+      - ./warp-data:/var/lib/cloudflare-warp   # persists WARP registration across restarts
+    ports:
+      - "1080:1080"                            # SOCKS5 proxy on the host
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs -x socks5h://localhost:1080 https://www.cloudflare.com/cdn-cgi/trace || exit 1"]
+      interval: 20s
+      timeout: 10s
+      retries: 5
+      start_period: 15s
+    profiles: ["warp"]
+
+  # Single scraper service -- collector.py handles live (WARP-scoped), rss
+  # (direct), and hybrid (both) internally via --mode. Override MODE below
+  # or pass a different `command` per run.
+  scraper:
+    build:
+      context: .
+      dockerfile: Dockerfile.warp-scraper
+    container_name: truth_social_scraper
+    depends_on:
+      warp:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      # collector.py reads this itself and scopes it to only the live leg --
+      # this is NOT a container-wide HTTPS_PROXY, so RSS stays direct even
+      # in hybrid mode.
+      - WARP_PROXY_URL=socks5h://warp:1080
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./output:/app/output
+    command: ["python", "collector.py", "--mode", "hybrid"]
+    profiles: ["warp"]

@@ -1,0 +1,171 @@
+{
+  "platform": "facebook_profile",
+  "source_file": "facebook_profile_posts.json",
+  "target_table": "facebook_profile_posts",
+  "note": "src/facebook_profile_data.py (danek/facebook-pages-posts-ppr Apify actor) writes a raw shape that already matches facebook_profile_posts almost column-for-column, unlike facebook_trending_posts.json's shape (see mapping/facebook.json, unchanged). ingest.py's _fbprofile_row() reads straight from the raw record rather than through normalize()'s generic field_map/coerce machinery, so this field_map exists as the documented contract between the raw JSON and the DB columns, not as executable config normalize() consumes field-by-field.",
+  "field_map": {
+    "post_id": {
+      "source": "post_id",
+      "type": "string"
+    },
+    "type": {
+      "source": "type",
+      "type": "string"
+    },
+    "url": {
+      "source": "url",
+      "type": "string"
+    },
+    "comments_id": {
+      "source": "comments_id",
+      "type": "string"
+    },
+    "shares_id": {
+      "source": "shares_id",
+      "type": "string"
+    },
+    "message": {
+      "source": "message",
+      "type": "string"
+    },
+    "message_rich": {
+      "source": "message_rich",
+      "type": "string"
+    },
+    "text_format_metadata": {
+      "source": "text_format_metadata",
+      "type": "json"
+    },
+    "timestamp": {
+      "source": "timestamp",
+      "type": "int",
+      "note": "Seconds, not milliseconds — unlike facebook_trending_posts.json's timestamp field. Stored as-is in the BIGINT column; posted_time (below) is the human-readable derived column."
+    },
+    "posted_time": {
+      "source": "posted_time",
+      "type": "datetime",
+      "format": "%Y-%m-%d %H:%M:%S"
+    },
+    "collected_time": {
+      "source": "collected_time",
+      "type": "datetime",
+      "format": "%Y-%m-%d %H:%M:%S"
+    },
+    "comments_count": {
+      "source": "comments_count",
+      "type": "int",
+      "default": 0
+    },
+    "reactions_count": {
+      "source": "reactions_count",
+      "type": "int",
+      "default": 0
+    },
+    "reshare_count": {
+      "source": "reshare_count",
+      "type": "int",
+      "default": 0
+    },
+    "reactions": {
+      "source": "reactions",
+      "type": "json"
+    },
+    "author_id": {
+      "source": "author.id",
+      "type": "string"
+    },
+    "author_name": {
+      "source": "author.name",
+      "type": "string"
+    },
+    "author_url": {
+      "source": "author.url",
+      "type": "string"
+    },
+    "profile_picture_url": {
+      "source": "author.profile_picture_url",
+      "type": "string"
+    },
+    "delegate_page_id": {
+      "source": "author.delegate_page_id",
+      "type": "string"
+    },
+    "authors": {
+      "source": "authors",
+      "type": "json",
+      "note": "Full list of co-authors/pages for this post (usually one entry, mirroring 'author'). Preserved verbatim."
+    },
+    "author_title": {
+      "source": "author_title",
+      "type": "string"
+    },
+    "is_verified": {
+      "source": "is_verified",
+      "type": "bool",
+      "default": false
+    },
+    "image": {
+      "source": "image",
+      "type": "json"
+    },
+    "video": {
+      "source": "video",
+      "type": "string"
+    },
+    "video_view_count": {
+      "source": "video_view_count",
+      "type": "int"
+    },
+    "video_files": {
+      "source": "video_files",
+      "type": "json",
+      "note": "{video_sd_file, video_hd_file} when the post is a video."
+    },
+    "video_thumbnail": {
+      "source": "video_thumbnail",
+      "type": "string"
+    },
+    "album_preview": {
+      "source": "album_preview",
+      "type": "json"
+    },
+    "images_count": {
+      "source": "images_count",
+      "type": "int"
+    },
+    "external_url": {
+      "source": "external_url",
+      "type": "string"
+    },
+    "attached_event": {
+      "source": "attached_event",
+      "type": "json"
+    },
+    "attached_group": {
+      "source": "attached_group",
+      "type": "json"
+    },
+    "attached_post": {
+      "source": "attached_post",
+      "type": "json"
+    },
+    "attached_post_url": {
+      "source": "attached_post_url",
+      "type": "string"
+    },
+    "associated_group_id": {
+      "source": "associated_group_id",
+      "type": "string"
+    },
+    "associated_group": {
+      "source": "associated_group",
+      "type": "json"
+    },
+    "platform": {
+      "source": "Platform",
+      "type": "string",
+      "default": "Facebook"
+    }
+  },
+  "hash_fallback_fields": ["url", "posted_time", "author.id"]
+}

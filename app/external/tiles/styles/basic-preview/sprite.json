@@ -1,0 +1,191 @@
+{
+  "hospital": {
+    "width": 22,
+    "height": 22,
+    "x": 0,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "clinic": {
+    "width": 22,
+    "height": 22,
+    "x": 22,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "pharmacy": {
+    "width": 22,
+    "height": 22,
+    "x": 44,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "dentist": {
+    "width": 22,
+    "height": 22,
+    "x": 66,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "school": {
+    "width": 22,
+    "height": 22,
+    "x": 88,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "college": {
+    "width": 22,
+    "height": 22,
+    "x": 110,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "university": {
+    "width": 22,
+    "height": 22,
+    "x": 0,
+    "y": 22,
+    "pixelRatio": 1
+  },
+  "place_of_worship": {
+    "width": 22,
+    "height": 22,
+    "x": 22,
+    "y": 22,
+    "pixelRatio": 1
+  },
+  "hindu": {
+    "width": 22,
+    "height": 22,
+    "x": 44,
+    "y": 22,
+    "pixelRatio": 1
+  },
+  "christian": {
+    "width": 22,
+    "height": 22,
+    "x": 66,
+    "y": 22,
+    "pixelRatio": 1
+  },
+  "muslim": {
+    "width": 22,
+    "height": 22,
+    "x": 88,
+    "y": 22,
+    "pixelRatio": 1
+  },
+  "fuel": {
+    "width": 22,
+    "height": 22,
+    "x": 110,
+    "y": 22,
+    "pixelRatio": 1
+  },
+  "charging_station": {
+    "width": 22,
+    "height": 22,
+    "x": 0,
+    "y": 44,
+    "pixelRatio": 1
+  },
+  "bank": {
+    "width": 22,
+    "height": 22,
+    "x": 22,
+    "y": 44,
+    "pixelRatio": 1
+  },
+  "atm": {
+    "width": 22,
+    "height": 22,
+    "x": 44,
+    "y": 44,
+    "pixelRatio": 1
+  },
+  "restaurant": {
+    "width": 22,
+    "height": 22,
+    "x": 66,
+    "y": 44,
+    "pixelRatio": 1
+  },
+  "fast_food": {
+    "width": 22,
+    "height": 22,
+    "x": 88,
+    "y": 44,
+    "pixelRatio": 1
+  },
+  "cafe": {
+    "width": 22,
+    "height": 22,
+    "x": 110,
+    "y": 44,
+    "pixelRatio": 1
+  },
+  "hotel": {
+    "width": 22,
+    "height": 22,
+    "x": 0,
+    "y": 66,
+    "pixelRatio": 1
+  },
+  "police": {
+    "width": 22,
+    "height": 22,
+    "x": 22,
+    "y": 66,
+    "pixelRatio": 1
+  },
+  "fire_station": {
+    "width": 22,
+    "height": 22,
+    "x": 44,
+    "y": 66,
+    "pixelRatio": 1
+  },
+  "post_office": {
+    "width": 22,
+    "height": 22,
+    "x": 66,
+    "y": 66,
+    "pixelRatio": 1
+  },
+  "bus": {
+    "width": 22,
+    "height": 22,
+    "x": 88,
+    "y": 66,
+    "pixelRatio": 1
+  },
+  "railway": {
+    "width": 22,
+    "height": 22,
+    "x": 110,
+    "y": 66,
+    "pixelRatio": 1
+  },
+  "parking": {
+    "width": 22,
+    "height": 22,
+    "x": 0,
+    "y": 88,
+    "pixelRatio": 1
+  },
+  "shop": {
+    "width": 22,
+    "height": 22,
+    "x": 22,
+    "y": 88,
+    "pixelRatio": 1
+  },
+  "park": {
+    "width": 22,
+    "height": 22,
+    "x": 44,
+    "y": 88,
+    "pixelRatio": 1
+  }
+}

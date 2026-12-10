@@ -1,0 +1,237 @@
+{
+ "_about": "Tile counts (border / India side / other-country side / total / ground area km2) produced by the ORIGINAL Border_pipeline browser app (app.js) on border_atlas.geojson. The Python port must reproduce them exactly.",
+ "cases": {
+  "0,0": {
+   "PAK": {
+    "center": 4007,
+    "india": 0,
+    "foreign": 0,
+    "total": 4007,
+    "area": 4464.3
+   },
+   "AFG": {
+    "center": 146,
+    "india": 0,
+    "foreign": 0,
+    "total": 146,
+    "area": 139.3
+   },
+   "CHN": {
+    "center": 4148,
+    "india": 0,
+    "foreign": 0,
+    "total": 4148,
+    "area": 4444.7
+   },
+   "NPL": {
+    "center": 2000,
+    "india": 0,
+    "foreign": 0,
+    "total": 2000,
+    "area": 2339.4
+   },
+   "BTN": {
+    "center": 771,
+    "india": 0,
+    "foreign": 0,
+    "total": 771,
+    "area": 912.9
+   },
+   "BGD": {
+    "center": 4312,
+    "india": 0,
+    "foreign": 0,
+    "total": 4312,
+    "area": 5358.4
+   },
+   "MMR": {
+    "center": 1674,
+    "india": 0,
+    "foreign": 0,
+    "total": 1674,
+    "area": 2045.3
+   },
+   "ALL": {
+    "center": 17044,
+    "india": 0,
+    "foreign": 0,
+    "total": 17044,
+    "area": 19688.5
+   }
+  },
+  "3,2": {
+   "PAK": {
+    "center": 4007,
+    "india": 10758,
+    "foreign": 7192,
+    "total": 21957,
+    "area": 24527.6
+   },
+   "AFG": {
+    "center": 146,
+    "india": 421,
+    "foreign": 263,
+    "total": 830,
+    "area": 792
+   },
+   "CHN": {
+    "center": 4148,
+    "india": 11383,
+    "foreign": 7788,
+    "total": 23319,
+    "area": 24971.1
+   },
+   "NPL": {
+    "center": 2000,
+    "india": 5335,
+    "foreign": 3494,
+    "total": 10829,
+    "area": 12668.6
+   },
+   "BTN": {
+    "center": 771,
+    "india": 2053,
+    "foreign": 1382,
+    "total": 4206,
+    "area": 4981.3
+   },
+   "BGD": {
+    "center": 4312,
+    "india": 8869,
+    "foreign": 5914,
+    "total": 19095,
+    "area": 23690.9
+   },
+   "MMR": {
+    "center": 1674,
+    "india": 4314,
+    "foreign": 3012,
+    "total": 9000,
+    "area": 10983.6
+   },
+   "ALL": {
+    "center": 17044,
+    "india": 42959,
+    "foreign": 28938,
+    "total": 88941,
+    "area": 102282.6
+   }
+  },
+  "10,10": {
+   "PAK": {
+    "center": 4007,
+    "india": 33469,
+    "foreign": 32848,
+    "total": 70324,
+    "area": 78610.5
+   },
+   "AFG": {
+    "center": 146,
+    "india": 1304,
+    "foreign": 1507,
+    "total": 2957,
+    "area": 2820.8
+   },
+   "CHN": {
+    "center": 4148,
+    "india": 34578,
+    "foreign": 35935,
+    "total": 74661,
+    "area": 79941
+   },
+   "NPL": {
+    "center": 2000,
+    "india": 16701,
+    "foreign": 15988,
+    "total": 34689,
+    "area": 40568.6
+   },
+   "BTN": {
+    "center": 771,
+    "india": 6479,
+    "foreign": 6336,
+    "total": 13586,
+    "area": 16086.3
+   },
+   "BGD": {
+    "center": 4312,
+    "india": 24758,
+    "foreign": 24091,
+    "total": 53161,
+    "area": 65891.6
+   },
+   "MMR": {
+    "center": 1674,
+    "india": 12792,
+    "foreign": 14011,
+    "total": 28477,
+    "area": 34745.5
+   },
+   "ALL": {
+    "center": 17044,
+    "india": 128260,
+    "foreign": 127918,
+    "total": 273222,
+    "area": 313464.5
+   }
+  },
+  "150,40": {
+   "PAK": {
+    "center": 4007,
+    "india": 392959,
+    "foreign": 122938,
+    "total": 519904,
+    "area": 584522.5
+   },
+   "AFG": {
+    "center": 146,
+    "india": 44096,
+    "foreign": 8471,
+    "total": 52713,
+    "area": 51061.2
+   },
+   "CHN": {
+    "center": 4148,
+    "india": 386106,
+    "foreign": 141437,
+    "total": 531691,
+    "area": 575576.6
+   },
+   "NPL": {
+    "center": 2000,
+    "india": 236117,
+    "foreign": 60865,
+    "total": 298982,
+    "area": 351503
+   },
+   "BTN": {
+    "center": 771,
+    "india": 109026,
+    "foreign": 23467,
+    "total": 133264,
+    "area": 158888.3
+   },
+   "BGD": {
+    "center": 4312,
+    "india": 211857,
+    "foreign": 81350,
+    "total": 297519,
+    "area": 367274.5
+   },
+   "MMR": {
+    "center": 1674,
+    "india": 144454,
+    "foreign": 56610,
+    "total": 202738,
+    "area": 244813.9
+   },
+   "ALL": {
+    "center": 17044,
+    "india": 1053568,
+    "foreign": 452600,
+    "total": 1523212,
+    "area": 1746403.7
+   }
+  }
+ }
+}

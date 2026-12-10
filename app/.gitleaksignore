@@ -1,0 +1,2 @@
+# fake test value (TOKEN=abcd-1234-secret) used to prove the kit redacts secrets from job output
+f3ce9074c5307402dc537d91e661b5b96bd3dda0:kit/tests/test_kit.py:generic-api-key:77

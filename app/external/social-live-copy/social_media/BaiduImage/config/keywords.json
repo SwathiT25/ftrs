@@ -1,0 +1,2560 @@
+{
+  "keywords": [
+    {
+      "id": 1,
+      "keyword": "india navy",
+      "category": "india navy",
+      "enabled": true
+    },
+    {
+      "id": 2,
+      "keyword": "indian navy",
+      "category": "india navy",
+      "enabled": true
+    },
+    {
+      "id": 3,
+      "keyword": "defence",
+      "category": "defence",
+      "enabled": true
+    },
+    {
+      "id": 4,
+      "keyword": "defense",
+      "category": "defence",
+      "enabled": true
+    },
+    {
+      "id": 5,
+      "keyword": "indian defence",
+      "category": "defence",
+      "enabled": true
+    },
+    {
+      "id": 6,
+      "keyword": "pakistan",
+      "category": "pakistan",
+      "enabled": true
+    },
+    {
+      "id": 7,
+      "keyword": "cjp",
+      "category": "cjp",
+      "enabled": true
+    },
+    {
+      "id": 8,
+      "keyword": "chief justice pakistan",
+      "category": "cjp",
+      "enabled": true
+    },
+    {
+      "id": 9,
+      "keyword": "chief justice of pakistan",
+      "category": "cjp",
+      "enabled": true
+    },
+    {
+      "id": 10,
+      "keyword": "neet scam",
+      "category": "neet scam",
+      "enabled": true
+    },
+    {
+      "id": 11,
+      "keyword": "neet paper leak",
+      "category": "neet scam",
+      "enabled": true
+    },
+    {
+      "id": 12,
+      "keyword": "neet exam scam",
+      "category": "neet scam",
+      "enabled": true
+    },
+    {
+      "id": 13,
+      "keyword": "china myanmar",
+      "category": "china myanmar",
+      "enabled": true
+    },
+    {
+      "id": 14,
+      "keyword": "china-myanmar",
+      "category": "china myanmar",
+      "enabled": true
+    },
+    {
+      "id": 15,
+      "keyword": "china pakistan",
+      "category": "china pakistan",
+      "enabled": true
+    },
+    {
+      "id": 16,
+      "keyword": "cpec",
+      "category": "china pakistan",
+      "enabled": true
+    },
+    {
+      "id": 17,
+      "keyword": "china-pakistan",
+      "category": "china pakistan",
+      "enabled": true
+    },
+    {
+      "id": 18,
+      "keyword": "sino-pakistani",
+      "category": "china pakistan",
+      "enabled": true
+    },
+    {
+      "id": 19,
+      "keyword": "china pakistan economic corridor",
+      "category": "china pakistan",
+      "enabled": true
+    },
+    {
+      "id": 20,
+      "keyword": "china pakistan military cooperation",
+      "category": "china pakistan",
+      "enabled": true
+    },
+    {
+      "id": 21,
+      "keyword": "china arms sales pakistan",
+      "category": "china pakistan",
+      "enabled": true
+    },
+    {
+      "id": 22,
+      "keyword": "china pakistan nuclear cooperation",
+      "category": "china pakistan",
+      "enabled": true
+    },
+    {
+      "id": 23,
+      "keyword": "kpsc scam",
+      "category": "kpsc scam",
+      "enabled": true
+    },
+    {
+      "id": 24,
+      "keyword": "kpsc corruption",
+      "category": "kpsc scam",
+      "enabled": true
+    },
+    {
+      "id": 25,
+      "keyword": "karnataka public service commission scam",
+      "category": "kpsc scam",
+      "enabled": true
+    },
+    {
+      "id": 26,
+      "keyword": "politics",
+      "category": "politics",
+      "enabled": true
+    },
+    {
+      "id": 27,
+      "keyword": "commerce",
+      "category": "commerce",
+      "enabled": true
+    },
+    {
+      "id": 28,
+      "keyword": "finance",
+      "category": "finance",
+      "enabled": true
+    },
+    {
+      "id": 29,
+      "keyword": "space launch site",
+      "category": "space launch sites china pakistan",
+      "enabled": true
+    },
+    {
+      "id": 30,
+      "keyword": "satellite launch center",
+      "category": "space launch sites china pakistan",
+      "enabled": true
+    },
+    {
+      "id": 31,
+      "keyword": "jiuquan launch center",
+      "category": "space launch sites china pakistan",
+      "enabled": true
+    },
+    {
+      "id": 32,
+      "keyword": "xichang launch center",
+      "category": "space launch sites china pakistan",
+      "enabled": true
+    },
+    {
+      "id": 33,
+      "keyword": "taiyuan launch center",
+      "category": "space launch sites china pakistan",
+      "enabled": true
+    },
+    {
+      "id": 34,
+      "keyword": "wenchang launch site",
+      "category": "space launch sites china pakistan",
+      "enabled": true
+    },
+    {
+      "id": 35,
+      "keyword": "long march rocket launch",
+      "category": "space launch sites china pakistan",
+      "enabled": true
+    },
+    {
+      "id": 36,
+      "keyword": "casc launch",
+      "category": "space launch sites china pakistan",
+      "enabled": true
+    },
+    {
+      "id": 37,
+      "keyword": "beidou satellite launch",
+      "category": "space launch sites china pakistan",
+      "enabled": true
+    },
+    {
+      "id": 38,
+      "keyword": "suparco launch",
+      "category": "space launch sites china pakistan",
+      "enabled": true
+    },
+    {
+      "id": 39,
+      "keyword": "pakistan satellite launch",
+      "category": "space launch sites china pakistan",
+      "enabled": true
+    },
+    {
+      "id": 40,
+      "keyword": "paksat",
+      "category": "space launch sites china pakistan",
+      "enabled": true
+    },
+    {
+      "id": 41,
+      "keyword": "nuclear storage site",
+      "category": "nuclear storage testing sites",
+      "enabled": true
+    },
+    {
+      "id": 42,
+      "keyword": "nuclear testing site",
+      "category": "nuclear storage testing sites",
+      "enabled": true
+    },
+    {
+      "id": 43,
+      "keyword": "kahuta nuclear facility",
+      "category": "nuclear storage testing sites",
+      "enabled": true
+    },
+    {
+      "id": 44,
+      "keyword": "sargodha missile base",
+      "category": "nuclear storage testing sites",
+      "enabled": true
+    },
+    {
+      "id": 45,
+      "keyword": "khushab reactor",
+      "category": "nuclear storage testing sites",
+      "enabled": true
+    },
+    {
+      "id": 46,
+      "keyword": "lop nur test site",
+      "category": "nuclear storage testing sites",
+      "enabled": true
+    },
+    {
+      "id": 47,
+      "keyword": "nuclear missile silo",
+      "category": "nuclear storage testing sites",
+      "enabled": true
+    },
+    {
+      "id": 48,
+      "keyword": "missile silo field",
+      "category": "nuclear storage testing sites",
+      "enabled": true
+    },
+    {
+      "id": 49,
+      "keyword": "nuclear command authority",
+      "category": "nuclear storage testing sites",
+      "enabled": true
+    },
+    {
+      "id": 50,
+      "keyword": "nuclear stockpile",
+      "category": "nuclear storage testing sites",
+      "enabled": true
+    },
+    {
+      "id": 51,
+      "keyword": "china pakistan space cooperation",
+      "category": "china pakistan space",
+      "enabled": true
+    },
+    {
+      "id": 52,
+      "keyword": "pakistan space program",
+      "category": "china pakistan space",
+      "enabled": true
+    },
+    {
+      "id": 53,
+      "keyword": "suparco china",
+      "category": "china pakistan space",
+      "enabled": true
+    },
+    {
+      "id": 54,
+      "keyword": "journal of engineering and technology",
+      "category": "st journals",
+      "enabled": true
+    },
+    {
+      "id": 55,
+      "keyword": "acta astronautica",
+      "category": "st journals",
+      "enabled": true
+    },
+    {
+      "id": 56,
+      "keyword": "defence science journal",
+      "category": "st journals",
+      "enabled": true
+    },
+    {
+      "id": 57,
+      "keyword": "s&t journal",
+      "category": "st journals",
+      "enabled": true
+    },
+    {
+      "id": 58,
+      "keyword": "aerospace engineering journal",
+      "category": "st journals",
+      "enabled": true
+    },
+    {
+      "id": 59,
+      "keyword": "ieee aerospace",
+      "category": "st journals",
+      "enabled": true
+    },
+    {
+      "id": 60,
+      "keyword": "pla rocket force",
+      "category": "pla rocket force",
+      "enabled": true
+    },
+    {
+      "id": 61,
+      "keyword": "china nuclear silo",
+      "category": "pla rocket force",
+      "enabled": true
+    },
+    {
+      "id": 62,
+      "keyword": "china missile silo field",
+      "category": "pla rocket force",
+      "enabled": true
+    },
+    {
+      "id": 63,
+      "keyword": "china nuclear modernization",
+      "category": "pla rocket force",
+      "enabled": true
+    },
+    {
+      "id": 64,
+      "keyword": "hypersonic missile",
+      "category": "hypersonic missile",
+      "enabled": true
+    },
+    {
+      "id": 65,
+      "keyword": "hypersonic glide vehicle",
+      "category": "hypersonic missile",
+      "enabled": true
+    },
+    {
+      "id": 66,
+      "keyword": "hypersonic test",
+      "category": "hypersonic missile",
+      "enabled": true
+    },
+    {
+      "id": 67,
+      "keyword": "shaheen missile",
+      "category": "shaheen missile",
+      "enabled": true
+    },
+    {
+      "id": 68,
+      "keyword": "shaheen missile test",
+      "category": "shaheen missile",
+      "enabled": true
+    },
+    {
+      "id": 69,
+      "keyword": "pakistan missile program",
+      "category": "shaheen missile",
+      "enabled": true
+    },
+    {
+      "id": 70,
+      "keyword": "beidou",
+      "category": "beidou",
+      "enabled": true
+    },
+    {
+      "id": 71,
+      "keyword": "beidou satellite",
+      "category": "beidou",
+      "enabled": true
+    },
+    {
+      "id": 72,
+      "keyword": "beidou launch",
+      "category": "beidou",
+      "enabled": true
+    },
+    {
+      "id": 73,
+      "keyword": "insurgency northeast india",
+      "category": "northeast india insurgency",
+      "enabled": true
+    },
+    {
+      "id": 74,
+      "keyword": "unlf",
+      "category": "northeast india insurgency",
+      "enabled": true
+    },
+    {
+      "id": 75,
+      "keyword": "united national liberation front",
+      "category": "northeast india insurgency",
+      "enabled": true
+    },
+    {
+      "id": 76,
+      "keyword": "pla rpf",
+      "category": "northeast india insurgency",
+      "enabled": true
+    },
+    {
+      "id": 77,
+      "keyword": "manipur peoples army",
+      "category": "northeast india insurgency",
+      "enabled": true
+    },
+    {
+      "id": 78,
+      "keyword": "prepak pro",
+      "category": "northeast india insurgency",
+      "enabled": true
+    },
+    {
+      "id": 79,
+      "keyword": "kykl",
+      "category": "northeast india insurgency",
+      "enabled": true
+    },
+    {
+      "id": 80,
+      "keyword": "kanglei yawol kanna lup",
+      "category": "northeast india insurgency",
+      "enabled": true
+    },
+    {
+      "id": 81,
+      "keyword": "kcp",
+      "category": "northeast india insurgency",
+      "enabled": true
+    },
+    {
+      "id": 82,
+      "keyword": "kangleipak communist party",
+      "category": "northeast india insurgency",
+      "enabled": true
+    },
+    {
+      "id": 83,
+      "keyword": "nscn im",
+      "category": "northeast india insurgency",
+      "enabled": true
+    },
+    {
+      "id": 84,
+      "keyword": "national socialist council nagaland",
+      "category": "northeast india insurgency",
+      "enabled": true
+    },
+    {
+      "id": 85,
+      "keyword": "ulfa",
+      "category": "northeast india insurgency",
+      "enabled": true
+    },
+    {
+      "id": 86,
+      "keyword": "ulfa independent",
+      "category": "northeast india insurgency",
+      "enabled": true
+    },
+    {
+      "id": 87,
+      "keyword": "kuki national army",
+      "category": "northeast india insurgency",
+      "enabled": true
+    },
+    {
+      "id": 88,
+      "keyword": "kna",
+      "category": "northeast india insurgency",
+      "enabled": true
+    },
+    {
+      "id": 89,
+      "keyword": "kuki chin army",
+      "category": "northeast india insurgency",
+      "enabled": true
+    },
+    {
+      "id": 90,
+      "keyword": "arambai tenggol",
+      "category": "northeast india insurgency",
+      "enabled": true
+    },
+    {
+      "id": 91,
+      "keyword": "meitei leepun",
+      "category": "northeast india insurgency",
+      "enabled": true
+    },
+    {
+      "id": 92,
+      "keyword": "cocomi",
+      "category": "northeast india insurgency",
+      "enabled": true
+    },
+    {
+      "id": 93,
+      "keyword": "coordinating committee manipur integrity",
+      "category": "northeast india insurgency",
+      "enabled": true
+    },
+    {
+      "id": 94,
+      "keyword": "manipur violence",
+      "category": "manipur ethnic conflict",
+      "enabled": true
+    },
+    {
+      "id": 95,
+      "keyword": "meitei kuki conflict",
+      "category": "manipur ethnic conflict",
+      "enabled": true
+    },
+    {
+      "id": 96,
+      "keyword": "manipur ethnic clash",
+      "category": "manipur ethnic conflict",
+      "enabled": true
+    },
+    {
+      "id": 97,
+      "keyword": "manipur unrest",
+      "category": "manipur ethnic conflict",
+      "enabled": true
+    },
+    {
+      "id": 98,
+      "keyword": "manipur militants",
+      "category": "manipur ethnic conflict",
+      "enabled": true
+    },
+    {
+      "id": 99,
+      "keyword": "naga insurgency",
+      "category": "naga insurgency",
+      "enabled": true
+    },
+    {
+      "id": 100,
+      "keyword": "nscn khaplang",
+      "category": "naga insurgency",
+      "enabled": true
+    },
+    {
+      "id": 101,
+      "keyword": "naga nationalist forum",
+      "category": "naga insurgency",
+      "enabled": true
+    },
+    {
+      "id": 102,
+      "keyword": "naga peace talks",
+      "category": "naga insurgency",
+      "enabled": true
+    },
+    {
+      "id": 103,
+      "keyword": "framework agreement naga",
+      "category": "naga insurgency",
+      "enabled": true
+    },
+    {
+      "id": 104,
+      "keyword": "indo myanmar border",
+      "category": "indo myanmar transnational crime",
+      "enabled": true
+    },
+    {
+      "id": 105,
+      "keyword": "myanmar drug trafficking",
+      "category": "indo myanmar transnational crime",
+      "enabled": true
+    },
+    {
+      "id": 106,
+      "keyword": "golden triangle narcotics",
+      "category": "indo myanmar transnational crime",
+      "enabled": true
+    },
+    {
+      "id": 107,
+      "keyword": "myanmar insurgent groups india",
+      "category": "indo myanmar transnational crime",
+      "enabled": true
+    },
+    {
+      "id": 108,
+      "keyword": "cross border smuggling myanmar",
+      "category": "indo myanmar transnational crime",
+      "enabled": true
+    },
+    {
+      "id": 109,
+      "keyword": "myanmar arms smuggling",
+      "category": "indo myanmar transnational crime",
+      "enabled": true
+    },
+    {
+      "id": 110,
+      "keyword": "free movement regime india myanmar",
+      "category": "indo myanmar transnational crime",
+      "enabled": true
+    },
+    {
+      "id": 111,
+      "keyword": "india myanmar border fencing",
+      "category": "border security illegal migration",
+      "enabled": true
+    },
+    {
+      "id": 112,
+      "keyword": "illegal migration northeast india",
+      "category": "border security illegal migration",
+      "enabled": true
+    },
+    {
+      "id": 113,
+      "keyword": "border security force northeast",
+      "category": "border security illegal migration",
+      "enabled": true
+    },
+    {
+      "id": 114,
+      "keyword": "rohingya migration india",
+      "category": "border security illegal migration",
+      "enabled": true
+    },
+    {
+      "id": 115,
+      "keyword": "assam border security",
+      "category": "border security illegal migration",
+      "enabled": true
+    },
+    {
+      "id": 116,
+      "keyword": "porous border india myanmar",
+      "category": "border security illegal migration",
+      "enabled": true
+    },
+    {
+      "id": 117,
+      "keyword": "golden triangle drug trade",
+      "category": "drug trafficking regional",
+      "enabled": true
+    },
+    {
+      "id": 118,
+      "keyword": "methamphetamine trafficking myanmar",
+      "category": "drug trafficking regional",
+      "enabled": true
+    },
+    {
+      "id": 119,
+      "keyword": "narco terrorism northeast india",
+      "category": "drug trafficking regional",
+      "enabled": true
+    },
+    {
+      "id": 120,
+      "keyword": "drug smuggling manipur",
+      "category": "drug trafficking regional",
+      "enabled": true
+    },
+    {
+      "id": 121,
+      "keyword": "opium cultivation myanmar",
+      "category": "drug trafficking regional",
+      "enabled": true
+    },
+    {
+      "id": 122,
+      "keyword": "rajeev bhattacharya journalist",
+      "category": "subject matter experts",
+      "enabled": true
+    },
+    {
+      "id": 123,
+      "keyword": "sreeparna banerjee orf",
+      "category": "subject matter experts",
+      "enabled": true
+    },
+    {
+      "id": 124,
+      "keyword": "pushpita das idsa",
+      "category": "subject matter experts",
+      "enabled": true
+    },
+    {
+      "id": 125,
+      "keyword": "insurgency analyst northeast india",
+      "category": "subject matter experts",
+      "enabled": true
+    },
+    {
+      "id": 126,
+      "keyword": "border security expert india",
+      "category": "subject matter experts",
+      "enabled": true
+    },
+    {
+      "id": 127,
+      "keyword": "south asian terrorism portal",
+      "category": "think tanks databases",
+      "enabled": true
+    },
+    {
+      "id": 128,
+      "keyword": "satp",
+      "category": "think tanks databases",
+      "enabled": true
+    },
+    {
+      "id": 129,
+      "keyword": "institute for defence studies and analyses",
+      "category": "think tanks databases",
+      "enabled": true
+    },
+    {
+      "id": 130,
+      "keyword": "idsa",
+      "category": "think tanks databases",
+      "enabled": true
+    },
+    {
+      "id": 131,
+      "keyword": "observer research foundation",
+      "category": "think tanks databases",
+      "enabled": true
+    },
+    {
+      "id": 132,
+      "keyword": "orf",
+      "category": "think tanks databases",
+      "enabled": true
+    },
+    {
+      "id": 133,
+      "keyword": "united nations office on drugs and crime",
+      "category": "think tanks databases",
+      "enabled": true
+    },
+    {
+      "id": 134,
+      "keyword": "unodc",
+      "category": "think tanks databases",
+      "enabled": true
+    },
+    {
+      "id": 135,
+      "keyword": "centre for east and northeast regional studies",
+      "category": "think tanks databases",
+      "enabled": true
+    },
+    {
+      "id": 136,
+      "keyword": "ceners k",
+      "category": "think tanks databases",
+      "enabled": true
+    },
+    {
+      "id": 137,
+      "keyword": "facebook group insurgent",
+      "category": "social media platforms",
+      "enabled": true
+    },
+    {
+      "id": 138,
+      "keyword": "whatsapp group northeast",
+      "category": "social media platforms",
+      "enabled": true
+    },
+    {
+      "id": 139,
+      "keyword": "instagram militant page",
+      "category": "social media platforms",
+      "enabled": true
+    },
+    {
+      "id": 140,
+      "keyword": "twitter insurgency handle",
+      "category": "social media platforms",
+      "enabled": true
+    },
+    {
+      "id": 141,
+      "keyword": "tiktok myanmar",
+      "category": "social media platforms",
+      "enabled": true
+    },
+    {
+      "id": 142,
+      "keyword": "wechat china border",
+      "category": "social media platforms",
+      "enabled": true
+    },
+    {
+      "id": 143,
+      "keyword": "snapchat smuggling network",
+      "category": "social media platforms",
+      "enabled": true
+    },
+    {
+      "id": 144,
+      "keyword": "messenger group insurgent",
+      "category": "social media platforms",
+      "enabled": true
+    },
+    {
+      "id": 145,
+      "keyword": "douyin china",
+      "category": "social media platforms",
+      "enabled": true
+    },
+    {
+      "id": 146,
+      "keyword": "bangladesh politics",
+      "category": "bangladesh political situation",
+      "enabled": true
+    },
+    {
+      "id": 147,
+      "keyword": "bangladesh election",
+      "category": "bangladesh political situation",
+      "enabled": true
+    },
+    {
+      "id": 148,
+      "keyword": "bangladesh government",
+      "category": "bangladesh political situation",
+      "enabled": true
+    },
+    {
+      "id": 149,
+      "keyword": "sheikh hasina",
+      "category": "bangladesh political situation",
+      "enabled": true
+    },
+    {
+      "id": 150,
+      "keyword": "muhammad yunus",
+      "category": "bangladesh political situation",
+      "enabled": true
+    },
+    {
+      "id": 151,
+      "keyword": "bangladesh interim government",
+      "category": "bangladesh political situation",
+      "enabled": true
+    },
+    {
+      "id": 152,
+      "keyword": "bangladesh unrest",
+      "category": "bangladesh political situation",
+      "enabled": true
+    },
+    {
+      "id": 153,
+      "keyword": "bangladesh army",
+      "category": "bangladesh military defence",
+      "enabled": true
+    },
+    {
+      "id": 154,
+      "keyword": "bangladesh armed forces",
+      "category": "bangladesh military defence",
+      "enabled": true
+    },
+    {
+      "id": 155,
+      "keyword": "bangladesh defence force",
+      "category": "bangladesh military defence",
+      "enabled": true
+    },
+    {
+      "id": 156,
+      "keyword": "bd military",
+      "category": "bangladesh military defence",
+      "enabled": true
+    },
+    {
+      "id": 157,
+      "keyword": "bangladesh military news",
+      "category": "bangladesh military defence",
+      "enabled": true
+    },
+    {
+      "id": 158,
+      "keyword": "bangladesh navy",
+      "category": "bangladesh military defence",
+      "enabled": true
+    },
+    {
+      "id": 159,
+      "keyword": "bangladesh air force",
+      "category": "bangladesh military defence",
+      "enabled": true
+    },
+    {
+      "id": 160,
+      "keyword": "jamaat e islami",
+      "category": "jamaat e islami bnp",
+      "enabled": true
+    },
+    {
+      "id": 161,
+      "keyword": "bji",
+      "category": "jamaat e islami bnp",
+      "enabled": true
+    },
+    {
+      "id": 162,
+      "keyword": "bangladesh nationalist party",
+      "category": "jamaat e islami bnp",
+      "enabled": true
+    },
+    {
+      "id": 163,
+      "keyword": "bnp bangladesh",
+      "category": "jamaat e islami bnp",
+      "enabled": true
+    },
+    {
+      "id": 164,
+      "keyword": "shafiqur rahman",
+      "category": "jamaat e islami bnp",
+      "enabled": true
+    },
+    {
+      "id": 165,
+      "keyword": "national citizen party bangladesh",
+      "category": "jamaat e islami bnp",
+      "enabled": true
+    },
+    {
+      "id": 166,
+      "keyword": "ncp bangladesh",
+      "category": "jamaat e islami bnp",
+      "enabled": true
+    },
+    {
+      "id": 167,
+      "keyword": "kachin national organisation",
+      "category": "bangladesh myanmar border",
+      "enabled": true
+    },
+    {
+      "id": 168,
+      "keyword": "arakan army",
+      "category": "bangladesh myanmar border",
+      "enabled": true
+    },
+    {
+      "id": 169,
+      "keyword": "absdf",
+      "category": "bangladesh myanmar border",
+      "enabled": true
+    },
+    {
+      "id": 170,
+      "keyword": "all burma students democratic front",
+      "category": "bangladesh myanmar border",
+      "enabled": true
+    },
+    {
+      "id": 171,
+      "keyword": "myanmar bangladesh border",
+      "category": "bangladesh myanmar border",
+      "enabled": true
+    },
+    {
+      "id": 172,
+      "keyword": "rohingya crisis bangladesh",
+      "category": "bangladesh myanmar border",
+      "enabled": true
+    },
+    {
+      "id": 173,
+      "keyword": "biiss",
+      "category": "bangladesh strategic studies",
+      "enabled": true
+    },
+    {
+      "id": 174,
+      "keyword": "bangladesh institute of international and strategic studies",
+      "category": "bangladesh strategic studies",
+      "enabled": true
+    },
+    {
+      "id": 175,
+      "keyword": "bipss",
+      "category": "bangladesh strategic studies",
+      "enabled": true
+    },
+    {
+      "id": 176,
+      "keyword": "bangladesh institute of peace and security studies",
+      "category": "bangladesh strategic studies",
+      "enabled": true
+    },
+    {
+      "id": 177,
+      "keyword": "national defence college bangladesh",
+      "category": "bangladesh strategic studies",
+      "enabled": true
+    },
+    {
+      "id": 178,
+      "keyword": "chatham house",
+      "category": "south asia think tanks",
+      "enabled": true
+    },
+    {
+      "id": 179,
+      "keyword": "european policy centre",
+      "category": "south asia think tanks",
+      "enabled": true
+    },
+    {
+      "id": 180,
+      "keyword": "tillotoma foundation",
+      "category": "south asia think tanks",
+      "enabled": true
+    },
+    {
+      "id": 181,
+      "keyword": "claws",
+      "category": "south asia think tanks",
+      "enabled": true
+    },
+    {
+      "id": 182,
+      "keyword": "centre for land warfare studies",
+      "category": "south asia think tanks",
+      "enabled": true
+    },
+    {
+      "id": 183,
+      "keyword": "centre for geopolitics and security in realism studies",
+      "category": "south asia think tanks",
+      "enabled": true
+    },
+    {
+      "id": 184,
+      "keyword": "indian council of world affairs",
+      "category": "south asia think tanks",
+      "enabled": true
+    },
+    {
+      "id": 185,
+      "keyword": "icwa",
+      "category": "south asia think tanks",
+      "enabled": true
+    },
+    {
+      "id": 186,
+      "keyword": "on think tanks",
+      "category": "south asia think tanks",
+      "enabled": true
+    },
+    {
+      "id": 187,
+      "keyword": "impri india",
+      "category": "policy research institutes",
+      "enabled": true
+    },
+    {
+      "id": 188,
+      "keyword": "impact and policy research institute",
+      "category": "policy research institutes",
+      "enabled": true
+    },
+    {
+      "id": 189,
+      "keyword": "synergia foundation",
+      "category": "policy research institutes",
+      "enabled": true
+    },
+    {
+      "id": 190,
+      "keyword": "institute of strategic studies islamabad",
+      "category": "policy research institutes",
+      "enabled": true
+    },
+    {
+      "id": 191,
+      "keyword": "issi pakistan",
+      "category": "policy research institutes",
+      "enabled": true
+    },
+    {
+      "id": 192,
+      "keyword": "the peninsula foundation",
+      "category": "policy research institutes",
+      "enabled": true
+    },
+    {
+      "id": 193,
+      "keyword": "centre for policy dialogue bangladesh",
+      "category": "bangladesh economic governance",
+      "enabled": true
+    },
+    {
+      "id": 194,
+      "keyword": "cpd bangladesh",
+      "category": "bangladesh economic governance",
+      "enabled": true
+    },
+    {
+      "id": 195,
+      "keyword": "brac institute of governance and development",
+      "category": "bangladesh economic governance",
+      "enabled": true
+    },
+    {
+      "id": 196,
+      "keyword": "bigd",
+      "category": "bangladesh economic governance",
+      "enabled": true
+    },
+    {
+      "id": 197,
+      "keyword": "bangladesh institute of development studies",
+      "category": "bangladesh economic governance",
+      "enabled": true
+    },
+    {
+      "id": 198,
+      "keyword": "bids",
+      "category": "bangladesh economic governance",
+      "enabled": true
+    },
+    {
+      "id": 199,
+      "keyword": "bangladesh enterprise institute",
+      "category": "bangladesh economic governance",
+      "enabled": true
+    },
+    {
+      "id": 200,
+      "keyword": "bei",
+      "category": "bangladesh economic governance",
+      "enabled": true
+    },
+    {
+      "id": 201,
+      "keyword": "bdmofa",
+      "category": "social media handles bangladesh",
+      "enabled": true
+    },
+    {
+      "id": 202,
+      "keyword": "bji official",
+      "category": "social media handles bangladesh",
+      "enabled": true
+    },
+    {
+      "id": 203,
+      "keyword": "bangladesh army official",
+      "category": "social media handles bangladesh",
+      "enabled": true
+    },
+    {
+      "id": 204,
+      "keyword": "bangladesh air force defence",
+      "category": "social media handles bangladesh",
+      "enabled": true
+    },
+    {
+      "id": 205,
+      "keyword": "military bma bd",
+      "category": "social media handles bangladesh",
+      "enabled": true
+    },
+    {
+      "id": 206,
+      "keyword": "defseca bd",
+      "category": "social media handles bangladesh",
+      "enabled": true
+    },
+    {
+      "id": 207,
+      "keyword": "rab bangladesh",
+      "category": "social media handles bangladesh",
+      "enabled": true
+    },
+    {
+      "id": 208,
+      "keyword": "bangladesh_bnp",
+      "category": "social media handles bangladesh",
+      "enabled": true
+    },
+    {
+      "id": 209,
+      "keyword": "balochistan liberation army",
+      "category": "balochistan insurgency",
+      "enabled": true
+    },
+    {
+      "id": 210,
+      "keyword": "bla attack",
+      "category": "balochistan insurgency",
+      "enabled": true
+    },
+    {
+      "id": 211,
+      "keyword": "balochistan republican army",
+      "category": "balochistan insurgency",
+      "enabled": true
+    },
+    {
+      "id": 212,
+      "keyword": "bra",
+      "category": "balochistan insurgency",
+      "enabled": true
+    },
+    {
+      "id": 213,
+      "keyword": "balochistan national army",
+      "category": "balochistan insurgency",
+      "enabled": true
+    },
+    {
+      "id": 214,
+      "keyword": "bna",
+      "category": "balochistan insurgency",
+      "enabled": true
+    },
+    {
+      "id": 215,
+      "keyword": "balochistan republican guard",
+      "category": "balochistan insurgency",
+      "enabled": true
+    },
+    {
+      "id": 216,
+      "keyword": "brg",
+      "category": "balochistan insurgency",
+      "enabled": true
+    },
+    {
+      "id": 217,
+      "keyword": "majeed brigade",
+      "category": "balochistan insurgency",
+      "enabled": true
+    },
+    {
+      "id": 218,
+      "keyword": "baloch raaji ajoi sangar",
+      "category": "balochistan insurgency",
+      "enabled": true
+    },
+    {
+      "id": 219,
+      "keyword": "bras",
+      "category": "balochistan insurgency",
+      "enabled": true
+    },
+    {
+      "id": 220,
+      "keyword": "balochistan insurgency",
+      "category": "balochistan insurgency",
+      "enabled": true
+    },
+    {
+      "id": 221,
+      "keyword": "baloch separatist",
+      "category": "balochistan insurgency",
+      "enabled": true
+    },
+    {
+      "id": 222,
+      "keyword": "baloch militants",
+      "category": "balochistan insurgency",
+      "enabled": true
+    },
+    {
+      "id": 223,
+      "keyword": "baloch yakjehti committee",
+      "category": "baloch political movements",
+      "enabled": true
+    },
+    {
+      "id": 224,
+      "keyword": "byc",
+      "category": "baloch political movements",
+      "enabled": true
+    },
+    {
+      "id": 225,
+      "keyword": "mahrang baloch",
+      "category": "baloch political movements",
+      "enabled": true
+    },
+    {
+      "id": 226,
+      "keyword": "gwadar bachao andolan",
+      "category": "baloch political movements",
+      "enabled": true
+    },
+    {
+      "id": 227,
+      "keyword": "haq do movement",
+      "category": "baloch political movements",
+      "enabled": true
+    },
+    {
+      "id": 228,
+      "keyword": "baloch national movement",
+      "category": "baloch political movements",
+      "enabled": true
+    },
+    {
+      "id": 229,
+      "keyword": "bnm",
+      "category": "baloch political movements",
+      "enabled": true
+    },
+    {
+      "id": 230,
+      "keyword": "voice of baloch missing persons",
+      "category": "baloch political movements",
+      "enabled": true
+    },
+    {
+      "id": 231,
+      "keyword": "vbmp",
+      "category": "baloch political movements",
+      "enabled": true
+    },
+    {
+      "id": 232,
+      "keyword": "free balochistan movement",
+      "category": "baloch political movements",
+      "enabled": true
+    },
+    {
+      "id": 233,
+      "keyword": "baloch human rights organization",
+      "category": "baloch political movements",
+      "enabled": true
+    },
+    {
+      "id": 234,
+      "keyword": "bhro",
+      "category": "baloch political movements",
+      "enabled": true
+    },
+    {
+      "id": 235,
+      "keyword": "baloch human rights council",
+      "category": "baloch political movements",
+      "enabled": true
+    },
+    {
+      "id": 236,
+      "keyword": "bhrc",
+      "category": "baloch political movements",
+      "enabled": true
+    },
+    {
+      "id": 237,
+      "keyword": "baloch students organization",
+      "category": "baloch political movements",
+      "enabled": true
+    },
+    {
+      "id": 238,
+      "keyword": "bso",
+      "category": "baloch political movements",
+      "enabled": true
+    },
+    {
+      "id": 239,
+      "keyword": "voice of balochistan",
+      "category": "baloch political movements",
+      "enabled": true
+    },
+    {
+      "id": 240,
+      "keyword": "lashkar e balochistan",
+      "category": "balochistan militant factions",
+      "enabled": true
+    },
+    {
+      "id": 241,
+      "keyword": "leb",
+      "category": "balochistan militant factions",
+      "enabled": true
+    },
+    {
+      "id": 242,
+      "keyword": "tehreek e nifaz e aman balochistan",
+      "category": "balochistan militant factions",
+      "enabled": true
+    },
+    {
+      "id": 243,
+      "keyword": "tnab",
+      "category": "balochistan militant factions",
+      "enabled": true
+    },
+    {
+      "id": 244,
+      "keyword": "balochistan muttahida mahaz",
+      "category": "balochistan militant factions",
+      "enabled": true
+    },
+    {
+      "id": 245,
+      "keyword": "lashkar e khorasan",
+      "category": "balochistan militant factions",
+      "enabled": true
+    },
+    {
+      "id": 246,
+      "keyword": "lek",
+      "category": "balochistan militant factions",
+      "enabled": true
+    },
+    {
+      "id": 247,
+      "keyword": "sarfaraz peace force",
+      "category": "balochistan militant factions",
+      "enabled": true
+    },
+    {
+      "id": 248,
+      "keyword": "siraj raisani united front",
+      "category": "balochistan militant factions",
+      "enabled": true
+    },
+    {
+      "id": 249,
+      "keyword": "shafiq mengal group",
+      "category": "balochistan militant factions",
+      "enabled": true
+    },
+    {
+      "id": 250,
+      "keyword": "khyber pakhtunkhwa security",
+      "category": "khyber pakhtunkhwa militancy",
+      "enabled": true
+    },
+    {
+      "id": 251,
+      "keyword": "kp militancy",
+      "category": "khyber pakhtunkhwa militancy",
+      "enabled": true
+    },
+    {
+      "id": 252,
+      "keyword": "pashtun tahafuz movement",
+      "category": "khyber pakhtunkhwa militancy",
+      "enabled": true
+    },
+    {
+      "id": 253,
+      "keyword": "ptm",
+      "category": "khyber pakhtunkhwa militancy",
+      "enabled": true
+    },
+    {
+      "id": 254,
+      "keyword": "punjabi taliban",
+      "category": "khyber pakhtunkhwa militancy",
+      "enabled": true
+    },
+    {
+      "id": 255,
+      "keyword": "tribal areas pakistan",
+      "category": "khyber pakhtunkhwa militancy",
+      "enabled": true
+    },
+    {
+      "id": 256,
+      "keyword": "fata militancy",
+      "category": "khyber pakhtunkhwa militancy",
+      "enabled": true
+    },
+    {
+      "id": 257,
+      "keyword": "tehreek e taliban pakistan",
+      "category": "pakistan militant groups",
+      "enabled": true
+    },
+    {
+      "id": 258,
+      "keyword": "ttp",
+      "category": "pakistan militant groups",
+      "enabled": true
+    },
+    {
+      "id": 259,
+      "keyword": "lashkar e jhangvi",
+      "category": "pakistan militant groups",
+      "enabled": true
+    },
+    {
+      "id": 260,
+      "keyword": "lej",
+      "category": "pakistan militant groups",
+      "enabled": true
+    },
+    {
+      "id": 261,
+      "keyword": "jamaat ul ahrar",
+      "category": "pakistan militant groups",
+      "enabled": true
+    },
+    {
+      "id": 262,
+      "keyword": "jua",
+      "category": "pakistan militant groups",
+      "enabled": true
+    },
+    {
+      "id": 263,
+      "keyword": "hizb ul ahrar",
+      "category": "pakistan militant groups",
+      "enabled": true
+    },
+    {
+      "id": 264,
+      "keyword": "hua",
+      "category": "pakistan militant groups",
+      "enabled": true
+    },
+    {
+      "id": 265,
+      "keyword": "jaish ul adl",
+      "category": "pakistan militant groups",
+      "enabled": true
+    },
+    {
+      "id": 266,
+      "keyword": "jundullah",
+      "category": "pakistan militant groups",
+      "enabled": true
+    },
+    {
+      "id": 267,
+      "keyword": "sipah e sahaba pakistan",
+      "category": "pakistan militant groups",
+      "enabled": true
+    },
+    {
+      "id": 268,
+      "keyword": "ssp",
+      "category": "pakistan militant groups",
+      "enabled": true
+    },
+    {
+      "id": 269,
+      "keyword": "tariq geedar group",
+      "category": "pakistan militant groups",
+      "enabled": true
+    },
+    {
+      "id": 270,
+      "keyword": "tgg",
+      "category": "pakistan militant groups",
+      "enabled": true
+    },
+    {
+      "id": 271,
+      "keyword": "lashkar e islam",
+      "category": "pakistan militant groups",
+      "enabled": true
+    },
+    {
+      "id": 272,
+      "keyword": "lei",
+      "category": "pakistan militant groups",
+      "enabled": true
+    },
+    {
+      "id": 273,
+      "keyword": "ansar ul islam",
+      "category": "pakistan militant groups",
+      "enabled": true
+    },
+    {
+      "id": 274,
+      "keyword": "aui",
+      "category": "pakistan militant groups",
+      "enabled": true
+    },
+    {
+      "id": 275,
+      "keyword": "islamic movement of uzbekistan",
+      "category": "central asian jihadist groups",
+      "enabled": true
+    },
+    {
+      "id": 276,
+      "keyword": "imu",
+      "category": "central asian jihadist groups",
+      "enabled": true
+    },
+    {
+      "id": 277,
+      "keyword": "islamic jihad group",
+      "category": "central asian jihadist groups",
+      "enabled": true
+    },
+    {
+      "id": 278,
+      "keyword": "ijg",
+      "category": "central asian jihadist groups",
+      "enabled": true
+    },
+    {
+      "id": 279,
+      "keyword": "turkestan islamic party",
+      "category": "central asian jihadist groups",
+      "enabled": true
+    },
+    {
+      "id": 280,
+      "keyword": "tip",
+      "category": "central asian jihadist groups",
+      "enabled": true
+    },
+    {
+      "id": 281,
+      "keyword": "east turkestan islamic movement",
+      "category": "central asian jihadist groups",
+      "enabled": true
+    },
+    {
+      "id": 282,
+      "keyword": "etim",
+      "category": "central asian jihadist groups",
+      "enabled": true
+    },
+    {
+      "id": 283,
+      "keyword": "islamic state khorasan province",
+      "category": "islamic state khorasan",
+      "enabled": true
+    },
+    {
+      "id": 284,
+      "keyword": "iskp",
+      "category": "islamic state khorasan",
+      "enabled": true
+    },
+    {
+      "id": 285,
+      "keyword": "daesh khorasan",
+      "category": "islamic state khorasan",
+      "enabled": true
+    },
+    {
+      "id": 286,
+      "keyword": "isis-k attack",
+      "category": "islamic state khorasan",
+      "enabled": true
+    },
+    {
+      "id": 287,
+      "keyword": "difa e pakistan council",
+      "category": "pakistan religious political groups",
+      "enabled": true
+    },
+    {
+      "id": 288,
+      "keyword": "dpc",
+      "category": "pakistan religious political groups",
+      "enabled": true
+    },
+    {
+      "id": 289,
+      "keyword": "tehreek e labaik pakistan",
+      "category": "pakistan religious political groups",
+      "enabled": true
+    },
+    {
+      "id": 290,
+      "keyword": "tlp",
+      "category": "pakistan religious political groups",
+      "enabled": true
+    },
+    {
+      "id": 291,
+      "keyword": "hizb ut tahrir",
+      "category": "pakistan religious political groups",
+      "enabled": true
+    },
+    {
+      "id": 292,
+      "keyword": "hut",
+      "category": "pakistan religious political groups",
+      "enabled": true
+    },
+    {
+      "id": 293,
+      "keyword": "ahle sunnat wal jamaat",
+      "category": "pakistan religious political groups",
+      "enabled": true
+    },
+    {
+      "id": 294,
+      "keyword": "aswj",
+      "category": "pakistan religious political groups",
+      "enabled": true
+    },
+    {
+      "id": 295,
+      "keyword": "tehreek ghalba e islam",
+      "category": "pakistan religious political groups",
+      "enabled": true
+    },
+    {
+      "id": 296,
+      "keyword": "tgi",
+      "category": "pakistan religious political groups",
+      "enabled": true
+    },
+    {
+      "id": 297,
+      "keyword": "national counter terrorism authority",
+      "category": "pakistan counter terrorism bodies",
+      "enabled": true
+    },
+    {
+      "id": 298,
+      "keyword": "nacta",
+      "category": "pakistan counter terrorism bodies",
+      "enabled": true
+    },
+    {
+      "id": 299,
+      "keyword": "national action plan pakistan",
+      "category": "pakistan counter terrorism bodies",
+      "enabled": true
+    },
+    {
+      "id": 300,
+      "keyword": "nap",
+      "category": "pakistan counter terrorism bodies",
+      "enabled": true
+    },
+    {
+      "id": 301,
+      "keyword": "frontier crimes regulation",
+      "category": "pakistan counter terrorism bodies",
+      "enabled": true
+    },
+    {
+      "id": 302,
+      "keyword": "fcr",
+      "category": "pakistan counter terrorism bodies",
+      "enabled": true
+    },
+    {
+      "id": 303,
+      "keyword": "national accountability bureau",
+      "category": "pakistan counter terrorism bodies",
+      "enabled": true
+    },
+    {
+      "id": 304,
+      "keyword": "nab",
+      "category": "pakistan counter terrorism bodies",
+      "enabled": true
+    },
+    {
+      "id": 305,
+      "keyword": "inter services public relations",
+      "category": "pakistan counter terrorism bodies",
+      "enabled": true
+    },
+    {
+      "id": 306,
+      "keyword": "ispr",
+      "category": "pakistan counter terrorism bodies",
+      "enabled": true
+    },
+    {
+      "id": 307,
+      "keyword": "institute for the study of war",
+      "category": "think tanks experts",
+      "enabled": true
+    },
+    {
+      "id": 308,
+      "keyword": "khorasan diary",
+      "category": "think tanks experts",
+      "enabled": true
+    },
+    {
+      "id": 309,
+      "keyword": "allsource analysis",
+      "category": "think tanks experts",
+      "enabled": true
+    },
+    {
+      "id": 310,
+      "keyword": "war analyst pakistan",
+      "category": "think tanks experts",
+      "enabled": true
+    },
+    {
+      "id": 311,
+      "keyword": "pak afghan matters",
+      "category": "think tanks experts",
+      "enabled": true
+    },
+    {
+      "id": 312,
+      "keyword": "afghan analyst baloch",
+      "category": "think tanks experts",
+      "enabled": true
+    },
+    {
+      "id": 313,
+      "keyword": "bakhtar news agency",
+      "category": "news media pakistan afghanistan",
+      "enabled": true
+    },
+    {
+      "id": 314,
+      "keyword": "islamabad post",
+      "category": "news media pakistan afghanistan",
+      "enabled": true
+    },
+    {
+      "id": 315,
+      "keyword": "afghanistan times",
+      "category": "news media pakistan afghanistan",
+      "enabled": true
+    },
+    {
+      "id": 316,
+      "keyword": "tolo news",
+      "category": "news media pakistan afghanistan",
+      "enabled": true
+    },
+    {
+      "id": 317,
+      "keyword": "express tribune",
+      "category": "news media pakistan afghanistan",
+      "enabled": true
+    },
+    {
+      "id": 318,
+      "keyword": "pakistan narrative",
+      "category": "news media pakistan afghanistan",
+      "enabled": true
+    },
+    {
+      "id": 319,
+      "keyword": "balochistan insight",
+      "category": "news media pakistan afghanistan",
+      "enabled": true
+    },
+    {
+      "id": 320,
+      "keyword": "osinttv",
+      "category": "news media pakistan afghanistan",
+      "enabled": true
+    },
+    {
+      "id": 321,
+      "keyword": "hurriyat radio pashto",
+      "category": "news media pakistan afghanistan",
+      "enabled": true
+    },
+    {
+      "id": 322,
+      "keyword": "brief pk",
+      "category": "news media pakistan afghanistan",
+      "enabled": true
+    },
+    {
+      "id": 323,
+      "keyword": "iea urdu official",
+      "category": "news media pakistan afghanistan",
+      "enabled": true
+    },
+    {
+      "id": 324,
+      "keyword": "pakistan navy",
+      "category": "regional navies social media",
+      "enabled": true
+    },
+    {
+      "id": 325,
+      "keyword": "dgpr pak navy",
+      "category": "regional navies social media",
+      "enabled": true
+    },
+    {
+      "id": 326,
+      "keyword": "sri lanka navy official",
+      "category": "regional navies social media",
+      "enabled": true
+    },
+    {
+      "id": 327,
+      "keyword": "mndf maldives",
+      "category": "regional navies social media",
+      "enabled": true
+    },
+    {
+      "id": 328,
+      "keyword": "maritime malaysia",
+      "category": "regional navies social media",
+      "enabled": true
+    },
+    {
+      "id": 329,
+      "keyword": "royal thai navy",
+      "category": "regional navies social media",
+      "enabled": true
+    },
+    {
+      "id": 330,
+      "keyword": "indonesian navy",
+      "category": "regional navies social media",
+      "enabled": true
+    },
+    {
+      "id": 331,
+      "keyword": "bangabandhu sheikh mujibur rahman maritime university",
+      "category": "naval academies training institutions",
+      "enabled": true
+    },
+    {
+      "id": 332,
+      "keyword": "bsmrmu",
+      "category": "naval academies training institutions",
+      "enabled": true
+    },
+    {
+      "id": 333,
+      "keyword": "national defence university",
+      "category": "naval academies training institutions",
+      "enabled": true
+    },
+    {
+      "id": 334,
+      "keyword": "naval academy",
+      "category": "naval academies training institutions",
+      "enabled": true
+    },
+    {
+      "id": 335,
+      "keyword": "pakistan navy war college",
+      "category": "naval academies training institutions",
+      "enabled": true
+    },
+    {
+      "id": 336,
+      "keyword": "royal thai naval academy",
+      "category": "naval academies training institutions",
+      "enabled": true
+    },
+    {
+      "id": 337,
+      "keyword": "bangladesh maritime journal",
+      "category": "maritime journals asia",
+      "enabled": true
+    },
+    {
+      "id": 338,
+      "keyword": "maritime journal id",
+      "category": "maritime journals asia",
+      "enabled": true
+    },
+    {
+      "id": 339,
+      "keyword": "indonesian maritime journal",
+      "category": "maritime journals asia",
+      "enabled": true
+    },
+    {
+      "id": 340,
+      "keyword": "jurnal maritim indonesia",
+      "category": "maritime journals asia",
+      "enabled": true
+    },
+    {
+      "id": 341,
+      "keyword": "sri lanka navy journal",
+      "category": "maritime journals asia",
+      "enabled": true
+    },
+    {
+      "id": 342,
+      "keyword": "insight magazine navy",
+      "category": "maritime journals asia",
+      "enabled": true
+    },
+    {
+      "id": 343,
+      "keyword": "journal of engineering and technology maritime",
+      "category": "naval engineering journals",
+      "enabled": true
+    },
+    {
+      "id": 344,
+      "keyword": "journal of naval science and engineering",
+      "category": "naval engineering journals",
+      "enabled": true
+    },
+    {
+      "id": 345,
+      "keyword": "journal of marine engineering technology",
+      "category": "naval engineering journals",
+      "enabled": true
+    },
+    {
+      "id": 346,
+      "keyword": "journal of the indian ocean region",
+      "category": "naval engineering journals",
+      "enabled": true
+    },
+    {
+      "id": 347,
+      "keyword": "us naval institute proceedings",
+      "category": "us naval publications",
+      "enabled": true
+    },
+    {
+      "id": 348,
+      "keyword": "naval war college review",
+      "category": "us naval publications",
+      "enabled": true
+    },
+    {
+      "id": 349,
+      "keyword": "seaways magazine",
+      "category": "us naval publications",
+      "enabled": true
+    },
+    {
+      "id": 350,
+      "keyword": "the navigator maritime",
+      "category": "us naval publications",
+      "enabled": true
+    },
+    {
+      "id": 351,
+      "keyword": "china maritime reports",
+      "category": "china maritime studies",
+      "enabled": true
+    },
+    {
+      "id": 352,
+      "keyword": "shipbuilding of china",
+      "category": "china maritime studies",
+      "enabled": true
+    },
+    {
+      "id": 353,
+      "keyword": "china naval modernization",
+      "category": "china maritime studies",
+      "enabled": true
+    },
+    {
+      "id": 354,
+      "keyword": "pla navy",
+      "category": "china maritime studies",
+      "enabled": true
+    },
+    {
+      "id": 355,
+      "keyword": "stimson center maritime",
+      "category": "regional maritime think tanks",
+      "enabled": true
+    },
+    {
+      "id": 356,
+      "keyword": "geopolitical monitor navy",
+      "category": "regional maritime think tanks",
+      "enabled": true
+    },
+    {
+      "id": 357,
+      "keyword": "mima bulletin",
+      "category": "regional maritime think tanks",
+      "enabled": true
+    },
+    {
+      "id": 358,
+      "keyword": "maritime institute of malaysia",
+      "category": "regional maritime think tanks",
+      "enabled": true
+    },
+    {
+      "id": 359,
+      "keyword": "arab gulf journal",
+      "category": "gulf africa maritime studies",
+      "enabled": true
+    },
+    {
+      "id": 360,
+      "keyword": "scientia militaria",
+      "category": "gulf africa maritime studies",
+      "enabled": true
+    },
+    {
+      "id": 361,
+      "keyword": "western indian ocean marine science association",
+      "category": "gulf africa maritime studies",
+      "enabled": true
+    },
+    {
+      "id": 362,
+      "keyword": "wiomsa",
+      "category": "gulf africa maritime studies",
+      "enabled": true
+    },
+    {
+      "id": 363,
+      "keyword": "intergovernmental authority on development",
+      "category": "gulf africa maritime studies",
+      "enabled": true
+    },
+    {
+      "id": 364,
+      "keyword": "igad maritime",
+      "category": "gulf africa maritime studies",
+      "enabled": true
+    },
+    {
+      "id": 365,
+      "keyword": "turkiye navy",
+      "category": "indian ocean region countries",
+      "enabled": true
+    },
+    {
+      "id": 366,
+      "keyword": "gulf countries navy",
+      "category": "indian ocean region countries",
+      "enabled": true
+    },
+    {
+      "id": 367,
+      "keyword": "sri lanka navy",
+      "category": "indian ocean region countries",
+      "enabled": true
+    },
+    {
+      "id": 368,
+      "keyword": "maldives national defence force",
+      "category": "indian ocean region countries",
+      "enabled": true
+    },
+    {
+      "id": 369,
+      "keyword": "mauritius coast guard",
+      "category": "indian ocean region countries",
+      "enabled": true
+    },
+    {
+      "id": 370,
+      "keyword": "seychelles coast guard",
+      "category": "indian ocean region countries",
+      "enabled": true
+    },
+    {
+      "id": 371,
+      "keyword": "china navy",
+      "category": "indian ocean region countries",
+      "enabled": true
+    },
+    {
+      "id": 372,
+      "keyword": "indonesia navy",
+      "category": "indian ocean region countries",
+      "enabled": true
+    },
+    {
+      "id": 373,
+      "keyword": "pla movements",
+      "category": "pla military tracking",
+      "enabled": true
+    },
+    {
+      "id": 374,
+      "keyword": "chinese military aircraft",
+      "category": "pla military tracking",
+      "enabled": true
+    },
+    {
+      "id": 375,
+      "keyword": "pla navy deployment",
+      "category": "pla military tracking",
+      "enabled": true
+    },
+    {
+      "id": 376,
+      "keyword": "china military exercise",
+      "category": "pla military tracking",
+      "enabled": true
+    },
+    {
+      "id": 377,
+      "keyword": "pla air force intrusion",
+      "category": "pla military tracking",
+      "enabled": true
+    },
+    {
+      "id": 378,
+      "keyword": "chinese warplane adiz",
+      "category": "pla military tracking",
+      "enabled": true
+    },
+    {
+      "id": 379,
+      "keyword": "china aerospace studies institute",
+      "category": "china aerospace osint",
+      "enabled": true
+    },
+    {
+      "id": 380,
+      "keyword": "casi report",
+      "category": "china aerospace osint",
+      "enabled": true
+    },
+    {
+      "id": 381,
+      "keyword": "china space program",
+      "category": "china aerospace osint",
+      "enabled": true
+    },
+    {
+      "id": 382,
+      "keyword": "pla satellite launch",
+      "category": "china aerospace osint",
+      "enabled": true
+    },
+    {
+      "id": 383,
+      "keyword": "china military modernization",
+      "category": "china aerospace osint",
+      "enabled": true
+    },
+    {
+      "id": 384,
+      "keyword": "mfa china statement",
+      "category": "china foreign ministry statements",
+      "enabled": true
+    },
+    {
+      "id": 385,
+      "keyword": "china foreign ministry spokesperson",
+      "category": "china foreign ministry statements",
+      "enabled": true
+    },
+    {
+      "id": 386,
+      "keyword": "china diplomatic response",
+      "category": "china foreign ministry statements",
+      "enabled": true
+    },
+    {
+      "id": 387,
+      "keyword": "wang yi statement",
+      "category": "china foreign ministry statements",
+      "enabled": true
+    },
+    {
+      "id": 388,
+      "keyword": "china beige book",
+      "category": "china economic strategic intel",
+      "enabled": true
+    },
+    {
+      "id": 389,
+      "keyword": "china economic indicators",
+      "category": "china economic strategic intel",
+      "enabled": true
+    },
+    {
+      "id": 390,
+      "keyword": "china energy infrastructure map",
+      "category": "china economic strategic intel",
+      "enabled": true
+    },
+    {
+      "id": 391,
+      "keyword": "china bio threats",
+      "category": "china economic strategic intel",
+      "enabled": true
+    },
+    {
+      "id": 392,
+      "keyword": "china dual use technology",
+      "category": "china economic strategic intel",
+      "enabled": true
+    },
+    {
+      "id": 393,
+      "keyword": "china power csis",
+      "category": "china think tank analysis",
+      "enabled": true
+    },
+    {
+      "id": 394,
+      "keyword": "china brief jamestown",
+      "category": "china think tank analysis",
+      "enabled": true
+    },
+    {
+      "id": 395,
+      "keyword": "council on foreign relations china",
+      "category": "china think tank analysis",
+      "enabled": true
+    },
+    {
+      "id": 396,
+      "keyword": "rand corporation china",
+      "category": "china think tank analysis",
+      "enabled": true
+    },
+    {
+      "id": 397,
+      "keyword": "east asia forum china",
+      "category": "china think tank analysis",
+      "enabled": true
+    },
+    {
+      "id": 398,
+      "keyword": "china file",
+      "category": "china think tank analysis",
+      "enabled": true
+    },
+    {
+      "id": 399,
+      "keyword": "wassenaar arrangement",
+      "category": "export control nonproliferation",
+      "enabled": true
+    },
+    {
+      "id": 400,
+      "keyword": "sipri arms transfer",
+      "category": "export control nonproliferation",
+      "enabled": true
+    },
+    {
+      "id": 401,
+      "keyword": "china arms export",
+      "category": "export control nonproliferation",
+      "enabled": true
+    },
+    {
+      "id": 402,
+      "keyword": "dual use export control",
+      "category": "export control nonproliferation",
+      "enabled": true
+    },
+    {
+      "id": 403,
+      "keyword": "nonproliferation china",
+      "category": "export control nonproliferation",
+      "enabled": true
+    },
+    {
+      "id": 404,
+      "keyword": "japan ministry of defense",
+      "category": "japan defense monitoring",
+      "enabled": true
+    },
+    {
+      "id": 405,
+      "keyword": "japan self defense force",
+      "category": "japan defense monitoring",
+      "enabled": true
+    },
+    {
+      "id": 406,
+      "keyword": "china japan tension",
+      "category": "japan defense monitoring",
+      "enabled": true
+    },
+    {
+      "id": 407,
+      "keyword": "east china sea patrol",
+      "category": "japan defense monitoring",
+      "enabled": true
+    },
+    {
+      "id": 408,
+      "keyword": "senkaku islands",
+      "category": "japan defense monitoring",
+      "enabled": true
+    },
+    {
+      "id": 409,
+      "keyword": "scramble.nl",
+      "category": "aviation osint tracking",
+      "enabled": true
+    },
+    {
+      "id": 410,
+      "keyword": "military aircraft tracking",
+      "category": "aviation osint tracking",
+      "enabled": true
+    },
+    {
+      "id": 411,
+      "keyword": "adiz incursion",
+      "category": "aviation osint tracking",
+      "enabled": true
+    },
+    {
+      "id": 412,
+      "keyword": "fighter jet scramble",
+      "category": "aviation osint tracking",
+      "enabled": true
+    },
+    {
+      "id": 413,
+      "keyword": "airspace violation china",
+      "category": "aviation osint tracking",
+      "enabled": true
+    },
+    {
+      "id": 414,
+      "keyword": "manohar parrikar idsa",
+      "category": "indian think tanks defense",
+      "enabled": true
+    },
+    {
+      "id": 415,
+      "keyword": "vivekananda international foundation",
+      "category": "indian think tanks defense",
+      "enabled": true
+    },
+    {
+      "id": 416,
+      "keyword": "claws india",
+      "category": "indian think tanks defense",
+      "enabled": true
+    },
+    {
+      "id": 417,
+      "keyword": "cenjows",
+      "category": "indian think tanks defense",
+      "enabled": true
+    },
+    {
+      "id": 418,
+      "keyword": "centre for joint warfare studies",
+      "category": "indian think tanks defense",
+      "enabled": true
+    },
+    {
+      "id": 419,
+      "keyword": "usanas foundation",
+      "category": "indian think tanks defense",
+      "enabled": true
+    },
+    {
+      "id": 420,
+      "keyword": "australian strategic policy institute",
+      "category": "australian strategic studies",
+      "enabled": true
+    },
+    {
+      "id": 421,
+      "keyword": "aspi china report",
+      "category": "australian strategic studies",
+      "enabled": true
+    },
+    {
+      "id": 422,
+      "keyword": "indo pacific security aspi",
+      "category": "australian strategic studies",
+      "enabled": true
+    },
+    {
+      "id": 423,
+      "keyword": "weibo trending china",
+      "category": "chinese social media monitoring",
+      "enabled": true
+    },
+    {
+      "id": 424,
+      "keyword": "zaobao news",
+      "category": "chinese social media monitoring",
+      "enabled": true
+    },
+    {
+      "id": 425,
+      "keyword": "china social media sentiment",
+      "category": "chinese social media monitoring",
+      "enabled": true
+    },
+    {
+      "id": 426,
+      "keyword": "chinese public opinion monitoring",
+      "category": "chinese social media monitoring",
+      "enabled": true
+    }
+  ]
+}

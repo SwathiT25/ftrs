@@ -1,0 +1,322 @@
+{
+ "codes": {
+  "calls": [
+   [
+    "gdelt",
+    "SELECT b.eventcode AS code, b.eventrootcode AS root, count(*) AS n_events FROM filtered_ecv2_prod_metrics.event_base b WHERE b.is_point_location AND b.eventrootcode = ANY(%s) AND b.eventcode <> '' AND b.hour_bucket >= %s::date AND b.hour_bucket < %s::date + 1 GROUP BY 1, 2 ORDER BY 1",
+    [
+     [
+      "14",
+      "19"
+     ],
+     "2026-10-08",
+     "2026-10-08"
+    ]
+   ],
+   [
+    "gdelt",
+    "SELECT code, description FROM ref.cameo_event_code WHERE code = ANY(%s)",
+    [
+     [
+      0
+     ]
+    ]
+   ]
+  ],
+  "outcome": "ok"
+ },
+ "countries_span": {
+  "calls": [
+   [
+    "gdelt",
+    "SELECT max(hour_bucket) AS t FROM filtered_ecv2_prod_metrics.event_base",
+    []
+   ]
+  ],
+  "outcome": "AttributeError"
+ },
+ "event": {
+  "calls": [
+   [
+    "gdelt",
+    "SELECT b.*, CASE WHEN b.cas_kill IS NOT NULL OR b.cas_wound IS NOT NULL OR b.cas_arrest IS NOT NULL OR b.cas_affect IS NOT NULL THEN 0.3 * greatest(0, -b.goldsteinscale)/10.0 + 0.2 * (CASE b.quadclass WHEN 4 THEN 1.0 WHEN 3 THEN 0.6 WHEN 2 THEN 0.1 ELSE 0.0 END) + 0.5 * least(1.0, ( ln(1+coalesce(b.cas_kill,0)) + 0.50*ln(1+coalesce(b.cas_wound,0)) + 0.25*ln(1+coalesce(b.cas_arrest,0)) + 0.10*ln(1+coalesce(b.cas_affect,0)) ) / 6.90875477931522) ELSE (0.3 * greatest(0, -b.goldsteinscale)/10.0 + 0.2 * (CASE b.quadclass WHEN 4 THEN 1.0 WHEN 3 THEN 0.6 WHEN 2 THEN 0.1 ELSE 0.0 END)) / 0.5 END AS sev, b.decision_kind AS classification_method, d.lambda, d.half_life_hours, d.fit_r2, d.n_buckets, d.mention_count, d.decay_state, fc.matched_signals, fc.alt_candidate_root FROM filtered_ecv2_prod_metrics.event_base b LEFT JOIN filtered_ecv2_prod_metrics.event_decay d ON d.globaleventid = b.globaleventid -- matched_signals and alt_candidate_root are the classifier's audit trail and -- live only in the mention-grain table. LIMIT 1, not a join: one event never -- carries two classifications (verified), so this reads one row, not N. LEFT JOIN LATERAL ( SELECT f.matched_signals, f.alt_candidate_root FROM filtered.filtered_table f WHERE f.globaleventid = b.globaleventid LIMIT 1 ) fc ON true WHERE b.globaleventid = %s",
+    [
+     1327028643
+    ]
+   ],
+   [
+    "gdelt",
+    "SELECT date_trunc('hour', f.mentiontimedate) AS t, count(*) AS n FROM filtered.filtered_table f WHERE f.globaleventid = %s AND f.mentiontimedate IS NOT NULL GROUP BY 1 ORDER BY 1",
+    [
+     1327028643
+    ]
+   ]
+  ],
+  "outcome": "AttributeError"
+ },
+ "events_cell": {
+  "calls": [
+   [
+    "gdelt",
+    "SELECT DISTINCT b.lat, b.lon FROM filtered_ecv2_prod_metrics.event_base b WHERE b.is_point_location AND b.lat IS NOT NULL AND b.lon IS NOT NULL AND b.lat BETWEEN %s AND %s AND b.lon BETWEEN %s AND %s LIMIT 20000",
+    [
+     20.0,
+     30.0,
+     70.0,
+     80.0
+    ]
+   ],
+   [
+    "gdelt",
+    "WITH raw_ev AS ( SELECT DISTINCT ON ( b.lat, b.lon, date_trunc('minute', b.dateadded_ts), coalesce(b.eventrootcode, b.eventcode), least(coalesce(b.actor1code, ''), coalesce(b.actor2code, '')), greatest(coalesce(b.actor1code, ''), coalesce(b.actor2code, '')) ) b.globaleventid, b.dateadded_ts, b.fullname, b.lat, b.lon, b.actor1code, b.actor2code, b.quadclass, b.goldsteinscale, b.n_mentions, b.tone_mean, b.cas_kill, b.cas_wound, b.cas_arrest, CASE WHEN b.cas_kill IS NOT NULL OR b.cas_wound IS NOT NULL OR b.cas_arrest IS NOT NULL OR b.cas_affect IS NOT NULL THEN 0.3 * greatest(0, -b.goldsteinscale)/10.0 + 0.2 * (CASE b.quadclass WHEN 4 THEN 1.0 WHEN 3 THEN 0.6 WHEN 2 THEN 0.1 ELSE 0.0 END) + 0.5 * least(1.0, ( ln(1+coalesce(b.cas_kill,0)) + 0.50*ln(1+coalesce(b.cas_wound,0)) + 0.25*ln(1+coalesce(b.cas_arrest,0)) + 0.10*ln(1+coalesce(b.cas_affect,0)) ) / 6.90875477931522) ELSE (0.3 * greatest(0, -b.goldsteinscale)/10.0 + 0.2 * (CASE b.quadclass WHEN 4 THEN 1.0 WHEN 3 THEN 0.6 WHEN 2 THEN 0.1 ELSE 0.0 END)) / 0.5 END AS sev, d.decay_state, d.half_life_hours, b.eventcode, b.eventrootcode, b.decision_kind AS classification_method FROM filtered_ecv2_prod_metrics.event_base b LEFT JOIN filtered_ecv2_prod_metrics.event_decay d ON d.globaleventid = b.globaleventid WHERE b.is_point_location AND false ORDER BY b.lat, b.lon, date_trunc('minute', b.dateadded_ts), coalesce(b.eventrootcode, b.eventcode), least(coalesce(b.actor1code, ''), coalesce(b.actor2code, '')), greatest(coalesce(b.actor1code, ''), coalesce(b.actor2code, '')), -- globaleventid: deterministic tiebreaker, see _locations' matching comment b.n_mentions DESC NULLS LAST, b.globaleventid ), capped AS ( SELECT * FROM raw_ev ORDER BY sev DESC NULLS LAST, n_mentions DESC NULLS LAST LIMIT 1000 ) SELECT capped.*, c.url, c.title, c.title_resolved, c.first_seen_at FROM capped LEFT JOIN mention_cache.event_urls c ON c.globaleventid = capped.globaleventid",
+    []
+   ],
+   [
+    "gdelt",
+    "WITH raw_ev AS ( SELECT DISTINCT ON ( b.lat, b.lon, date_trunc('minute', b.dateadded_ts), coalesce(b.eventrootcode, b.eventcode), least(coalesce(b.actor1code, ''), coalesce(b.actor2code, '')), greatest(coalesce(b.actor1code, ''), coalesce(b.actor2code, '')) ) b.globaleventid, b.dateadded_ts, b.fullname, b.lat, b.lon, b.actor1code, b.actor2code, b.quadclass, b.goldsteinscale, b.n_mentions, b.tone_mean, b.cas_kill, b.cas_wound, b.cas_arrest, CASE WHEN b.cas_kill IS NOT NULL OR b.cas_wound IS NOT NULL OR b.cas_arrest IS NOT NULL OR b.cas_affect IS NOT NULL THEN 0.3 * greatest(0, -b.goldsteinscale)/10.0 + 0.2 * (CASE b.quadclass WHEN 4 THEN 1.0 WHEN 3 THEN 0.6 WHEN 2 THEN 0.1 ELSE 0.0 END) + 0.5 * least(1.0, ( ln(1+coalesce(b.cas_kill,0)) + 0.50*ln(1+coalesce(b.cas_wound,0)) + 0.25*ln(1+coalesce(b.cas_arrest,0)) + 0.10*ln(1+coalesce(b.cas_affect,0)) ) / 6.90875477931522) ELSE (0.3 * greatest(0, -b.goldsteinscale)/10.0 + 0.2 * (CASE b.quadclass WHEN 4 THEN 1.0 WHEN 3 THEN 0.6 WHEN 2 THEN 0.1 ELSE 0.0 END)) / 0.5 END AS sev, d.decay_state, d.half_life_hours, b.eventcode, b.eventrootcode, b.decision_kind AS classification_method FROM filtered_ecv2_prod_metrics.event_base b LEFT JOIN filtered_ecv2_prod_metrics.event_decay d ON d.globaleventid = b.globaleventid WHERE b.is_point_location AND false ORDER BY b.lat, b.lon, date_trunc('minute', b.dateadded_ts), coalesce(b.eventrootcode, b.eventcode), least(coalesce(b.actor1code, ''), coalesce(b.actor2code, '')), greatest(coalesce(b.actor1code, ''), coalesce(b.actor2code, '')), -- globaleventid: deterministic tiebreaker, see _locations' matching comment b.n_mentions DESC NULLS LAST, b.globaleventid ) SELECT r.globaleventid, r.fullname, r.eventcode, c.url, c.title, c.first_seen_at FROM raw_ev r LEFT JOIN mention_cache.event_urls c ON c.globaleventid = r.globaleventid",
+    []
+   ],
+   [
+    "gdelt",
+    "SELECT f.globaleventid, f.mentionidentifier AS url FROM filtered.filtered_table f WHERE f.globaleventid = ANY(%s) AND f.mentionidentifier IS NOT NULL ORDER BY f.mentiontimedate",
+    [
+     [
+      0
+     ]
+    ]
+   ],
+   [
+    "write",
+    "INSERT INTO mention_cache.event_urls (globaleventid, url, title, title_resolved) VALUES (%s, %s, %s, %s) ON CONFLICT (globaleventid) DO UPDATE SET url = EXCLUDED.url, title = CASE WHEN EXCLUDED.title_resolved THEN EXCLUDED.title ELSE mention_cache.event_urls.title END, title_resolved = mention_cache.event_urls.title_resolved OR EXCLUDED.title_resolved",
+    [
+     0,
+     0,
+     null,
+     true
+    ]
+   ]
+  ],
+  "outcome": "ok"
+ },
+ "events_point": {
+  "calls": [
+   [
+    "gdelt",
+    "WITH raw_ev AS ( SELECT DISTINCT ON ( b.lat, b.lon, date_trunc('minute', b.dateadded_ts), coalesce(b.eventrootcode, b.eventcode), least(coalesce(b.actor1code, ''), coalesce(b.actor2code, '')), greatest(coalesce(b.actor1code, ''), coalesce(b.actor2code, '')) ) b.globaleventid, b.dateadded_ts, b.fullname, b.lat, b.lon, b.actor1code, b.actor2code, b.quadclass, b.goldsteinscale, b.n_mentions, b.tone_mean, b.cas_kill, b.cas_wound, b.cas_arrest, CASE WHEN b.cas_kill IS NOT NULL OR b.cas_wound IS NOT NULL OR b.cas_arrest IS NOT NULL OR b.cas_affect IS NOT NULL THEN 0.3 * greatest(0, -b.goldsteinscale)/10.0 + 0.2 * (CASE b.quadclass WHEN 4 THEN 1.0 WHEN 3 THEN 0.6 WHEN 2 THEN 0.1 ELSE 0.0 END) + 0.5 * least(1.0, ( ln(1+coalesce(b.cas_kill,0)) + 0.50*ln(1+coalesce(b.cas_wound,0)) + 0.25*ln(1+coalesce(b.cas_arrest,0)) + 0.10*ln(1+coalesce(b.cas_affect,0)) ) / 6.90875477931522) ELSE (0.3 * greatest(0, -b.goldsteinscale)/10.0 + 0.2 * (CASE b.quadclass WHEN 4 THEN 1.0 WHEN 3 THEN 0.6 WHEN 2 THEN 0.1 ELSE 0.0 END)) / 0.5 END AS sev, d.decay_state, d.half_life_hours, b.eventcode, b.eventrootcode, b.decision_kind AS classification_method FROM filtered_ecv2_prod_metrics.event_base b LEFT JOIN filtered_ecv2_prod_metrics.event_decay d ON d.globaleventid = b.globaleventid WHERE b.is_point_location AND b.lat = %s::real AND b.lon = %s::real AND b.hour_bucket >= %s::date AND b.hour_bucket < %s::date + 1 ORDER BY b.lat, b.lon, date_trunc('minute', b.dateadded_ts), coalesce(b.eventrootcode, b.eventcode), least(coalesce(b.actor1code, ''), coalesce(b.actor2code, '')), greatest(coalesce(b.actor1code, ''), coalesce(b.actor2code, '')), -- globaleventid: deterministic tiebreaker, see _locations' matching comment b.n_mentions DESC NULLS LAST, b.globaleventid ), capped AS ( SELECT * FROM raw_ev ORDER BY sev DESC NULLS LAST, n_mentions DESC NULLS LAST LIMIT 50 ) SELECT capped.*, c.url, c.title, c.title_resolved, c.first_seen_at FROM capped LEFT JOIN mention_cache.event_urls c ON c.globaleventid = capped.globaleventid",
+    [
+     28.6,
+     77.2,
+     "2026-10-08",
+     "2026-10-08"
+    ]
+   ],
+   [
+    "gdelt",
+    "WITH raw_ev AS ( SELECT DISTINCT ON ( b.lat, b.lon, date_trunc('minute', b.dateadded_ts), coalesce(b.eventrootcode, b.eventcode), least(coalesce(b.actor1code, ''), coalesce(b.actor2code, '')), greatest(coalesce(b.actor1code, ''), coalesce(b.actor2code, '')) ) b.globaleventid, b.dateadded_ts, b.fullname, b.lat, b.lon, b.actor1code, b.actor2code, b.quadclass, b.goldsteinscale, b.n_mentions, b.tone_mean, b.cas_kill, b.cas_wound, b.cas_arrest, CASE WHEN b.cas_kill IS NOT NULL OR b.cas_wound IS NOT NULL OR b.cas_arrest IS NOT NULL OR b.cas_affect IS NOT NULL THEN 0.3 * greatest(0, -b.goldsteinscale)/10.0 + 0.2 * (CASE b.quadclass WHEN 4 THEN 1.0 WHEN 3 THEN 0.6 WHEN 2 THEN 0.1 ELSE 0.0 END) + 0.5 * least(1.0, ( ln(1+coalesce(b.cas_kill,0)) + 0.50*ln(1+coalesce(b.cas_wound,0)) + 0.25*ln(1+coalesce(b.cas_arrest,0)) + 0.10*ln(1+coalesce(b.cas_affect,0)) ) / 6.90875477931522) ELSE (0.3 * greatest(0, -b.goldsteinscale)/10.0 + 0.2 * (CASE b.quadclass WHEN 4 THEN 1.0 WHEN 3 THEN 0.6 WHEN 2 THEN 0.1 ELSE 0.0 END)) / 0.5 END AS sev, d.decay_state, d.half_life_hours, b.eventcode, b.eventrootcode, b.decision_kind AS classification_method FROM filtered_ecv2_prod_metrics.event_base b LEFT JOIN filtered_ecv2_prod_metrics.event_decay d ON d.globaleventid = b.globaleventid WHERE b.is_point_location AND b.lat = %s::real AND b.lon = %s::real AND b.hour_bucket >= %s::date AND b.hour_bucket < %s::date + 1 ORDER BY b.lat, b.lon, date_trunc('minute', b.dateadded_ts), coalesce(b.eventrootcode, b.eventcode), least(coalesce(b.actor1code, ''), coalesce(b.actor2code, '')), greatest(coalesce(b.actor1code, ''), coalesce(b.actor2code, '')), -- globaleventid: deterministic tiebreaker, see _locations' matching comment b.n_mentions DESC NULLS LAST, b.globaleventid ) SELECT r.globaleventid, r.fullname, r.eventcode, c.url, c.title, c.first_seen_at FROM raw_ev r LEFT JOIN mention_cache.event_urls c ON c.globaleventid = r.globaleventid",
+    [
+     28.6,
+     77.2,
+     "2026-10-08",
+     "2026-10-08"
+    ]
+   ],
+   [
+    "gdelt",
+    "SELECT f.globaleventid, f.mentionidentifier AS url FROM filtered.filtered_table f WHERE f.globaleventid = ANY(%s) AND f.mentionidentifier IS NOT NULL ORDER BY f.mentiontimedate",
+    [
+     [
+      0
+     ]
+    ]
+   ],
+   [
+    "write",
+    "INSERT INTO mention_cache.event_urls (globaleventid, url, title, title_resolved) VALUES (%s, %s, %s, %s) ON CONFLICT (globaleventid) DO UPDATE SET url = EXCLUDED.url, title = CASE WHEN EXCLUDED.title_resolved THEN EXCLUDED.title ELSE mention_cache.event_urls.title END, title_resolved = mention_cache.event_urls.title_resolved OR EXCLUDED.title_resolved",
+    [
+     0,
+     0,
+     null,
+     true
+    ]
+   ]
+  ],
+  "outcome": "ok"
+ },
+ "location": {
+  "calls": [
+   [
+    "gdelt",
+    "SELECT b.loc_key, b.countrycode, b.adm1code, max(b.fullname) AS fullname FROM filtered_ecv2_prod_metrics.event_base b WHERE b.is_point_location AND b.lat = %s::real AND b.lon = %s::real GROUP BY 1, 2, 3 ORDER BY count(*) DESC LIMIT 1",
+    [
+     28.6,
+     77.2
+    ]
+   ],
+   [
+    "gdelt",
+    "SELECT * FROM filtered_ecv2_prod_metrics.geo_metrics WHERE grain = 'loc' AND geo_key = %s",
+    [
+     0
+    ]
+   ],
+   [
+    "gdelt",
+    "SELECT name, full_name, country_name, adm1_name, n_events FROM filtered_ecv2_prod_metrics.geo_dim WHERE grain = 'loc' AND geo_key = %s",
+    [
+     0
+    ]
+   ],
+   [
+    "gdelt",
+    "SELECT grain, geo_key, n_events, harm_score, severity_tier, velocity_mean, conflict_share, half_life_hours FROM filtered_ecv2_prod_metrics.geo_metrics WHERE (grain, geo_key) IN (('adm1', %s), ('country', %s))",
+    [
+     0,
+     0
+    ]
+   ]
+  ],
+  "outcome": "ok"
+ },
+ "map_filtered": {
+  "calls": [
+   [
+    "gdelt",
+    "WITH raw_ev AS ( SELECT DISTINCT ON ( b.lat, b.lon, date_trunc('minute', b.dateadded_ts), coalesce(b.eventrootcode, b.eventcode), least(coalesce(b.actor1code, ''), coalesce(b.actor2code, '')), greatest(coalesce(b.actor1code, ''), coalesce(b.actor2code, '')) ) b.lat, b.lon, b.globaleventid, b.dateadded_ts, b.hour_bucket, b.n_mentions, b.tone_mean, b.fullname, CASE WHEN b.cas_kill IS NOT NULL OR b.cas_wound IS NOT NULL OR b.cas_arrest IS NOT NULL OR b.cas_affect IS NOT NULL THEN 0.3 * greatest(0, -b.goldsteinscale)/10.0 + 0.2 * (CASE b.quadclass WHEN 4 THEN 1.0 WHEN 3 THEN 0.6 WHEN 2 THEN 0.1 ELSE 0.0 END) + 0.5 * least(1.0, ( ln(1+coalesce(b.cas_kill,0)) + 0.50*ln(1+coalesce(b.cas_wound,0)) + 0.25*ln(1+coalesce(b.cas_arrest,0)) + 0.10*ln(1+coalesce(b.cas_affect,0)) ) / 6.90875477931522) ELSE (0.3 * greatest(0, -b.goldsteinscale)/10.0 + 0.2 * (CASE b.quadclass WHEN 4 THEN 1.0 WHEN 3 THEN 0.6 WHEN 2 THEN 0.1 ELSE 0.0 END)) / 0.5 END AS sev, b.cas_kill, b.cas_wound, b.cas_arrest, b.cas_affect, d.decay_state, d.globaleventid AS fitted_id FROM filtered_ecv2_prod_metrics.event_base b LEFT JOIN filtered_ecv2_prod_metrics.event_decay d ON d.globaleventid = b.globaleventid WHERE b.is_point_location AND b.lat IS NOT NULL AND b.lon IS NOT NULL AND b.eventrootcode = ANY(%s) AND b.eventcode = ANY(%s) AND b.countrycode = ANY(%s) AND b.hour_bucket >= %s::date AND b.hour_bucket < %s::date + 1 AND b.lat BETWEEN %s AND %s AND b.lon BETWEEN %s AND %s ORDER BY b.lat, b.lon, date_trunc('minute', b.dateadded_ts), coalesce(b.eventrootcode, b.eventcode), least(coalesce(b.actor1code, ''), coalesce(b.actor2code, '')), greatest(coalesce(b.actor1code, ''), coalesce(b.actor2code, '')), -- n_mentions DESC picks the most-reported of a tied reciprocal-actor-pair -- group; globaleventid is a pure tiebreaker after that, present so two rows -- tied on every column so far (same place/minute/code/actor-pair *and* the -- same n_mentions) still resolve to one deterministic winner. Without it, -- this CTE's own DISTINCT ON and api_events'/_attach_distinct_url_counts' -- differently-shaped copies of it could each pick a different winner for -- that tied group -- not from stale data, but because SQL's ORDER BY leaves -- genuine ties unspecified, and Postgres is free to resolve them differently -- per query plan. Confirmed against live data as the source of the ~0.02% -- residual gap between a cell's grid count and its click-through count. b.n_mentions DESC NULLS LAST, b.globaleventid ) SELECT r.lat, r.lon, count(*) AS n_events, avg(r.sev) AS sev_mean, max(r.sev) AS sev_max, sum(r.n_mentions) AS n_mentions, avg(r.tone_mean) AS tone_mean, count(*) FILTER (WHERE r.decay_state = 'growing') AS n_growing, count(r.fitted_id) AS n_fitted, max(r.dateadded_ts) AS last_seen, max(r.fullname) AS place, -- Non-compensatory tiering aggregates (SEVERITY_TIERING_SPEC.md): counts of -- events whose OWN severity already crossed each cut, not a share of the mean, -- so cell_tier() below can't have a critical event diluted by routine ones. count(*) FILTER (WHERE r.sev >= 0.67) AS critical_count, count(*) FILTER (WHERE r.sev >= 0.34 AND r.sev < 0.67) AS elevated_count, bool_or(r.cas_kill IS NOT NULL OR r.cas_wound IS NOT NULL OR r.cas_arrest IS NOT NULL OR r.cas_affect IS NOT NULL) AS casualty_flag FROM raw_ev r GROUP BY r.lat, r.lon ORDER BY count(*) DESC LIMIT 150000",
+    [
+     [
+      "14"
+     ],
+     [
+      "141"
+     ],
+     [
+      "IN",
+      "PK"
+     ],
+     "2026-10-08",
+     "2026-10-08",
+     17.75,
+     37.25,
+     57.75,
+     82.25
+    ]
+   ]
+  ],
+  "outcome": "ok"
+ },
+ "map_world": {
+  "calls": [
+   [
+    "gdelt",
+    "WITH raw_ev AS ( SELECT DISTINCT ON ( b.lat, b.lon, date_trunc('minute', b.dateadded_ts), coalesce(b.eventrootcode, b.eventcode), least(coalesce(b.actor1code, ''), coalesce(b.actor2code, '')), greatest(coalesce(b.actor1code, ''), coalesce(b.actor2code, '')) ) b.lat, b.lon, b.globaleventid, b.dateadded_ts, b.hour_bucket, b.n_mentions, b.tone_mean, b.fullname, CASE WHEN b.cas_kill IS NOT NULL OR b.cas_wound IS NOT NULL OR b.cas_arrest IS NOT NULL OR b.cas_affect IS NOT NULL THEN 0.3 * greatest(0, -b.goldsteinscale)/10.0 + 0.2 * (CASE b.quadclass WHEN 4 THEN 1.0 WHEN 3 THEN 0.6 WHEN 2 THEN 0.1 ELSE 0.0 END) + 0.5 * least(1.0, ( ln(1+coalesce(b.cas_kill,0)) + 0.50*ln(1+coalesce(b.cas_wound,0)) + 0.25*ln(1+coalesce(b.cas_arrest,0)) + 0.10*ln(1+coalesce(b.cas_affect,0)) ) / 6.90875477931522) ELSE (0.3 * greatest(0, -b.goldsteinscale)/10.0 + 0.2 * (CASE b.quadclass WHEN 4 THEN 1.0 WHEN 3 THEN 0.6 WHEN 2 THEN 0.1 ELSE 0.0 END)) / 0.5 END AS sev, b.cas_kill, b.cas_wound, b.cas_arrest, b.cas_affect, d.decay_state, d.globaleventid AS fitted_id FROM filtered_ecv2_prod_metrics.event_base b LEFT JOIN filtered_ecv2_prod_metrics.event_decay d ON d.globaleventid = b.globaleventid WHERE b.is_point_location AND b.lat IS NOT NULL AND b.lon IS NOT NULL AND b.lat BETWEEN %s AND %s AND b.lon BETWEEN %s AND %s ORDER BY b.lat, b.lon, date_trunc('minute', b.dateadded_ts), coalesce(b.eventrootcode, b.eventcode), least(coalesce(b.actor1code, ''), coalesce(b.actor2code, '')), greatest(coalesce(b.actor1code, ''), coalesce(b.actor2code, '')), -- n_mentions DESC picks the most-reported of a tied reciprocal-actor-pair -- group; globaleventid is a pure tiebreaker after that, present so two rows -- tied on every column so far (same place/minute/code/actor-pair *and* the -- same n_mentions) still resolve to one deterministic winner. Without it, -- this CTE's own DISTINCT ON and api_events'/_attach_distinct_url_counts' -- differently-shaped copies of it could each pick a different winner for -- that tied group -- not from stale data, but because SQL's ORDER BY leaves -- genuine ties unspecified, and Postgres is free to resolve them differently -- per query plan. Confirmed against live data as the source of the ~0.02% -- residual gap between a cell's grid count and its click-through count. b.n_mentions DESC NULLS LAST, b.globaleventid ) SELECT r.lat, r.lon, count(*) AS n_events, avg(r.sev) AS sev_mean, max(r.sev) AS sev_max, sum(r.n_mentions) AS n_mentions, avg(r.tone_mean) AS tone_mean, count(*) FILTER (WHERE r.decay_state = 'growing') AS n_growing, count(r.fitted_id) AS n_fitted, max(r.dateadded_ts) AS last_seen, max(r.fullname) AS place, -- Non-compensatory tiering aggregates (SEVERITY_TIERING_SPEC.md): counts of -- events whose OWN severity already crossed each cut, not a share of the mean, -- so cell_tier() below can't have a critical event diluted by routine ones. count(*) FILTER (WHERE r.sev >= 0.67) AS critical_count, count(*) FILTER (WHERE r.sev >= 0.34 AND r.sev < 0.67) AS elevated_count, bool_or(r.cas_kill IS NOT NULL OR r.cas_wound IS NOT NULL OR r.cas_arrest IS NOT NULL OR r.cas_affect IS NOT NULL) AS casualty_flag FROM raw_ev r GROUP BY r.lat, r.lon ORDER BY count(*) DESC LIMIT 150000",
+    [
+     -65.0,
+     85.0,
+     -180.0,
+     180.0
+    ]
+   ]
+  ],
+  "outcome": "ok"
+ },
+ "meta": {
+  "calls": [
+   [
+    "gdelt",
+    "SELECT min(hour_bucket) AS t0, max(hour_bucket) AS t1 FROM filtered_ecv2_prod_metrics.event_base",
+    []
+   ],
+   [
+    "gdelt",
+    "SELECT count(*) AS n FROM filtered_ecv2_prod_metrics.event_base WHERE is_point_location",
+    []
+   ]
+  ],
+  "outcome": "ok"
+ },
+ "meta_goldstein": {
+  "calls": [
+   [
+    "gdelt",
+    "SELECT min(hour_bucket) AS t0, max(hour_bucket) AS t1 FROM filtered_ecv2_prod_metrics.event_base",
+    []
+   ]
+  ],
+  "outcome": "ok"
+ },
+ "news": {
+  "calls": [
+   [
+    "gdelt",
+    "SELECT f.globaleventid, f.mentionidentifier AS url, f.mentiontimedate, f.mentiondoctone FROM filtered.filtered_table f WHERE f.globaleventid = ANY(%s) AND f.mentionidentifier IS NOT NULL ORDER BY f.mentiontimedate LIMIT 120",
+    [
+     [
+      1327028643
+     ]
+    ]
+   ]
+  ],
+  "outcome": "KeyError"
+ },
+ "roots_all": {
+  "calls": [
+   [
+    "gdelt",
+    "SELECT b.eventrootcode AS code, count(*) AS n_events FROM filtered_ecv2_prod_metrics.event_base b WHERE b.is_point_location AND b.eventrootcode <> '' GROUP BY 1 ORDER BY 1",
+    []
+   ],
+   [
+    "gdelt",
+    "SELECT code, description FROM ref.cameo_event_code WHERE code = ANY(%s)",
+    [
+     [
+      0
+     ]
+    ]
+   ]
+  ],
+  "outcome": "ok"
+ },
+ "roots_date": {
+  "calls": [
+   [
+    "gdelt",
+    "SELECT b.eventrootcode AS code, count(*) AS n_events FROM filtered_ecv2_prod_metrics.event_base b WHERE b.is_point_location AND b.eventrootcode <> '' AND b.hour_bucket >= %s::date AND b.hour_bucket < %s::date + 1 GROUP BY 1 ORDER BY 1",
+    [
+     "2026-10-08",
+     "2026-10-08"
+    ]
+   ],
+   [
+    "gdelt",
+    "SELECT code, description FROM ref.cameo_event_code WHERE code = ANY(%s)",
+    [
+     [
+      0
+     ]
+    ]
+   ]
+  ],
+  "outcome": "ok"
+ },
+ "series_30d": {
+  "calls": [
+   [
+    "gdelt",
+    "SELECT max(hour_bucket) AS t FROM filtered_ecv2_prod_metrics.event_base",
+    []
+   ]
+  ],
+  "outcome": "AttributeError"
+ },
+ "series_point": {
+  "calls": [
+   [
+    "gdelt",
+    "SELECT max(hour_bucket) AS t FROM filtered_ecv2_prod_metrics.event_base",
+    []
+   ]
+  ],
+  "outcome": "AttributeError"
+ }
+}

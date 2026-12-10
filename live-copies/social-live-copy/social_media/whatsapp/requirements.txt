@@ -1,0 +1,6 @@
+selenium
+webdriver-manager
+apscheduler
+psycopg2-binary
+python-dotenv
+langdetect

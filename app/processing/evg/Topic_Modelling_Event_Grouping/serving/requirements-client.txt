@@ -1,0 +1,19 @@
+# Client (pipeline) server: everything run_daily.py needs when MODEL_BACKEND=remote. No transformers / gliner / GPU needed.
+# torch is only used for the small T2 classification heads (CPU is fine): install the CPU wheel, e.g.
+#   pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+numpy==2.5.5
+pandas==3.1.1
+pyarrow==26.0.1
+scipy==1.18.1
+scikit-learn==1.9.1
+requests==2.34.2
+faiss-cpu==1.16.0
+lightgbm==4.7.0
+leidenalg==0.12.0
+python-igraph==1.0.0
+ruptures==1.1.10
+dateparser==1.5.1
+rapidfuzz==3.14.6
+datasketch==2.0.0
+joblib==1.6.0
+tqdm==4.70.1

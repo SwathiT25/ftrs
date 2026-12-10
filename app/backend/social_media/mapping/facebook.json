@@ -1,0 +1,146 @@
+{
+  "platform": "facebook",
+  "source_format": "flat",
+  "id_strategy": {
+    "type": "hash",
+    "fields": [
+      "post_url",
+      "posted_time",
+      "author_name"
+    ]
+  },
+  "field_map": {
+    "platform": {
+      "source": null,
+      "default": "facebook"
+    },
+    "post_id": {
+      "source": "__generated_id"
+    },
+    "post_url": {
+      "source": "post_url",
+      "type": "string",
+      "default": ""
+    },
+    "author_username": {
+      "source": "author_name",
+      "type": "string",
+      "default": ""
+    },
+    "author_display_name": {
+      "source": "author_name",
+      "type": "string",
+      "default": ""
+    },
+    "author_profile_url": {
+      "source": "author_url",
+      "type": "string",
+      "default": ""
+    },
+    "author_is_verified": {
+      "source": "is_verified",
+      "type": "bool",
+      "default": false
+    },
+    "page_name": {
+      "source": "page_name",
+      "type": "string",
+      "default": ""
+    },
+    "page_url": {
+      "source": "page_url",
+      "type": "string",
+      "default": ""
+    },
+    "title": {
+      "source": null,
+      "type": "string",
+      "default": ""
+    },
+    "text": {
+      "source": "text",
+      "type": "string",
+      "default": ""
+    },
+    "language": {
+      "source": null,
+      "type": "string",
+      "default": ""
+    },
+    "hashtags": {
+      "source": null,
+      "type": "list",
+      "default": []
+    },
+    "external_links": {
+      "source": null,
+      "type": "list",
+      "default": []
+    },
+    "keyword_used": {
+      "source": "keyword_used",
+      "type": "string",
+      "default": ""
+    },
+    "image_urls": {
+      "source": "image_url",
+      "type": "list_from_scalar",
+      "default": []
+    },
+    "video_urls": {
+      "source": null,
+      "type": "list",
+      "default": []
+    },
+    "likes": {
+      "source": "likes",
+      "type": "int",
+      "default": 0
+    },
+    "comments": {
+      "source": "comments",
+      "type": "int",
+      "default": 0
+    },
+    "shares": {
+      "source": "shares",
+      "type": "int",
+      "default": 0
+    },
+    "views": {
+      "source": null,
+      "type": "int",
+      "default": 0
+    },
+    "reactions": {
+      "source": null,
+      "type": "int",
+      "default": 0
+    },
+    "published_at": {
+      "source": "posted_time",
+      "type": "datetime",
+      "default": null,
+      "format": "%Y-%m-%d %H:%M:%S"
+    },
+    "collected_at": {
+      "source": "collected_time",
+      "type": "datetime",
+      "default": null,
+      "format": "%Y-%m-%d %H:%M:%S"
+    },
+    "category": {
+      "source": null,
+      "type": "string",
+      "default": ""
+    },
+    "relevance_score": {
+      "source": null,
+      "type": "float",
+      "default": null
+    },
+    "raw": {
+      "source": "__whole_record"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+# CRAWLER HOST (internet-facing zone): the lanes + landing-pg, nothing of the app zone. Profiles pick the host when the
+# root compose.yaml loads everything: `crawler` = this host. Standalone (from deploy/compose):
+#   docker compose -p fc-shadow -f docker-compose.yml -f shadow.yml -f landing.yml -f social-public.yml -f ../server/crawler.yml --profile crawler up -d
+# Settings (root .env): FC_SECRETS_PATH=../secrets-landing WRITE_MODE=landing LANDING_BIND=<this host IP facing the app host>
+# APP_HOST_CIDR=<app host IP>/32. The firewall must allow ONLY the app host to reach LANDING_BIND:5432.
+services:
+  landing-pg:
+    profiles: [crawler]
+    ports: ["${LANDING_BIND:-127.0.0.1}:5432:5432"]
+    environment: {APP_HOST_CIDR: "${APP_HOST_CIDR:-}"}
+    mem_limit: 4g
+    restart: unless-stopped
+  shadow-mail:   {profiles: [crawler], restart: unless-stopped}   # alert mail sink: in landing mode no crawler sends real mail
+  imagery-relay: {profiles: [crawler], restart: unless-stopped}
+  imagery:       # SICD, unchanged; delivers to the relay (imagery-delivery.env from landing.yml)
+    profiles: [crawler]
+    image: fortress/collector-imagery:dev
+    # The NAS is mounted READ-ONLY at /nas (root .env: IMAGERY_NAS_VOLUME = an existing CIFS volume made with "ro").
+    # Empty roots = the catalog / annotations feeds say "not configured" (the default on a host without the NAS).
+    environment:
+      NO_PROXY: "imagery-relay,localhost"
+      INGEST_IMAGERY_ROOT: "${IMAGERY_NAS_IMAGERY_ROOT:-}"            # e.g. /nas/Common_Team/Tiles/All locations images
+      INGEST_ANNOTATIONS_ROOT: "${IMAGERY_NAS_ANNOTATIONS_ROOT:-}"    # e.g. /nas/Common_Team/annotations
+      INGEST_NAS_SERVER: "${IMAGERY_NAS_SERVER:-}"                    # only the path string stored with each picture
+      INGEST_NAS_SHARE: "${IMAGERY_NAS_SHARE:-}"
+      INGEST_NAS_UNC_PREFIX: "${IMAGERY_NAS_UNC_PREFIX:-}"
+    volumes: ["imagery-nas:/nas:ro"]
+  news:   {profiles: [crawler]}
+  adsb:          # collect-only (one-way design): batches go to the spool volume; processing/adsb/adsb-diode.yml carries them on
+    profiles: [crawler]
+    volumes: [ledger:/data/ledger, adsb-spool-out:/data/spool]
+  social: {profiles: [crawler]}
+  botasaurus:   {profiles: [crawler-browsers]}   # news sidecars (KeywordScout); CloakBrowser needs its licence key (G-74)
+  cloakbrowser: {profiles: [crawler-browsers]}
+  shadow-pg:    {profiles: [shadow]}             # the 01/12 scratch-run database; not used on servers
+  shadow-os:    {profiles: [shadow]}
+  app-pg:       {profiles: [v2-app]}             # v2 only: the app's own copy (deploy/server/app.yml)
+  landing-link: {profiles: [v2-app]}
+volumes:
+  adsb-spool-out: {name: fc-adsb-spool-out}   # shared by name with processing/adsb/adsb-diode.yml (its mover empties it)
+  imagery-nas: {name: "${IMAGERY_NAS_VOLUME:-fc-imagery-nas-unset}"}   # unset = an empty local volume (nothing on /nas)

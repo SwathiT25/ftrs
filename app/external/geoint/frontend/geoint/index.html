@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      /* Clean console from benign library noise, WebGL driver notices, and third-party browser sandbox warnings */
+      (function () {
+        var noisy = [
+          "Multiple instances of Three.js",
+          "THREE.WARNING",
+          "READ-usage buffer",
+          "attribution-reporting",
+          "private-aggregation",
+          "join-ad-interest-group",
+          "run-ad-auction",
+          "browsing-topics",
+          "Permissions-Policy header",
+          "performance warning",
+          "cssjs"
+        ];
+        function isNoisy(args) {
+          try {
+            for (var i = 0; i < args.length; i++) {
+              var str = String(args[i] && args[i].stack ? args[i].stack : (args[i] && args[i].message ? args[i].message : args[i]));
+              for (var j = 0; j < noisy.length; j++) {
+                if (str.indexOf(noisy[j]) !== -1) return true;
+              }
+            }
+          } catch (e) {}
+          return false;
+        }
+        var owarn = console.warn;
+        console.warn = function () {
+          if (isNoisy(arguments)) return;
+          owarn.apply(console, arguments);
+        };
+        var oerr = console.error;
+        console.error = function () {
+          if (isNoisy(arguments)) return;
+          oerr.apply(console, arguments);
+        };
+        var olog = console.log;
+        console.log = function () {
+          if (isNoisy(arguments)) return;
+          olog.apply(console, arguments);
+        };
+        var oinfo = console.info;
+        console.info = function () {
+          if (isNoisy(arguments)) return;
+          oinfo.apply(console, arguments);
+        };
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg?v=2" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="%BASE_URL%favicon.png?v=2"
+      sizes="32x32"
+    />
+    <link rel="icon" href="%BASE_URL%favicon.ico?v=2" sizes="any" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png?v=2" />
+    <!-- viewport-fit=cover lets the page extend under the mobile status/nav bars
+         and display cutouts so env(safe-area-inset-*) report their sizes; the app
+         shell then pads itself by those insets (see #root in src/index.css). -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="A free and open-source, lightweight, cloud-native GIS platform for visualizing, exploring, and analyzing geospatial data, running in the browser, on the desktop, on mobile, and inside Jupyter notebooks while keeping your data local and private."
+    />
+    <meta name="theme-color" content="#2563eb" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <!-- Apple-prefixed variant kept for older iOS Safari (pre-17.4) home-screen
+         standalone mode; the standard tag above is what newer browsers expect. -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="GeoInt" />
+    <title>GeoInt</title>
+    <!-- Boot splash: painted before any JavaScript is downloaded, and the same markup the app uses for its own "loading" / "signing in" screens
+         (components BootSplash), so opening GeoInt inside SNSF shows ONE steady screen instead of several that flash past. -->
+    <style>
+      html, body { margin: 0; }
+      .geoint-boot { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 100vh; width: 100%; box-sizing: border-box;
+        font: 11px "Courier New", "Liberation Mono", monospace; letter-spacing: .14em; background: #060814; color: #8492d3; }
+      .geoint-boot.light { background: #f8fafc; color: #64748b; }
+      .geoint-boot i { width: 7px; height: 7px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981; animation: geoint-boot-pulse 2s ease-in-out infinite; }
+      @keyframes geoint-boot-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+    </style>
+  </head>
+  <body>
+    <div id="root"><div class="geoint-boot" id="geoint-boot" role="status"><i></i><span id="geoint-boot-text">LOADING…</span></div></div>
+    <script>
+      /* Inside SNSF (a frame), the first visit of a tab has no session: the app would first download and start its whole bundle, only to find that out
+         and send the browser to SNSF. This does the same check right away and starts the sign-in at once (the same /sso/start the app uses, with the
+         same secret kept in sessionStorage; see src/access/frame-session.ts). Anything unexpected falls through to the normal app, which handles it. */
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search), ss = window.sessionStorage, boot = document.getElementById("geoint-boot");
+          var theme = q.get("theme") || ss.getItem("geoint.boot-theme") || "dark";
+          if (q.get("theme")) ss.setItem("geoint.boot-theme", theme);
+          if (theme === "light") boot.className += " light";
+          if (window.self === window.top) return;                                     // opened on its own: the normal page
+          document.getElementById("geoint-boot-text").textContent = "SIGNING YOU IN…";
+          if (ss.getItem("geoint.frame-session") || ss.getItem("geoint.no-auto-sso") === "1" || /^#sso_cb=/.test(location.hash) ||
+              q.get("sso_error") || q.get("local") === "1") return;                   // already in, signed out on purpose, mid sign-in, or an operator
+          var tries = [];
+          try { tries = JSON.parse(ss.getItem("geoint.sso-inline-tries") || "[]").filter(function (t) { return Date.now() - t < 60000; }); } catch (e) {}
+          if (tries.length >= 2) return;                                              // never loop: the app shows its own message
+          var parent = (location.ancestorOrigins && location.ancestorOrigins[0]) || (document.referrer ? new URL(document.referrer).origin : "");
+          if (!/^https?:\/\//.test(parent)) return;
+          var B = "%BASE_URL%";
+          function sha256(text) {                                                     // crypto.subtle does not exist on plain http pages
+            var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+            var d = new TextEncoder().encode(text), n = d.length, p = new Uint8Array(((n + 9 + 63) >> 6) << 6);
+            p.set(d); p[n] = 0x80;
+            var v = new DataView(p.buffer); v.setUint32(p.length - 8, Math.floor(n * 8 / 0x100000000)); v.setUint32(p.length - 4, (n * 8) >>> 0);
+            var h = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19], w = new Array(64), i, o;
+            function r(x, c) { return (x >>> c) | (x << (32 - c)); }
+            for (o = 0; o < p.length; o += 64) {
+              for (i = 0; i < 16; i++) w[i] = v.getUint32(o + i * 4);
+              for (i = 16; i < 64; i++) { var s0 = r(w[i-15],7) ^ r(w[i-15],18) ^ (w[i-15] >>> 3), s1 = r(w[i-2],17) ^ r(w[i-2],19) ^ (w[i-2] >>> 10); w[i] = (w[i-16] + s0 + w[i-7] + s1) >>> 0; }
+              var a = h[0], b = h[1], c = h[2], d2 = h[3], e = h[4], f = h[5], g = h[6], hh = h[7];
+              for (i = 0; i < 64; i++) {
+                var t1 = (hh + (r(e,6) ^ r(e,11) ^ r(e,25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) >>> 0, t2 = ((r(a,2) ^ r(a,13) ^ r(a,22)) + ((a & b) ^ (a & c) ^ (b & c))) >>> 0;
+                hh = g; g = f; f = e; e = (d2 + t1) >>> 0; d2 = c; c = b; b = a; a = (t1 + t2) >>> 0;
+              }
+              h[0] += a; h[1] += b; h[2] += c; h[3] += d2; h[4] += e; h[5] += f; h[6] += g; h[7] += hh;
+            }
+            return h.map(function (x) { return ("00000000" + (x >>> 0).toString(16)).slice(-8); }).join("");
+          }
+          window.__geointSha256 = sha256;
+          fetch(B + "sidecar/customer", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+            var c = d && d.customer;
+            if (!c || c.access_mode === "off") return;
+            var base = c.api_prefix + "/access";
+            return fetch(base + "/session", { cache: "no-store", credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (s) {
+              var sso = s && s.sso;
+              if (s.authenticated || !sso || !sso.enabled || sso.mode !== "production" || (sso.snsfOrigins || []).indexOf(parent) < 0) return;
+              var bytes = new Uint8Array(32); crypto.getRandomValues(bytes);
+              var secret = btoa(String.fromCharCode.apply(null, bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+              ss.setItem("geoint.frame-bind", secret);
+              tries.push(Date.now()); ss.setItem("geoint.sso-inline-tries", JSON.stringify(tries));
+              location.replace(base + "/sso/start?snsf=" + encodeURIComponent(parent) + "&bind=" + sha256(secret));
+            });
+          }).catch(function () {});
+        } catch (e) { /* the app takes over */ }
+      })();
+    </script>
+    <script src="%BASE_URL%geoint-runtime-config.js"></script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

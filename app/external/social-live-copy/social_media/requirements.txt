@@ -1,0 +1,67 @@
+# ═══════════════════════════════════════════════════════
+# SM Automation Framework — Requirements (all 5 platforms)
+# ═══════════════════════════════════════════════════════
+#
+# Install:
+#   pip install -r requirements.txt
+#   playwright install chromium
+#
+
+# ── Facebook (Apify) ──────────────────────────────────
+apify-client>=1.7.0
+
+# ── Instagram (Playwright) ────────────────────────────
+playwright>=1.43.0
+nest_asyncio>=1.6.0
+playwright-stealth>=1.0.6
+
+# ── Reddit (Apify dataset URL + RSS) ─────────────────
+feedparser>=6.0.11
+requests>=2.32.3
+langdetect>=1.0.9
+
+# ── LinkedIn (DuckDuckGo search + HTTP fetch) ─────────
+ddgs>=6.0.0
+beautifulsoup4>=4.12.3
+lxml>=5.3.0
+
+# ── Snapchat (DuckDuckGo search + HTTP fetch) ─────────
+# reuses ddgs, requests, beautifulsoup4, lxml above
+
+python-dotenv>=1.0.0
+# PostgreSQL driver  — used by both ingest.py and view.py
+psycopg2-binary>=2.9.9
+ 
+# Pretty terminal tables — used by view.py
+tabulate>=0.9.0
+sqlalchemy
+telethon
+langdetect
+APScheduler
+
+#Youtube
+google-api-python-client
+pandas
+python-dotenv
+tqdm
+psycopg2-binary
+sqlalchemy
+playwright
+googlesearch-python
+apscheduler
+ddgs
+selenium
+
+# ── Embedding + FAISS indexing (app/ingestion/) ───────
+numpy
+faiss-cpu
+faiss-gpu
+
+truthbrush>=0.3.0
+python-dotenv>=1.0.0
+feedparser>=6.0.0
+
+# For utils/TruthSocialPipelineLogger.py (truth_social_pipeline_runs DB writes)
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.0
+requests>=2.31

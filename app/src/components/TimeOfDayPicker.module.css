@@ -1,0 +1,62 @@
+/* Looks like the form's own inputs (same surface, border, radius and focus colour); the fallbacks only matter
+   outside the themed pages. */
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.select {
+  box-sizing: border-box;
+  min-width: 58px;
+  padding: 8px 8px;
+  background: var(--bg-elevated, #111827);
+  border: 1px solid var(--border-dim, #1f2a44);
+  border-radius: 4px;
+  color: var(--text-primary, #e5e7eb);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+  transition: border-color var(--fast, 0.15s) ease;
+}
+.select:hover { border-color: var(--border-mid, #2c3b61); }
+.select:focus { border-color: var(--blue-electric, #3b82f6); }
+
+.colon {
+  color: var(--text-muted, #8b98b8);
+  font-weight: 700;
+}
+
+.period {
+  display: inline-flex;
+  border: 1px solid var(--border-dim, #1f2a44);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.periodBtn {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 8px 11px;
+  background: var(--bg-elevated, #111827);
+  border: 0;
+  color: var(--text-muted, #8b98b8);
+  cursor: pointer;
+}
+.periodBtn + .periodBtn { border-left: 1px solid var(--border-dim, #1f2a44); }
+.periodBtn:hover { color: var(--text-primary, #e5e7eb); }
+.periodBtn:focus-visible { outline: 2px solid var(--blue-electric, #3b82f6); outline-offset: -2px; }
+
+.periodActive,
+.periodActive:hover {
+  background: var(--blue-glow, rgba(37, 99, 235, 0.25));
+  color: var(--blue-electric, #3b82f6);
+}
+
+.disabled { opacity: 0.6; }
+.disabled .select,
+.disabled .periodBtn { cursor: not-allowed; }

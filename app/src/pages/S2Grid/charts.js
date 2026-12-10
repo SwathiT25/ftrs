@@ -1,0 +1,306 @@
+// Hand-drawn SVG charts for the metrics panel, ported near-verbatim from the standalone
+// S2_Grid UI's static/charts.js -- same reasoning: no chart library, nothing fetched at
+// run time, imperative DOM drawing into a container the caller owns (a React ref here
+// instead of a plain element lookup).
+//
+// Palette note -- these are not arbitrary colours. The two categorical slots, both arms of
+// the cooperation/conflict diverging ramp and the three status steps were each run through
+// the dataviz validator against the panel's surface and pass their gates: series pair
+// worst-case CVD dE 26.8, each diverging arm monotone in lightness with >=3:1 at its light
+// end. Change a hex here and it has to be re-validated.
+//
+// Class names are plain strings (not CSS Modules) so they can be shared with the vanilla
+// Leaflet map labels -- see the `:global(.s2-*)` rules in S2Grid.module.css.
+
+import { TIER_COLOR } from './tierColor'
+import { IST_TZ, formatDate, formatDateTime, isoDayIn } from '../../lib/dateFormat'
+
+export const VIZ = {
+  surface: '#161b22',
+  grid: '#242c37',
+  axis: '#8b98a5',
+  ink: '#e6edf3',
+  series1: '#3987e5',
+  series2: '#d95926',
+  up: '#cf3b3b',
+  down: '#3987e5',
+  // Same values as TIER_COLOR, imported rather than restated so this chart palette can't drift
+  // from the map/legend/event-dot colours -- unchanged from what the dataviz validator ran
+  // against (per this file's header note), so no re-validation needed.
+  tierGreen: TIER_COLOR.green,
+  tierYellow: TIER_COLOR.yellow,
+  tierRed: TIER_COLOR.red,
+  coopVerbal: '#86b6ef',
+  coopMaterial: '#2a78d6',
+  confVerbal: '#e87070',
+  confMaterial: '#c93a3a',
+}
+
+const PAD = { t: 10, r: 10, b: 18, l: 34 }
+const SVG_NS = 'http://www.w3.org/2000/svg'
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]))
+}
+
+export function el(name, attrs = {}, parent = null) {
+  const n = document.createElementNS(SVG_NS, name)
+  for (const k in attrs) if (attrs[k] !== null && attrs[k] !== undefined) n.setAttribute(k, attrs[k])
+  if (parent) parent.appendChild(n)
+  return n
+}
+
+export function fmt(v, digits = 0) {
+  if (v === null || v === undefined || Number.isNaN(v)) return '–'
+  const a = Math.abs(v)
+  if (a >= 1e6) return (v / 1e6).toFixed(1) + 'M'
+  if (a >= 1e4) return (v / 1e3).toFixed(0) + 'k'
+  if (a >= 1000) return v.toLocaleString(undefined, { maximumFractionDigits: 0 })
+  return v.toLocaleString(undefined, { maximumFractionDigits: digits })
+}
+
+export function niceMax(v) {
+  if (v <= 0) return 1
+  const mag = Math.pow(10, Math.floor(Math.log10(v)))
+  for (const m of [1, 1.5, 2, 2.5, 3, 4, 5, 7.5, 10]) if (v <= m * mag) return m * mag
+  return 10 * mag
+}
+
+export function niceScale(rawMax, ticks) {
+  return niceMax(rawMax / ticks) * ticks
+}
+
+const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+export function tLabel(iso, bucketHours) {
+  const d = new Date(iso.endsWith('Z') || iso.includes('+') ? iso : iso + 'Z')
+  // Day buckets are IST calendar days (the S2 backend cuts days in S2_DAY_TZ, Asia/Kolkata): name the bucket by its
+  // IST day, never the UTC date of its start instant (an IST midnight is 18:30 UTC the day before).
+  if (bucketHours >= 672) { const [y, m] = isoDayIn(d, IST_TZ).split('-'); return `${MONTH_NAMES[Number(m) - 1]} ${y}` }      // a month bucket (EVG tracker)
+  if (bucketHours >= 168) return `week of ${formatDate(isoDayIn(d, IST_TZ))}`                                                  // a week bucket, named by its Monday
+  if (bucketHours >= 24) return formatDate(isoDayIn(d, IST_TZ))
+  return formatDateTime(d)
+}
+
+let tip = null
+export function showTip(html, ev) {
+  if (!tip) {
+    tip = document.createElement('div')
+    tip.className = 's2-viztip'
+    document.body.appendChild(tip)
+  }
+  tip.innerHTML = html
+  tip.style.display = 'block'
+  const r = tip.getBoundingClientRect()
+  let x = ev.clientX + 14, y = ev.clientY - r.height - 10
+  if (x + r.width > window.innerWidth - 8) x = ev.clientX - r.width - 14
+  if (y < 8) y = ev.clientY + 16
+  tip.style.left = x + 'px'
+  tip.style.top = y + 'px'
+}
+export function hideTip() { if (tip) tip.style.display = 'none' }
+
+export function frame(host, { h = 120, yMax, yMin = 0, ticks = 3, title, sub, legend, yDecimals }) {
+  host.innerHTML = ''
+  if (title) {
+    const head = document.createElement('div')
+    head.className = 's2-chart-head'
+    head.innerHTML = `<span class="s2-chart-title">${escapeHtml(title)}</span>`
+      + (sub ? `<span class="s2-chart-sub">${escapeHtml(sub)}</span>` : '')
+    host.appendChild(head)
+  }
+  if (legend && legend.length) {
+    const lg = document.createElement('div')
+    lg.className = 's2-chart-legend'
+    lg.innerHTML = legend.map(l => `<span><i style="background:${escapeHtml(l.color)}"></i>${escapeHtml(l.label)}</span>`).join('')
+    host.appendChild(lg)
+  }
+  const w = Math.max(180, host.clientWidth || 340)
+  const svg = el('svg', { width: '100%', height: h, viewBox: `0 0 ${w} ${h}`, preserveAspectRatio: 'none', class: 's2-chart' })
+  host.appendChild(svg)
+  const plot = { x0: PAD.l, x1: w - PAD.r, y0: PAD.t, y1: h - PAD.b, w, h, yMax, yMin }
+  plot.sx = (i, n) => plot.x0 + (plot.x1 - plot.x0) * (n > 1 ? i / (n - 1) : 0.5)
+  plot.sy = (v) => plot.y1 - (plot.y1 - plot.y0) * ((v - yMin) / (yMax - yMin || 1))
+
+  for (let i = 0; i <= ticks; i++) {
+    const v = yMin + (yMax - yMin) * (i / ticks)
+    const y = plot.sy(v)
+    el('line', { x1: plot.x0, x2: plot.x1, y1: y, y2: y, stroke: VIZ.grid, 'stroke-width': 1 }, svg)
+    el('text', { x: plot.x0 - 5, y: y + 3.5, 'text-anchor': 'end', class: 's2-tick' }, svg).textContent = fmt(v, yDecimals ?? (yMax < 10 ? 1 : 0))
+  }
+  return { svg, plot }
+}
+
+export function xAxis(svg, plot, rows, bucketHours) {
+  const n = rows.length
+  // A full 'dd/mm/yyyy HH:mm IST' label is ~3x a date; only the two ends fit for sub-day buckets.
+  const want = Math.min(bucketHours >= 24 ? 4 : 2, n)
+  for (let k = 0; k < want; k++) {
+    const i = Math.round((k / (want - 1 || 1)) * (n - 1))
+    const anchor = k === 0 ? 'start' : (k === want - 1 ? 'end' : 'middle')
+    el('text', { x: plot.sx(i, n), y: plot.h - 5, 'text-anchor': anchor, class: 's2-tick' }, svg).textContent = tLabel(rows[i].t, bucketHours)
+  }
+}
+
+export function hoverBands(svg, plot, rows, bucketHours, rowHtml, onPick) {
+  const n = rows.length
+  const bw = (plot.x1 - plot.x0) / Math.max(1, n - 1)
+  const cursor = el('line', { x1: 0, x2: 0, y1: plot.y0, y2: plot.y1, stroke: VIZ.axis, 'stroke-width': 1, opacity: 0, 'pointer-events': 'none' }, svg)
+  rows.forEach((r, i) => {
+    const x = plot.sx(i, n)
+    const band = el('rect', { x: x - bw / 2, y: plot.y0, width: Math.max(bw, 2), height: plot.y1 - plot.y0, fill: 'transparent' }, svg)
+    band.addEventListener('mousemove', (ev) => {
+      cursor.setAttribute('x1', x)
+      cursor.setAttribute('x2', x)
+      cursor.setAttribute('opacity', 0.5)
+      showTip(`<b>${tLabel(r.t, bucketHours)}</b>${rowHtml(r)}`, ev)
+    })
+    band.addEventListener('mouseleave', () => { cursor.setAttribute('opacity', 0); hideTip() })
+    if (onPick) band.addEventListener('click', () => onPick(r, i))
+  })
+}
+
+export function areaChart(host, rows, opts) {
+  const key = opts.key, color = opts.color || VIZ.series1
+  const vals = rows.map(r => r[key] ?? 0)
+  const yMax = niceScale(Math.max(...vals, 1), 3)
+  const { svg, plot } = frame(host, { h: opts.h || 124, yMax, title: opts.title, sub: opts.sub })
+  const n = rows.length
+  const line = vals.map((v, i) => `${i ? 'L' : 'M'}${plot.sx(i, n).toFixed(1)},${plot.sy(v).toFixed(1)}`).join('')
+  el('path', { d: `${line}L${plot.x1},${plot.y1}L${plot.x0},${plot.y1}Z`, fill: color, opacity: 0.10 }, svg)
+  el('path', { d: line, fill: 'none', stroke: color, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg)
+
+  const peak = vals.indexOf(Math.max(...vals))
+  for (const [i, cls] of [[peak, 'peak'], [n - 1, 'end']]) {
+    if (i < 0) continue
+    el('circle', { cx: plot.sx(i, n), cy: plot.sy(vals[i]), r: 4, fill: color, stroke: VIZ.surface, 'stroke-width': 2 }, svg)
+    const anchor = i > n * 0.75 ? 'end' : 'middle'
+    el('text', { x: plot.sx(i, n), y: plot.sy(vals[i]) - 8, 'text-anchor': anchor, class: 's2-dlabel' }, svg).textContent =
+      (cls === 'peak' ? 'peak ' : '') + fmt(vals[i], 1)
+  }
+  xAxis(svg, plot, rows, opts.bucketHours)
+  hoverBands(svg, plot, rows, opts.bucketHours, opts.rowHtml || ((r) => `<br>${fmt(r[key], 2)} ${opts.unit || ''}`), opts.onPick)
+}
+
+export function divergingBars(host, rows, opts) {
+  const key = opts.key
+  const vals = rows.map(r => r[key] ?? 0)
+  const m = niceMax(Math.max(Math.max(...vals), Math.abs(Math.min(...vals)), 0.5))
+  const { svg, plot } = frame(host, { h: opts.h || 110, yMax: m, yMin: -m, ticks: 2, title: opts.title, sub: opts.sub })
+  const n = rows.length
+  const bw = Math.max(1.5, Math.min(24, (plot.x1 - plot.x0) / n - 2))
+  const zero = plot.sy(0)
+  vals.forEach((v, i) => {
+    const y = plot.sy(v)
+    el('rect', { x: plot.sx(i, n) - bw / 2, y: Math.min(y, zero), width: bw, height: Math.max(1, Math.abs(zero - y)), fill: v >= 0 ? VIZ.up : VIZ.down, rx: bw > 6 ? 2 : 0 }, svg)
+  })
+  el('line', { x1: plot.x0, x2: plot.x1, y1: zero, y2: zero, stroke: VIZ.axis, 'stroke-width': 1 }, svg)
+  xAxis(svg, plot, rows, opts.bucketHours)
+  hoverBands(svg, plot, rows, opts.bucketHours, opts.rowHtml || ((r) => `<br>${r[key] > 0 ? '+' : ''}${fmt(r[key], 2)} ${opts.unit || ''}`), opts.onPick)
+}
+
+export function stackedColumns(host, rows, opts) {
+  const series = opts.series
+  const totals = rows.map(r => series.reduce((a, s) => a + (r[s.key] ?? 0), 0))
+  const asShare = opts.share
+  const yMax = asShare ? 1 : niceScale(Math.max(...totals, 1), 3)
+  const { svg, plot } = frame(host, {
+    h: opts.h || 118, yMax, title: opts.title, sub: opts.sub,
+    legend: series.map(s => ({ color: s.color, label: s.label })),
+    ticks: asShare ? 2 : 3,
+  })
+  const n = rows.length
+  const bw = Math.max(1.5, Math.min(24, (plot.x1 - plot.x0) / n - 2))
+  rows.forEach((r, i) => {
+    const tot = totals[i] || 1
+    let acc = 0
+    series.forEach(s => {
+      const raw = r[s.key] ?? 0
+      if (!raw) return
+      const v = asShare ? raw / tot : raw
+      const y0 = plot.sy(acc), y1 = plot.sy(acc + v)
+      const gap = y0 - y1 > 5 ? 2 : 0
+      el('rect', { x: plot.sx(i, n) - bw / 2, y: y1, width: bw, height: Math.max(0.8, y0 - y1 - gap), fill: s.color }, svg)
+      acc += v
+    })
+  })
+  xAxis(svg, plot, rows, opts.bucketHours)
+  hoverBands(svg, plot, rows, opts.bucketHours, (r) => {
+    const tot = series.reduce((a, s) => a + (r[s.key] ?? 0), 0) || 1
+    return series.map(s => `<br><i style="background:${escapeHtml(s.color)}"></i>${escapeHtml(s.label)}: ${fmt(r[s.key] ?? 0)} (${Math.round(100 * (r[s.key] ?? 0) / tot)}%)`).join('')
+  }, opts.onPick)
+}
+
+export function baselineLine(host, rows, opts) {
+  const key = opts.key
+  const vals = rows.map(r => (r[key] === null || r[key] === undefined ? null : r[key]))
+  const present = vals.filter(v => v !== null)
+  if (!present.length) { host.innerHTML = `<p class="s2-hint">no ${escapeHtml(opts.title)} in this window.</p>`; return }
+  const m = niceMax(Math.max(Math.max(...present), Math.abs(Math.min(...present)), 1))
+  const { svg, plot } = frame(host, { h: opts.h || 110, yMax: m, yMin: -m, ticks: 2, title: opts.title, sub: opts.sub })
+  const n = rows.length
+  let d = '', pen = false
+  vals.forEach((v, i) => {
+    if (v === null) { pen = false; return }
+    d += `${pen ? 'L' : 'M'}${plot.sx(i, n).toFixed(1)},${plot.sy(v).toFixed(1)}`
+    pen = true
+  })
+  el('line', { x1: plot.x0, x2: plot.x1, y1: plot.sy(0), y2: plot.sy(0), stroke: VIZ.axis, 'stroke-width': 1 }, svg)
+  el('path', { d, fill: 'none', stroke: opts.color || VIZ.series2, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg)
+  const last = vals.map((v, i) => [v, i]).filter(([v]) => v !== null).pop()
+  if (last) {
+    el('circle', { cx: plot.sx(last[1], n), cy: plot.sy(last[0]), r: 4, fill: opts.color || VIZ.series2, stroke: VIZ.surface, 'stroke-width': 2 }, svg)
+    el('text', { x: plot.sx(last[1], n), y: plot.sy(last[0]) - 8, 'text-anchor': 'end', class: 's2-dlabel' }, svg).textContent = fmt(last[0], 2)
+  }
+  xAxis(svg, plot, rows, opts.bucketHours)
+  hoverBands(svg, plot, rows, opts.bucketHours, (r) => `<br>${escapeHtml(opts.title)}: ${r[key] === null ? '–' : fmt(r[key], 2)}`, opts.onPick)
+}
+
+export function rankBars(host, rows, opts) {
+  host.innerHTML = ''
+  const head = document.createElement('div')
+  head.className = 's2-chart-head'
+  head.innerHTML = `<span class="s2-chart-title">${escapeHtml(opts.title)}</span>` + (opts.sub ? `<span class="s2-chart-sub">${escapeHtml(opts.sub)}</span>` : '')
+  host.appendChild(head)
+  if (!rows.length) { host.insertAdjacentHTML('beforeend', '<p class="s2-hint">nothing here.</p>'); return }
+  const max = Math.max(...rows.map(r => r.value), 1)
+  const list = document.createElement('div')
+  list.className = 's2-rankbars'
+  list.innerHTML = rows.map(r => `
+      <div class="s2-rb" title="${escapeHtml(r.label)}">
+      <span class="s2-rb-label">${escapeHtml(r.label)}</span>
+      <span class="s2-rb-track"><i style="width:${Math.max(2, 100 * r.value / max)}%;background:${r.color || VIZ.series1}"></i></span>
+      <span class="s2-rb-value">${fmt(r.value, 2)}</span>
+    </div>`).join('')
+  host.appendChild(list)
+}
+
+export function decayChart(host, rawCurve, fit, opts = {}) {
+  if (!rawCurve.length) { host.innerHTML = '<p class="s2-hint">no mentions recorded for this event.</p>'; return }
+  const curve = []
+  const t0 = new Date(rawCurve[0].t), tEnd = new Date(rawCurve[rawCurve.length - 1].t)
+  const byHour = new Map(rawCurve.map(c => [new Date(c.t).getTime(), c.n]))
+  for (let t = t0.getTime(); t <= tEnd.getTime() && curve.length < 2000; t += 3.6e6) {
+    curve.push({ t: new Date(t).toISOString(), n: byHour.get(t) || 0 })
+  }
+  const vals = curve.map(c => c.n)
+  const yMax = niceScale(Math.max(...vals, 1), 3)
+  const { svg, plot } = frame(host, { h: 118, yMax, title: opts.title || 'Mentions per hour', sub: opts.sub })
+  const n = curve.length
+  const bw = Math.max(2, Math.min(24, (plot.x1 - plot.x0) / n - 2))
+  curve.forEach((c, i) => {
+    const y = plot.sy(c.n)
+    el('rect', { x: plot.sx(i, n) - bw / 2, y, width: bw, height: plot.y1 - y, fill: VIZ.series1, rx: bw > 6 ? 2 : 0 }, svg)
+  })
+  if (fit && fit.lambda) {
+    const n0 = vals[0] || 1
+    let d = ''
+    for (let i = 0; i < n; i++) {
+      const hrs = (new Date(curve[i].t) - new Date(curve[0].t)) / 3.6e6
+      d += `${i ? 'L' : 'M'}${plot.sx(i, n).toFixed(1)},${plot.sy(n0 * Math.exp(-fit.lambda * hrs)).toFixed(1)}`
+    }
+    el('path', { d, fill: 'none', stroke: VIZ.series2, 'stroke-width': 2, 'stroke-dasharray': '4 3' }, svg)
+  }
+  xAxis(svg, plot, curve, 1)
+  hoverBands(svg, plot, curve, 1, (c) => `<br>${c.n} mention${c.n === 1 ? '' : 's'}`)
+}

@@ -1,0 +1,12 @@
+# Full pipeline (scrape -> classify -> map -> metrics): everything in requirements-classify.txt plus the database, OpenSearch and GDELT download clients.
+-r requirements-classify.txt
+psycopg[binary]==3.3.6
+opensearch-py==3.2.0
+pandas==3.0.6
+pyarrow==25.0.1
+openpyxl==3.1.5
+scipy==1.18.1
+scikit-learn==1.9.1
+pytest==9.1.1
+requests==2.34.2        # GDELT master list + file download (gtm.acquire)
+tqdm==4.70.1

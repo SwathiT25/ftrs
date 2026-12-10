@@ -1,0 +1,18 @@
+# Convenience installer for the full GeoInt satellite service test/dev
+# environment. `pip install -r requirements.txt`
+# installs the sidecar in editable mode with its "test" extra, which pulls
+# the test dependencies declared by the reorganized service's pyproject.toml
+# [project.optional-dependencies]): dev (pytest/pytest-cov), vector (geopandas/
+# shapely), raster (rasterio/contourpy), conversion (duckdb/rio-cogeo/
+# freestiler), postgis (psycopg), sedona (apache-sedona), ml (httpx, proxies to
+# the separate samgeo-api service), notebook (jupyterlab), and mosaics (the
+# satellite mosaic layer's own duckdb/rasterio/rio-cogeo needs).
+#
+# Without these extras the vector/raster/SQL/ML tests skip themselves
+# (skipif/importorskip), so CI stays green but hollow -- this file exists so
+# that gap has a one-line fix instead of hand-copying the extra list.
+#
+# This intentionally re-derives from the "test" extra itself rather than
+# listing engines here directly, so pyproject.toml stays the single source of
+# truth -- this file never needs updating when an extra's contents change.
+-e services/satellite_imagery_service/geoint[dev]

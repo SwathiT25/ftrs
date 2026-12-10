@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/faiss_index/*.index
+data/faiss_index/*.json
+data/adsb_diode_spool/
+vendor/yukta/.git/
+*.egg-info/
+.pytest_cache/
+.coverage

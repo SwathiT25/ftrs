@@ -1,0 +1,8 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {"name": "1) Login once", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/login.py", "console": "integratedTerminal"},
+    {"name": "2) Test: 2 keywords (visible)", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/scraper_browser.py", "console": "integratedTerminal", "args": ["--limit-keywords", "2", "--show"]},
+    {"name": "3) Full run (headless)", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/scraper_browser.py", "console": "integratedTerminal"}
+  ]
+}

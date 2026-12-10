@@ -1,0 +1,7 @@
+{
+  "_note": "Domains whose failure is KNOWN and can only be fixed by the SITE OWNER (nothing we can do). A run that ends FAILED for one of these is recorded/displayed as BLOCKED instead of FAILED, so the monitoring UI does not highlight it as a pipeline failure. Only a final FAILED is relabelled: if the site starts working (SUCCESS/EMPTY/...), the real status is stored as usual - the list is self-healing. BLOCKED sites are not retried by the second-chance pass and never advance the incremental checkpoint. Remove a domain as soon as the cause is resolved. Added 2026-12-01. Deliberately NOT listed (kept visible as FAILED because we may solve them later): mnd.gov.tw (robots.txt - needs owner permission / another source) and taipeitimes.com (blocked server IP - needs a Taiwan network exit).",
+  "domains": {
+    "foreign.gov.mv": "Site-side: Cloudflare error 526 (invalid origin SSL certificate). Only the site owner can fix it.",
+    "mima.gov.my": "Site-side: whole site is in 'Website Under Maintenance' mode (WordPress wp_die page on every path, WP API 401). Recheck in a few days."
+  }
+}

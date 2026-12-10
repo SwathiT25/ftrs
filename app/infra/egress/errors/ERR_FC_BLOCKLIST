@@ -1,0 +1,4 @@
+<html><head><title>Fortress egress: request refused</title></head><body>
+<p>FORTRESS_EGRESS_DENIED reason=blocklist class=policy</p>
+<p>the host is on the news blocklist (allowlists/news-deny.txt). Requested: %U. Gateway: %h, %T.</p>
+</body></html>

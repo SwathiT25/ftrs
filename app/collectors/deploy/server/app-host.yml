@@ -1,0 +1,50 @@
+# APP HOST (v1.0): the real Fortress app (repo root) with NO internet access, by network design (not by settings).
+#  - backend : only on `app-internal` (internal: true = no route out at all)
+#  - frontend: only on `app-internal` too (serves the UI, proxies /api to the backend; no route out either)
+#  - links   : the ONLY app container on a routable network. It forwards a fixed list and nothing else:
+#              outward the targets in LINKS (the crawler host's database, the LAN model/search services), inward the UI
+#              (APP_PORT, default 8301, to the frontend). It is a TCP relay with no browser, scraper or HTTP client.
+# From the root: docker compose --profile app build && docker compose --profile app up -d
+# Settings (root .env): LINKS="5432=<crawler host IP>:5432 <port>=<LLM host>:<port> ...", GITHUB_USER / GITHUB_TOKEN (build),
+# and backend/.env (from collectors/deploy/server/app-v1.env.example: every address is links:<port>).
+# Prove it: bash collectors/deploy/server/check_app_isolation.sh   ·   whole picture: bash collectors/deploy/server/internet_proof.sh
+networks:
+  app-internal: {internal: true}
+  lan: {}
+services:
+  links:
+    profiles: [app]
+    image: nginx:1.28-alpine
+    restart: unless-stopped
+    environment: {LINKS: "${LINKS:-}"}
+    ports: ["${APP_PORT:-8301}:8301"]
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        c="worker_processes 1; events {} stream { resolver 127.0.0.11 valid=10s; proxy_timeout 24h; proxy_socket_keepalive on; map \$$remote_addr \$$ui { default frontend:80; } server { listen 8301; proxy_pass \$$ui; }"
+        for l in $$LINKS; do c="$$c server { listen $${l%%=*}; proxy_pass $${l#*=}; }"; done
+        echo "$$c }" > /etc/nginx/nginx.conf && nginx -t && exec nginx -g 'daemon off;'
+    networks: {app-internal: {aliases: [links]}, lan: {}}
+    read_only: true
+    tmpfs: ["/var/cache/nginx", "/var/run", "/etc/nginx"]
+  backend:
+    profiles: [app]
+    image: fortress-app-backend:v1
+    build:
+      context: ${APP_REPO:-../../..}/backend
+      args: {GITHUB_USER: "${GITHUB_USER:-}", GITHUB_TOKEN: "${GITHUB_TOKEN:-}"}
+    restart: unless-stopped
+    env_file: [{path: "${APP_REPO:-../../..}/backend/.env", required: false}]
+    environment: {TZ: Asia/Kolkata, ADSB_REGISTRY_SYNC_IN_API: "false"}   # the registry download belongs to the crawler
+    volumes: ["${APP_REPO:-../../..}/backend/data:/app/data"]   # as in production: taxonomy JSON, publisher registry, bell/digest state
+    networks: {app-internal: {aliases: [backend]}}
+    depends_on: [links]
+  frontend:
+    profiles: [app]
+    image: fortress-app-frontend:v1
+    build: {context: "${APP_REPO:-../../..}", dockerfile: Dockerfile.frontend}
+    restart: unless-stopped
+    # LAN services the pages use go out through links too (add their LINKS entries: 8091=<tile server>:8091, 8767=<Evidence Desk>:8767)
+    environment: {TILES_UPSTREAM: "${APP_TILES_UPSTREAM:-http://links:8091}", FACTCHECK_UPSTREAM: "${APP_FACTCHECK_UPSTREAM:-http://links:8767}"}
+    networks: {app-internal: {aliases: [frontend]}}
+    depends_on: [backend]

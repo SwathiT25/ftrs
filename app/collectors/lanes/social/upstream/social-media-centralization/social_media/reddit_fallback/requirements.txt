@@ -1,0 +1,5 @@
+feedparser
+requests
+fastapi
+uvicorn
+pandas

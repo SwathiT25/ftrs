@@ -1,0 +1,10 @@
+# KeywordScout (news feed "trusted-sites") from a COPY of the live ~/website-scraper code + config (NEWS_LIVE_COPY/website-scraper:
+# backend/, config/, static/; no DB, logs, output, VPN or .env). The live tree was ahead of the repo copy on 04/12
+# (269 vs 252 sources, 13 changed + 2 new backend modules). Use as an extra -f file: compose.yaml + this.
+services:
+  news:
+    volumes:
+      - ${NEWS_LIVE_COPY:?set NEWS_LIVE_COPY}/website-scraper/backend:/app/news/trusted/backend:ro
+      - ${NEWS_LIVE_COPY:?set NEWS_LIVE_COPY}/website-scraper/config:/app/news/trusted/config
+      - ${NEWS_LIVE_COPY:?set NEWS_LIVE_COPY}/website-scraper/static:/app/news/trusted/static:ro
+      - ${NEWS_LIVE_COPY:?set NEWS_LIVE_COPY}/website-scraper/logs:/app/news/trusted/logs   # PipelineLogger (the container is read-only)

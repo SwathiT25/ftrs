@@ -1,0 +1,4 @@
+<html><head><title>Fortress egress: request refused</title></head><body>
+<p>FORTRESS_EGRESS_DENIED reason=ipliteral class=policy</p>
+<p>bare IP address instead of a host name. Requested: %U. Gateway: %h, %T.</p>
+</body></html>

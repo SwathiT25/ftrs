@@ -1,0 +1,2634 @@
+{
+    "keywords": [
+        {
+            "id": 373,
+            "keyword": "#AwamiActionCommittee",
+            "enabled": true
+        },
+        {
+            "id": 367,
+            "keyword": "#AzadKashmir",
+            "enabled": true
+        },
+        {
+            "id": 284,
+            "keyword": "#BRI",
+            "enabled": true
+        },
+        {
+            "id": 283,
+            "keyword": "#Burma",
+            "enabled": true
+        },
+        {
+            "id": 482,
+            "keyword": "#CASC",
+            "enabled": true
+        },
+        {
+            "id": 487,
+            "keyword": "#Chang'e7",
+            "enabled": true
+        },
+        {
+            "id": 281,
+            "keyword": "#ChinaMyanmar",
+            "enabled": true
+        },
+        {
+            "id": 479,
+            "keyword": "#ChinaSat4B",
+            "enabled": true
+        },
+        {
+            "id": 486,
+            "keyword": "#ChinaSpace",
+            "enabled": true
+        },
+        {
+            "id": 285,
+            "keyword": "#CMEC",
+            "enabled": true
+        },
+        {
+            "id": 377,
+            "keyword": "#EndOccupation",
+            "enabled": true
+        },
+        {
+            "id": 369,
+            "keyword": "#FreeGB",
+            "enabled": true
+        },
+        {
+            "id": 370,
+            "keyword": "#FreePoK",
+            "enabled": true
+        },
+        {
+            "id": 375,
+            "keyword": "#GBProtest",
+            "enabled": true
+        },
+        {
+            "id": 380,
+            "keyword": "#GBRights",
+            "enabled": true
+        },
+        {
+            "id": 368,
+            "keyword": "#GilgitBaltistan",
+            "enabled": true
+        },
+        {
+            "id": 383,
+            "keyword": "#GilgitProtest",
+            "enabled": true
+        },
+        {
+            "id": 372,
+            "keyword": "#JAAC",
+            "enabled": true
+        },
+        {
+            "id": 379,
+            "keyword": "#KashmirLiberation",
+            "enabled": true
+        },
+        {
+            "id": 371,
+            "keyword": "#KashmirProtest",
+            "enabled": true
+        },
+        {
+            "id": 286,
+            "keyword": "#Kyaukphyu",
+            "enabled": true
+        },
+        {
+            "id": 484,
+            "keyword": "#LaunchFailure",
+            "enabled": true
+        },
+        {
+            "id": 478,
+            "keyword": "#LongMarch",
+            "enabled": true
+        },
+        {
+            "id": 477,
+            "keyword": "#LongMarch7A",
+            "enabled": true
+        },
+        {
+            "id": 525,
+            "keyword": "#Missiletest",
+            "enabled": true
+        },
+        {
+            "id": 381,
+            "keyword": "#MuzaffarabadProtest",
+            "enabled": true
+        },
+        {
+            "id": 282,
+            "keyword": "#Myanmar",
+            "enabled": true
+        },
+        {
+            "id": 378,
+            "keyword": "#PakistanOccupiedKashmir",
+            "enabled": true
+        },
+        {
+            "id": 365,
+            "keyword": "#PoJK",
+            "enabled": true
+        },
+        {
+            "id": 500,
+            "keyword": "#pojkprotests",
+            "enabled": true
+        },
+        {
+            "id": 366,
+            "keyword": "#PoK",
+            "enabled": true
+        },
+        {
+            "id": 374,
+            "keyword": "#PoKProtest",
+            "enabled": true
+        },
+        {
+            "id": 483,
+            "keyword": "#RocketLaunch",
+            "enabled": true
+        },
+        {
+            "id": 382,
+            "keyword": "#SkarduProtest",
+            "enabled": true
+        },
+        {
+            "id": 485,
+            "keyword": "#SpaceNews",
+            "enabled": true
+        },
+        {
+            "id": 376,
+            "keyword": "#StandWithGB",
+            "enabled": true
+        },
+        {
+            "id": 481,
+            "keyword": "#Wenchang",
+            "enabled": true
+        },
+        {
+            "id": 384,
+            "keyword": "#WeWantFreedom",
+            "enabled": true
+        },
+        {
+            "id": 488,
+            "keyword": "#YF100",
+            "enabled": true
+        },
+        {
+            "id": 480,
+            "keyword": "#Zhongxing4B",
+            "enabled": true
+        },
+        {
+            "id": 450,
+            "keyword": "#ကာကွယ်ရေး",
+            "enabled": true
+        },
+        {
+            "id": 443,
+            "keyword": "#ဂြိုဟ်တု",
+            "enabled": true
+        },
+        {
+            "id": 452,
+            "keyword": "#ငြိမ်းချမ်းရေး",
+            "enabled": true
+        },
+        {
+            "id": 439,
+            "keyword": "#စစ်ဆင်ရေး",
+            "enabled": true
+        },
+        {
+            "id": 431,
+            "keyword": "#စစ်တပ်",
+            "enabled": true
+        },
+        {
+            "id": 438,
+            "keyword": "#စစ်ရေး",
+            "enabled": true
+        },
+        {
+            "id": 436,
+            "keyword": "#ဆန္ဒပြ",
+            "enabled": true
+        },
+        {
+            "id": 437,
+            "keyword": "#ဆူပူမှု",
+            "enabled": true
+        },
+        {
+            "id": 432,
+            "keyword": "#တပ်မတော်",
+            "enabled": true
+        },
+        {
+            "id": 440,
+            "keyword": "#တိုက်ပွဲ",
+            "enabled": true
+        },
+        {
+            "id": 444,
+            "keyword": "#ဒရုန်း",
+            "enabled": true
+        },
+        {
+            "id": 449,
+            "keyword": "#နယ်စပ်",
+            "enabled": true
+        },
+        {
+            "id": 435,
+            "keyword": "#နိုင်ငံရေး",
+            "enabled": true
+        },
+        {
+            "id": 448,
+            "keyword": "#ပေါက်ကွဲမှု",
+            "enabled": true
+        },
+        {
+            "id": 451,
+            "keyword": "#ပြည်တွင်းစစ်",
+            "enabled": true
+        },
+        {
+            "id": 447,
+            "keyword": "#ဖမ်းဆီး",
+            "enabled": true
+        },
+        {
+            "id": 455,
+            "keyword": "#မြန်မာ",
+            "enabled": true
+        },
+        {
+            "id": 445,
+            "keyword": "#လက်နက်",
+            "enabled": true
+        },
+        {
+            "id": 446,
+            "keyword": "#လုံခြုံရေး",
+            "enabled": true
+        },
+        {
+            "id": 441,
+            "keyword": "#လေကြောင်းတိုက်ခိုက်မှု",
+            "enabled": true
+        },
+        {
+            "id": 442,
+            "keyword": "#လေယာဉ်",
+            "enabled": true
+        },
+        {
+            "id": 454,
+            "keyword": "#သတင်း",
+            "enabled": true
+        },
+        {
+            "id": 433,
+            "keyword": "#အကြမ်းဖက်",
+            "enabled": true
+        },
+        {
+            "id": 434,
+            "keyword": "#အကြမ်းဖက်မှု",
+            "enabled": true
+        },
+        {
+            "id": 453,
+            "keyword": "#အရေးပေါ်",
+            "enabled": true
+        },
+        {
+            "id": 258,
+            "keyword": "5G",
+            "enabled": true
+        },
+        {
+            "id": 255,
+            "keyword": "AI surveillance",
+            "enabled": true
+        },
+        {
+            "id": 311,
+            "keyword": "AJK",
+            "enabled": true
+        },
+        {
+            "id": 260,
+            "keyword": "ambassador meeting",
+            "enabled": true
+        },
+        {
+            "id": 349,
+            "keyword": "anti Pakistan protest Kashmir",
+            "enabled": true
+        },
+        {
+            "id": 277,
+            "keyword": "Arakan Army",
+            "enabled": true
+        },
+        {
+            "id": 279,
+            "keyword": "armed clashes",
+            "enabled": true
+        },
+        {
+            "id": 501,
+            "keyword": "army",
+            "enabled": true
+        },
+        {
+            "id": 7,
+            "keyword": "Arson",
+            "enabled": true
+        },
+        {
+            "id": 104,
+            "keyword": "Arunachal border",
+            "enabled": true
+        },
+        {
+            "id": 39,
+            "keyword": "ASPI",
+            "enabled": true
+        },
+        {
+            "id": 23,
+            "keyword": "Assam flood",
+            "enabled": true
+        },
+        {
+            "id": 38,
+            "keyword": "Australian Strategic Policy Institute",
+            "enabled": true
+        },
+        {
+            "id": 323,
+            "keyword": "Awami Action Committee",
+            "enabled": true
+        },
+        {
+            "id": 396,
+            "keyword": "Awami Action Committee protest",
+            "enabled": true
+        },
+        {
+            "id": 310,
+            "keyword": "Azad Kashmir",
+            "enabled": true
+        },
+        {
+            "id": 388,
+            "keyword": "Azad Kashmir protest",
+            "enabled": true
+        },
+        {
+            "id": 36,
+            "keyword": "Bakers Institute Energy Map",
+            "enabled": true
+        },
+        {
+            "id": 57,
+            "keyword": "Bangabandhu Sheikh Mujibur Rahman Maritime University",
+            "enabled": true
+        },
+        {
+            "id": 171,
+            "keyword": "Beijing",
+            "enabled": true
+        },
+        {
+            "id": 122,
+            "keyword": "Belt and Road Initiative",
+            "enabled": true
+        },
+        {
+            "id": 321,
+            "keyword": "Bhimber",
+            "enabled": true
+        },
+        {
+            "id": 215,
+            "keyword": "bilateral cooperation",
+            "enabled": true
+        },
+        {
+            "id": 240,
+            "keyword": "border crossing",
+            "enabled": true
+        },
+        {
+            "id": 239,
+            "keyword": "border trade",
+            "enabled": true
+        },
+        {
+            "id": 91,
+            "keyword": "Border village China",
+            "enabled": true
+        },
+        {
+            "id": 129,
+            "keyword": "Brahmaputra dam",
+            "enabled": true
+        },
+        {
+            "id": 188,
+            "keyword": "BRI",
+            "enabled": true
+        },
+        {
+            "id": 123,
+            "keyword": "BRI infrastructure",
+            "enabled": true
+        },
+        {
+            "id": 58,
+            "keyword": "BSMRMU",
+            "enabled": true
+        },
+        {
+            "id": 178,
+            "keyword": "Burma",
+            "enabled": true
+        },
+        {
+            "id": 27,
+            "keyword": "campaign protest",
+            "enabled": true
+        },
+        {
+            "id": 152,
+            "keyword": "Carnegie India",
+            "enabled": true
+        },
+        {
+            "id": 461,
+            "keyword": "CASC (China Aerospace Science and Technology Corporation)",
+            "enabled": true
+        },
+        {
+            "id": 45,
+            "keyword": "CASI",
+            "enabled": true
+        },
+        {
+            "id": 173,
+            "keyword": "CCP",
+            "enabled": true
+        },
+        {
+            "id": 46,
+            "keyword": "CCP Bio Threats Initiative",
+            "enabled": true
+        },
+        {
+            "id": 256,
+            "keyword": "CCTV",
+            "enabled": true
+        },
+        {
+            "id": 278,
+            "keyword": "ceasefire",
+            "enabled": true
+        },
+        {
+            "id": 56,
+            "keyword": "CENJOWS",
+            "enabled": true
+        },
+        {
+            "id": 155,
+            "keyword": "Center for Naval Analyses",
+            "enabled": true
+        },
+        {
+            "id": 148,
+            "keyword": "Center for Strategic and International Studies",
+            "enabled": true
+        },
+        {
+            "id": 141,
+            "keyword": "Central Military Commission",
+            "enabled": true
+        },
+        {
+            "id": 55,
+            "keyword": "Centre for Joint Warfare Studies",
+            "enabled": true
+        },
+        {
+            "id": 52,
+            "keyword": "Centre for Land Warfare Studies",
+            "enabled": true
+        },
+        {
+            "id": 470,
+            "keyword": "Chang'e 7",
+            "enabled": true
+        },
+        {
+            "id": 169,
+            "keyword": "China",
+            "enabled": true
+        },
+        {
+            "id": 471,
+            "keyword": "China Academy of Launch Vehicle Technology (CALT)",
+            "enabled": true
+        },
+        {
+            "id": 44,
+            "keyword": "China Aerospace Studies Institute",
+            "enabled": true
+        },
+        {
+            "id": 526,
+            "keyword": "China airbase",
+            "enabled": true
+        },
+        {
+            "id": 298,
+            "keyword": "China backs Myanmar junta",
+            "enabled": true
+        },
+        {
+            "id": 125,
+            "keyword": "China border infrastructure",
+            "enabled": true
+        },
+        {
+            "id": 135,
+            "keyword": "China energy security",
+            "enabled": true
+        },
+        {
+            "id": 136,
+            "keyword": "China energy transition",
+            "enabled": true
+        },
+        {
+            "id": 40,
+            "keyword": "China File",
+            "enabled": true
+        },
+        {
+            "id": 138,
+            "keyword": "China fossil fuel imports",
+            "enabled": true
+        },
+        {
+            "id": 290,
+            "keyword": "China in Myanmar",
+            "enabled": true
+        },
+        {
+            "id": 134,
+            "keyword": "China infrastructure investment",
+            "enabled": true
+        },
+        {
+            "id": 139,
+            "keyword": "China LNG imports",
+            "enabled": true
+        },
+        {
+            "id": 126,
+            "keyword": "China military logistics",
+            "enabled": true
+        },
+        {
+            "id": 287,
+            "keyword": "China Myanmar",
+            "enabled": true
+        },
+        {
+            "id": 296,
+            "keyword": "China Myanmar border",
+            "enabled": true
+        },
+        {
+            "id": 305,
+            "keyword": "China Myanmar conflict",
+            "enabled": true
+        },
+        {
+            "id": 302,
+            "keyword": "China Myanmar cooperation",
+            "enabled": true
+        },
+        {
+            "id": 197,
+            "keyword": "China Myanmar Corridor",
+            "enabled": true
+        },
+        {
+            "id": 189,
+            "keyword": "China Myanmar Economic Corridor",
+            "enabled": true
+        },
+        {
+            "id": 202,
+            "keyword": "China Myanmar Gas Pipeline",
+            "enabled": true
+        },
+        {
+            "id": 201,
+            "keyword": "China Myanmar Oil Pipeline",
+            "enabled": true
+        },
+        {
+            "id": 294,
+            "keyword": "China Myanmar pipeline",
+            "enabled": true
+        },
+        {
+            "id": 303,
+            "keyword": "China Myanmar port",
+            "enabled": true
+        },
+        {
+            "id": 195,
+            "keyword": "China Myanmar Railway",
+            "enabled": true
+        },
+        {
+            "id": 301,
+            "keyword": "China Myanmar relations",
+            "enabled": true
+        },
+        {
+            "id": 304,
+            "keyword": "China Myanmar SEZ",
+            "enabled": true
+        },
+        {
+            "id": 300,
+            "keyword": "China Myanmar trade",
+            "enabled": true
+        },
+        {
+            "id": 475,
+            "keyword": "China National Radio launch report",
+            "enabled": true
+        },
+        {
+            "id": 469,
+            "keyword": "China orbital launch failure",
+            "enabled": true
+        },
+        {
+            "id": 124,
+            "keyword": "China port infrastructure",
+            "enabled": true
+        },
+        {
+            "id": 137,
+            "keyword": "China renewable energy",
+            "enabled": true
+        },
+        {
+            "id": 462,
+            "keyword": "ChinaSat 4B",
+            "enabled": true
+        },
+        {
+            "id": 170,
+            "keyword": "Chinese",
+            "enabled": true
+        },
+        {
+            "id": 289,
+            "keyword": "Chinese activities Myanmar",
+            "enabled": true
+        },
+        {
+            "id": 176,
+            "keyword": "Chinese Ambassador",
+            "enabled": true
+        },
+        {
+            "id": 221,
+            "keyword": "Chinese arms",
+            "enabled": true
+        },
+        {
+            "id": 211,
+            "keyword": "Chinese business",
+            "enabled": true
+        },
+        {
+            "id": 210,
+            "keyword": "Chinese company",
+            "enabled": true
+        },
+        {
+            "id": 292,
+            "keyword": "Chinese company Myanmar",
+            "enabled": true
+        },
+        {
+            "id": 212,
+            "keyword": "Chinese contractor",
+            "enabled": true
+        },
+        {
+            "id": 145,
+            "keyword": "Chinese defence policy",
+            "enabled": true
+        },
+        {
+            "id": 175,
+            "keyword": "Chinese Embassy",
+            "enabled": true
+        },
+        {
+            "id": 297,
+            "keyword": "Chinese embassy Myanmar",
+            "enabled": true
+        },
+        {
+            "id": 265,
+            "keyword": "Chinese influence",
+            "enabled": true
+        },
+        {
+            "id": 295,
+            "keyword": "Chinese influence Myanmar",
+            "enabled": true
+        },
+        {
+            "id": 209,
+            "keyword": "Chinese investment",
+            "enabled": true
+        },
+        {
+            "id": 131,
+            "keyword": "Chinese investment Bangladesh",
+            "enabled": true
+        },
+        {
+            "id": 288,
+            "keyword": "Chinese investment Myanmar",
+            "enabled": true
+        },
+        {
+            "id": 132,
+            "keyword": "Chinese investment Nepal",
+            "enabled": true
+        },
+        {
+            "id": 130,
+            "keyword": "Chinese investment Pakistan",
+            "enabled": true
+        },
+        {
+            "id": 94,
+            "keyword": "Chinese military aviation",
+            "enabled": true
+        },
+        {
+            "id": 143,
+            "keyword": "Chinese military corruption",
+            "enabled": true
+        },
+        {
+            "id": 81,
+            "keyword": "Chinese military modernization",
+            "enabled": true
+        },
+        {
+            "id": 293,
+            "keyword": "Chinese military Myanmar",
+            "enabled": true
+        },
+        {
+            "id": 97,
+            "keyword": "Chinese missile program",
+            "enabled": true
+        },
+        {
+            "id": 109,
+            "keyword": "Chinese naval expansion",
+            "enabled": true
+        },
+        {
+            "id": 110,
+            "keyword": "Chinese naval presence",
+            "enabled": true
+        },
+        {
+            "id": 133,
+            "keyword": "Chinese overseas infrastructure",
+            "enabled": true
+        },
+        {
+            "id": 113,
+            "keyword": "Chinese presence Indian Ocean",
+            "enabled": true
+        },
+        {
+            "id": 291,
+            "keyword": "Chinese project Myanmar",
+            "enabled": true
+        },
+        {
+            "id": 467,
+            "keyword": "Chinese rocket anomaly",
+            "enabled": true
+        },
+        {
+            "id": 98,
+            "keyword": "Chinese strategic deterrence",
+            "enabled": true
+        },
+        {
+            "id": 299,
+            "keyword": "Chinese support Myanmar",
+            "enabled": true
+        },
+        {
+            "id": 220,
+            "keyword": "Chinese weapons",
+            "enabled": true
+        },
+        {
+            "id": 238,
+            "keyword": "Chinshwehaw",
+            "enabled": true
+        },
+        {
+            "id": 120,
+            "keyword": "Chittagong Port",
+            "enabled": true
+        },
+        {
+            "id": 53,
+            "keyword": "CLAWS",
+            "enabled": true
+        },
+        {
+            "id": 142,
+            "keyword": "CMC China",
+            "enabled": true
+        },
+        {
+            "id": 190,
+            "keyword": "CMEC",
+            "enabled": true
+        },
+        {
+            "id": 156,
+            "keyword": "CNA",
+            "enabled": true
+        },
+        {
+            "id": 17,
+            "keyword": "cockroach janata party",
+            "enabled": true
+        },
+        {
+            "id": 20,
+            "keyword": "communal violence",
+            "enabled": true
+        },
+        {
+            "id": 246,
+            "keyword": "copper mine",
+            "enabled": true
+        },
+        {
+            "id": 351,
+            "keyword": "CPEC Gilgit Baltistan protest",
+            "enabled": true
+        },
+        {
+            "id": 241,
+            "keyword": "cross border trade",
+            "enabled": true
+        },
+        {
+            "id": 149,
+            "keyword": "CSIS",
+            "enabled": true
+        },
+        {
+            "id": 242,
+            "keyword": "customs",
+            "enabled": true
+        },
+        {
+            "id": 21,
+            "keyword": "cyber fraud India",
+            "enabled": true
+        },
+        {
+            "id": 458,
+            "keyword": "CZ-7A",
+            "enabled": true
+        },
+        {
+            "id": 253,
+            "keyword": "Dahua",
+            "enabled": true
+        },
+        {
+            "id": 70,
+            "keyword": "defense studies",
+            "enabled": true
+        },
+        {
+            "id": 103,
+            "keyword": "Demchok",
+            "enabled": true
+        },
+        {
+            "id": 102,
+            "keyword": "Depsang",
+            "enabled": true
+        },
+        {
+            "id": 60,
+            "keyword": "DergiPark",
+            "enabled": true
+        },
+        {
+            "id": 219,
+            "keyword": "development project",
+            "enabled": true
+        },
+        {
+            "id": 350,
+            "keyword": "Diamer Bhasha Dam protest",
+            "enabled": true
+        },
+        {
+            "id": 259,
+            "keyword": "diplomatic visit",
+            "enabled": true
+        },
+        {
+            "id": 14,
+            "keyword": "disaster India",
+            "enabled": true
+        },
+        {
+            "id": 268,
+            "keyword": "disinformation",
+            "enabled": true
+        },
+        {
+            "id": 121,
+            "keyword": "Djibouti naval base",
+            "enabled": true
+        },
+        {
+            "id": 101,
+            "keyword": "Doklam",
+            "enabled": true
+        },
+        {
+            "id": 226,
+            "keyword": "drone",
+            "enabled": true
+        },
+        {
+            "id": 100,
+            "keyword": "Eastern Ladakh",
+            "enabled": true
+        },
+        {
+            "id": 83,
+            "keyword": "Eastern Theater Command",
+            "enabled": true
+        },
+        {
+            "id": 214,
+            "keyword": "economic cooperation",
+            "enabled": true
+        },
+        {
+            "id": 26,
+            "keyword": "election violence",
+            "enabled": true
+        },
+        {
+            "id": 329,
+            "keyword": "electricity price protest",
+            "enabled": true
+        },
+        {
+            "id": 208,
+            "keyword": "electricity project",
+            "enabled": true
+        },
+        {
+            "id": 338,
+            "keyword": "enforced disappearances PoJK",
+            "enabled": true
+        },
+        {
+            "id": 494,
+            "keyword": "english news",
+            "enabled": true
+        },
+        {
+            "id": 28,
+            "keyword": "extremist violence",
+            "enabled": true
+        },
+        {
+            "id": 254,
+            "keyword": "facial recognition",
+            "enabled": true
+        },
+        {
+            "id": 224,
+            "keyword": "fighter jet",
+            "enabled": true
+        },
+        {
+            "id": 522,
+            "keyword": "Fighting between Taliban and anti-Taliban forces along Afghan-Pak and Afghan-Tajik borders",
+            "enabled": true
+        },
+        {
+            "id": 468,
+            "keyword": "flight termination system",
+            "enabled": true
+        },
+        {
+            "id": 15,
+            "keyword": "flood",
+            "enabled": true
+        },
+        {
+            "id": 328,
+            "keyword": "flour crisis PoJK",
+            "enabled": true
+        },
+        {
+            "id": 218,
+            "keyword": "foreign investment",
+            "enabled": true
+        },
+        {
+            "id": 261,
+            "keyword": "foreign minister",
+            "enabled": true
+        },
+        {
+            "id": 497,
+            "keyword": "Foreign Policy",
+            "enabled": true
+        },
+        {
+            "id": 204,
+            "keyword": "gas pipeline",
+            "enabled": true
+        },
+        {
+            "id": 326,
+            "keyword": "GB Awami Action Committee",
+            "enabled": true
+        },
+        {
+            "id": 314,
+            "keyword": "GB protest",
+            "enabled": true
+        },
+        {
+            "id": 335,
+            "keyword": "GB protest march",
+            "enabled": true
+        },
+        {
+            "id": 62,
+            "keyword": "Geopolitical Monitor",
+            "enabled": true
+        },
+        {
+            "id": 8,
+            "keyword": "geopolitics",
+            "enabled": true
+        },
+        {
+            "id": 318,
+            "keyword": "Gilgit",
+            "enabled": true
+        },
+        {
+            "id": 312,
+            "keyword": "Gilgit Baltistan",
+            "enabled": true
+        },
+        {
+            "id": 397,
+            "keyword": "Gilgit Baltistan long march",
+            "enabled": true
+        },
+        {
+            "id": 387,
+            "keyword": "Gilgit Baltistan protest",
+            "enabled": true
+        },
+        {
+            "id": 313,
+            "keyword": "Gilgit-Baltistan",
+            "enabled": true
+        },
+        {
+            "id": 117,
+            "keyword": "Gwadar Port",
+            "enabled": true
+        },
+        {
+            "id": 118,
+            "keyword": "Hambantota Port",
+            "enabled": true
+        },
+        {
+            "id": 252,
+            "keyword": "Hikvision",
+            "enabled": true
+        },
+        {
+            "id": 250,
+            "keyword": "Huawei",
+            "enabled": true
+        },
+        {
+            "id": 157,
+            "keyword": "Hudson Institute",
+            "enabled": true
+        },
+        {
+            "id": 337,
+            "keyword": "human rights violations PoJK",
+            "enabled": true
+        },
+        {
+            "id": 206,
+            "keyword": "hydropower",
+            "enabled": true
+        },
+        {
+            "id": 99,
+            "keyword": "Hypersonic weapons China",
+            "enabled": true
+        },
+        {
+            "id": 51,
+            "keyword": "ICWA",
+            "enabled": true
+        },
+        {
+            "id": 48,
+            "keyword": "IDSA",
+            "enabled": true
+        },
+        {
+            "id": 65,
+            "keyword": "IGAD",
+            "enabled": true
+        },
+        {
+            "id": 147,
+            "keyword": "IISS",
+            "enabled": true
+        },
+        {
+            "id": 2,
+            "keyword": "India border security",
+            "enabled": true
+        },
+        {
+            "id": 3,
+            "keyword": "India China border",
+            "enabled": true
+        },
+        {
+            "id": 90,
+            "keyword": "India China border infrastructure",
+            "enabled": true
+        },
+        {
+            "id": 105,
+            "keyword": "India China military",
+            "enabled": true
+        },
+        {
+            "id": 106,
+            "keyword": "India China relations",
+            "enabled": true
+        },
+        {
+            "id": 1,
+            "keyword": "India defence",
+            "enabled": true
+        },
+        {
+            "id": 10,
+            "keyword": "India defence manufacturing",
+            "enabled": true
+        },
+        {
+            "id": 9,
+            "keyword": "India national security",
+            "enabled": true
+        },
+        {
+            "id": 4,
+            "keyword": "India Pakistan tensions",
+            "enabled": true
+        },
+        {
+            "id": 50,
+            "keyword": "Indian Council for World Affairs",
+            "enabled": true
+        },
+        {
+            "id": 111,
+            "keyword": "Indian Ocean deployment",
+            "enabled": true
+        },
+        {
+            "id": 73,
+            "keyword": "indian ocean region",
+            "enabled": true
+        },
+        {
+            "id": 114,
+            "keyword": "Indian Ocean security",
+            "enabled": true
+        },
+        {
+            "id": 72,
+            "keyword": "indo pacific",
+            "enabled": true
+        },
+        {
+            "id": 199,
+            "keyword": "industrial park",
+            "enabled": true
+        },
+        {
+            "id": 266,
+            "keyword": "influence operation",
+            "enabled": true
+        },
+        {
+            "id": 198,
+            "keyword": "infrastructure project",
+            "enabled": true
+        },
+        {
+            "id": 160,
+            "keyword": "Institute of Peace and Conflict Studies",
+            "enabled": true
+        },
+        {
+            "id": 280,
+            "keyword": "insurgency",
+            "enabled": true
+        },
+        {
+            "id": 64,
+            "keyword": "Intergovernmental Authority on Development",
+            "enabled": true
+        },
+        {
+            "id": 146,
+            "keyword": "International Institute for Strategic Studies",
+            "enabled": true
+        },
+        {
+            "id": 213,
+            "keyword": "investment project",
+            "enabled": true
+        },
+        {
+            "id": 37,
+            "keyword": "IOSI Global",
+            "enabled": true
+        },
+        {
+            "id": 161,
+            "keyword": "IPCS",
+            "enabled": true
+        },
+        {
+            "id": 347,
+            "keyword": "ISI PoJK",
+            "enabled": true
+        },
+        {
+            "id": 498,
+            "keyword": "israel iran war",
+            "enabled": true
+        },
+        {
+            "id": 325,
+            "keyword": "JAAC",
+            "enabled": true
+        },
+        {
+            "id": 245,
+            "keyword": "jade mining",
+            "enabled": true
+        },
+        {
+            "id": 154,
+            "keyword": "Jamestown Foundation",
+            "enabled": true
+        },
+        {
+            "id": 324,
+            "keyword": "Jammu Kashmir Joint Awami Action Committee",
+            "enabled": true
+        },
+        {
+            "id": 34,
+            "keyword": "Japanese Ministry of Defense",
+            "enabled": true
+        },
+        {
+            "id": 472,
+            "keyword": "Jiuquan launch",
+            "enabled": true
+        },
+        {
+            "id": 183,
+            "keyword": "Junta",
+            "enabled": true
+        },
+        {
+            "id": 237,
+            "keyword": "Kachin",
+            "enabled": true
+        },
+        {
+            "id": 12,
+            "keyword": "Kashmir encounter",
+            "enabled": true
+        },
+        {
+            "id": 356,
+            "keyword": "Kashmir liberation front PoJK",
+            "enabled": true
+        },
+        {
+            "id": 336,
+            "keyword": "Kashmiri diaspora protest",
+            "enabled": true
+        },
+        {
+            "id": 234,
+            "keyword": "Kokang",
+            "enabled": true
+        },
+        {
+            "id": 320,
+            "keyword": "Kotli",
+            "enabled": true
+        },
+        {
+            "id": 191,
+            "keyword": "Kyaukphyu",
+            "enabled": true
+        },
+        {
+            "id": 192,
+            "keyword": "Kyaukphyu Port",
+            "enabled": true
+        },
+        {
+            "id": 193,
+            "keyword": "Kyaukphyu SEZ",
+            "enabled": true
+        },
+        {
+            "id": 119,
+            "keyword": "Kyaukpyu Port",
+            "enabled": true
+        },
+        {
+            "id": 11,
+            "keyword": "LAC standoff",
+            "enabled": true
+        },
+        {
+            "id": 352,
+            "keyword": "land rights Gilgit Baltistan",
+            "enabled": true
+        },
+        {
+            "id": 493,
+            "keyword": "latest news",
+            "enabled": true
+        },
+        {
+            "id": 466,
+            "keyword": "launch failure China",
+            "enabled": true
+        },
+        {
+            "id": 247,
+            "keyword": "lithium",
+            "enabled": true
+        },
+        {
+            "id": 205,
+            "keyword": "LNG",
+            "enabled": true
+        },
+        {
+            "id": 200,
+            "keyword": "logistics corridor",
+            "enabled": true
+        },
+        {
+            "id": 457,
+            "keyword": "Long March 7",
+            "enabled": true
+        },
+        {
+            "id": 456,
+            "keyword": "Long March 7A",
+            "enabled": true
+        },
+        {
+            "id": 476,
+            "keyword": "Long March explosion",
+            "enabled": true
+        },
+        {
+            "id": 153,
+            "keyword": "Lowy Institute",
+            "enabled": true
+        },
+        {
+            "id": 181,
+            "keyword": "Mandalay",
+            "enabled": true
+        },
+        {
+            "id": 47,
+            "keyword": "Manohar Parrikar Institute for Defence Studies and Analyses",
+            "enabled": true
+        },
+        {
+            "id": 67,
+            "keyword": "maritime affairs",
+            "enabled": true
+        },
+        {
+            "id": 66,
+            "keyword": "maritime security",
+            "enabled": true
+        },
+        {
+            "id": 115,
+            "keyword": "Maritime Silk Road",
+            "enabled": true
+        },
+        {
+            "id": 271,
+            "keyword": "media influence",
+            "enabled": true
+        },
+        {
+            "id": 223,
+            "keyword": "military aid",
+            "enabled": true
+        },
+        {
+            "id": 222,
+            "keyword": "military cooperation",
+            "enabled": true
+        },
+        {
+            "id": 249,
+            "keyword": "mineral extraction",
+            "enabled": true
+        },
+        {
+            "id": 316,
+            "keyword": "Mirpur",
+            "enabled": true
+        },
+        {
+            "id": 269,
+            "keyword": "misinformation",
+            "enabled": true
+        },
+        {
+            "id": 275,
+            "keyword": "MNDAA",
+            "enabled": true
+        },
+        {
+            "id": 233,
+            "keyword": "Muse",
+            "enabled": true
+        },
+        {
+            "id": 196,
+            "keyword": "Muse Mandalay Railway",
+            "enabled": true
+        },
+        {
+            "id": 315,
+            "keyword": "Muzaffarabad",
+            "enabled": true
+        },
+        {
+            "id": 389,
+            "keyword": "Muzaffarabad protest",
+            "enabled": true
+        },
+        {
+            "id": 177,
+            "keyword": "Myanmar",
+            "enabled": true
+        },
+        {
+            "id": 59,
+            "keyword": "National Defence University Naval Academy",
+            "enabled": true
+        },
+        {
+            "id": 524,
+            "keyword": "national security",
+            "enabled": true
+        },
+        {
+            "id": 187,
+            "keyword": "National Unity Government",
+            "enabled": true
+        },
+        {
+            "id": 68,
+            "keyword": "naval strategy",
+            "enabled": true
+        },
+        {
+            "id": 69,
+            "keyword": "naval warfare",
+            "enabled": true
+        },
+        {
+            "id": 179,
+            "keyword": "Naypyidaw",
+            "enabled": true
+        },
+        {
+            "id": 322,
+            "keyword": "Neelum Valley",
+            "enabled": true
+        },
+        {
+            "id": 18,
+            "keyword": "NEET protest",
+            "enabled": true
+        },
+        {
+            "id": 510,
+            "keyword": "Nepal disaster response",
+            "enabled": true
+        },
+        {
+            "id": 511,
+            "keyword": "Nepal emergency",
+            "enabled": true
+        },
+        {
+            "id": 503,
+            "keyword": "Nepal flood alert",
+            "enabled": true
+        },
+        {
+            "id": 504,
+            "keyword": "Nepal flood casualties",
+            "enabled": true
+        },
+        {
+            "id": 505,
+            "keyword": "Nepal flood death",
+            "enabled": true
+        },
+        {
+            "id": 506,
+            "keyword": "Nepal flood disaster",
+            "enabled": true
+        },
+        {
+            "id": 507,
+            "keyword": "Nepal flood relief",
+            "enabled": true
+        },
+        {
+            "id": 508,
+            "keyword": "Nepal flood rescue",
+            "enabled": true
+        },
+        {
+            "id": 509,
+            "keyword": "Nepal flood update",
+            "enabled": true
+        },
+        {
+            "id": 502,
+            "keyword": "Nepal Floods",
+            "enabled": true
+        },
+        {
+            "id": 512,
+            "keyword": "Nepal heavy rainfall",
+            "enabled": true
+        },
+        {
+            "id": 513,
+            "keyword": "Nepal landslide",
+            "enabled": true
+        },
+        {
+            "id": 514,
+            "keyword": "Nepal monsoon floods",
+            "enabled": true
+        },
+        {
+            "id": 515,
+            "keyword": "Nepal mudslide",
+            "enabled": true
+        },
+        {
+            "id": 516,
+            "keyword": "Nepal natural disaster",
+            "enabled": true
+        },
+        {
+            "id": 517,
+            "keyword": "Nepal weather alert",
+            "enabled": true
+        },
+        {
+            "id": 492,
+            "keyword": "news today",
+            "enabled": true
+        },
+        {
+            "id": 495,
+            "keyword": "news updates",
+            "enabled": true
+        },
+        {
+            "id": 248,
+            "keyword": "nickel",
+            "enabled": true
+        },
+        {
+            "id": 186,
+            "keyword": "NUG",
+            "enabled": true
+        },
+        {
+            "id": 150,
+            "keyword": "Observer Research Foundation",
+            "enabled": true
+        },
+        {
+            "id": 262,
+            "keyword": "official delegation",
+            "enabled": true
+        },
+        {
+            "id": 203,
+            "keyword": "oil pipeline",
+            "enabled": true
+        },
+        {
+            "id": 273,
+            "keyword": "Operation 1027",
+            "enabled": true
+        },
+        {
+            "id": 151,
+            "keyword": "ORF",
+            "enabled": true
+        },
+        {
+            "id": 395,
+            "keyword": "Pakistan army crackdown PoJK",
+            "enabled": true
+        },
+        {
+            "id": 345,
+            "keyword": "Pakistan army PoJK",
+            "enabled": true
+        },
+        {
+            "id": 346,
+            "keyword": "Pakistan forces Gilgit Baltistan",
+            "enabled": true
+        },
+        {
+            "id": 523,
+            "keyword": "pakistan navy",
+            "enabled": true
+        },
+        {
+            "id": 308,
+            "keyword": "Pakistan occupied Jammu and Kashmir",
+            "enabled": true
+        },
+        {
+            "id": 309,
+            "keyword": "Pakistan occupied Kashmir",
+            "enabled": true
+        },
+        {
+            "id": 6,
+            "keyword": "Payment fraud",
+            "enabled": true
+        },
+        {
+            "id": 264,
+            "keyword": "peace talks",
+            "enabled": true
+        },
+        {
+            "id": 74,
+            "keyword": "People's Liberation Army",
+            "enabled": true
+        },
+        {
+            "id": 93,
+            "keyword": "People's Liberation Army Air Force",
+            "enabled": true
+        },
+        {
+            "id": 107,
+            "keyword": "People's Liberation Army Navy",
+            "enabled": true
+        },
+        {
+            "id": 96,
+            "keyword": "People's Liberation Army Rocket Force",
+            "enabled": true
+        },
+        {
+            "id": 229,
+            "keyword": "PLA",
+            "enabled": true
+        },
+        {
+            "id": 76,
+            "keyword": "PLA combat readiness",
+            "enabled": true
+        },
+        {
+            "id": 78,
+            "keyword": "PLA exercise",
+            "enabled": true
+        },
+        {
+            "id": 79,
+            "keyword": "PLA leadership",
+            "enabled": true
+        },
+        {
+            "id": 75,
+            "keyword": "PLA modernization",
+            "enabled": true
+        },
+        {
+            "id": 144,
+            "keyword": "PLA purge",
+            "enabled": true
+        },
+        {
+            "id": 80,
+            "keyword": "PLA reform",
+            "enabled": true
+        },
+        {
+            "id": 77,
+            "keyword": "PLA training",
+            "enabled": true
+        },
+        {
+            "id": 85,
+            "keyword": "PLA Western Theater Command",
+            "enabled": true
+        },
+        {
+            "id": 92,
+            "keyword": "PLAAF",
+            "enabled": true
+        },
+        {
+            "id": 108,
+            "keyword": "PLAN Navy",
+            "enabled": true
+        },
+        {
+            "id": 95,
+            "keyword": "PLARF",
+            "enabled": true
+        },
+        {
+            "id": 306,
+            "keyword": "PoJK",
+            "enabled": true
+        },
+        {
+            "id": 339,
+            "keyword": "PoJK activists",
+            "enabled": true
+        },
+        {
+            "id": 341,
+            "keyword": "PoJK arrests",
+            "enabled": true
+        },
+        {
+            "id": 358,
+            "keyword": "PoJK assembly",
+            "enabled": true
+        },
+        {
+            "id": 361,
+            "keyword": "PoJK baton charge",
+            "enabled": true
+        },
+        {
+            "id": 340,
+            "keyword": "PoJK crackdown",
+            "enabled": true
+        },
+        {
+            "id": 393,
+            "keyword": "PoJK crackdown on protesters",
+            "enabled": true
+        },
+        {
+            "id": 343,
+            "keyword": "PoJK curfew",
+            "enabled": true
+        },
+        {
+            "id": 357,
+            "keyword": "PoJK elections",
+            "enabled": true
+        },
+        {
+            "id": 391,
+            "keyword": "PoJK electricity protest",
+            "enabled": true
+        },
+        {
+            "id": 399,
+            "keyword": "PoJK enforced disappearance",
+            "enabled": true
+        },
+        {
+            "id": 355,
+            "keyword": "PoJK freedom movement",
+            "enabled": true
+        },
+        {
+            "id": 398,
+            "keyword": "PoJK human rights violation",
+            "enabled": true
+        },
+        {
+            "id": 363,
+            "keyword": "PoJK hunger strike",
+            "enabled": true
+        },
+        {
+            "id": 354,
+            "keyword": "PoJK independence movement",
+            "enabled": true
+        },
+        {
+            "id": 342,
+            "keyword": "PoJK internet shutdown",
+            "enabled": true
+        },
+        {
+            "id": 394,
+            "keyword": "PoJK internet shutdown protest",
+            "enabled": true
+        },
+        {
+            "id": 364,
+            "keyword": "PoJK long march",
+            "enabled": true
+        },
+        {
+            "id": 359,
+            "keyword": "PoJK police action",
+            "enabled": true
+        },
+        {
+            "id": 353,
+            "keyword": "PoJK political prisoners",
+            "enabled": true
+        },
+        {
+            "id": 334,
+            "keyword": "PoJK protest",
+            "enabled": true
+        },
+        {
+            "id": 385,
+            "keyword": "PoJK protest news",
+            "enabled": true
+        },
+        {
+            "id": 332,
+            "keyword": "PoJK shutdown",
+            "enabled": true
+        },
+        {
+            "id": 390,
+            "keyword": "PoJK shutter down strike",
+            "enabled": true
+        },
+        {
+            "id": 362,
+            "keyword": "PoJK sit-in",
+            "enabled": true
+        },
+        {
+            "id": 344,
+            "keyword": "PoJK strike",
+            "enabled": true
+        },
+        {
+            "id": 360,
+            "keyword": "PoJK tear gas",
+            "enabled": true
+        },
+        {
+            "id": 333,
+            "keyword": "PoJK unrest",
+            "enabled": true
+        },
+        {
+            "id": 392,
+            "keyword": "PoJK wheat flour protest",
+            "enabled": true
+        },
+        {
+            "id": 307,
+            "keyword": "PoK",
+            "enabled": true
+        },
+        {
+            "id": 386,
+            "keyword": "PoK protest news",
+            "enabled": true
+        },
+        {
+            "id": 207,
+            "keyword": "power project",
+            "enabled": true
+        },
+        {
+            "id": 172,
+            "keyword": "PRC",
+            "enabled": true
+        },
+        {
+            "id": 267,
+            "keyword": "propaganda",
+            "enabled": true
+        },
+        {
+            "id": 16,
+            "keyword": "protest",
+            "enabled": true
+        },
+        {
+            "id": 228,
+            "keyword": "radar",
+            "enabled": true
+        },
+        {
+            "id": 243,
+            "keyword": "rare earth",
+            "enabled": true
+        },
+        {
+            "id": 244,
+            "keyword": "rare earth mining",
+            "enabled": true
+        },
+        {
+            "id": 319,
+            "keyword": "Rawalakot",
+            "enabled": true
+        },
+        {
+            "id": 19,
+            "keyword": "riot India",
+            "enabled": true
+        },
+        {
+            "id": 465,
+            "keyword": "rocket explosion China",
+            "enabled": true
+        },
+        {
+            "id": 158,
+            "keyword": "Royal United Services Institute",
+            "enabled": true
+        },
+        {
+            "id": 232,
+            "keyword": "Ruili",
+            "enabled": true
+        },
+        {
+            "id": 159,
+            "keyword": "RUSI",
+            "enabled": true
+        },
+        {
+            "id": 184,
+            "keyword": "SAC",
+            "enabled": true
+        },
+        {
+            "id": 35,
+            "keyword": "Scramble.nl",
+            "enabled": true
+        },
+        {
+            "id": 518,
+            "keyword": "seaspark",
+            "enabled": true
+        },
+        {
+            "id": 230,
+            "keyword": "security cooperation",
+            "enabled": true
+        },
+        {
+            "id": 348,
+            "keyword": "self-rule PoJK",
+            "enabled": true
+        },
+        {
+            "id": 236,
+            "keyword": "Shan State",
+            "enabled": true
+        },
+        {
+            "id": 331,
+            "keyword": "shutter down strike",
+            "enabled": true
+        },
+        {
+            "id": 127,
+            "keyword": "Sichuan Tibet Railway",
+            "enabled": true
+        },
+        {
+            "id": 43,
+            "keyword": "SIPRI",
+            "enabled": true
+        },
+        {
+            "id": 317,
+            "keyword": "Skardu",
+            "enabled": true
+        },
+        {
+            "id": 519,
+            "keyword": "sky dragon",
+            "enabled": true
+        },
+        {
+            "id": 270,
+            "keyword": "soft power",
+            "enabled": true
+        },
+        {
+            "id": 112,
+            "keyword": "South China Sea security",
+            "enabled": true
+        },
+        {
+            "id": 84,
+            "keyword": "Southern Theater Command",
+            "enabled": true
+        },
+        {
+            "id": 194,
+            "keyword": "Special Economic Zone",
+            "enabled": true
+        },
+        {
+            "id": 185,
+            "keyword": "State Administration Council",
+            "enabled": true
+        },
+        {
+            "id": 61,
+            "keyword": "Stimson Center",
+            "enabled": true
+        },
+        {
+            "id": 42,
+            "keyword": "Stockholm International Peace Research Institute",
+            "enabled": true
+        },
+        {
+            "id": 71,
+            "keyword": "strategic affairs",
+            "enabled": true
+        },
+        {
+            "id": 272,
+            "keyword": "strategic influence",
+            "enabled": true
+        },
+        {
+            "id": 263,
+            "keyword": "strategic partnership",
+            "enabled": true
+        },
+        {
+            "id": 521,
+            "keyword": "Strikes in Afghanistan during next 2 days",
+            "enabled": true
+        },
+        {
+            "id": 116,
+            "keyword": "String of Pearls",
+            "enabled": true
+        },
+        {
+            "id": 227,
+            "keyword": "surveillance",
+            "enabled": true
+        },
+        {
+            "id": 474,
+            "keyword": "Taiyuan launch",
+            "enabled": true
+        },
+        {
+            "id": 182,
+            "keyword": "Tatmadaw",
+            "enabled": true
+        },
+        {
+            "id": 330,
+            "keyword": "tax protest PoJK",
+            "enabled": true
+        },
+        {
+            "id": 257,
+            "keyword": "telecom",
+            "enabled": true
+        },
+        {
+            "id": 274,
+            "keyword": "Three Brotherhood Alliance",
+            "enabled": true
+        },
+        {
+            "id": 89,
+            "keyword": "Tibet infrastructure",
+            "enabled": true
+        },
+        {
+            "id": 87,
+            "keyword": "Tibet Military District",
+            "enabled": true
+        },
+        {
+            "id": 490,
+            "keyword": "times news",
+            "enabled": true
+        },
+        {
+            "id": 489,
+            "keyword": "times of india",
+            "enabled": true
+        },
+        {
+            "id": 276,
+            "keyword": "TNLA",
+            "enabled": true
+        },
+        {
+            "id": 491,
+            "keyword": "toi",
+            "enabled": true
+        },
+        {
+            "id": 496,
+            "keyword": "toi news",
+            "enabled": true
+        },
+        {
+            "id": 216,
+            "keyword": "trade agreement",
+            "enabled": true
+        },
+        {
+            "id": 217,
+            "keyword": "trade corridor",
+            "enabled": true
+        },
+        {
+            "id": 225,
+            "keyword": "UAV",
+            "enabled": true
+        },
+        {
+            "id": 520,
+            "keyword": "UCAV",
+            "enabled": true
+        },
+        {
+            "id": 22,
+            "keyword": "UPI scam",
+            "enabled": true
+        },
+        {
+            "id": 63,
+            "keyword": "US Naval Institute",
+            "enabled": true
+        },
+        {
+            "id": 54,
+            "keyword": "USANAS Foundation",
+            "enabled": true
+        },
+        {
+            "id": 5,
+            "keyword": "Vandalism",
+            "enabled": true
+        },
+        {
+            "id": 49,
+            "keyword": "Vivekananda International Foundation",
+            "enabled": true
+        },
+        {
+            "id": 499,
+            "keyword": "vladimir putin",
+            "enabled": true
+        },
+        {
+            "id": 235,
+            "keyword": "Wa State",
+            "enabled": true
+        },
+        {
+            "id": 41,
+            "keyword": "Wassenaar Arrangement",
+            "enabled": true
+        },
+        {
+            "id": 459,
+            "keyword": "Wenchang launch",
+            "enabled": true
+        },
+        {
+            "id": 460,
+            "keyword": "Wenchang Space Launch Site",
+            "enabled": true
+        },
+        {
+            "id": 82,
+            "keyword": "Western Theater Command",
+            "enabled": true
+        },
+        {
+            "id": 327,
+            "keyword": "wheat subsidy protest",
+            "enabled": true
+        },
+        {
+            "id": 174,
+            "keyword": "Xi Jinping",
+            "enabled": true
+        },
+        {
+            "id": 473,
+            "keyword": "Xichang launch",
+            "enabled": true
+        },
+        {
+            "id": 88,
+            "keyword": "Xinjiang infrastructure",
+            "enabled": true
+        },
+        {
+            "id": 86,
+            "keyword": "Xinjiang Military District",
+            "enabled": true
+        },
+        {
+            "id": 180,
+            "keyword": "Yangon",
+            "enabled": true
+        },
+        {
+            "id": 128,
+            "keyword": "Yarlung Tsangpo dam",
+            "enabled": true
+        },
+        {
+            "id": 464,
+            "keyword": "YF-100 engine",
+            "enabled": true
+        },
+        {
+            "id": 231,
+            "keyword": "Yunnan",
+            "enabled": true
+        },
+        {
+            "id": 140,
+            "keyword": "Zhang Youxia",
+            "enabled": true
+        },
+        {
+            "id": 463,
+            "keyword": "Zhongxing 4B",
+            "enabled": true
+        },
+        {
+            "id": 251,
+            "keyword": "ZTE",
+            "enabled": true
+        },
+        {
+            "id": 13,
+            "keyword": "सीमा तनाव",
+            "enabled": true
+        },
+        {
+            "id": 32,
+            "keyword": "উত্তর পূর্ব ভারত",
+            "enabled": true
+        },
+        {
+            "id": 33,
+            "keyword": "উত্তর-পূর্ব সংঘর্ষ",
+            "enabled": true
+        },
+        {
+            "id": 31,
+            "keyword": "ত্রিপুরা হিংসা",
+            "enabled": true
+        },
+        {
+            "id": 30,
+            "keyword": "নাগালেণ্ড সুৰক্ষা",
+            "enabled": true
+        },
+        {
+            "id": 25,
+            "keyword": "প্ৰতিবাদ",
+            "enabled": true
+        },
+        {
+            "id": 24,
+            "keyword": "বন্যা",
+            "enabled": true
+        },
+        {
+            "id": 29,
+            "keyword": "মণিপুর হিংসা",
+            "enabled": true
+        },
+        {
+            "id": 429,
+            "keyword": "ကာကွယ်ရေး",
+            "enabled": true
+        },
+        {
+            "id": 407,
+            "keyword": "ဂြိုဟ်တု",
+            "enabled": true
+        },
+        {
+            "id": 408,
+            "keyword": "ဂြိုဟ်တုပုံရိပ်",
+            "enabled": true
+        },
+        {
+            "id": 420,
+            "keyword": "စစ်ဆင်ရေး",
+            "enabled": true
+        },
+        {
+            "id": 400,
+            "keyword": "စစ်တပ်",
+            "enabled": true
+        },
+        {
+            "id": 428,
+            "keyword": "စစ်ရေး",
+            "enabled": true
+        },
+        {
+            "id": 409,
+            "keyword": "စောင့်ကြည့်ရေးဂြိုဟ်တု",
+            "enabled": true
+        },
+        {
+            "id": 405,
+            "keyword": "ဆန္ဒပြ",
+            "enabled": true
+        },
+        {
+            "id": 406,
+            "keyword": "ဆူပူမှု",
+            "enabled": true
+        },
+        {
+            "id": 422,
+            "keyword": "တပ်ဖွဲ့",
+            "enabled": true
+        },
+        {
+            "id": 401,
+            "keyword": "တပ်မတော်",
+            "enabled": true
+        },
+        {
+            "id": 421,
+            "keyword": "တိုက်ပွဲ",
+            "enabled": true
+        },
+        {
+            "id": 416,
+            "keyword": "တိုက်လေယာဉ်",
+            "enabled": true
+        },
+        {
+            "id": 430,
+            "keyword": "ထောက်လှမ်းရေး",
+            "enabled": true
+        },
+        {
+            "id": 414,
+            "keyword": "ဒရုန်း",
+            "enabled": true
+        },
+        {
+            "id": 418,
+            "keyword": "ဒုံးကျည်",
+            "enabled": true
+        },
+        {
+            "id": 427,
+            "keyword": "နယ်စပ်",
+            "enabled": true
+        },
+        {
+            "id": 404,
+            "keyword": "နိုင်ငံရေး",
+            "enabled": true
+        },
+        {
+            "id": 425,
+            "keyword": "ပေါက်ကွဲမှု",
+            "enabled": true
+        },
+        {
+            "id": 424,
+            "keyword": "ဖမ်းဆီး",
+            "enabled": true
+        },
+        {
+            "id": 417,
+            "keyword": "ဗုံးကြဲ",
+            "enabled": true
+        },
+        {
+            "id": 426,
+            "keyword": "မီးရှို့",
+            "enabled": true
+        },
+        {
+            "id": 419,
+            "keyword": "လက်နက်",
+            "enabled": true
+        },
+        {
+            "id": 423,
+            "keyword": "လုံခြုံရေး",
+            "enabled": true
+        },
+        {
+            "id": 411,
+            "keyword": "လေကြောင်း",
+            "enabled": true
+        },
+        {
+            "id": 413,
+            "keyword": "လေကြောင်းတိုက်ခိုက်မှု",
+            "enabled": true
+        },
+        {
+            "id": 410,
+            "keyword": "လေယာဉ်",
+            "enabled": true
+        },
+        {
+            "id": 412,
+            "keyword": "လေယာဉ်ပျံသန်းမှု",
+            "enabled": true
+        },
+        {
+            "id": 415,
+            "keyword": "ဟယ်လီကော်ပတာ",
+            "enabled": true
+        },
+        {
+            "id": 402,
+            "keyword": "အကြမ်းဖက်",
+            "enabled": true
+        },
+        {
+            "id": 403,
+            "keyword": "အကြမ်းဖက်မှု",
+            "enabled": true
+        },
+        {
+            "id": 168,
+            "keyword": "中印边境",
+            "enabled": true
+        },
+        {
+            "id": 166,
+            "keyword": "中国军队",
+            "enabled": true
+        },
+        {
+            "id": 167,
+            "keyword": "军事演习",
+            "enabled": true
+        },
+        {
+            "id": 164,
+            "keyword": "新疆军区",
+            "enabled": true
+        },
+        {
+            "id": 165,
+            "keyword": "西藏军区",
+            "enabled": true
+        },
+        {
+            "id": 163,
+            "keyword": "西部战区",
+            "enabled": true
+        },
+        {
+            "id": 162,
+            "keyword": "解放军",
+            "enabled": true
+        }
+    ]
+}

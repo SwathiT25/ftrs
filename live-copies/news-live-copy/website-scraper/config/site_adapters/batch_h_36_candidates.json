@@ -1,0 +1,302 @@
+[
+  {
+    "domain": "timesofpakistan.com",
+    "adapter": "wordpress",
+    "_note": "M2 Third-Set Integration (S.No 24): Times of Pakistan WP REST API"
+  },
+  {
+    "domain": "app.com.pk",
+    "adapter": "wordpress",
+    "_note": "M2 Third-Set Integration (S.No 25): Associated Press of Pakistan WP REST API"
+  },
+  {
+    "domain": "kaladanpress.org",
+    "adapter": "wordpress",
+    "_note": "M2 Third-Set Integration (S.No 117): Kaladan Press Network WP REST API"
+  },
+  {
+    "domain": "navalnews.com",
+    "adapter": "wordpress",
+    "_note": "M2 Third-Set Integration (S.No 130): Naval News WP REST API"
+  },
+  {
+    "domain": "twz.com",
+    "adapter": "wordpress",
+    "_note": "M2 Third-Set Integration (S.No 132): The War Zone WP REST API"
+  },
+  {
+    "domain": "statetimes.in",
+    "adapter": "wordpress",
+    "_note": "M2 Third-Set Integration (S.No 145): State Times J&K WP REST API"
+  },
+  {
+    "domain": "kashmirlife.net",
+    "adapter": "wordpress",
+    "_note": "M2 Third-Set Integration (S.No 146): Kashmir Life WP REST API"
+  },
+  {
+    "domain": "freepresskashmir.news",
+    "adapter": "wordpress",
+    "_note": "M2 Third-Set Integration (S.No 148): Free Press Kashmir WP REST API"
+  },
+  {
+    "domain": "jknewspoint.com",
+    "adapter": "wordpress",
+    "_note": "M2 Third-Set Integration (S.No 150): JK News Point WP REST API"
+  },
+  {
+    "domain": "khalsavox.com",
+    "adapter": "wordpress",
+    "_note": "M2 Third-Set Integration (S.No 160): Khalsa Vox WP REST API"
+  },
+  {
+    "domain": "opindia.com",
+    "adapter": "wordpress",
+    "_note": "M2 Third-Set Integration (S.No 163): OpIndia WP REST API"
+  },
+  {
+    "domain": "councilofkhalistan.com",
+    "adapter": "wordpress",
+    "_note": "M2 Third-Set Integration (S.No 176): Council of Khalistan WP REST API"
+  },
+  {
+    "domain": "sikhcouncil.co.uk",
+    "adapter": "wordpress",
+    "_note": "M2 Third-Set Integration (S.No 179): Sikh Council UK WP REST API"
+  },
+  {
+    "domain": "sikhpa.com",
+    "adapter": "wordpress",
+    "_note": "M2 Third-Set Integration (S.No 184): Sikh Press Association WP REST API"
+  },
+  {
+    "domain": "thenews.com.pk",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://www.thenews.com.pk/latest-news",
+      "article_link_selector": "a[href*=\"/latest/\"]",
+      "title_selector": "h1",
+      "content_selector": ".story-detail, article"
+    },
+    "_note": "M2 Third-Set Integration (S.No 20): The News International Pakistan"
+  },
+  {
+    "domain": "tribune.com.pk",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://tribune.com.pk/feed/pakistan",
+      "https://tribune.com.pk/feed/latest"
+    ],
+    "_note": "M2 Third-Set Integration (S.No 22): Express Tribune Pakistan RSS"
+  },
+  {
+    "domain": "observerbd.com",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://observerbd.com/rss.xml"
+    ],
+    "_note": "M2 Third-Set Integration (S.No 30): Daily Observer Bangladesh verified RSS"
+  },
+  {
+    "domain": "ntvbd.com",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://www.ntvbd.com/rss.xml"
+    ],
+    "_note": "M2 Third-Set Integration (S.No 34): NTV Bangladesh verified RSS"
+  },
+  {
+    "domain": "jugantor.com",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "http://www.jugantor.com/",
+      "article_link_selector": "a[href*=\"/news/\"]",
+      "title_selector": "h1",
+      "content_selector": ".news-element, article"
+    },
+    "_note": "M2 Third-Set Integration (S.No 35): Daily Jugantor Bangladesh"
+  },
+  {
+    "domain": "nara.ac.lk",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "http://www.nara.ac.lk/?page_id=20299",
+      "article_link_selector": "a[href*=\"page_id\"]",
+      "title_selector": "h1, h2",
+      "content_selector": ".entry-content, article"
+    },
+    "_note": "M2 Third-Set Integration (S.No 70): National Aquatic Resources Research Sri Lanka"
+  },
+  {
+    "domain": "edition.mv",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://edition.mv/news",
+      "article_link_selector": "a[href*=\"/news/\"]",
+      "title_selector": "h1",
+      "content_selector": ".content, article"
+    },
+    "_note": "M2 Third-Set Integration (S.No 98): The Edition Maldives"
+  },
+  {
+    "domain": "gnlm.com.mm",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://gnlm.com.mm/feed/"
+    ],
+    "_note": "M2 Third-Set Integration (S.No 108): Global New Light of Myanmar RSS"
+  },
+  {
+    "domain": "news-eleven.com",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://news-eleven.com/rss"
+    ],
+    "_note": "M2 Third-Set Integration (S.No 112): Eleven Media Group Myanmar RSS"
+  },
+  {
+    "domain": "moi.gov.mm",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://moi.gov.mm/km/rss.xml"
+    ],
+    "_note": "M2 Third-Set Integration (S.No 127): Ministry of Information Myanmar"
+  },
+  {
+    "domain": "pakistantoday.com.pk",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://pakistantoday.com.pk/category/national/",
+      "article_link_selector": "article a, h3 a",
+      "title_selector": "h1",
+      "content_selector": ".entry-content, article"
+    },
+    "_note": "M2 Third-Set Integration (S.No 136): Pakistan Today"
+  },
+  {
+    "domain": "dailyexcelsior.com",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://www.dailyexcelsior.com/",
+      "article_link_selector": "h2 a, h3 a, article a",
+      "title_selector": "h1",
+      "content_selector": ".entry-content, article"
+    },
+    "_note": "M2 Third-Set Integration (S.No 143): Daily Excelsior J&K"
+  },
+  {
+    "domain": "tribuneindia.com",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://www.tribuneindia.com/news/punjab",
+      "article_link_selector": "a[href*=\"/news/\"]",
+      "title_selector": "h1",
+      "content_selector": ".story-content, article"
+    },
+    "_note": "M2 Third-Set Integration (S.No 154): The Tribune India"
+  },
+  {
+    "domain": "khalistanextremismmonitor.org",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://www.khalistanextremismmonitor.org/news",
+      "article_link_selector": "a[href*=\"/news/\"]",
+      "title_selector": "h1",
+      "content_selector": ".content, article"
+    },
+    "_note": "M2 Third-Set Integration (S.No 159): Khalistan Extremism Monitor"
+  },
+  {
+    "domain": "bubushahi.com",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://babushahi.com/",
+      "article_link_selector": "a[href*=\"full-news.php\"]",
+      "title_selector": "h1",
+      "content_selector": "article, .content"
+    },
+    "_note": "M2 Third-Set Integration (S.No 161): Babushahi News (full-news.php selector)"
+  },
+  {
+    "domain": "indiatoday.in",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://www.indiatoday.in/india",
+      "article_link_selector": "a[href*=\"/story/\"]",
+      "title_selector": "h1",
+      "content_selector": ".story-section, article"
+    },
+    "_note": "M2 Third-Set Integration (S.No 164): India Today"
+  },
+  {
+    "domain": "geo.tv",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://www.geo.tv/latest-news",
+      "article_link_selector": "a[href*=\"/latest/\"]",
+      "title_selector": "h1",
+      "content_selector": ".content-area, article"
+    },
+    "_note": "M2 Third-Set Integration (S.No 165): Geo News Pakistan"
+  },
+  {
+    "domain": "worldsikhsparliament.com",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://worldsikhparliament.com/feed/"
+    ],
+    "_note": "M2 Third-Set Integration (S.No 172): World Sikh Parliament RSS feed"
+  },
+  {
+    "domain": "worldsikhparliament.com",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://worldsikhparliament.com/feed/"
+    ],
+    "_note": "Canonical domain spelling for World Sikh Parliament"
+  },
+  {
+    "domain": "jakara.org",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "http://www.jakara.org/blog",
+      "article_link_selector": "a[href*=\"/blog/\"]",
+      "title_selector": "h1",
+      "content_selector": ".blog-post, article"
+    },
+    "_note": "M2 Third-Set Integration (S.No 174): Jakara Movement"
+  },
+  {
+    "domain": "sikhfeduk.com",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://www.sikhfeduk.com/news",
+      "article_link_selector": "article a, h3 a",
+      "title_selector": "h1",
+      "content_selector": ".content, article"
+    },
+    "_note": "M2 Third-Set Integration (S.No 178): Sikh Federation UK"
+  },
+  {
+    "domain": "australiansikhcouncil.org.au",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://www.australiansikhcouncil.org.au/news/",
+      "article_link_selector": "article a, h2 a",
+      "title_selector": "h1",
+      "content_selector": ".entry-content, article"
+    },
+    "_note": "M2 Third-Set Integration (S.No 181): Australian Sikh Council"
+  },
+  {
+    "domain": "sikhcouncilwa.com.au",
+    "adapter": "declarative",
+    "spec": {
+      "listing_url_template": "https://www.sikhcouncilwa.com.au/",
+      "article_link_selector": "a[href*=\"/news/\"]",
+      "title_selector": "h1",
+      "content_selector": "article, .content"
+    },
+    "_note": "M2 Third-Set Integration (S.No 182): Sikh Council of Western Australia"
+  }
+]

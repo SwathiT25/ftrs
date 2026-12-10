@@ -1,0 +1,58 @@
+{
+  "name": "geoint",
+  "version": "2.4.0",
+  "private": true,
+  "description": "GeoInt: a free and open-source, lightweight, cloud-native GIS platform for visualizing, exploring, and analyzing geospatial data. It runs in the web browser, on the desktop, on mobile, and inside Jupyter notebooks, all while keeping your data local and private",
+  "workspaces": [
+    "frontend/geoint",
+    "frontend/geoint/packages/*",
+    "frontend/geoint/tiles-worker"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w geoint-web",
+    "build": "npm run build -w geoint-web",
+    "build:jupyterlite": "node frontend/geoint/scripts/build-jupyterlite.mjs",
+    "typecheck": "npm run build",
+    "lint": "eslint frontend/geoint frontend/geoint/packages frontend/geoint/tiles-worker",
+    "test": "npm run test:frontend",
+    "test:frontend": "node frontend/run-tests.mjs",
+    "test:backend": "python3 -m pytest services/satellite_imagery_service/geoint/tests",
+    "test:backend:coverage": "python3 -m pytest services/satellite_imagery_service/geoint/tests --cov=geoint --cov-report=term-missing",
+    "test:worker": "npm run typecheck -w geoint-tiles-worker",
+    "test:e2e": "playwright test",
+    "ci": "npm run lint && npm run build && npm run test:frontend && npm run test:worker"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.12.1",
+    "@playwright/test": "^1.62.0",
+    "@types/node": "^26.1.2",
+    "eslint": "^10.8.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "tsx": "^4.23.1",
+    "typescript-eslint": "^8.65.0"
+  },
+  "overrides": {
+    "brace-expansion": "^5.0.8",
+    "fast-uri": "3.1.4",
+    "filelist": "^2.0.2",
+    "sweepline-intersections": "^1.5.0",
+    "uuid": "^14.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "allowScripts": {
+    "core-js": true,
+    "esbuild": true,
+    "protobufjs": true,
+    "sharp": true,
+    "workerd": true
+  },
+  "trustedDependencies": [
+    "core-js",
+    "esbuild",
+    "protobufjs",
+    "sharp",
+    "workerd"
+  ]
+}

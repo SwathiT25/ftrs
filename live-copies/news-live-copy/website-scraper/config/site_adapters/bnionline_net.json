@@ -1,0 +1,14 @@
+[
+  {
+    "domain": "bnionline.net",
+    "adapter": "feed",
+    "feed_urls": [
+      "https://www.bnionline.net/en/rss.xml"
+    ],
+    "content_strategy": "trafilatura",
+    "note": "Drupal site for Burma News International. Active RSS feed at /en/rss.xml with full English and Burmese reports. Standard FeedAdapter applies.",
+    "language": "en",
+    "request_delay_seconds": 1.5,
+    "max_articles_per_run": 50
+  }
+]

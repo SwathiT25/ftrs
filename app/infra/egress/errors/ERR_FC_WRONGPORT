@@ -1,0 +1,4 @@
+<html><head><title>Fortress egress: request refused</title></head><body>
+<p>FORTRESS_EGRESS_DENIED reason=wrongport class=config</p>
+<p>this lane may not use this gateway port. Requested: %U. Gateway: %h, %T.</p>
+</body></html>

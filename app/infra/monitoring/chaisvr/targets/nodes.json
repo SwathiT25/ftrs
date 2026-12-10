@@ -1,0 +1,11 @@
+[
+ {
+  "targets": [
+   "host.docker.internal:8082"
+  ],
+  "labels": {
+   "node": "chaisvr",
+   "exporter": "cadvisor"
+  }
+ }
+]

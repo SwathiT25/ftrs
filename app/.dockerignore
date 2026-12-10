@@ -1,0 +1,27 @@
+node_modules
+dist
+.git
+.gitignore
+Dockerfile*
+docker-compose*
+README.md
+backend
+# Added for the production hand-off (10/12/2026): never let secrets, backups or hand-over data into a build context.
+# The root .env is deliberately NOT excluded: Vite reads the VITE_* values from it at build time (they are baked into the UI).
+collectors/deploy/secrets-landing
+collectors/deploy/secrets-shadow
+collectors/deploy/secrets
+processing/secrets
+infra/monitoring/secrets
+infra/secrets-sops
+deploy/app-fortress/backend.env
+deploy/fortress*.env
+**/*.pw
+**/*.bak*
+**/*.orig*
+.env.bak*
+_move
+_export
+external
+fv2-images
+fv2-db

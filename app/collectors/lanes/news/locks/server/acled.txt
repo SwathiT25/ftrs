@@ -1,0 +1,17 @@
+# pip freeze of /home/pazil/acled_scraper/.venv on chaisvr, 02/12/2026 (read-only over SSH): what runs TODAY (Q-X19 target)
+# Python 3.12.3
+certifi==2026.10.23
+charset-normalizer==3.5.2
+et_xmlfile==2.0.0
+greenlet==3.5.6
+idna==3.20
+numpy==2.5.5
+openpyxl==3.1.5
+pandas==3.1.1
+playwright==1.65.2
+psycopg2-binary==2.9.13
+python-dateutil==4.0.0
+python-dotenv==1.2.4
+requests==2.34.2
+tzdata==2026.6
+urllib3==2.8.0

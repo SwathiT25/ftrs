@@ -1,0 +1,15 @@
+# Laptop overlay for a local shadow run (Docker Desktop with ~4 GB): small limits, no OpenSearch, no social/browser
+# sidecars. usage (after shadow.yml): ... -f docker-compose.yml -f shadow.yml -f local-4g.yml up -d shadow-pg shadow-mail news adsb
+services:
+  shadow-pg:
+    command: ["postgres", "-c", "shared_buffers=256MB", "-c", "fsync=off", "-c", "max_connections=200"]
+    mem_limit: 768m
+  shadow-os:    {profiles: [big]}
+  social:       {profiles: [big]}
+  botasaurus:   {profiles: [big]}
+  cloakbrowser: {profiles: [big]}
+  news:
+    mem_limit: 2g
+    shm_size: 256m
+  adsb:
+    mem_limit: 1g

@@ -1,0 +1,2 @@
+# Weather lane (weather-scheduler, 172.30.0.28): NOAA GFS 0.25 deg forecasts, public bucket, no key
+noaa-gfs-bdp-pds.s3.amazonaws.com

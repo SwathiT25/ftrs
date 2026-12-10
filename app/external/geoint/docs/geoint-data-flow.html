@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoInt – full data flow (editable)</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1b2430; --mute:#5b6675; --line:#d9dee6; --accent:#0b6bcb; --warn:#b45309; --ok:#0f766e; --bad:#b91c1c; --soft:#eef4fb; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0e141b; --card:#151d27; --ink:#e6ebf2; --mute:#98a4b3; --line:#2a3644; --accent:#5aa9ff; --warn:#f59e0b; --ok:#2dd4bf; --bad:#f87171; --soft:#16263a; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  header.top { position:sticky; top:0; z-index:5; background:var(--card); border-bottom:1px solid var(--line); padding:8px 16px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  header.top h1 { font-size:16px; margin:0 12px 0 0; }
+  button { font:inherit; padding:5px 11px; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:6px; cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  button:hover { filter:brightness(.96); }
+  #mode { font-weight:600; padding:4px 10px; border-radius:999px; border:1px solid var(--line); }
+  #mode.edit { background:#fef3c7; color:#92400e; } #mode.read { background:#dcfce7; color:#166534; }
+  @media (prefers-color-scheme: dark) { #mode.edit { background:#3b2f0b; color:#fcd34d; } #mode.read { background:#0f2e1d; color:#86efac; } }
+  .layout { display:flex; gap:18px; max-width:1500px; margin:0 auto; padding:16px; }
+  nav.side { flex:0 0 220px; position:sticky; top:62px; align-self:flex-start; max-height:calc(100vh - 80px); overflow:auto; font-size:13px; }
+  nav.side a { display:block; padding:4px 8px; color:var(--mute); text-decoration:none; border-left:2px solid var(--line); }
+  nav.side a:hover { color:var(--accent); border-color:var(--accent); }
+  main { flex:1; min-width:0; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin-bottom:16px; }
+  h2 { margin:0 0 4px; font-size:18px; } h3 { margin:16px 0 6px; font-size:15px; } p.lead { margin:2px 0 10px; color:var(--mute); }
+  table { border-collapse:collapse; width:100%; margin:6px 0 10px; font-size:13px; }
+  th,td { border:1px solid var(--line); padding:5px 8px; vertical-align:top; text-align:left; }
+  th { background:var(--soft); font-weight:600; } td.n { text-align:right; white-space:nowrap; }
+  code,.path { font:12px ui-monospace,Menlo,Consolas,monospace; background:var(--soft); padding:1px 5px; border-radius:4px; word-break:break-all; }
+  .tag { display:inline-block; font-size:11px; padding:0 7px; border-radius:999px; border:1px solid var(--line); margin-right:3px; white-space:nowrap; }
+  .ro { color:var(--bad); border-color:var(--bad); } .rw { color:var(--ok); border-color:var(--ok); } .plan { color:var(--warn); border-color:var(--warn); } .now { color:var(--accent); border-color:var(--accent); }
+  .note { border-left:3px solid var(--warn); background:var(--soft); padding:6px 10px; margin:8px 0; border-radius:0 6px 6px 0; }
+  .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:8px 0; }
+  .box { border:1px solid var(--accent); background:var(--soft); border-radius:8px; padding:6px 9px; min-width:120px; max-width:230px; font-size:12.5px; }
+  .box b { display:block; margin-bottom:2px; } .arrow { align-self:center; color:var(--mute); font-size:18px; }
+  .mine { border:1px dashed var(--accent); border-radius:8px; padding:6px 10px; margin-top:10px; min-height:44px; background:transparent; }
+  .mine::before { content:"Your notes"; display:block; font-size:11px; color:var(--accent); font-weight:600; margin-bottom:2px; }
+  ul { margin:4px 0 8px 18px; padding:0; } li { margin:2px 0; }
+  .edit-only { display:none; } body.editing .edit-only { display:inline-block; }
+  body.editing [contenteditable="true"]:focus { outline:2px solid var(--accent); outline-offset:1px; }
+  body.editing td, body.editing th, body.editing li, body.editing p, body.editing h2, body.editing h3, body.editing .box, body.editing .mine { cursor:text; }
+  .todo { background:#fff7ed; } @media (prefers-color-scheme: dark) { .todo { background:#2b1d0a; } }
+  @media print { header.top, nav.side { display:none; } .layout { display:block; padding:0; } section { break-inside:avoid; } }
+  @media (max-width:900px) { nav.side { display:none; } .layout { padding:10px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>GeoInt – full data flow</h1>
+  <span id="mode" class="read">READ-ONLY</span>
+  <button id="toggle" class="primary">Switch to edit mode</button>
+  <button id="save">Download my edited copy (.html)</button>
+  <button id="reset" class="edit-only">Discard my edits</button>
+  <span style="color:var(--mute);font-size:12px">Facts read from the live system on 12 Nov 2026. Edits are kept in this browser automatically; "Download" gives you a file to send back.</span>
+</header>
+<div class="layout">
+<nav class="side" id="side"></nav>
+<main id="content">
+
+<section id="s0">
+  <h2>0. How to use this page</h2>
+  <p class="lead">Click <b>Switch to edit mode</b>, then click into any text, table cell, box or "Your notes" area and type. Use the <b>+ row / − row</b> buttons under a table. Switch back to <b>read-only</b> to read without touching anything. Nothing here changes the running system.</p>
+  <ul>
+    <li><span class="tag now">NOW</span> = how it works today (read from the server). <span class="tag plan">PLAN</span> = proposed, not done. <span class="tag ro">RO</span> / <span class="tag rw">RW</span> = read-only / read-write for the app.</li>
+    <li>Passwords, API keys and secrets are deliberately <b>not</b> in this page. Only the names of the settings are.</li>
+    <li>Sections marked <span class="tag plan">DECISION</span> are questions for you; write the answer in the yellow rows.</li>
+  </ul>
+  <div class="mine" contenteditable="false"></div>
+</section>
+
+<section id="s1">
+  <h2>1. The whole system on one page</h2>
+  <p class="lead">Who talks to whom. Everything runs on one server (<server-ip>) in Docker, plus the NAS, the SNSF portal and Planet.</p>
+  <div class="flow">
+    <div class="box"><b>Browser</b>User or admin. Opens <code>http://<server-ip>:8096</code> (or https :8443), usually inside SNSF.</div><div class="arrow">→</div>
+    <div class="box"><b>SNSF portal</b>Sign-in (SSO). <server-ip>:9002 and :8301 (also <server-ip>:8301). Frames GeoInt.</div><div class="arrow">→</div>
+    <div class="box"><b>frontend</b>nginx container. Serves the screens, passes API calls on, writes the web log.</div><div class="arrow">→</div>
+    <div class="box"><b>backend</b>Container with two Python apps: the main GeoInt app and the change-detection service. Internal port 8765.</div><div class="arrow">→</div>
+    <div class="box"><b>geoint_master.duckdb</b>One database file for everything (3.3 GB).</div>
+  </div>
+  <div class="flow">
+    <div class="box"><b>backend</b></div><div class="arrow">⇄</div>
+    <div class="box"><b>Planet</b>api.planet.com (search) and tiles0–tiles3.planet.com (pictures). Needs an API key.</div>
+    <div class="box"><b>NAS</b>//10.10.180.51/Nets (CIFS, 3 TB). Mounted at <nas-mount> on the server.</div>
+    <div class="box"><b>SMTP</b>smtp.gmail.com:587 – alert e-mails.</div>
+    <div class="box"><b>Sakthi</b>User directory database. The app uses a restricted read role (tables satellite_users, app_users).</div>
+    <div class="box"><b>OSM servers</b>Map tiles :8091 and address search :8092 on the same server.</div>
+    <div class="box"><b>Phoenix</b>Tracing screen, host port 6096.</div>
+  </div>
+  <table id="t-containers">
+    <tr><th>Container</th><th>What it does</th><th>Ports</th><th>Health</th></tr>
+    <tr><td><code>geoint-fortress-frontend</code></td><td>nginx: screens, API proxy, OSM proxies, TLS. Web log in <span class="path">data/logs/frontend/access.log</span> (real client IPs).</td><td>8096→80, 8443→443</td><td>healthcheck</td></tr>
+    <tr><td><code>geoint-fortress-backend</code></td><td>gunicorn app 1: GeoInt (screens' API, access gate, scans, alerts, review). gunicorn app 2: change-detection (cloud model + change model, GPU). Also runs the scheduler thread that starts scans.</td><td>8765 (internal only)</td><td>healthcheck; start-up runs a pre-flight and a post-start test</td></tr>
+    <tr><td><code>geoint-fortress-phoenix</code></td><td>Arize Phoenix tracing UI.</td><td>6096→6006</td><td>–</td></tr>
+    <tr><td><code>sakthi-setup</code></td><td>One-shot job that prepares the restricted Sakthi role. Does not stay running.</td><td>–</td><td>exits</td></tr>
+  </table>
+  <button class="edit-only" data-addrow="t-containers">+ row</button> <button class="edit-only" data-delrow="t-containers">− row</button>
+  <div class="mine" contenteditable="false"></div>
+</section>
+
+<section id="s2">
+  <h2>2. Every path, and whether the app may write there</h2>
+  <p class="lead">Host path (on the server) → path inside the backend container. "Planned mode" and "Planned location" are yours to fill in.</p>
+  <table id="t-paths">
+    <tr><th>What is stored</th><th>Host path</th><th>Container path</th><th>Now</th><th>Planned mode</th><th>Planned location (your edit)</th></tr>
+    <tr><td><b>The database</b> (ops, catalog, results, alerts, users, audit) + audit anchors file</td><td><span class="path"><prod-repo>/data/db</span></td><td><span class="path">/app/db</span></td><td><span class="tag rw">RW</span> local disk /dev/sda1</td><td>RW</td><td>stay local (DuckDB must not live on a network share)</td></tr>
+    <tr><td><b>Border-scan pictures</b>: tiles + stitched mosaics + georeferencing files, <code>&lt;region&gt;/zoom_15/&lt;block&gt;/&lt;date&gt;/</code> and <code>.../mosaics/</code>. One folder per border region (e.g. <code>arunachal-pradesh_chn</code>); scanning the same border again saves into the same folder; a border drawn by two clicked points gets its own new folder.</td><td><span class="path">$GEOINT_NAS_ROOT/GeoInt/regions</span></td><td><span class="path">/mnt/fortress-border-images</span></td><td><span class="tag rw">RW</span> NAS (GeoInt)</td><td>RW</td><td>done: <code>GeoInt/regions</code></td></tr>
+    <tr><td><b>Location pictures</b> (monitored places): <code>zoom_15/&lt;place&gt;/&lt;date&gt;</code> and <code>mosaics/</code>. The whole history copied from "Live Ingestion" plus every new scan.</td><td><span class="path">$GEOINT_NAS_ROOT/GeoInt/locations</span></td><td><span class="path">/mnt/fortress-live-images</span></td><td><span class="tag rw">RW</span> NAS (GeoInt)</td><td>RW</td><td>done: <code>GeoInt/locations</code></td></tr>
+    <tr><td><b>Change outputs</b>: polygons, shapefile, masks, overlay, cloud masks. Temporary, removed after 48 h.</td><td><span class="path">$GEOINT_NAS_ROOT/GeoInt/change_outputs</span></td><td><span class="path">/mnt/fortress-change-outputs</span></td><td><span class="tag rw">RW</span> <b>NAS (changed 12 Nov)</b></td><td>RW</td><td>done: <code>GeoInt/change_outputs</code></td></tr>
+    <tr><td>Assistant / on-demand change-detection outputs</td><td><span class="path">…/geoint/data/tmp/cd-outputs</span></td><td><span class="path">/app/outputs</span></td><td><span class="tag rw">RW</span> local</td><td>RW</td><td class="todo"></td></tr>
+    <tr><td>Historical mosaics (NAS)</td><td><span class="path"><mosaic-mount></span></td><td><span class="path">/mnt/geoint-mosaics</span></td><td><span class="tag ro">RO</span> NAS</td><td>RO</td><td></td></tr>
+    <tr><td>Annotations / NAS root</td><td><span class="path"><nas-mount></span></td><td><span class="path">/mnt/geoint-annotations</span></td><td><span class="tag ro">RO</span> NAS</td><td>RO</td><td></td></tr>
+    <tr><td>Map tile cache</td><td><span class="path">…/geoint/data/cache/mosaics</span></td><td><span class="path">/var/cache/geoint-mosaics</span></td><td><span class="tag rw">RW</span> local</td><td>RW</td><td></td></tr>
+    <tr><td>Application logs</td><td><span class="path">…/geoint/data/logs</span></td><td><span class="path">/app/logs</span></td><td><span class="tag rw">RW</span> local</td><td>RW</td><td></td></tr>
+    <tr><td>GIS workspace / conversions</td><td><span class="path">…/geoint/data/workspace</span></td><td><span class="path">/data/workspace</span></td><td><span class="tag rw">RW</span> local</td><td>RW</td><td></td></tr>
+    <tr><td><b>Backups</b> (<b>ON</b> since 12 Nov: nightly 03:00, 7 daily + 4 weekly kept, verified)</td><td><span class="path">$GEOINT_NAS_ROOT/GeoInt/db_backups</span></td><td><span class="path">/data/backups</span></td><td><span class="tag rw">RW</span> <b>NAS</b>. Manual copies in <code>db_backups/manual/</code></td><td>RW</td><td>done: <code>GeoInt/db_backups</code></td></tr>
+    <tr><td>Model weights (5 files)</td><td><span class="path">…/geoint/services/geoint/weights</span></td><td><span class="path">/app/weights</span></td><td><span class="tag ro">RO</span></td><td>RO</td><td></td></tr>
+    <tr><td>TLS certificates (frontend container)</td><td><span class="path">…/geoint/data/tls</span></td><td><span class="path">/etc/nginx/tls</span></td><td>–</td><td>–</td><td></td></tr>
+  </table>
+  <button class="edit-only" data-addrow="t-paths">+ row</button> <button class="edit-only" data-delrow="t-paths">− row</button>
+  <div class="note"><b>Final NAS structure (12 Nov): one major folder, GeoInt, read-write</b>
+<pre style="margin:6px 0 0;font-size:12.5px;overflow-x:auto">Common_Team/GeoInt/
+  locations/                     location-wise (monitored places); marker file .geoint_nas_ok must exist
+    zoom_15/&lt;place&gt;/&lt;date&gt;/ + mosaics/          history + new scans together
+  regions/                       region-wise (border scans); marker file .geoint_nas_ok must exist
+    &lt;region&gt;/zoom_15/&lt;block&gt;/&lt;date&gt;/ + mosaics/   e.g. arunachal-pradesh_chn, sikkim_btn
+  change_outputs/                temporary results, removed after 48 h
+  db_backups/                    nightly verified backups (+ manual/ with copies taken before the restructures)
+Common_Team/Live Ingestion/      old folder, no longer used by the app (kept untouched, other teams may read it)</pre></div>
+  <div class="note"><b>CHANGED 12 Nov:</b> all scan pictures (places and border blocks), change outputs and database backups are on the NAS under <code>GeoInt/</code>, read-write. A missing or read-only NAS stops the download with an error; pictures are never written to another disk.</div>
+  <div class="note"><b>BEFORE the change:</b> the local disk <code>/data</code> is 1.8 TB and <b>93% full</b> (about 122 GB free). The NAS has 2.4 TB free. In the container the "Live Ingestion" folder is read-only, so the app cannot save there; border pictures therefore go to local disk.</div>
+  <div class="mine" contenteditable="false"></div>
+</section>
+
+<section id="s3">
+  <h2>3. Plan: making the NAS read-write <span class="tag rw">DONE 12 Nov except step 8 (your decision)</span></h2>
+  <p class="lead">What I would do once you have edited the table above. Each step is a checkbox row you can reword.</p>
+  <table id="t-nasplan">
+    <tr><th>#</th><th>Step</th><th>Why</th><th>Risk / check</th><th>Done?</th></tr>
+    <tr><td>1</td><td>Create a <b>separate</b> NAS folder for app-written data, <code>…/Common_Team/GeoInt/</code> (not inside "Live Ingestion").</td><td>The production pictures stay protected; the app gets its own writable place.</td><td>Folder name and owner are yours to decide.</td><td>☑ done</td></tr>
+    <tr><td>2</td><td>Give the CIFS mount user (<code>kavin</code>, uid 1002) write permission on that folder only.</td><td>The host mount is already read-write at the OS level.</td><td>Check with a test file from the host.</td><td>☑ done</td></tr>
+    <tr><td>3</td><td>Point <code>FORTRESS_LIVE_IMAGE_ROOT_HOST_PATH</code> at <code>…/GeoInt/locations</code> and <code>FORTRESS_BORDER_IMAGE_ROOT_HOST_PATH</code> at <code>…/GeoInt/regions</code>; copy the existing pictures there first.</td><td>Frees local disk, keeps pictures off a single disk.</td><td>Copy first, verify counts (1,004 place folders; 45,286 files; identical bytes), then switch; keep a rollback copy until verified.</td><td>☑ done</td></tr>
+    <tr><td>4</td><td>Turn on nightly database backup: <code>GEOINT_BACKUP=on</code>, <code>GEOINT_BACKUP_HOST_PATH</code> = <code>…/GeoInt/db_backups</code>.</td><td>The database (3.3 GB) has no copy anywhere today.</td><td>Backup size and retention (how many nights?) – your decision.</td><td>☑ done</td></tr>
+    <tr><td>5</td><td>Keep <b>the database itself</b> on local disk.</td><td>DuckDB uses file locks and is not safe on a network share.</td><td>–</td><td>☑ done</td></tr>
+    <tr><td>6</td><td>Change outputs (temporary, 48 h) also moved to the NAS (<code>GeoInt/change_outputs</code>).</td><td>They are large (≈16 GB for 980 blocks) but short-lived.</td><td>Your choice.</td><td>☑ done</td></tr>
+    <tr><td>7</td><td>Rebuild/restart the stack, run a small test scan, confirm pictures land on the NAS and the review still opens.</td><td>Proves it works end to end.</td><td>Use a tiny corridor (about 16 blocks). Not run: scans are not started during tests; write, rename and 500 MB speed (108 MB/s) were tested with test files and the app can write to the folder.</td><td>◐ partly</td></tr>
+    <tr><td>8</td><td>"Live Ingestion" replaced by <code>GeoInt/locations</code> (read-write). The old folder is untouched.</td><td>Daily-scan pictures and history are now in one folder.</td><td>Delete the old folder only when no other team needs it.</td><td>☑ done</td></tr>
+  </table>
+  <button class="edit-only" data-addrow="t-nasplan">+ row</button> <button class="edit-only" data-delrow="t-nasplan">− row</button>
+  <div class="mine" contenteditable="false"></div>
+</section>
+
+<section id="s4">
+  <h2>4. Who can do what: roles and permissions</h2>
+  <p class="lead">Three roles. One role per person (a higher role already includes the lower ones). The screens call the role "User", "Admin" and "Super admin".</p>
+  <table id="t-roles">
+    <tr><th>Role (id)</th><th>Shown as</th><th>Sees which places</th><th>In short</th></tr>
+    <tr><td><code>watchstander</code></td><td>User</td><td>only places granted to them (region groups)</td><td>View pictures and changes, review results, use the assistant, see and acknowledge alerts, export, <b>add places</b>. <b>Cannot start scans.</b></td></tr>
+    <tr><td><code>customer_admin</code></td><td>Admin</td><td>all places</td><td>Everything except the PostGIS and ML-stitching tools: users and sector assignments, daily scan, manual/border scans, alerts and e-mail, places, audit.</td></tr>
+    <tr><td><code>platform_admin</code></td><td>Super admin</td><td>all places</td><td>Admin plus vendor-only tools; can manage Admin accounts.</td></tr>
+  </table>
+  <button class="edit-only" data-addrow="t-roles">+ row</button> <button class="edit-only" data-delrow="t-roles">− row</button>
+  <h3>Permissions (what each role may do)</h3>
+  <table id="t-perms">
+    <tr><th>Permission</th><th>Meaning</th><th>User</th><th>Admin</th><th>Super</th></tr>
+    <tr><td><code>geoint.imagery.view</code></td><td>Mosaic catalogue and pictures</td><td>✔</td><td>✔</td><td>✔</td></tr>
+    <tr><td><code>geoint.changes.view</code></td><td>Change runs, GeoJSON, trend analysis</td><td>✔</td><td>✔</td><td>✔</td></tr>
+    <tr><td><code>geoint.changes.review</code></td><td>Open the review viewer, correct polygons, submit corrected samples</td><td>✔</td><td>✔</td><td>✔</td></tr>
+    <tr><td><code>geoint.changes.run</code></td><td>Run change detection on demand</td><td></td><td>✔</td><td>✔</td></tr>
+    <tr><td><code>geoint.assistant.use</code></td><td>AI assistant questions</td><td>✔</td><td>✔</td><td>✔</td></tr>
+    <tr><td><code>geoint.alerts.view</code> / <code>.ack</code></td><td>See the bell and list; mark alerts read (own read state)</td><td>✔</td><td>✔</td><td>✔</td></tr>
+    <tr><td><code>geoint.alerts.config</code> / <code>.email</code></td><td>Alert thresholds; send/retry/test e-mail and SMTP</td><td></td><td>✔</td><td>✔</td></tr>
+    <tr><td><code>geoint.export</code></td><td>GeoJSON / Shapefile / PNG / ZIP downloads</td><td>✔</td><td>✔</td><td>✔</td></tr>
+    <tr><td><code>geoint.locations.create</code></td><td>Add places (form or create-only Excel); remove your own addition if it has no scan history</td><td>✔</td><td>✔</td><td>✔</td></tr>
+    <tr><td><code>geoint.locations.manage</code></td><td>Edit, enable/disable, export, remove unused places; import updates; <b>create/delete scan operations</b></td><td></td><td>✔</td><td>✔</td></tr>
+    <tr><td><code>geoint.scan.view</code></td><td>Scan status and runs; see border plans</td><td></td><td>✔</td><td>✔</td></tr>
+    <tr><td><code>geoint.scan.run</code></td><td>Run a scan now. Pause, cancel and resume stay administrator-only.</td><td></td><td>✔</td><td>✔</td></tr>
+    <tr><td><code>geoint.scan.configure</code></td><td>Scan schedule, thresholds, model; per-operation automatic scan</td><td></td><td>✔</td><td>✔</td></tr>
+    <tr><td><code>geoint.catalog.sync</code></td><td>Pre-ingest sync and Data Store ingestion (writes the master database)</td><td></td><td>✔</td><td>✔</td></tr>
+    <tr><td><code>geoint.admin.users</code> / <code>.regions</code> / <code>.audit</code> / <code>.system</code></td><td>Users and roles; region groups and grants; audit log; health, diagnostics, service accounts, security settings</td><td></td><td>✔</td><td>✔</td></tr>
+    <tr><td><code>geoint.gis.workspace</code> / <code>.geoprocess</code></td><td>GIS Workstation and shared GIS routes</td><td></td><td>✔</td><td>✔</td></tr>
+    <tr><td><code>geoint.gis.postgis</code> / <code>.ml_stitching</code></td><td>PostGIS connections; ML segmentation and photogrammetry</td><td></td><td></td><td>✔</td></tr>
+  </table>
+  <button class="edit-only" data-addrow="t-perms">+ row</button> <button class="edit-only" data-delrow="t-perms">− row</button>
+  <h3>Who is which role today (SSO role map)</h3>
+  <table id="t-sso">
+    <tr><th>SNSF username</th><th>Role in GeoInt</th></tr>
+    <tr><td><code>developer_testing</code></td><td>Super admin (platform_admin)</td></tr>
+    <tr><td><code>admin</code>, <code>sat_test</code>, <code>Sat_test</code></td><td>Admin (customer_admin)</td></tr>
+    <tr><td>everyone else</td><td>User (watchstander) – unmapped users get the standard User role</td></tr>
+  </table>
+  <button class="edit-only" data-addrow="t-sso">+ row</button> <button class="edit-only" data-delrow="t-sso">− row</button>
+  <div class="note">57 user accounts exist. Role map is read from <code>GEOINT_SSO_ROLE_MAP</code> in the <code>.env</code> file. SSO accounts are re-synced every 5 minutes (<code>GEOINT_SSO_SYNC_MINUTES</code>).</div>
+  <h3>Sign-in and security rules</h3>
+  <table id="t-sec">
+    <tr><th>Rule</th><th>Value now</th></tr>
+    <tr><td>Sign-in mode</td><td>production SSO through SNSF; GeoInt's own login screen is disabled</td></tr>
+    <tr><td>Session</td><td>idle 4 h, absolute 1 day, at most 5 sessions at once</td></tr>
+    <tr><td>Password (local accounts)</td><td>min 10 characters, last 5 remembered, blocklist on</td></tr>
+    <tr><td>Lock-out</td><td>5 wrong tries in 15 min → lock 5 min, growing up to 4 h</td></tr>
+    <tr><td>Re-enter password for sensitive acts</td><td>valid 10 min (for example turning the automatic scan ON)</td></tr>
+    <tr><td>Admin grants</td><td>two-person rule on</td></tr>
+    <tr><td>Origin check (CSRF)</td><td>enforce; only the listed addresses are trusted</td></tr>
+    <tr><td>IP allow-list</td><td>empty (anyone who can reach the server)</td></tr>
+    <tr><td>Audit</td><td>every admin action in the audit log; the web server log has client IPs</td></tr>
+  </table>
+  <button class="edit-only" data-addrow="t-sec">+ row</button> <button class="edit-only" data-delrow="t-sec">− row</button>
+  <div class="note"><b>Gap found 12 Nov:</b> the saved scan settings (automatic scan ON, 11:00, all places) show "last saved 10 Nov 22:52 by developer_testing" but there is no web request and no audit entry for it. <span class="tag plan">DECISION</span> Make every change to scan settings write an audit entry with who/IP? ____</div>
+  <div class="mine" contenteditable="false"></div>
+</section>
+
+<section id="s5">
+  <h2>5. The screens</h2>
+  <h3>5a. Administration (Admin / Super admin)</h3>
+  <table id="t-admin">
+    <tr><th>Screen / tab</th><th>What it is for</th><th>Needs</th></tr>
+    <tr><td><b>Overview</b></td><td>Health, counts, latest scan status.</td><td>admin</td></tr>
+    <tr><td><b>User management</b></td><td>Users, roles, sector (region) assignments, role requests, sessions, SNSF accounts/links, service accounts.</td><td>admin.users</td></tr>
+    <tr><td><b>Places &amp; regions</b></td><td>Add/edit/enable/disable places, Excel import (create-only or update), region groups and grants.</td><td>locations.manage / admin.regions</td></tr>
+    <tr><td><b>Scans &amp; data → Scan places</b></td><td>Pick places, <b>Run scan</b>, live progress (Pause / Cancel), the automatic daily scan switch and schedule, "When to raise an alert" thresholds, Advanced model settings. Page also called "Manual scan".</td><td>scan.run / scan.configure</td></tr>
+    <tr><td><b>Scans &amp; data → Border &amp; region scans</b></td><td>Create an operation (border / region / selected places / new coordinates), dry run, Run, Results, Targets, Edit, Delete, per-operation automatic scan.</td><td>locations.manage + scan.run (admins for border)</td></tr>
+    <tr><td><b>Scans &amp; data → Data</b></td><td>Picture check (are pictures present in the Data Store?), ingest, health, border and region analysis.</td><td>catalog.sync</td></tr>
+    <tr><td><b>Scans &amp; data → Alert e-mails</b></td><td>Who gets the e-mail (To / Cc), test mail.</td><td>alerts.email</td></tr>
+    <tr><td><b>Scans &amp; data → Map data</b></td><td>Reference layers (India boundary, border atlas) shown on the map.</td><td>admin</td></tr>
+    <tr><td><b>Activity &amp; review</b></td><td>Audit events, corrected/approved results, review samples and flags.</td><td>admin.audit / changes.review</td></tr>
+    <tr><td><b>Account</b></td><td>Own profile and password/sessions.</td><td>any</td></tr>
+  </table>
+  <button class="edit-only" data-addrow="t-admin">+ row</button> <button class="edit-only" data-delrow="t-admin">− row</button>
+  <h3>5b. The map (everyone, by role)</h3>
+  <table id="t-user">
+    <tr><th>Part of the map screen</th><th>What a person does there</th></tr>
+    <tr><td>Left rail: <b>Mosaic Timeline</b></td><td>Pick a place, step through its dated pictures.</td></tr>
+    <tr><td>Left rail: <b>Layers</b></td><td>Switch change polygons, cloud layers, before/after pictures and the base map on and off; opacity sliders.</td></tr>
+    <tr><td>Left rail: <b>Trend analysis</b></td><td>Change over time for a place.</td></tr>
+    <tr><td>Left rail: <b>Border scan</b> (admins)</td><td>Choose a state or country border, tiles on each side, see the corridor, create the scan.</td></tr>
+    <tr><td>Bell (top right)</td><td>Alerts; "View all" has filters (region, dates, size, scan type: monitored places / border scans), mark read, export, send e-mail.</td></tr>
+    <tr><td>Review viewer (opened from an alert)</td><td><b>Fix this result</b> (edit polygons, classes Road / Infrastructure / Military deployment / Others / Deleted), <b>This is correct</b>, <b>Download this result</b> (zip).</td></tr>
+    <tr><td>Assistant</td><td>Ask questions in plain language about places and changes.</td></tr>
+    <tr><td>Add place</td><td>Form or Excel; the person who added it keeps access.</td></tr>
+    <tr><td>Bottom bar</td><td>Diagnostics (errors), map coordinates, time zone switch.</td></tr>
+  </table>
+  <button class="edit-only" data-addrow="t-user">+ row</button> <button class="edit-only" data-delrow="t-user">− row</button>
+  <div class="mine" contenteditable="false"></div>
+</section>
+
+<section id="s6">
+  <h2>6. The ways a scan starts</h2>
+  <table id="t-starts">
+    <tr><th>Kind</th><th>Started by</th><th>Which places</th><th>Dates compared</th><th>Alerts / e-mail</th><th>Note</th></tr>
+    <tr><td><b>Automatic daily scan</b></td><td>the scheduler inside the backend, at the saved time (daily / weekly / monthly)</td><td>scope "all enabled" (93 places today)</td><td>today vs yesterday (exact days only)</td><td>one alert and one e-mail per place that qualifies</td><td><span class="tag now">NOW: OFF</span> since 12 Nov. Turning ON needs an admin's password. If a place has no picture yet it is retried about every 45 s until the end of the local day.</td></tr>
+    <tr><td><b>Manual scan</b> ("Run scan")</td><td>an admin from Scan places</td><td>the ticked places</td><td>today vs yesterday, or two chosen dates</td><td>same as daily</td><td>Pause / Cancel / Resume are admin-only.</td></tr>
+    <tr><td><b>Operation run</b> (border / region / places / coordinates)</td><td>an admin from Border &amp; region scans</td><td>the operation's blocks or places, up to 500 per run</td><td>default today vs yesterday, or chosen dates; E-mails can be switched off</td><td>one alert per block in the app; <b>one summary e-mail per run</b></td><td>Only one scan at a time (a second one waits). 980 blocks = 2 runs.</td></tr>
+    <tr><td><b>Automatic scan of one operation</b></td><td>scheduler (per-operation switch)</td><td>next batch of that operation</td><td>today vs yesterday</td><td>as operation run</td><td>Off by default; do not switch on while testing.</td></tr>
+    <tr><td><b>Picture check / ingest</b> (Data tab)</td><td>admin or daily timer</td><td>places missing pictures</td><td>–</td><td>missing-pictures report</td><td>Reads the Data Store; does not call Planet.</td></tr>
+  </table>
+  <button class="edit-only" data-addrow="t-starts">+ row</button> <button class="edit-only" data-delrow="t-starts">− row</button>
+  <h3>The scan settings (Scan places screen)</h3>
+  <table id="t-settings">
+    <tr><th>Setting</th><th>Value now</th><th>Meaning</th></tr>
+    <tr><td>Automatic daily scan</td><td>OFF</td><td>On/off. ON needs the admin's password.</td></tr>
+    <tr><td>Frequency / time / zone</td><td>daily, 11:00, Asia/Kolkata</td><td>When the scheduler starts a run. Weekly: chosen weekdays. Monthly: chosen day.</td></tr>
+    <tr><td>Scope</td><td>all_enabled</td><td>Every enabled place.</td></tr>
+    <tr><td>Ingestion mode</td><td>auto (Planet when a key is set)</td><td>Where pictures come from.</td></tr>
+    <tr><td>Lookback days</td><td>0</td><td>Exact day only; yesterday is never used as today's picture.</td></tr>
+    <tr><td>Scene cloud limit / tile coverage</td><td>30 % / 50 %</td><td>Used to choose scenes per tile.</td></tr>
+    <tr><td>Zoom</td><td>15</td><td>Tile size ≈ 1 km.</td></tr>
+    <tr><td>Change model / threshold</td><td>mccanet / 0.5</td><td>"How sure the system must be (%)": 50.</td></tr>
+    <tr><td>Alert rule</td><td>alert on; ≥ 500 m²; share 0 %</td><td>A change under 500 m² never alerts. Above it, an alert needs the area or the share rule.</td></tr>
+    <tr><td>Alert levels</td><td>minor &lt; 1 %, notable ≥ 1 %, significant ≥ 5 %</td><td>Of the valid (cloud-free) picture area.</td></tr>
+    <tr><td>Dry run</td><td>off</td><td>If on, no real work.</td></tr>
+  </table>
+  <button class="edit-only" data-addrow="t-settings">+ row</button> <button class="edit-only" data-delrow="t-settings">− row</button>
+  <div class="mine" contenteditable="false"></div>
+</section>
+
+<section id="s7">
+  <h2>7. One place or block, step by step</h2>
+  <p class="lead">Left to right is what happens inside the backend for each place (daily scan) or block (border scan). Times are measured averages from the real runs.</p>
+  <div class="flow">
+    <div class="box"><b>1 Prepare</b>Find the place's area; open an imagery record. &lt; 0.1 s</div><div class="arrow">→</div>
+    <div class="box"><b>2 Search</b>Ask Planet which scenes cover the area on the day. 0.1–1 s</div><div class="arrow">→</div>
+    <div class="box"><b>3 Download after</b>Pick a scene per tile, fetch tiles from tiles0–3. ≈ 12 s per 15 tiles</div><div class="arrow">→</div>
+    <div class="box"><b>3′ Download before</b>(border runs: at the same time as step 3) ≈ 10 s</div>
+  </div>
+  <div class="flow">
+    <div class="box"><b>4 Stitch</b>Join tiles into one picture; write its georeferencing (PGW); missing tiles stay transparent. &lt; 1 s</div><div class="arrow">→</div>
+    <div class="box"><b>5 Find baseline</b>The before picture: exactly yesterday (or the chosen date).</div><div class="arrow">→</div>
+    <div class="box"><b>6 Quality</b>Record cloud/coverage numbers. ≈ 0.1 s</div><div class="arrow">→</div>
+    <div class="box"><b>7 Change detection</b>Cloud model, then change model; cloud pixels are removed; polygons made. ≈ 8–10 s (Sikkim), ≈ 21 s (Arunachal blocks); at most 4 at once</div>
+  </div>
+  <div class="flow">
+    <div class="box"><b>8 Save</b>Change run, features, cloud outlines into the database.</div><div class="arrow">→</div>
+    <div class="box"><b>9 Register</b>Monitored places: copy to the shared catalogue and main results tables. Border blocks: <b>not</b> (they stay out of the places list and the timeline).</div><div class="arrow">→</div>
+    <div class="box"><b>10 Alert?</b>Apply the rule (≥ 500 m² …). ≈ 0.3 s</div><div class="arrow">→</div>
+    <div class="box"><b>11 Notify</b>Bell entry now. E-mail: daily scan = one per place; operation run = one summary at the end.</div>
+  </div>
+  <table id="t-stages">
+    <tr><th>Stage name in the progress dialog</th><th>What the dialog says</th><th>What can go wrong</th><th>Result status</th></tr>
+    <tr><td>searching</td><td>Finding imagery for …</td><td>No scene for that day</td><td><code>skipped</code> (no imagery)</td></tr>
+    <tr><td>downloading</td><td>Acquiring after/before imagery for …</td><td>Planet answers 401 for a scene (licence) or a tile fails</td><td><code>failed</code> (block lost; no fallback scene yet)</td></tr>
+    <tr><td>baseline</td><td>Finding the previous successful image</td><td>No picture for the before day</td><td><code>baseline_missing</code> ("No earlier picture")</td></tr>
+    <tr><td>change_detection</td><td>Running mccanet change detection</td><td>GPU busy / model error</td><td><code>failed</code></td></tr>
+    <tr><td>alerting</td><td>Applying alert thresholds and sending notifications</td><td>No recipients / SMTP error (alert still in the bell)</td><td><code>completed</code></td></tr>
+  </table>
+  <button class="edit-only" data-addrow="t-stages">+ row</button> <button class="edit-only" data-delrow="t-stages">− row</button>
+  <h3>How many run at once (current settings)</h3>
+  <table id="t-parallel">
+    <tr><th>Setting</th><th>Value</th><th>Meaning</th></tr>
+    <tr><td><code>FORTRESS_SCAN_WORKERS</code></td><td>8</td><td>places or blocks processed at the same time</td></tr>
+    <tr><td><code>FORTRESS_PLANET_TILE_WORKERS</code></td><td>12</td><td>tile downloads at once per picture</td></tr>
+    <tr><td><code>FORTRESS_UPLOAD_MAX_MB</code> / <code>_MAX_MEGAPIXELS</code> / <code>_QUOTA_MB</code></td><td>300 / 100 / 5000</td><td>an uploaded picture: largest file, most pixels, storage per person</td></tr>
+    <tr><td><code>FORTRESS_UPLOAD_MIN_COVER</code></td><td>0.5</td><td>how much of a place an uploaded picture must cover (0 to 1)</td></tr>
+    <tr><td><code>FORTRESS_ANALYSIS_TTL_DAYS</code> / <code>_MAX_RUNNING</code></td><td>7 / 2</td><td>"compare without position": how long a result is kept, how many one person can run at once</td></tr>
+    <tr><td><code>FORTRESS_MAX_PLACES_PER_USER</code></td><td>50</td><td>places one (non-administrator) person can add</td></tr>
+    <tr><td><code>FORTRESS_AOI_MAX_KM2</code> / <code>_MIN_M2</code> / <code>_MAX_TILES</code></td><td>2500 / 10000 / 2500</td><td>a drawn or uploaded area: largest, smallest, most picture tiles</td></tr>
+    <tr><td><code>FORTRESS_GEOREF_MAX_RMSE_PX</code></td><td>6</td><td>the Georeferencer refuses matched points that disagree by more than this many picture pixels on average</td></tr>
+    <tr><td><code>FORTRESS_MAX_COMPARE_DAYS</code></td><td>400</td><td>how far apart two compared dates may be</td></tr>
+    <tr><td><code>FORTRESS_TILE_GRID</code></td><td>tight</td><td>tile grid of a monitored place: <b>tight</b> = only the tile rows and columns the circle touches (Dingxin 8 x 7 = 56 tiles); <b>square</b> = the older centred square (9 x 9 = 81)</td></tr>
+    <tr><td><code>FORTRESS_REGRID_DATE</code></td><td>(empty)</td><td>one-time job: trims the pictures a day's scans created to the tight grid (see the known-problems table)</td></tr>
+    <tr><td><code>FORTRESS_PLANET_TILE_HOSTS</code></td><td>tiles0–tiles3.planet.com</td><td>tiles spread over four hosts; a failing host is skipped</td></tr>
+    <tr><td><code>FORTRESS_CD_CONCURRENCY</code></td><td>4</td><td>change detections at the same time (GPU)</td></tr>
+    <tr><td><code>FORTRESS_NO_DATA_RETRY_SECONDS</code></td><td>45</td><td>how often places without a picture are retried</td></tr>
+    <tr><td><code>FORTRESS_CHANGE_OUTPUT_TTL_HOURS</code></td><td>48</td><td>how long change outputs stay on disk</td></tr>
+  </table>
+  <button class="edit-only" data-addrow="t-parallel">+ row</button> <button class="edit-only" data-delrow="t-parallel">− row</button>
+  <div class="mine" contenteditable="false"></div>
+</section>
+
+<section id="s8">
+  <h2>8. Minute-by-minute examples (real runs)</h2>
+  <h3>8a. Arunachal × China, 17 tiles each side (980 blocks) – 11 Nov</h3>
+  <table id="t-min-arun">
+    <tr><th>Time (IST)</th><th>What happened</th></tr>
+    <tr><td>19:48:07</td><td>Operation created: 980 blocks, 30,114 exact corridor tiles saved with it.</td></tr>
+    <tr><td>19:48:13</td><td>Run 1 queued (500 blocks), today vs yesterday, e-mails off.</td></tr>
+    <tr><td>19:49 – 19:55</td><td>First 160 blocks done. Many skipped quickly: no picture for the before day.</td></tr>
+    <tr><td>20:06</td><td>Run 1 finished after 18.5 min: 307 compared, 191 no before picture, 2 failed, 245 alerts.</td></tr>
+    <tr><td>20:07</td><td>Run 2 queued automatically (500 blocks, 20 repeated from run 1).</td></tr>
+    <tr><td>20:24</td><td>Run 2 finished after 16.9 min: 256 compared, 184 no before, 57 no picture today, 3 failed, 224 alerts.</td></tr>
+    <tr><td>20:24</td><td>Total 35.4 min. Final: 546 compared, 372 no before, 57 skipped, 5 failed; 452 alerts (all in the bell, none e-mailed).</td></tr>
+  </table>
+  <button class="edit-only" data-addrow="t-min-arun">+ row</button> <button class="edit-only" data-delrow="t-min-arun">− row</button>
+  <h3>8b. The automatic daily scan – a normal day (when ON)</h3>
+  <table id="t-min-daily">
+    <tr><th>Time</th><th>What happens</th></tr>
+    <tr><td>11:00:00</td><td>Scheduler sees the daily time; creates today's run for all enabled places (93).</td></tr>
+    <tr><td>11:00 – 11:02</td><td>First pass: each place searches Planet. Places with a picture download it; others are marked "Data not available" (≈ 100 s for a pass).</td></tr>
+    <tr><td>each ≈ 45–60 s until 23:59</td><td>Retry passes for places still without a picture. Places that now have one are downloaded and compared (≈ 40 s each; ≈ 9–10 min for all 93 if every place has a picture).</td></tr>
+    <tr><td>per place, when done</td><td>Result saved; alert if the rule is met; e-mail per alert.</td></tr>
+    <tr><td>23:59</td><td>End of local day: places that never got a picture are listed in the end-of-day missing-pictures report.</td></tr>
+  </table>
+  <button class="edit-only" data-addrow="t-min-daily">+ row</button> <button class="edit-only" data-delrow="t-min-daily">− row</button>
+  <h3>8c. Time for any border scan (rule of thumb)</h3>
+  <ul>
+    <li>Sikkim × Bhutan, 16 blocks (239 tiles): 61–131 s depending on settings.</li>
+    <li>Arunachal × China, 980 blocks (30,114 tiles): 35 min measured (many blocks skipped). If every block had both pictures: about 1 hour (estimate).</li>
+    <li>Change detection is the limit at about 4 blocks at a time.</li>
+  </ul>
+  <div class="mine" contenteditable="false"></div>
+</section>
+
+<section id="s9">
+  <h2>9. Alerts: from change to e-mail</h2>
+  <div class="flow">
+    <div class="box"><b>Result saved</b>changed area, %, shapes, cloud %</div><div class="arrow">→</div>
+    <div class="box"><b>Rule</b>alert on? area ≥ 500 m²? area or share rule met?</div><div class="arrow">→</div>
+    <div class="box"><b>Level</b>minor / notable (≥ 1 %) / significant (≥ 5 %)</div><div class="arrow">→</div>
+    <div class="box"><b>Bell</b>one row per place or block, named "Border scan · operation · block" for borders; link opens the review</div><div class="arrow">→</div>
+    <div class="box"><b>E-mail</b>daily scan: one per alert. Operation run: one summary at the end listing every alerting block (largest change first).</div>
+  </div>
+  <table id="t-alerts">
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Recipients</td><td>Set in Scans &amp; data → Alert e-mails (To and Cc).</td></tr>
+    <tr><td>E-mail off for a run</td><td>Alerts stay in the app, marked <code>email_off_for_this_run</code>; they are never e-mailed later.</td></tr>
+    <tr><td>Read state</td><td>Per person (each user's own "read").</td></tr>
+    <tr><td>Border vs places</td><td>The "Scan type" filter in All alerts separates border alerts from monitored-place alerts.</td></tr>
+    <tr><td>Known behaviour</td><td>With the current 500 m² rule about 80 % of compared blocks alert (mountain snow, cloud and shadow cause many). <span class="tag plan">DECISION</span> Raise the threshold to: ____ m² / ____ %</td></tr>
+    <tr><td>Summary e-mail length</td><td>Up to 500 blocks per e-mail. <span class="tag plan">DECISION</span> Cap at top ____ plus a link?</td></tr>
+  </table>
+  <button class="edit-only" data-addrow="t-alerts">+ row</button> <button class="edit-only" data-delrow="t-alerts">− row</button>
+  <div class="mine" contenteditable="false"></div>
+</section>
+
+<section id="s10">
+  <h2>10. Review and correction</h2>
+  <div class="flow">
+    <div class="box"><b>Open</b>from the bell link <code>/?changeRun=…&amp;location=…</code></div><div class="arrow">→</div>
+    <div class="box"><b>See</b>Change, Cloud before/after, After, Before, Background layers</div><div class="arrow">→</div>
+    <div class="box"><b>Fix this result</b>edit polygons, set classes, save a correction</div><div class="arrow">→</div>
+    <div class="box"><b>This is correct</b>approve; stored as approved result</div><div class="arrow">→</div>
+    <div class="box"><b>Download</b>zip of polygons, pictures, summary</div>
+  </div>
+  <ul>
+    <li>Tables: corrections, approved results (+features), review samples (+features), flags, edit locks (one editor at a time).</li>
+    <li>A result that a person has corrected or approved is <b>never</b> deleted by the "delete scan results" action.</li>
+    <li>Cloud outlines for border results are kept in the database (since 12 Nov) so the review draws them after the 48 h clean-up.</li>
+  </ul>
+  <div class="mine" contenteditable="false"></div>
+</section>
+
+<section id="s11">
+  <h2>11. Places, regions and who sees what</h2>
+  <table id="t-places">
+    <tr><th>Topic</th><th>How it works now</th></tr>
+    <tr><td>Monitored places (the 93)</td><td>Stored in <code>monitoring_locations</code> + areas in <code>monitoring_location_aois</code>; copied into the shared catalogue when a picture exists. Called "Sector" in some labels.</td></tr>
+    <tr><td>Sources of a place</td><td><code>core</code> (imported), <code>ui</code> (added on screen), <code>border</code> (scan block, hidden everywhere).</td></tr>
+    <tr><td>Border blocks</td><td>Internal scan targets (location ids ≥ 1,000,000,000). Not in the places list, not in the timeline, not in the shared catalogue.</td></tr>
+    <tr><td>Adding places</td><td>Form or create-only Excel by any user; the adder keeps access to their own addition. Admins can edit, disable, import updates.</td></tr>
+    <tr><td>Region groups</td><td>Admins group places and grant groups to users; a User sees only granted places (admins see all).</td></tr>
+    <tr><td>Operation kinds</td><td>border (corridor of tiles along a border), region (area), predefined (chosen places), coordinates (new places from points).</td></tr>
+  </table>
+  <button class="edit-only" data-addrow="t-places">+ row</button> <button class="edit-only" data-delrow="t-places">− row</button>
+  <div class="mine" contenteditable="false"></div>
+</section>
+
+<section id="s12">
+  <h2>12. Where each kind of data lives (the database)</h2>
+  <p class="lead">All of it is in the one DuckDB file <span class="path"><prod-repo>/data/db/geoint_master.duckdb</span>.</p>
+  <table id="t-db">
+    <tr><th>Group</th><th>Tables</th><th>Holds</th></tr>
+    <tr><td>Scan settings and runs</td><td><code>monitoring_scan_config</code>, <code>monitoring_scheduler_state</code>, <code>monitoring_scan_runs</code>, <code>monitoring_scan_items</code>, <code>monitoring_scan_control</code>, <code>monitoring_scan_stage_log</code>, <code>monitoring_missing_reports</code></td><td>schedule and thresholds; every run, every place/block in it, pause/cancel flags, timing per stage</td></tr>
+    <tr><td>Pictures</td><td><code>monitoring_imagery_runs</code>, <code>monitoring_imagery_tiles</code></td><td>one record per downloaded picture and per tile (status, scene, file path, checksum)</td></tr>
+    <tr><td>Results</td><td><code>monitoring_change_runs</code>, <code>monitoring_change_features</code>, <code>monitoring_alerts</code></td><td>change per place/block, polygons, cloud outlines (border), alert decision</td></tr>
+    <tr><td>Places</td><td><code>monitoring_locations</code>, <code>monitoring_location_aois</code>, <code>monitoring_imports</code></td><td>places and their areas; Excel imports</td></tr>
+    <tr><td>Operations</td><td><code>fortress_operations</code>, <code>fortress_operation_targets</code>, <code>fortress_border_blocks</code>, <code>fortress_operation_tile_runs</code>, <code>fortress_reference_layers</code></td><td>the plans, their blocks, the exact tiles of each block, map reference layers</td></tr>
+    <tr><td>Shared catalogue (map pins, timeline)</td><td><code>catalog_locations</code>, <code>catalog_mosaics</code>, <code>catalog_changes</code></td><td>monitored places' pictures and changes only</td></tr>
+    <tr><td>Main results tables</td><td><code>locations</code>, <code>mosaics</code>, <code>change_runs</code>, <code>change_features</code>, <code>feature_shapes</code>, <code>change_detection</code>, <code>scan_jobs</code></td><td>canonical copy for monitored places</td></tr>
+    <tr><td>Alerts (bell)</td><td><code>alerts</code>, <code>alert_config</code></td><td>bell rows and alert settings</td></tr>
+    <tr><td>Review</td><td><code>monitoring_review_samples</code>(+features, flags, edit_locks), <code>monitoring_corrections</code>(+meta), <code>monitoring_approved_results</code>(+features)</td><td>people's corrections and approvals</td></tr>
+    <tr><td>Data Store checks</td><td><code>monitoring_ingest_config</code>, <code>monitoring_ingest_checks</code>, <code>monitoring_ingest_items</code>, <code>monitoring_catalog_sync_jobs</code></td><td>picture check and ingest jobs</td></tr>
+    <tr><td>Audit</td><td><code>monitoring_audit_log</code> + the access audit (with IPs) + <code>audit-anchors.log</code></td><td>who did what, when</td></tr>
+    <tr><td>Users and sessions</td><td>access tables (users, roles, grants, sessions, invitations…)</td><td>sign-ins and roles (same file; directory comes from Sakthi/SNSF)</td></tr>
+  </table>
+  <button class="edit-only" data-addrow="t-db">+ row</button> <button class="edit-only" data-delrow="t-db">− row</button>
+  <div class="mine" contenteditable="false"></div>
+</section>
+
+<section id="s13">
+  <h2>13. Files on disk: how they are named and how long they stay</h2>
+  <table id="t-files">
+    <tr><th>What</th><th>Pattern</th><th>Kept</th></tr>
+    <tr><td>Tiles</td><td><code>zoom_15/&lt;place or "Border CHN B6 xxxxx-yyyyy"&gt;/&lt;YYYY-MM-DD&gt;/&lt;name&gt;_15_&lt;x&gt;_&lt;y&gt;.png</code></td><td>kept until someone deletes them; the "delete results" action removes them for chosen runs</td></tr>
+    <tr><td>Stitched mosaic + georeference</td><td><code>…/mosaics/mosaic_&lt;date&gt;_zoom15.png</code> and <code>.pgw</code></td><td>same</td></tr>
+    <tr><td>Change outputs</td><td><code>&lt;place id&gt;/&lt;date&gt;/&lt;change run id&gt;/{images,change,cloud,geojson,shapefile}/</code></td><td>48 hours, then removed (the database keeps polygons and cloud outlines)</td></tr>
+    <tr><td>Web log</td><td><code>data/logs/frontend/access.log</code> (+ rotated)</td><td>rotated; holds client IPs back to 31 Oct</td></tr>
+  </table>
+  <button class="edit-only" data-addrow="t-files">+ row</button> <button class="edit-only" data-delrow="t-files">− row</button>
+  <h3>Delete actions that exist</h3>
+  <ul>
+    <li>Delete an operation (keeps its history and pictures).</li>
+    <li><b>Delete an operation's results</b> (runs, alerts, pictures, change outputs) – added 12 Nov.</li>
+    <li><b>Delete one scan run's results</b> (works for daily runs; also cleans the catalogue and main results tables) – added 12 Nov.</li>
+  </ul>
+  <div class="mine" contenteditable="false"></div>
+</section>
+
+<section id="s14">
+  <h2>14. Known problems and ideas</h2>
+  <table id="t-issues">
+    <tr><th>Problem</th><th>Effect</th><th>Idea</th><th>Your decision</th></tr>
+    <tr><td>Planet answers 401 for some scenes</td><td>whole block fails (5 of 980)</td><td>try the next scene for that tile</td><td class="todo">yes / no</td></tr>
+    <tr><td>No picture for the before day</td><td>372 of 980 blocks cannot be compared</td><td>use the latest earlier day that has a picture (limit: __ days)</td><td class="todo">__ days</td></tr>
+    <tr><td>Before picture downloaded even when the after picture is missing</td><td>wasted downloads (37 blocks)</td><td>check the after picture first</td><td class="todo">yes / no</td></tr>
+    <tr><td>Alert rule too sensitive</td><td>≈ 80 % of compared blocks alert</td><td>raise threshold</td><td class="todo">__</td></tr>
+    <tr><td>Cloud shadows not masked, thin haze partly missed</td><td>possible false changes next to clouds</td><td>shadow detection / margin around clouds</td><td class="todo">yes / no</td></tr>
+    <tr><td>"Total area" of a border block shows the whole canvas</td><td>number larger than the imaged area</td><td>report imaged area</td><td class="todo">yes / no</td></tr>
+    <tr><td>Scan settings can change without an audit entry</td><td>cannot tell who</td><td>always audit with IP</td><td class="todo">yes / no</td></tr>
+    <tr><td>Database has no backup; local disk 93 % full</td><td>data loss risk</td><td>section 3</td><td class="todo">yes / no</td></tr>
+    <tr><td><b>Pictures were downloaded as a centred square, with rows and columns that hold nothing of the circle</b> (found 13 Nov)</td><td>Dingxin: 81 tiles where the circle touches 56 (8 x 7); more downloads, NAS space and quota for desert</td><td><b>FIXED:</b> new scans use the tight grid (<code>FORTRESS_TILE_GRID=tight</code>; <code>square</code> restores the old one). Both grids sit on the same global tile grid, and change detection already compares two pictures on their common area, so old and new pictures can be compared. A one-time job (<code>modules/fortress/regrid.py</code>, <code>FORTRESS_REGRID_DATE</code>) moved the surplus tiles of the pictures created on 12 Nov to <code>db_backups/manual/regrid-&lt;time&gt;/</code>, rebuilt their mosaics, fixed the tile records and re-ran the change results that used them with e-mails off; an old result is replaced only after the new one exists. Report: <code>data/db/regrid_2026-11-12.json</code>. Older pictures stay as they are.</td><td>done</td></tr>
+    <tr><td><b>People could only add a point and a radius, and could not bring their own pictures</b> (13 Nov)</td><td>no way to watch an irregular area; a picture taken outside Planet could not be compared</td><td><b>ADDED:</b> (1) <i>Upload picture</i>: a GeoTIFF, or a PNG/JPG with a world file, is used as it is and becomes the imagery of one of the person's places on a date (scans then use it without asking Planet); a picture with no position is offered the Georeferencer, or can be compared <i>without position</i> (same engine, shown on the picture only, kept 7 days, never an alert or a marker). (2) <i>Add an area</i>: draw a polygon on the map, or upload GeoJSON / KML / Shapefile; only the tile rectangle around the shape is downloaded and results are clipped to it. (3) Each person is limited in places, area size, tiles, storage and running comparisons (settings above). (4) Marker = the newest scan that finished completely, with a per-place scan history. (5) Planet problems have plain codes (bad key, quota, rate limit, unavailable) and a bad key is not retried. (6) A place missing from the map, the timeline or the chatbot's table is repaired within the hour.</td><td>done</td></tr>
+    <tr><td><b>A picture with no position could not be used as imagery, and administrators always saw every place</b> (14 Nov)</td><td>no way to place a plain photo; no way to share the work between several administrators</td><td><b>ADDED:</b> (1) <i>Georeferencer</i> in the cockpit: the person matches at least 3 spots between the picture and the map; the server fits the position, shows how well the points agree (and refuses a fit above <code>FORTRESS_GEOREF_MAX_RMSE_PX</code>, default 6 picture pixels), and the picture then goes through the normal upload. (2) <i>Administrator scope</i>: a platform administrator can limit an administrator to <b>themself and their assigned users</b> (Access admin &gt; user &gt; "What this administrator can see"). The administrator then sees only those places, including ones the assigned users add later; platform administrators always see everything, and only a platform administrator can change this. Default for every existing administrator: every place (nothing changes until it is set).</td><td>done</td></tr>
+    <tr><td><b>No safe place to try changes before production</b> (14 Nov)</td><td>every change went straight to the live site</td><td><b>ADDED:</b> a <i>dev</i> copy of GeoInt on port <b>8196</b> (production stays on 8096). It is a separate Docker project with its own containers, network, ports, database and pictures, started only with <code>tools/dev.sh up</code> (which refuses to run if it would touch production). Two running servers cannot share one DuckDB file, so dev works on a <b>copy</b> of production's data: <code>tools/dev.sh refresh-db</code> restores the newest verified nightly backup, <code>tools/dev.sh refresh-pictures</code> adds new pictures to dev's own copy (production's border pictures are mounted read-only). Dev never scans, never e-mails and has no Planet key, so it cannot duplicate or disturb production's work.</td><td>done</td></tr>
+    <tr><td><b>Tile save was not atomic</b> (found 12 Nov)</td><td>a dropped network share could leave a half PNG under the final name</td><td><b>FIXED:</b> written as <code>.part</code>, then renamed</td><td>done</td></tr>
+    <tr><td><b>NAS not mounted = silent local fallback</b> (found 12 Nov)</td><td>Docker creates an empty local folder; pictures would fill the local disk unseen</td><td><b>FIXED:</b> marker file <code>.geoint_nas_ok</code> must exist, otherwise the download stops with an error (<code>FORTRESS_REQUIRE_NAS_MARKER=on</code>)</td><td>done</td></tr>
+    <tr><td><b>NAS folder "Stale file handle" inside the container</b> (found 12 Nov, ~18:30 IST)</td><td>every scan, review and admin call touching the folder failed ("Something went wrong on the server"); a scan for a newly added place failed at once, so no picture, no alert, nothing for the chatbot</td><td><b>FIXED:</b> a watchdog checks the NAS folders every 30 s; two stale checks in a row restart the backend (max 3 per hour). Interrupted scans are re-queued at the next start</td><td>done</td></tr>
+    <tr><td><b>A failed download left the picture record "searching" for ever</b> (found 12 Nov)</td><td>half-finished records after any storage or network error</td><td><b>FIXED:</b> marked failed with the reason; old ones cleaned at start-up</td><td>done</td></tr>
+    <tr><td><b>A place added on the screen was missing from the canonical places list</b> (found 12 Nov)</td><td>the chatbot said "I do not have this place"; its alert and result were refused by a foreign key</td><td><b>FIXED:</b> a new place is copied into the canonical list at once; the 6 existing ones were added; the Dingxin alert and result were repaired without e-mail</td><td>done</td></tr>
+    <tr><td>Chatbot: imagery dates of live-only places were empty; cached polygons depended on the 48 h run folder</td><td>"which dates do I have for X" empty; polygons lost after the folder was removed</td><td><b>FIXED:</b> live catalog dates are included; the polygons kept in the database are used</td><td>done</td></tr>
+    <tr><td>Chatbot cannot start a fresh analysis (new before/after pair) for a live-only place: its pictures are not in the canonical <code>mosaics</code> table</td><td>only pairs already scanned (cached) are answered</td><td>read the live catalog pictures too (needs a mosaic row with pixel size and world file)</td><td class="todo">yes / no</td></tr>
+    <tr><td>5 older tests were out of date (password confirmation, review label, SSO origin, scoped scan)</td><td>safety net had holes</td><td><b>FIXED:</b> tests now describe the current behavior</td><td>done</td></tr>
+    
+    <tr><td>Old "Live Ingestion" folder (4.8 GB pictures + 6.3 GB old <code>changes</code>) is still on the NAS</td><td>a second copy of the history; the old <code>changes</code> are unreferenced leftovers</td><td>delete when you are sure no other team reads it (the app no longer does)</td><td class="todo">yes / no</td></tr>
+    <tr><td>No monitor on NAS free space or mount health</td><td>a full or dropped NAS is seen only when a scan fails</td><td>show NAS free space and writable state on the Scan screen; alert below 200 GB</td><td class="todo">yes / no</td></tr>
+    <tr><td>Change outputs (11 GB now) are on the local disk, which is 94 % full</td><td>a big corridor run (≈16 GB) could fill the disk mid-scan</td><td>move them to the NAS too, or refuse a run when free space is below the estimate</td><td class="todo">yes / no</td></tr>
+    
+    <tr><td>Start-up check reports SNSF at :8301 frames GeoInt on :8096 but expects :8196</td><td>that SNSF screen "Satellite Imagery" may not open</td><td>correct the address in that SNSF's setting (not changed by me)</td><td class="todo">yes / no</td></tr>
+    <tr><td>Run alert counter over-counts when blocks are re-queued</td><td>469 shown vs 452 real</td><td>count unique alerts</td><td class="todo">yes / no</td></tr>
+  </table>
+  <button class="edit-only" data-addrow="t-issues">+ row</button> <button class="edit-only" data-delrow="t-issues">− row</button>
+  <div class="mine" contenteditable="false"></div>
+</section>
+
+<section id="s15">
+  <h2>15. Your own sections</h2>
+  <p class="lead">Add whatever the flow is missing: roles you want, screens, approval steps, who may run which scan, naming rules, folder layout on the NAS…</p>
+  <h3>Roles I want (edit)</h3>
+  <p class="todo">Write here…</p>
+  <h3>Scan rules I want (edit)</h3>
+  <p class="todo">Write here…</p>
+  <h3>NAS layout I want (edit)</h3>
+  <p class="todo">Write here…</p>
+  <div class="mine" contenteditable="false"></div>
+</section>
+
+</main>
+</div>
+<script>
+(function () {
+  var KEY = 'geoint-flow-edits-v1';
+  var main = document.getElementById('content');
+  var modeEl = document.getElementById('mode'), toggle = document.getElementById('toggle');
+  var original = main.innerHTML;
+  // side navigation from the section headings
+  var side = document.getElementById('side'); side.innerHTML = '';
+  main.querySelectorAll('section').forEach(function (s) {
+    var h = s.querySelector('h2'); if (!h) return;
+    var a = document.createElement('a'); a.href = '#' + s.id; a.textContent = h.textContent.replace(/PLAN.*$/, '').trim(); side.appendChild(a);
+  });
+  function editable(on) {
+    document.body.classList.toggle('editing', on);
+    main.querySelectorAll('td, th, li, p, h2, h3, .box, .mine').forEach(function (el) { if (el.closest('button')) return; el.setAttribute('contenteditable', on ? 'true' : 'false'); });
+    modeEl.textContent = on ? 'EDIT MODE' : 'READ-ONLY'; modeEl.className = on ? 'edit' : 'read';
+    toggle.textContent = on ? 'Switch to read-only' : 'Switch to edit mode';
+  }
+  toggle.onclick = function () { editable(!document.body.classList.contains('editing')); };
+  function saveLocal() { try { localStorage.setItem(KEY, main.innerHTML); } catch (e) {} }
+  var timer; main.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(saveLocal, 400); });
+  try { var saved = localStorage.getItem(KEY); if (saved && confirm('Restore the edits you made earlier in this browser?')) main.innerHTML = saved; } catch (e) {}
+  main.addEventListener('click', function (e) {
+    var add = e.target.getAttribute && e.target.getAttribute('data-addrow'), del = e.target.getAttribute && e.target.getAttribute('data-delrow');
+    var id = add || del; if (!id) return; var t = document.getElementById(id); if (!t) return;
+    var rows = t.querySelectorAll('tr');
+    if (add) { var last = rows[rows.length - 1], c = last.cloneNode(true); c.querySelectorAll('td').forEach(function (td) { td.textContent = ''; }); last.parentNode.appendChild(c); }
+    else if (rows.length > 2) { rows[rows.length - 1].remove(); }
+    editable(true); saveLocal();
+  });
+  document.getElementById('save').onclick = function () {
+    var wasEditing = document.body.classList.contains('editing'); editable(false);
+    var html = '<!doctype html>\n' + document.documentElement.outerHTML;
+    editable(wasEditing);
+    var blob = new Blob([html], { type: 'text/html' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'geoint-data-flow-edited-' + new Date().toISOString().slice(0, 10) + '.html'; a.click();
+  };
+  document.getElementById('reset').onclick = function () {
+    if (!confirm('Throw away all your edits and go back to the original text?')) return;
+    try { localStorage.removeItem(KEY); } catch (e) {} main.innerHTML = original; editable(true);
+  };
+  editable(false);
+})();
+</script>
+</body>
+</html>

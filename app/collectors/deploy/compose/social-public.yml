@@ -1,0 +1,14 @@
+# Social lane, public platforms only (lanes/social/feeds.public.yaml), into landing. Laptop-sized.
+# usage (from deploy/compose, after landing.yml + local-4g.yml):
+#   FC_SECRETS_PATH=../secrets-landing WRITE_MODE=landing docker compose -p fc-shadow -f docker-compose.yml -f shadow.yml \
+#     -f landing.yml -f local-4g.yml -f social-public.yml --profile big up -d --no-build social
+services:
+  social:
+    command: ["/etc/fortress/feeds.public.yaml"]
+    mem_limit: 1g
+    shm_size: 64m
+    volumes:
+      - ../../lanes/social/feeds.public.yaml:/etc/fortress/feeds.public.yaml:ro
+      - ../../lanes/social/server-files/20261202/mapping:/app/social_media/mapping:ro
+      - ../../lanes/social/server-files/20261202/unified_social_media_schema_v1_3.json:/app/social_media/unified_social_media_schema_v1_3.json:ro
+      - ../../lanes/social/server-files/20261202/Mastodon_Social/config:/app/social_media/Mastodon_Social/config:ro
